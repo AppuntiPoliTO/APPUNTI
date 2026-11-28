@@ -335,8 +335,10 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 #grid(
   columns: (0.75fr, 1fr),
   column-gutter: 2em,
-  align: (left + horizon, center + horizon),[Il bloccaggio assiale degli anelli sfrutta soluzioni costruttive simili al collegamento albero-mozzo. Tra le soluzioni costruttive si annoverano l'anello filettato (ghiera) che spinge sull'anello interno, piastre terminali fissate con viti in testa all'albero, coperchi terminali avvitati allo statore, anelli di ancoraggio (elastici) inseriti in apposite cave, collari di spallamento o bussole distanziali.],[
-#include "figs/cuscinetti/cuscinetti-fig14.typ"
+  align: (left + horizon, center + horizon),[Il bloccaggio assiale degli anelli sfrutta soluzioni costruttive simili al collegamento albero-mozzo. Tra le soluzioni costruttive si annoverano l'anello filettato (ghiera) che spinge sull'anello interno, piastre terminali fissate con viti in testa all'albero, coperchi terminali avvitati allo statore, anelli di ancoraggio (elastici) inseriti in apposite cave, collari di spallamento o bussole distanziali.],[#align(center)[
+  #image("images/fig_cuscinetti_1679.png", width: 100%)
+]
+
 ])
 
 #grid(
