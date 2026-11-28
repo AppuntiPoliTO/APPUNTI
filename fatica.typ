@@ -21,7 +21,7 @@
 
 == Introduzione al cedimento a fatica <introduzione-al-cedimento-a-fatica>
 
-Il cedimento a fatica si verifica in modo silente, senza macro-deformazioni plastiche premonitrici che possano fungere da allarme. Il danneggiamento progredisce all'interno del materiale senza manifestazioni esterne visibili fino al collasso finale, che risulta repentino, irreversibile e spesso catastrofico (come storicamente evidenziato da gravi incidenti in ambito ferroviario e aeronautico). Progettare componenti soggetti a carichi variabili nel tempo utilizzando esclusivamente i limiti di resistenza statica (snervamento o rottura) sottovaluta gravemente il problema, poiché l'applicazione di *carichi non costanti nel tempo* — in particolare sollecitazioni ad andamento *ciclico* — può condurre alla rottura anche quando la tensione massima raggiunta $sigma_"max"$ rimane nettamente inferiore:
+Il cedimento a fatica si verifica in modo silente, senza macro-deformazioni plastiche premonitrici che possano fungere da allarme. Il danneggiamento progredisce all'interno del materiale senza manifestazioni esterne visibili fino al collasso finale, che risulta repentino, irreversibile e spesso catastrofico. Progettare componenti soggetti a carichi variabili nel tempo utilizzando esclusivamente i limiti di resistenza statica (snervamento o rottura) sottovaluta gravemente il problema, poiché l'applicazione di *carichi non costanti nel tempo* — in particolare sollecitazioni ad andamento *ciclico* — può condurre alla rottura anche quando la tensione massima raggiunta $sigma_"max"$ rimane nettamente inferiore:
 - al *carico unitario di snervamento* del materiale, nel caso di comportamento *duttile*;
 - al *carico unitario di rottura* del materiale, nel caso di comportamento *fragile*.
 
