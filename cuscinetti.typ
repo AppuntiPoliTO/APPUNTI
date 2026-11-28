@@ -343,12 +343,10 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[È cruciale che il bloccaggio assiale tenga conto dei raggi di raccordo. La superficie dell'anello non deve mai interferire con il raccordo dello spallamento dell'albero: ci deve essere sempre un vuoto (passaggio d'aria) per evitare incollamenti e garantire che l'anello vada in battuta perfetta sulla superficie verticale. Se il raccordo dell'albero è troppo ampio rispetto allo smusso del cuscinetto, si interpone un collare distanziale sagomato per fornire una superficie di riscontro piana compatibile.],[
-#image("images/cuscinetti/dettaglio raccordo.png",width:75%)
+#image("images/fig_cuscinetti_4691.png", width: 100%)
 ])
 
-#align(center)[
-  #image("images/fig_cuscinetti_4691.png", width: 75%)
-]
+
 
 
 Per il bloccaggio radiale, si ricorre a un'interferenza, particolarmente importante in presenza di carichi rotanti. L'anello esterno si comporta come un albero forato, mentre il corpo statorico funge da mozzo.
