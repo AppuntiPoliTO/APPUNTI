@@ -418,7 +418,10 @@ A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato 
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Se si desidera realizzare una cerniera pura (libertà di orientamento totale), si può ricorrere alla combinazione di un cuscinetto assiale (reggispinta) a sede sferica e un cuscinetto radiale orientabile a rulli, facendo coincidere i relativi centri di oscillazione delle due superfici sferiche. Questo permette all'intero assieme di ruotare, garantendo al contempo il supporto dei carichi assiali e radiali.],[
-#image("images/cuscinetti/combo reggispinta.png", width:40%)
+#align(center)[
+  #image("images/fig_cuscinetti_9911.png", width: 75%)
+]
+
 ])
 #grid(
   columns: (1fr, 1fr),
