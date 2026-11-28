@@ -74,9 +74,9 @@ Per gestire carichi assiali bidirezionali si ricorre a un sistema multiplo a tre
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
+  align: (left + top, center + top),[Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
 #align(center)[
-  #image("images/fig_cuscinetti_7991.png", width: 100%)
+  #image("images/fig_cuscinetti_7991.png", width: 90%)
 ]
 
 ])
@@ -444,7 +444,7 @@ $ Delta T = frac(i_("max") + s, alpha dot d dot 10^3) $
 
 Dove $i_("max")$ è l'interferenza massima in $mu"m"$ e $s$ è il gioco aggiuntivo per il montaggio (ulteriori $30 div 100  mu"m"$).
 Esistono limiti stringenti per il riscaldamento, dettati dalle proprietà chimico-fisiche dei lubrificanti più che dai materiali strutturali: i cuscinetti non devono essere riscaldati oltre i 120°C e, se dotati di lubrificazione a vita, non oltre gli 80°C (indicativamente 70-80°C).
-#pagebreak()
+
 === Disposizioni Particolari: Cuscinetti Obliqui e Precarico
 
 #grid(
