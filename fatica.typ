@@ -510,7 +510,7 @@ Il diagramma di Haigh riporta $sigma_m$ in ascissa e la tensione alternata limit
 
 $ frac(sigma_D, sigma_(D-1)) + frac(sigma_m, R_m) = 1 arrow.r.double sigma_D = sigma_(D-1) - frac(sigma_(D-1), R_m) sigma_m $
   ],
-  [#image("images/fig_fatica_1450.png", width: 100%)]
+  [#include "figs/fatica-fig01.typ"]
 )
 
 
