@@ -201,13 +201,15 @@ $ a_("SKF") = f( eta_c frac(P_u, P) ; k ) $
   column-gutter: 1em,
   align: (left + top, center + horizon),[=== Viscosità e lubrificazione 
   Il corretto comportamento del cuscinetto è fortemente vincolato alla lubrificazione. Si definisce in primo luogo una viscosità cinematica necessaria $nu_1$ (in $m m^2 / s$), dipendente dalla dimensione caratteristica del cuscinetto e dalla sua velocità di rotazione. Nei cuscinetti veloci si limita la viscosità per non generare un eccessivo sviluppo di calore a causa della resistenza viscosa, mentre nei cuscinetti lenti e maggiormente caricati si cerca una viscosità più alta per sostenere i carichi ed evitare la rottura del meato di lubrificante.],[#include "figs/cuscinetti/cuscinetti-fig08.typ"])
-
+Si introduce poi la viscosità cinematica effettiva $nu$ (in $m m^2 / s$) dell'olio nelle reali condizioni di funzionamento, fortemente dipendente dalla temperatura di esercizio. Il rapporto tra la viscosità operativa e quella necessaria definisce il parametro $k$:
+$ k = frac(nu, nu_1) $
+Di norma si seleziona un lubrificante tale per cui si abbia $1 < k < 4$. Il valore di $k$ definisce fisicamente la natura del contatto nel meato:
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[
 
-Di norma si seleziona un lubrificante tale per cui si abbia $1 < k < 4$. Il valore di $k$ definisce fisicamente la natura del contatto nel meato:
+
 - #strong[$k = 0.1$:] Condizione di meato esiguo in cui le asperità superficiali del corpo volvente e della pista entrano diffusamente in contatto solido. Si garantisce un'ottima stabilità e aderenza, ma la dissipazione energetica e l'usura superficiale risultano elevate.
 - #strong[$k = 1$:] Condizione mista in cui le asperità entrano in contatto locale, ma la maggior parte della regione è riempita dal lubrificante che inizia ad esercitare un'azione di sostentamento in pressione.
 - #strong[$k = 4$:] Condizione in cui le asperità sembrano non toccarsi e la pressione è trasferita esclusivamente dal meato fluido (il corpo volvente "flotta" sul letto del lubrificante). Questo riduce drasticamente l'usura e favorisce lo smaltimento del calore, ma introduce componenti non lineari di smorzamento fluido che possono rendere meno prevedibile la dinamica del sistema. In presenza di valori troppo elevati di $k$ si ha separazione completa, eccessivo attrito interno al fluido e forte sviluppo di calore.],[#include "figs/cuscinetti/cuscinetti-fig09.typ"])
