@@ -31,12 +31,6 @@ Per un materiale metallico *duttile*, il fenomeno della fatica introduce dunque 
 
 
 
-=== Classificazione temporale dei carichi affaticanti
-
-Dal punto di vista della storia temporale della sollecitazione, i carichi dinamici responsabili della fatica si suddividono in tre categorie:
-1. *Carichi periodici ad ampiezza costante (fatica periodica semplice):* segnale regolare di periodo $T$ con un'unica frequenza e ampiezza, descrivibile con un'unica armonica (paradigma di riferimento per i calcoli).
-2. *Carichi periodici ad ampiezza variabile (fatica periodica complessa):* il segnale presenta fluttuazioni irregolari, ma l'intero blocco di carico si ripete ciclicamente con periodo $T$, risultando scomponibile in segnali elementari tramite ipotesi di danneggiamento cumulativo.
-3. *Carichi aleatori o caotici:* la sollecitazione varia in modo irregolare e non periodico, richiedendo necessariamente metodi statistici e probabilistici.
 
 
 === Condizioni di innesco ed esempio classico della flessione rotante
