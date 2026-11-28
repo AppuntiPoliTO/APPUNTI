@@ -58,7 +58,7 @@ Per carichi radiali molto elevati, si utilizzano i #strong[cuscinetti a rulli ci
 I #strong[cuscinetti a rullini] impiegano corpi volventi cilindrici di piccolo diametro ma notevole lunghezza. Si utilizzano quando lo spazio radiale a disposizione è estremamente ridotto (alberi di grande diametro in alloggiamenti stretti) o quando si opera a velocità tali da rendere problematica la forza centrifuga delle masse volventi; il rullino, essendo di massa ridotta, mitiga questo fenomeno.
 
 I #strong[cuscinetti a rulli orientabili a botte] presentano rulli con un profilo leggermente bombato e una pista dell'anello esterno sferica. Questa geometria garantisce un'elevata capacità di carico radiale (grazie all'estesa linea di contatto) e permette un autoadattamento in presenza di momenti flettenti o errori di allineamento dell'albero, consentendo all'anello interno di basculare senza sovraccaricare i bordi dei rulli.
-#pagebreak()
+
 ==== Cuscinetti per Carichi Assiali
 #grid(
   columns: (1fr, 1fr),
