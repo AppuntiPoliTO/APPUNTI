@@ -13,6 +13,16 @@
       "name": "_ALDOMORO__ECM"
     },
     {
+      "at": 1795709755,
+      "deleted": true,
+      "name": "_ALDOMORO__ECM_2"
+    },
+    {
+      "at": 1795709750,
+      "deleted": true,
+      "name": "Appunti_ECM_Locale"
+    },
+    {
       "at": 1794904627,
       "deleted": true,
       "name": "cacaaaaa"
@@ -24,12 +34,10 @@
     }
   ],
   "folders": [
-    "_ALDOMORO_ Analisi 2",
     "_ALDOMORO_ elettrotecnica",
     "_ALDOMORO_ fms",
+    "_ALDOMORO_ Analisi 2",
     "Meccanica_dei_Fluidi",
-    "_ALDOMORO__ECM_2",
-    "Appunti_ECM_Locale",
     "ECM"
   ]
 }
