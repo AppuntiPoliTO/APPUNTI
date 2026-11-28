@@ -74,7 +74,8 @@ Per gestire carichi assiali bidirezionali si ricorre a un sistema multiplo a tre
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[==== Cuscinetti per Carichi Combinati (Obliqui) Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
+  align: (left + horizon, center + horizon),[==== Cuscinetti per Carichi Combinati (Obliqui) 
+  Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
 
   #image("images/fig_cuscinetti_7991.png", width: 90%)
 ]
