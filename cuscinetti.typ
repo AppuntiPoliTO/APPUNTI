@@ -157,11 +157,12 @@ Per prevenire la #emph[fretting corrosion] è essenziale stabilire quale tra gli
 Il concetto per limitare questo danno si estende a tutta la meccanica (es. sistemi di connettori in microelettronica): qualora sia presente un'azione vibratoria o dinamica all'interfaccia, è necessario rendere sufficientemente flessibile l'elemento di vincolo in sé, affinché il sistema deformato segua le traslazioni o rotazioni senza originare scorrimento (attrito radente locale) all'interfaccia di contatto vera e propria.
 
 == Calcoli e prestazioni in esercizio
-=== Calcolo della durata dei cuscinetti: Formula base (ISO)
+
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1.4fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[L'analisi del comportamento del cuscinetto comporta l'utilizzo di curve di durata che correlano il carico applicato a un certo numero di cicli, espresso in milioni di cicli (indicato con $L$). Tali curve $S-N-P$ possono essere interpretate in analogia alla curva di Wöhler per lo studio a fatica. Assumendo che tali curve siano rette in una rappresentazione logaritmica (log-log) con inclinazione $p$, la curva presa in considerazione è solitamente la $B_10$, la quale garantisce un livello di affidabilità del 90%.],[
+  align: (left + horizon, center + horizon),[=== Calcolo della durata dei cuscinetti: Formula base (ISO) 
+  L'analisi del comportamento del cuscinetto comporta l'utilizzo di curve di durata che correlano il carico applicato a un certo numero di cicli, espresso in milioni di cicli (indicato con $L$). Tali curve $S-N-P$ possono essere interpretate in analogia alla curva di Wöhler per lo studio a fatica. Assumendo che tali curve siano rette in una rappresentazione logaritmica (log-log) con inclinazione $p$, la curva presa in considerazione è solitamente la $B_10$, la quale garantisce un livello di affidabilità del 90%.],[
 #include "figs/cuscinetti/cuscinetti-fig06.typ"
 ])
 
