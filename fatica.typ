@@ -190,10 +190,7 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
 )],[#image("images/fatica/linee_di_spiaggia.jpg", width: 80%)])]
 
 
-*Esempi reali di innesco su organi di macchine:* Nella pratica ingegneristica l'innesco è spesso dovuto alla sinergia tra geometria e condizioni superficiali:
-- *Alberi con spallamento:* La brusca variazione di diametro crea una concentrazione di tensione alla radice dello spallamento da cui parte la zona liscia e rilucente di propagazione, seguita dalla zona scabrosa di schianto. Una situazione ancora più severa si verifica quando in corrispondenza dello spallamento viene praticato un *foro di lubrificazione*: la sovrapposizione dei due intagli genera un picco tensionale localizzato che innesca una zona di propagazione liscia a forma pressoché conica.
-  
-- *Perno di biella (interazione usura-fatica):* Sulla superficie del perno, il contatto strisciante genera *striature dovute ad usura* e *linee di passaggio di portata* che degradano la finitura superficiale e agiscono da innesco per la cricca di fatica.
+
 
 *Deduzioni Diagnostiche dall'Analisi Frattografica:* Leggere l'aspetto morfologico del pezzo collassato fornisce parametri inestimabili sulle effettive condizioni di utilizzo:
 
