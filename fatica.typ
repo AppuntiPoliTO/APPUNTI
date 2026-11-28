@@ -53,7 +53,17 @@ $ sigma(t) = sigma_"max" sin(omega t) $
   fit-box(include "figs/fatica/fatica-fig01.typ"),
 )
 
+
+
+
 La condizione dell'assale di Wöhler si riproduce in laboratorio con la *macchina a flessione rotante* su quattro appoggi (momento flettente costante nel tratto calibrato centrale). Due fenomeni critici emergono dalla prova:
+
+#nota[
+  *Condizioni standard per il limite di fatica $sigma_(D-1)$:*
+  - *Sollecitazione:* flessione rotante pura ($sigma_m = 0$, rapporto di ciclo $R = -1$);
+  - *Geometria:* provetta cilindrica calibrata di diametro $d approx 10" mm"$ (intervallo normato $8"–"12" mm"$);
+  - *Stato superficiale:* superficie esterna lucidata a specchio (lappata) per eliminare irregolarità d'innesco.
+]
 
 #block(breakable: false )[*Influenza della frequenza di carico e fatica termomeccanica:* a velocità corrette, la rottura di un provino d'acciaio richiede milioni di cicli senza alterazioni visibili fino al collasso. Se però la frequenza di rotazione è eccessiva, lo *smorzamento strutturale interno* dissipa calore non smaltibile, portando il tratto centrale all'incandescenza: alla fatica meccanica si sovrappone così una *fatica termica* che conduce al collasso in pochi secondi.
 
