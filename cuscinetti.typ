@@ -64,7 +64,10 @@ I #strong[cuscinetti a rulli orientabili a botte] presentano rulli con un profil
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Quando l'azione è unicamente assiale, l'architettura deve essere disposta perpendicolarmente all'asse del rotore. I due anelli sono montati in sequenza lungo la linea d'asse, con i corpi volventi interposti.
-Se si posiziona un anello solidale al rotore e l'altro solidale allo statore, il sistema è in grado di sviluppare una reazione vincolare in un'unica direzione. ],[#include "figs/cuscinetti/cuscinetti-fig02.typ"])
+Se si posiziona un anello solidale al rotore e l'altro solidale allo statore, il sistema è in grado di sviluppare una reazione vincolare in un'unica direzione. ],[#align(center)[
+  #image("images/fig_cuscinetti_5181.png", width: 100%)
+]
+])
 Per gestire carichi assiali bidirezionali si ricorre a un sistema multiplo a tre anelli: un anello centrale collegato forzatamente all'albero e due anelli laterali (superiore e inferiore) vincolati allo statore. In base al verso di applicazione del carico, l'anello centrale andrà a comprimere la corona di sfere superiore o quella inferiore.
 
 ==== Cuscinetti per Carichi Combinati (Obliqui)
