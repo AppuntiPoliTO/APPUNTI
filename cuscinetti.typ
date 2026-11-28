@@ -470,7 +470,7 @@ A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Se si desidera realizzare una cerniera pura (libertà di orientamento totale), si può ricorrere alla combinazione di un cuscinetto assiale (reggispinta) a sede sferica e un cuscinetto radiale orientabile a rulli, facendo coincidere i relativi centri di oscillazione delle due superfici sferiche. Questo permette all'intero assieme di ruotare, garantendo al contempo il supporto dei carichi assiali e radiali.],[
+  align: (left + top, center + horizon),[Se si desidera realizzare una cerniera pura (libertà di orientamento totale), si può ricorrere alla combinazione di un cuscinetto assiale (reggispinta) a sede sferica e un cuscinetto radiale orientabile a rulli, facendo coincidere i relativi centri di oscillazione delle due superfici sferiche. Questo permette all'intero assieme di ruotare, garantendo al contempo il supporto dei carichi assiali e radiali.],[
 #align(center)[
   #image("images/fig_cuscinetti_9911.png", width: 50%)
 ]
@@ -482,7 +482,7 @@ A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato 
   align: (left + horizon, center + horizon),[La risposta al momento di ribaltamento dipende fortemente dalla configurazione. Le rette d'azione intersecano l'asse del rotore in punti che fungono da "fuochi" per l'applicazione delle forze di reazione. 
 Nella configurazione a 'O', le rette sono divergenti e la distanza tra i fuochi (braccio $h_2$) è notevole. A parità di momento esterno $M_f$, le forze di reazione $F$ richieste ai corpi volventi per generare la coppia equilibrante sono minori. La configurazione a 'O' resiste quindi molto meglio al momento flettente.
 Nella configurazione a 'X', le rette sono convergenti, il braccio $h_1$ è ridotto ($h_2 > h_1$) e la capacità anti-ribaltamento è minore. Tuttavia, la soluzione risulta più compatta assialmente ed è preferibile se si vuole evitare di sovraccaricare il sistema opponendosi in modo troppo rigido alla flessione.],[#align(center)[
-  #image("images/fig_cuscinetti_0276.png", width:80%)
+  #image("images/fig_cuscinetti_0276.png", width:60%)
 ]
 ])
 
