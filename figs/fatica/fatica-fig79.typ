@@ -1,191 +1,63 @@
-// Disegno creato con Studio di LocalTypst
+// Figura estratta da fatica.typ (riga 1989) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
-#canvas(length: 1cm, {
+
+#canvas(length: 0.96cm, {
+  // BBox: x in [0.0, 10.0] (dx=10.0), y in [0.15, 4.35], length=0.76cm -> larghezza = 7.60 cm <= 8.2 cm
   import draw: *
 
-  rect((0, 0), (12, 8), stroke: 0.85pt + black, fill: none)
+  // Carico alternato superiore
+  line((3.2, 3.80), (6.8, 3.80), mark: (start: ">", end: ">", scale: 0.65), stroke: (thickness: 0.8pt))
+  content((5.0, 3.98), text(size: 7pt, weight: "bold")[Carico alternato], anchor: "south")
 
-  line((2, 0), (2, 8), stroke: 0.65pt + black)
-  line((4, 0), (4, 8), stroke: 0.65pt + black)
-  line((6, 0), (6, 8), stroke: 0.65pt + black)
-  line((8, 0), (8, 8), stroke: 0.65pt + black)
-  line((10, 0), (10, 8), stroke: 0.65pt + black)
+  // Etichette dei tre meccanismi
+  content((1.75, 2.88), align(center, text(size: 6.8pt, weight: "bold")[Creste e\ avvallamenti]), anchor: "south")
+  content((5.00, 2.98), text(size: 6.8pt, weight: "bold")[Ondulazioni], anchor: "south")
+  content((8.25, 2.88), align(center, text(size: 6.8pt, weight: "bold")[Estrusione\ a bande]), anchor: "south")
 
-  line((0, 0.4), (12, 0.4), stroke: 0.65pt + black)
-  line((0, 0.8), (12, 0.8), stroke: 0.65pt + black)
-  line((0, 1.2), (12, 1.2), stroke: 0.65pt + black)
-  line((0, 1.6), (12, 1.6), stroke: 0.65pt + black)
-  line((0, 2.0), (12, 2.0), stroke: 0.65pt + black)
-  line((0, 2.4), (12, 2.4), stroke: 0.65pt + black)
-  line((0, 2.8), (12, 2.8), stroke: 0.65pt + black)
-  line((0, 3.2), (12, 3.2), stroke: 0.65pt + black)
-  line((0, 3.6), (12, 3.6), stroke: 0.65pt + black)
-  line((0, 4.0), (12, 4.0), stroke: 0.65pt + black)
-  line((0, 4.4), (12, 4.4), stroke: 0.65pt + black)
-  line((0, 4.8), (6, 4.8), stroke: 0.65pt + black)
-  line((0, 5.2), (6, 5.2), stroke: 0.65pt + black)
-  line((0, 5.6), (6, 5.6), stroke: 0.65pt + black)
-  line((0, 6.0), (6, 6.0), stroke: 0.65pt + black)
-  line((0, 6.4), (6, 6.4), stroke: 0.65pt + black)
-  line((0, 6.8), (6, 6.8), stroke: 0.65pt + black)
-  line((0, 7.2), (6, 7.2), stroke: 0.65pt + black)
-  line((0, 7.6), (12, 7.6), stroke: 0.65pt + black)
+  // Fondo campito del materiale sottostante
+  rect((0.3, 0.95), (9.7, 2.15), fill: black.transparentize(90%), stroke: none)
+  for ix in range(0, 22) {
+    let x0 = 0.4 + ix * 0.42
+    line((x0, 0.95), (x0 + 0.35, 1.65), stroke: (paint: black.transparentize(68%), thickness: 0.45pt))
+  }
+  line((0.3, 0.95), (9.7, 0.95), stroke: (thickness: 0.65pt))
 
-  line((0.4, 0), (0.4, 0.18), stroke: 0.6pt + black)
-  line((0.8, 0), (0.8, 0.18), stroke: 0.6pt + black)
-  line((1.2, 0), (1.2, 0.18), stroke: 0.6pt + black)
-  line((1.6, 0), (1.6, 0.18), stroke: 0.6pt + black)
-  line((2.4, 0), (2.4, 0.18), stroke: 0.6pt + black)
-  line((2.8, 0), (2.8, 0.18), stroke: 0.6pt + black)
-  line((3.2, 0), (3.2, 0.18), stroke: 0.6pt + black)
-  line((3.6, 0), (3.6, 0.18), stroke: 0.6pt + black)
-  line((4.4, 0), (4.4, 0.18), stroke: 0.6pt + black)
-  line((4.8, 0), (4.8, 0.18), stroke: 0.6pt + black)
-  line((5.2, 0), (5.2, 0.18), stroke: 0.6pt + black)
-  line((5.6, 0), (5.6, 0.18), stroke: 0.6pt + black)
-  line((6.4, 0), (6.4, 0.18), stroke: 0.6pt + black)
-  line((6.8, 0), (6.8, 0.18), stroke: 0.6pt + black)
-  line((7.2, 0), (7.2, 0.18), stroke: 0.6pt + black)
-  line((7.6, 0), (7.6, 0.18), stroke: 0.6pt + black)
-  line((8.4, 0), (8.4, 0.18), stroke: 0.6pt + black)
-  line((8.8, 0), (8.8, 0.18), stroke: 0.6pt + black)
-  line((9.2, 0), (9.2, 0.18), stroke: 0.6pt + black)
-  line((9.6, 0), (9.6, 0.18), stroke: 0.6pt + black)
-  line((10.4, 0), (10.4, 0.18), stroke: 0.6pt + black)
-  line((10.8, 0), (10.8, 0.18), stroke: 0.6pt + black)
-  line((11.2, 0), (11.2, 0.18), stroke: 0.6pt + black)
-  line((11.6, 0), (11.6, 0.18), stroke: 0.6pt + black)
+  // Separatori verticali tra i tre regimi
+  line((3.35, 0.95), (3.35, 2.80), stroke: (paint: black.transparentize(55%), dash: "dotted", thickness: 0.55pt))
+  line((6.70, 0.95), (6.70, 2.80), stroke: (paint: black.transparentize(55%), dash: "dotted", thickness: 0.55pt))
 
-  line((0.4, 8), (0.4, 7.82), stroke: 0.6pt + black)
-  line((0.8, 8), (0.8, 7.82), stroke: 0.6pt + black)
-  line((1.2, 8), (1.2, 7.82), stroke: 0.6pt + black)
-  line((1.6, 8), (1.6, 7.82), stroke: 0.6pt + black)
-  line((2.4, 8), (2.4, 7.82), stroke: 0.6pt + black)
-  line((2.8, 8), (2.8, 7.82), stroke: 0.6pt + black)
-  line((3.2, 8), (3.2, 7.82), stroke: 0.6pt + black)
-  line((3.6, 8), (3.6, 7.82), stroke: 0.6pt + black)
-  line((4.4, 8), (4.4, 7.82), stroke: 0.6pt + black)
-  line((4.8, 8), (4.8, 7.82), stroke: 0.6pt + black)
-  line((5.2, 8), (5.2, 7.82), stroke: 0.6pt + black)
-  line((5.6, 8), (5.6, 7.82), stroke: 0.6pt + black)
-  line((6.4, 8), (6.4, 7.82), stroke: 0.6pt + black)
-  line((6.8, 8), (6.8, 7.82), stroke: 0.6pt + black)
-  line((7.2, 8), (7.2, 7.82), stroke: 0.6pt + black)
-  line((7.6, 8), (7.6, 7.82), stroke: 0.6pt + black)
-  line((8.4, 8), (8.4, 7.82), stroke: 0.6pt + black)
-  line((8.8, 8), (8.8, 7.82), stroke: 0.6pt + black)
-  line((9.2, 8), (9.2, 7.82), stroke: 0.6pt + black)
-  line((9.6, 8), (9.6, 7.82), stroke: 0.6pt + black)
-  line((10.4, 8), (10.4, 7.82), stroke: 0.6pt + black)
-  line((10.8, 8), (10.8, 7.82), stroke: 0.6pt + black)
-  line((11.2, 8), (11.2, 7.82), stroke: 0.6pt + black)
-  line((11.6, 8), (11.6, 7.82), stroke: 0.6pt + black)
+  // 1) Creste e avvallamenti (ridge and groove)
+  line(
+    (0.30, 2.15), (0.70, 2.15), (1.02, 2.58), (1.34, 1.92),
+    (1.68, 2.66), (2.00, 1.88), (2.34, 2.56), (2.66, 2.15), (3.70, 2.15),
+    stroke: (thickness: 1.05pt),
+  )
 
-  bezier((0.5, 4.30), (2.0, 2.24), (0.85, 3.0), (1.35, 2.55), stroke: 2.1pt + black)
-  bezier((2.0, 2.24), (4.0, 1.44), (2.6, 1.88), (3.3, 1.62), stroke: 2.1pt + black)
-  bezier((4.0, 1.44), (8.0, 0.78), (5.3, 1.12), (6.7, 0.90), stroke: 2.1pt + black)
-  bezier((8.0, 0.78), (12.0, 0.56), (9.3, 0.68), (10.7, 0.59), stroke: 2.1pt + black)
+  // 2) Ondulazioni (undulations) con bezier raccordate (1.333 * A)
+  bezier((3.70, 2.15), (4.35, 2.15), (3.91, 2.483), (4.14, 2.483), stroke: (thickness: 1.05pt))
+  bezier((4.35, 2.15), (5.00, 2.15), (4.56, 1.817), (4.79, 1.817), stroke: (thickness: 1.05pt))
+  bezier((5.00, 2.15), (5.65, 2.15), (5.21, 2.483), (5.44, 2.483), stroke: (thickness: 1.05pt))
+  bezier((5.65, 2.15), (6.30, 2.15), (5.86, 1.817), (6.09, 1.817), stroke: (thickness: 1.05pt))
 
-  bezier((0.40, 6.76), (2.0, 3.44), (0.80, 5.0), (1.35, 4.05), stroke: 2.1pt + black)
-  bezier((2.0, 3.44), (4.0, 2.36), (2.6, 2.85), (3.3, 2.58), stroke: 2.1pt + black)
-  bezier((4.0, 2.36), (8.0, 1.46), (5.3, 1.98), (6.7, 1.66), stroke: 2.1pt + black)
-  bezier((8.0, 1.46), (12.0, 1.04), (9.3, 1.26), (10.7, 1.08), stroke: 2.1pt + black)
+  // 3) Estrusione a bande di scorrimento (slipband extrusion)
+  line(
+    (6.30, 2.15), (7.30, 2.15), (7.55, 1.92), (8.05, 2.62),
+    (8.18, 2.50), (7.86, 2.06), (8.28, 2.60), (8.40, 2.48),
+    (8.16, 2.15), (9.70, 2.15),
+    stroke: (thickness: 1.05pt),
+  )
+  // Piani di scorrimento e micro-vuoti coalescenti interni
+  line((7.15, 1.35), (7.55, 1.92), stroke: (paint: black.transparentize(35%), dash: "dashed", thickness: 0.55pt))
+  line((7.56, 1.48), (7.86, 2.06), stroke: (paint: black.transparentize(35%), dash: "dashed", thickness: 0.55pt))
+  circle((7.34, 1.62), radius: 0.045, fill: white, stroke: (thickness: 0.6pt))
+  circle((7.25, 1.49), radius: 0.042, fill: white, stroke: (thickness: 0.6pt))
 
-  bezier((0.65, 7.95), (2.0, 4.24), (0.95, 6.1), (1.40, 5.05), stroke: 2.1pt + black)
-  bezier((2.0, 4.24), (4.0, 2.76), (2.6, 3.55), (3.3, 3.08), stroke: 2.1pt + black)
-  bezier((4.0, 2.76), (8.0, 1.68), (5.3, 2.30), (6.7, 1.92), stroke: 2.1pt + black)
-  bezier((8.0, 1.68), (12.0, 1.15), (9.3, 1.45), (10.7, 1.20), stroke: 2.1pt + black)
+  // Punti critici di innesco
+  circle((2.00, 1.88), radius: 0.16, stroke: (paint: red, thickness: 1.0pt), fill: red.transparentize(80%))
+  circle((4.675, 1.90), radius: 0.16, stroke: (paint: red, thickness: 1.0pt), fill: red.transparentize(80%))
+  circle((7.55, 1.92), radius: 0.16, stroke: (paint: red, thickness: 1.0pt), fill: red.transparentize(80%))
 
-  bezier((0.82, 7.95), (2.0, 4.92), (1.15, 6.6), (1.55, 5.65), stroke: 2.1pt + black)
-  bezier((2.0, 4.92), (4.0, 3.36), (2.6, 4.25), (3.3, 3.72), stroke: 2.1pt + black)
-  bezier((4.0, 3.36), (8.0, 1.94), (5.3, 2.75), (6.7, 2.25), stroke: 2.1pt + black)
-  bezier((8.0, 1.94), (12.0, 1.25), (9.3, 1.65), (10.7, 1.32), stroke: 2.1pt + black)
-
-  bezier((0.96, 7.98), (2.0, 5.28), (1.28, 6.8), (1.62, 5.95), stroke: 2.1pt + black)
-  bezier((2.0, 5.28), (4.0, 3.56), (2.6, 4.55), (3.3, 3.95), stroke: 2.1pt + black)
-  bezier((4.0, 3.56), (8.0, 2.06), (5.3, 2.95), (6.7, 2.40), stroke: 2.1pt + black)
-  bezier((8.0, 2.06), (12.0, 1.36), (9.3, 1.76), (10.7, 1.42), stroke: 2.1pt + black)
-
-  rect((6.0, 4.4), (12.0, 7.6), fill: white, stroke: 0.85pt + black)
-
-  line((7.7, 6.0), (10.3, 6.0), stroke: (dash: "dash-dotted", thickness: 0.65pt))
-  line((7.95, 5.15), (7.95, 6.85), stroke: (dash: "dash-dotted", thickness: 0.65pt))
-  line((10.1, 5.15), (10.1, 6.85), stroke: (dash: "dash-dotted", thickness: 0.65pt))
-
-  line((7.95, 6.72), (9.02, 6.72), stroke: 1.3pt + black)
-  line((9.02, 6.72), (9.02, 5.28), stroke: 1.3pt + black)
-  line((7.95, 5.28), (9.02, 5.28), stroke: 1.3pt + black)
-
-  arc((9.20, 6.72), start: 180deg, stop: 270deg, radius: 0.18, anchor: "origin", stroke: 1.3pt + black)
-  line((9.20, 6.54), (10.1, 6.54), stroke: 1.3pt + black)
-
-  arc((9.20, 5.28), start: 90deg, stop: 180deg, radius: 0.18, anchor: "origin", stroke: 1.3pt + black)
-  line((9.20, 5.46), (10.1, 5.46), stroke: 1.3pt + black)
-
-  line((8.48, 5.28), (8.48, 6.72), stroke: 0.65pt + black, mark: (start: ">", end: ">", fill: black, scale: 0.45))
-  content((8.73, 6.18), text(size: 8.5pt)[$D$])
-
-  line((9.56, 5.46), (9.56, 6.54), stroke: 0.65pt + black, mark: (start: ">", end: ">", fill: black, scale: 0.45))
-  content((9.82, 6.18), text(size: 8.5pt)[$d$])
-
-  line((9.48, 6.88), (9.10, 6.60), stroke: 0.65pt + black, mark: (end: ">", fill: black, scale: 0.45))
-  content((9.64, 6.94), text(size: 8.5pt)[$r$])
-
-  bezier((7.52, 5.15), (7.52, 6.80), (7.10, 5.45), (7.10, 6.50), stroke: 1.4pt + black)
-  line((7.62, 6.88), (7.30, 6.82), (7.48, 6.62), close: true, fill: black, stroke: 0.5pt + black)
-  content((6.75, 6.12), text(size: 8.5pt)[$M_"f"$])
-
-  bezier((10.44, 5.15), (10.44, 6.80), (10.86, 5.45), (10.86, 6.50), stroke: 1.4pt + black)
-  line((10.34, 6.88), (10.66, 6.82), (10.48, 6.62), close: true, fill: black, stroke: 0.5pt + black)
-  content((11.25, 6.12), text(size: 8.5pt)[$M_"f"$])
-
-  rect((7.82, 2.86), (10.80, 4.00), fill: white, stroke: 0.75pt + black)
-  content((9.31, 3.43), text(size: 9.5pt)[$sigma_"nom" = display((32 M_"f") / (pi d^3))$])
-
-  content((-0.12, 0.0), text(size: 8.5pt)[1.0], anchor: "east")
-  content((-0.12, 0.4), text(size: 8.5pt)[1.1], anchor: "east")
-  content((-0.12, 0.8), text(size: 8.5pt)[1.2], anchor: "east")
-  content((-0.12, 1.2), text(size: 8.5pt)[1.3], anchor: "east")
-  content((-0.12, 1.6), text(size: 8.5pt)[1.4], anchor: "east")
-  content((-0.12, 2.0), text(size: 8.5pt)[1.5], anchor: "east")
-  content((-0.12, 2.4), text(size: 8.5pt)[1.6], anchor: "east")
-  content((-0.12, 2.8), text(size: 8.5pt)[1.7], anchor: "east")
-  content((-0.12, 3.2), text(size: 8.5pt)[1.8], anchor: "east")
-  content((-0.12, 3.6), text(size: 8.5pt)[1.9], anchor: "east")
-  content((-0.12, 4.0), text(size: 8.5pt)[2.0], anchor: "east")
-  content((-0.12, 4.4), text(size: 8.5pt)[2.1], anchor: "east")
-  content((-0.12, 4.8), text(size: 8.5pt)[2.2], anchor: "east")
-  content((-0.12, 5.2), text(size: 8.5pt)[2.3], anchor: "east")
-  content((-0.12, 5.6), text(size: 8.5pt)[2.4], anchor: "east")
-  content((-0.12, 6.0), text(size: 8.5pt)[2.5], anchor: "east")
-  content((-0.12, 6.4), text(size: 8.5pt)[2.6], anchor: "east")
-  content((-0.12, 6.8), text(size: 8.5pt)[2.7], anchor: "east")
-  content((-0.12, 7.2), text(size: 8.5pt)[2.8], anchor: "east")
-  content((-0.12, 7.6), text(size: 8.5pt)[2.9], anchor: "east")
-  content((-0.12, 8.0), text(size: 8.5pt)[3.0], anchor: "east")
-
-  content((-1.0, 5.05), text(size: 10pt)[$K_"t"$], anchor: "east")
-
-  content((0.08, -0.14), text(size: 9pt)[0], anchor: "north")
-  content((4.0, -0.14), text(size: 9pt)[0.1], anchor: "north")
-  content((8.0, -0.14), text(size: 9pt)[0.2], anchor: "north")
-  content((12.0, -0.14), text(size: 9pt)[0.3], anchor: "north")
-  content((6.0, -0.18), text(size: 10pt)[$"r"/"d"$], anchor: "north")
-
-  content((12.88, 2.22), text(size: 9pt)[$"D"/"d"$], anchor: "center")
-
-  content((12.76, 1.72), text(size: 9pt)[6], anchor: "west")
-  line((12.60, 1.72), (12.08, 1.44), stroke: 0.7pt + black, mark: (end: ">", fill: black, scale: 0.5))
-
-  content((12.76, 1.32), text(size: 9pt)[3], anchor: "west")
-  line((12.64, 1.32), (12.10, 1.25), stroke: 0.7pt + black, mark: (end: ">", fill: black, scale: 0.5))
-
-  content((12.76, 0.92), text(size: 9pt)[1.5], anchor: "west")
-  line((12.72, 0.92), (12.12, 1.12), stroke: 0.7pt + black, mark: (end: ">", fill: black, scale: 0.5))
-
-  content((12.76, 0.52), text(size: 9pt)[1.1], anchor: "west")
-  line((12.72, 0.56), (12.12, 0.92), stroke: 0.7pt + black, mark: (end: ">", fill: black, scale: 0.5))
-
-  content((12.76, 0.14), text(size: 9pt)[1.01], anchor: "west")
-  line((12.68, 0.22), (12.20, 0.52), stroke: 0.7pt + black, mark: (end: ">", fill: black, scale: 0.5))
+  // Legenda inferiore
+  circle((2.65, 0.45), radius: 0.13, stroke: (paint: red, thickness: 1.0pt), fill: red.transparentize(80%))
+  content((2.92, 0.45), text(size: 6.8pt)[Sito di innesco della micro-cricca], anchor: "west")
 })

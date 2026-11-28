@@ -1,72 +1,50 @@
-// Figura estratta da fatica.typ (riga 1278) con LocalTypst
+// Ripristinato da Studio #33 (ECM01-5_parametro_neuber_A.png)
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 1.00cm, {
+#canvas(length: 1cm, {
   import draw: *
-  // BBox: x in [-4.1, 4.8] (dx=8.9), y in [-0.7, 4.5], length=0.90cm -> larghezza = 8.01 cm <= 8.2 cm
 
-  // Poligono di sicurezza campito
-  line(
-    (-2.8, 0.0),
-    (-1.4, 1.4),
-    (1.87, 2.8),
-    (2.8, 2.8),
-    (0.0, 0.0),
-    close: true,
-    fill: black.transparentize(90%),
-    stroke: none,
-  )
+  line((0, 0), (8, 0), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 0.7), (8, 0.7), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 1.4), (8, 1.4), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 2.1), (8, 2.1), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 2.8), (8, 2.8), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 3.5), (8, 3.5), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 4.2), (8, 4.2), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 4.9), (8, 4.9), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0, 5.6), (8, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
 
-  // Assi ortogonali (sigma_min, sigma_max)
-  line((-3.4, 0.0), (4.0, 0.0), stroke: 0.75pt, mark: (end: ">"))
-  line((0.0, -0.4), (0.0, 3.85), stroke: 0.75pt, mark: (end: ">"))
-  content((4.08, 0.0), anchor: "west")[#text(size: 8pt)[$sigma_"min"$]]
-  content((0.0, 3.92), anchor: "south")[#text(size: 8pt)[$sigma_"max"$]]
+  line((0, 0), (0, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((0.8, 0), (0.8, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((1.6, 0), (1.6, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((2.4, 0), (2.4, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((3.2, 0), (3.2, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((4.0, 0), (4.0, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((4.8, 0), (4.8, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((5.6, 0), (5.6, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((6.4, 0), (6.4, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((7.2, 0), (7.2, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
+  line((8.0, 0), (8.0, 5.6), stroke: (dash: "dashed", thickness: 0.9pt))
 
-  // Assi ruotati di 45 gradi (sigma_m e sigma_a) ben distanziati da Rm
-  line((0.0, 0.0), (4.05, 4.05), stroke: (paint: blue, thickness: 0.75pt), mark: (end: ">"))
-  line((0.0, 0.0), (-2.95, 2.95), stroke: (paint: blue, thickness: 0.75pt), mark: (end: ">"))
-  content((4.10, 4.10), anchor: "south-west")[#text(size: 8pt, fill: blue)[$sigma_m$]]
-  content((-3.00, 3.00), anchor: "south-east")[#text(size: 8pt, fill: blue)[$sigma_a$]]
+  line((0, -0.18), (0, 0.12), stroke: 1.0pt)
+  line((4.0, -0.25), (4.0, 0.12), stroke: 1.0pt)
+  line((8.0, -0.25), (8.0, 0.12), stroke: 1.0pt)
 
-  // Raggi a rapporto R costante e prolungamenti
-  line((0.0, 0.0), (-3.2, 1.6), stroke: (dash: "dashed", thickness: 0.55pt))
-  content((-3.26, 1.6), anchor: "east")[#text(size: 7pt)[$R = -2$]]
-  content((-2.35, 2.15), anchor: "north-east")[#text(size: 7pt, fill: blue)[$R = -1$]]
-  content((0.12, 3.45), anchor: "west")[#text(size: 7pt)[$R = 0$]]
-  content((2.82, 2.52), anchor: "north-west")[#text(size: 7pt, fill: blue)[$R = 1$]]
+  bezier((0.44, 5.10), (0.80, 3.92), (0.52, 4.65), (0.64, 4.28), stroke: 1.4pt)
+  bezier((0.80, 3.92), (1.60, 2.80), (0.98, 3.52), (1.26, 3.16), stroke: 1.4pt)
+  bezier((1.60, 2.80), (3.20, 1.54), (2.02, 2.34), (2.60, 1.88), stroke: 1.4pt)
+  bezier((3.20, 1.54), (6.72, 0.18), (4.10, 1.00), (5.30, 0.62), stroke: 1.4pt)
 
-  // Costruzioni Goodman e snervamento
-  line((1.87, 2.8), (3.5, 3.5), stroke: (dash: "dashed", thickness: 0.6pt))
-  circle((3.5, 3.5), radius: 0.05, fill: black)
-  content((3.36, 3.56), anchor: "south-east")[#text(size: 7.5pt)[$R_m$]]
-  line((0.0, 2.8), (1.87, 2.8), stroke: (dash: "dotted", thickness: 0.6pt))
-  content((0.10, 2.85), anchor: "south-west")[#text(size: 7.5pt)[$R_"p0.2"$]]
+  content((-0.45, 0), text(size: 11pt, font: "Arial")[0], anchor: "east")
+  content((-0.12, 1.4), text(size: 11pt, font: "Arial")[0.2], anchor: "east")
+  content((-0.12, 2.8), text(size: 11pt, font: "Arial")[0.4], anchor: "east")
+  content((-0.12, 4.2), text(size: 11pt, font: "Arial")[0.6], anchor: "east")
+  content((-0.12, 5.55), text(size: 11pt, font: "Arial")[0.8], anchor: "east")
 
-  // Contorno poligono di sicurezza
-  line(
-    (-2.8, 0.0),
-    (-1.4, 1.4),
-    (1.87, 2.8),
-    (2.8, 2.8),
-    (0.0, 0.0),
-    close: true,
-    stroke: 1.15pt,
-  )
+  content((0.12, -0.35), text(size: 11pt, font: "Arial")[0], anchor: "north")
+  content((4.15, -0.40), text(size: 11pt, font: "Arial")[1000], anchor: "north")
+  content((7.95, -0.40), text(size: 11pt, font: "Arial")[2000], anchor: "north")
 
-  // Punto di lavoro P e proiezioni su entrambi i riferimenti
-  let px = 1.45
-  let py = 2.05
-  line((px, py), (px, 0.0), stroke: (dash: "dotted", paint: red.transparentize(10%), thickness: 0.65pt))
-  line((px, py), (0.0, py), stroke: (dash: "dotted", paint: red.transparentize(10%), thickness: 0.65pt))
-  line((px, py), (1.75, 1.75), stroke: (dash: "dotted", paint: blue, thickness: 0.65pt))
-  line((px, py), (-0.30, 0.30), stroke: (dash: "dotted", paint: blue, thickness: 0.65pt))
-  circle((px, py), radius: 0.065, fill: red.transparentize(10%), stroke: red.transparentize(10%))
-  content((px + 0.08, py + 0.06), anchor: "south-west")[#text(size: 7.5pt, fill: red.transparentize(10%), weight: "bold")[$P$]]
-
-  // Etichette assi sigma_D-1 senza collisioni
-  line((-1.4, 1.4), (0.0, 1.4), stroke: (dash: "dotted", thickness: 0.5pt))
-  line((-1.4, 1.4), (-1.4, 0.0), stroke: (dash: "dotted", thickness: 0.5pt))
-  content((-1.4, -0.14), anchor: "north")[#text(size: 7.5pt)[$-sigma_(D-1)$]]
-  content((0.08, 1.42), anchor: "south-west")[#text(size: 7.5pt)[$sigma_(D-1)$]]
+  content((-0.80, 4.95), text(size: 13pt)[$A thin ("mm"^(1\/2))$], anchor: "east")
+  content((9.10, -0.45), text(size: 13pt)[$R_"eh", thin R_"p0.2" thin ("MPa")$], anchor: "west")
 })

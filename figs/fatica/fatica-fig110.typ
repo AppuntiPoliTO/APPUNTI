@@ -1,53 +1,71 @@
-// Figura estratta da fatica.typ (riga 3889) con LocalTypst
+// Figura estratta da fatica.typ (riga 3966) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 1.1cm, {
-  // BBox: x in [0.0, 16.4] (dx=16.4), y in [0.0, 7.2], length=1cm -> larghezza = 16.4 cm <= 17.0 cm
+#canvas(length: 0.9cm, {
+  // BBox: x in [0.0, 10.0] (dx=10.0), y in [0.3, 8.6], length=0.8cm -> larghezza = 8.00 cm <= 8.2 cm
   import draw: *
 
-  // Sfondo intestazione e riga alternata
-  rect((0.0, 6.0), (16.4, 7.2), fill: black.transparentize(86%), stroke: none)
-  rect((0.0, 1.95), (16.4, 3.9), fill: black.transparentize(94%), stroke: none)
+  // --- PANNELLO A: Trattamento superficiale (~1 mm / tempra induzione) ---
+  content((0.2, 8.35), anchor: "west", text(size: 7.3pt, weight: "bold")[A) Trattamento superficiale (\~1 mm / induzione)])
 
-  // Bordo esterno e griglia tabella
-  rect((0.0, 0.0), (16.4, 7.2), stroke: (paint: black, thickness: 1.0pt))
-  line((0.0, 6.0), (16.4, 6.0), stroke: (paint: black, thickness: 0.9pt))
-  line((0.0, 3.9), (16.4, 3.9), stroke: (paint: black.transparentize(55%), thickness: 0.55pt))
-  line((0.0, 1.95), (16.4, 1.95), stroke: (paint: black.transparentize(55%), thickness: 0.55pt))
+  // Sezione componente
+  rect((0.4, 4.9), (5.4, 6.75), fill: black.transparentize(92%), stroke: (paint: black, thickness: 0.9pt))
+  rect((0.4, 6.75), (5.4, 7.45), fill: blue.transparentize(82%), stroke: (paint: black, thickness: 1.0pt))
 
-  for x in (2.5, 5.6, 8.1, 10.7, 12.6) {
-    line((x, 0.0), (x, 7.2), stroke: (paint: black.transparentize(55%), thickness: 0.55pt))
-  }
+  content((2.9, 5.82), anchor: "center", text(size: 7pt)[Cuore tenace indeformato])
+  content((2.9, 7.82), anchor: "center", text(size: 7pt)[Espansione impedita (+0.5%)])
 
-  // Intestazioni colonna
-  content((1.25, 6.6), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.5pt, weight: "bold")[Rivestimento])))
-  content((4.05, 6.6), anchor: "center", box(width: 2.7cm, align(center, text(size: 7.5pt, weight: "bold")[Meccanismo / Stato residuo])))
-  content((6.85, 6.6), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.5pt, weight: "bold")[Fatica in aria])))
-  content((9.40, 6.6), anchor: "center", box(width: 2.2cm, align(center, text(size: 7.5pt, weight: "bold")[Fatica in ambiente corrosivo])))
-  content((11.65, 6.6), anchor: "center", box(width: 1.5cm, align(center, text(size: 7.5pt, weight: "bold")[Usura])))
-  content((14.50, 6.6), anchor: "center", box(width: 3.4cm, align(center, text(size: 7.5pt, weight: "bold")[Contromisure e rischi (infragilimento da H)])))
+  // Frecce compressione nello strato trattato
+  line((0.7, 7.1), (1.7, 7.1), stroke: (paint: blue, thickness: 1.0pt), mark: (end: ">", scale: 0.7))
+  line((5.1, 7.1), (4.1, 7.1), stroke: (paint: blue, thickness: 1.0pt), mark: (end: ">", scale: 0.7))
+  content((2.9, 7.1), anchor: "center", text(size: 7.2pt, fill: blue, weight: "bold")[$sigma_"res" < 0$])
 
-  // Riga 1: Cromatura / Nichelatura
-  content((1.25, 4.95), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.2pt)[*Cromatura / Nichelatura*])))
-  content((4.05, 4.95), anchor: "center", box(width: 2.7cm, align(center, text(size: 7.2pt)[Riporto galvanico; tensioni residue di trazione ($sigma_"res" > 0$)])))
-  content((6.85, 4.95), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.2pt)[#text(fill: red.transparentize(10%), weight: "bold")[Riduce] (cresce con $R_m$, durata e spessore)])))
-  content((9.40, 4.95), anchor: "center", box(width: 2.2cm, align(center, text(size: 7.2pt)[#text(fill: blue, weight: "bold")[Aumenta] (scherma il substrato)])))
-  content((11.65, 4.95), anchor: "center", box(width: 1.5cm, align(center, text(size: 7.2pt)[#text(fill: blue, weight: "bold")[Buona]])))
-  content((14.50, 4.95), anchor: "center", box(width: 3.4cm, align(center, text(size: 7.2pt)[Pallinatura o nitrurazione preventivi (Ni più sensibile); rischio infragilimento da H])))
+  // Quota spessore ~1 mm e linea di proiezione interfaccia
+  line((5.55, 6.75), (5.55, 7.45), stroke: (paint: black, thickness: 0.6pt), mark: (start: "triangle", end: "triangle", fill: white, scale: 0.42))
+  content((5.72, 7.1), anchor: "west", text(size: 7pt)[\~1 mm])
+  line((5.4, 6.75), (8.1, 6.75), stroke: (paint: black.transparentize(45%), dash: "dotted", thickness: 0.55pt))
 
-  // Riga 2: Cadmiatura / Zincatura
-  content((1.25, 2.925), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.2pt)[*Cadmiatura / Zincatura*])))
-  content((4.05, 2.925), anchor: "center", box(width: 2.7cm, align(center, text(size: 7.2pt)[Rivestimento protettivo senza stato residuo rilevante])))
-  content((6.85, 2.925), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.2pt)[*Neutro* (nessun effetto significativo)])))
-  content((9.40, 2.925), anchor: "center", box(width: 2.2cm, align(center, text(size: 7.2pt)[#text(fill: blue, weight: "bold")[Aumenta] (scherma il metallo base)])))
-  content((11.65, 2.925), anchor: "center", box(width: 1.5cm, align(center, text(size: 7.2pt)[#text(fill: red.transparentize(10%), weight: "bold")[Scarsa]])))
-  content((14.50, 2.925), anchor: "center", box(width: 3.4cm, align(center, text(size: 7.2pt)[Controllo rigoroso del bagno galvanico contro infragilimento da idrogeno (H)])))
+  // Profilo qualitativo auto-equilibrato sigma_res(z)
+  line((7.05, 7.45), (7.10, 6.95), (8.1, 6.75), (8.1, 7.45), close: true, fill: blue.transparentize(84%), stroke: none)
+  line((8.1, 6.75), (8.48, 6.50), (8.25, 5.05), (8.1, 5.05), close: true, fill: red.transparentize(86%), stroke: none)
+  line((8.1, 7.45), (8.1, 4.95), stroke: (paint: black, thickness: 0.7pt), mark: (end: ">", scale: 0.65))
+  line((6.8, 7.45), (9.6, 7.45), stroke: (paint: black, thickness: 0.7pt), mark: (end: ">", scale: 0.65))
+  line((7.05, 7.45), (7.10, 6.95), (8.1, 6.75), (8.48, 6.50), (8.25, 5.05), stroke: (paint: black, thickness: 1.1pt))
 
-  // Riga 3: Anodizzazione
-  content((1.25, 0.975), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.2pt)[*Anodizzazione* \ (leghe leggere)])))
-  content((4.05, 0.975), anchor: "center", box(width: 2.7cm, align(center, text(size: 7.2pt)[Pellicola d'ossido rigida e fragile])))
-  content((6.85, 0.975), anchor: "center", box(width: 2.1cm, align(center, text(size: 7.2pt)[#text(fill: red.transparentize(10%), weight: "bold")[Riduce] (20%–30%)])))
-  content((9.40, 0.975), anchor: "center", box(width: 2.2cm, align(center, text(size: 7.2pt)[#text(fill: red.transparentize(10%), weight: "bold")[Peggiora] (sinergia con corrosione)])))
-  content((11.65, 0.975), anchor: "center", box(width: 1.5cm, align(center, text(size: 7.2pt)[Dura ma fragile al carico])))
-  content((14.50, 0.975), anchor: "center", box(width: 3.4cm, align(center, text(size: 7.2pt)[Rischio cricche precoci della pellicola sotto carico ciclico])))
+  content((7.3, 7.75), anchor: "center", text(size: 7pt, fill: blue, weight: "bold")[$-$])
+  content((8.7, 7.75), anchor: "center", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[$+$])
+  content((9.45, 7.75), anchor: "center", text(size: 7pt)[$sigma_"res"$])
+  content((8.1, 4.72), anchor: "center", text(size: 7pt)[$z$])
+
+  // Separatore orizzontale
+  line((0.2, 4.35), (9.8, 4.35), stroke: (paint: black.transparentize(65%), dash: "dashed", thickness: 0.55pt))
+
+  // --- PANNELLO B: Gradiente termico locale (saldatura / rettifica) ---
+  content((0.2, 3.95), anchor: "west", text(size: 7.3pt, weight: "bold")[B) Gradiente termico locale (saldatura / rettifica)])
+
+  // Piastra con ZTA centrale
+  rect((0.4, 1.1), (5.4, 2.5), fill: black.transparentize(92%), stroke: (paint: black, thickness: 0.9pt))
+  rect((2.1, 1.1), (3.7, 2.5), fill: red.transparentize(82%), stroke: (paint: red.transparentize(25%), dash: "dashed", thickness: 0.7pt))
+  bezier((2.35, 2.5), (3.45, 2.5), (2.6, 2.95), (3.2, 2.95), stroke: (paint: red.transparentize(15%), thickness: 0.95pt))
+
+  content((2.9, 1.8), anchor: "center", text(size: 7.2pt, weight: "bold")[ZTA])
+  content((1.25, 1.8), anchor: "center", text(size: 7pt, fill: blue)[$sigma_"res" < 0$])
+  content((4.55, 1.8), anchor: "center", text(size: 7pt, fill: blue)[$sigma_"res" < 0$])
+  content((2.9, 3.35), anchor: "center", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[$sigma_"res" > 0$])
+  line((2.9, 3.16), (2.9, 2.82), stroke: (paint: black, thickness: 0.6pt), mark: (end: ">", scale: 0.6))
+  content((2.9, 0.55), anchor: "center", text(size: 7pt)[Raffreddamento differenziale vincolato])
+
+  // Profilo qualitativo sigma_res(x)
+  line((8.1, 0.7), (8.1, 3.1), stroke: (paint: black, thickness: 0.7pt), mark: (end: ">", scale: 0.65))
+  line((6.4, 1.6), (9.7, 1.6), stroke: (paint: black, thickness: 0.7pt), mark: (end: ">", scale: 0.65))
+
+  bezier((6.5, 1.6), (7.55, 1.6), (6.8, 1.05), (7.3, 1.05), stroke: (paint: blue, thickness: 1.1pt))
+  bezier((7.55, 1.6), (8.65, 1.6), (7.85, 3.05), (8.35, 3.05), stroke: (paint: red.transparentize(10%), thickness: 1.1pt))
+  bezier((8.65, 1.6), (9.65, 1.6), (8.9, 1.05), (9.4, 1.05), stroke: (paint: blue, thickness: 1.1pt))
+
+  content((8.1, 3.35), anchor: "center", text(size: 7pt)[$sigma_"res"$])
+  content((9.72, 1.78), anchor: "south-east", text(size: 7pt)[$x$])
+  content((8.48, 2.75), anchor: "west", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[$+$])
+  content((7.05, 0.88), anchor: "center", text(size: 7pt, fill: blue, weight: "bold")[$-$])
+  content((9.15, 0.88), anchor: "center", text(size: 7pt, fill: blue, weight: "bold")[$-$])
 })

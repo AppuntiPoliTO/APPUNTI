@@ -390,7 +390,7 @@ Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'asc
 Con i soli tre parametri $sigma_(D-1)$, $R_"p0.2"$ e $R_m$, il diagramma si traccia subito anche su carta quadrettata per una prima verifica d'officina. Dato il punto di lavoro $(sigma_m, sigma_a)$, la norma ISO confronta direttamente l'ampiezza applicata $sigma_a$ con l'ordinata limite $sigma_D$ letta sulla verticale a $sigma_m$ costante ($sigma_a < sigma_D$).
 
 #figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig48.typ")],
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig75.typ")],
 )
 
 ==== Chiusura a snervamento, compressione e rapporti di ciclo
@@ -426,7 +426,7 @@ Il diagramma di Haigh legge direttamente la coppia $(sigma_m, sigma_a)$, ma norm
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig51.typ"),
+      fit-box(include "figs/fatica/fatica-fig76.typ"),
     )
   ],
 )
@@ -469,7 +469,7 @@ Si usa $N sigma_a^k = B$ quando si cerca la vita a fatica dato il carico, e $sig
 $ sigma_a = sigma_F - frac(sigma_F - sigma_D, log N_G - log N_F) (log N - log N_F) , quad log N = log N_F + frac(sigma_F - sigma_a, sigma_F - sigma_D) (log N_G - log N_F) $
 
 #figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig52.typ")],
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig79.typ")],
 )
 
 == Da provetta a componente
@@ -501,7 +501,7 @@ Il coefficiente di carico $C_L$ (da *load*) rapporta la resistenza a fatica del 
 La differenza nasce dal profilo di tensione nella *zona di processo* (ZP), il sottile strato corticale di pochi micrometri sotto la superficie in cui il disordine cristallino nuclea le micro-cricche: l'azione ciclica effettiva nello strato d'innesco è governata dalla *tensione alterna efficace* $sigma_(a,"eff")("ZP")$ (media spaziale nella ZP). In trazione-compressione il profilo è uniforme e l'intera ZP lavora continuativamente al picco nominale ($sigma_(a,"eff") = sigma_"tc"$); in flessione (e torsione) il gradiente lineare riduce invece la tensione sulle fibre interne della ZP ($sigma_(a,"eff") = alpha dot sigma_a < sigma_f$, con $alpha < 1$), ritardando l'innesco.
 
 #figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig75.typ")],
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig80.typ")],
 )
 
 ==== Valori di progetto e legame analitico
@@ -535,7 +535,7 @@ In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta l
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig76.typ")
+      fit-box(include "figs/fatica/fatica-fig82.typ")
     )
   ],
 )
@@ -553,7 +553,7 @@ In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta l
   column-gutter: 1em,
   align: (center + horizon, left + horizon),
   [
-    #fit-box(include "figs/fatica/fatica-fig79.typ")
+    #fit-box(include "figs/fatica/fatica-fig83.typ")
   ],
   [
     *Lettura del diagramma $C_S (d)$.* Fino al diametro normato della provetta ($d = 10 thin "mm"$, o $8"–"12 thin "mm"$ secondo lo standard) vale $C_S = 1$. Oltre questa soglia, la curva per flessione e torsione scende rapidamente raggiungendo $C_S approx 0.81$ a $d = 50 thin "mm"$ e $C_S = 0.75$ a $d = 90 thin "mm"$.
@@ -603,7 +603,7 @@ Il coefficiente $C_F$ non dipende solo dalla rugosità $R_a$, ma è diagrammato 
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig80.typ")
+      fit-box(include "figs/fatica/fatica-fig85.typ")
     )
   ],
 )
@@ -641,7 +641,7 @@ $ sigma_n = frac(P, pi a^2) , quad tau_n = frac(2 M_t, pi a^3) $
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig82.typ")
+      fit-box(include "figs/fatica/fatica-fig86.typ")
     )
   ],
 )
@@ -683,7 +683,7 @@ Nel modello elastico lineare, facendo tendere a zero il raggio di fondo intaglio
 Consideriamo una lastra duttile di larghezza netta $h$ con due intagli semicircolari laterali, sottoposta a una trazione assiale $P$ crescente. Lungo la sezione minima seguiamo tre posizioni rappresentative: il bordo dell'intaglio $A$, la fascia intermedia $B$ e il punto centrale $C$ (il più distante dalle gole).
 
 #figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig83.typ")],
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig98.typ")],
 )
 
 Al crescere di $P$, il profilo tensionale evolve attraverso quattro stadi consecutivi:
@@ -766,7 +766,7 @@ Per i materiali duttili l'ipotesi di Von Mises compone le tensioni nella tension
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig85.typ"),
+      fit-box(include "figs/fatica/fatica-fig48.typ"),
     )
   ],
 )
@@ -803,11 +803,11 @@ Il parametro $A$ decresce con la tensione di snervamento $R_"eH"$ o $R_"p0.2"$. 
     column-gutter: 1em,
     align: (center + bottom, center + bottom),
     [
-      #fit-box(include "figs/fatica/fatica-fig86.typ")
+      #fit-box(include "figs/fatica/fatica-fig129.typ")
       #text(size: 8pt)[(a) Abaco sperimentale della sensibilità $q(r)$]
     ],
     [
-      #fit-box(include "figs/fatica/fatica-fig97.typ")
+      #fit-box(include "figs/fatica/fatica-fig130.typ")
       #text(size: 8pt)[(b) Parametro di Neuber $A(R_"eH", R_"p0.2")$]
     ],
   ),
@@ -853,7 +853,7 @@ Il *diagramma di Haigh* raccoglie le condizioni limite a durata fissata ($N = "c
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig98.typ"),
+      fit-box(include "figs/fatica/fatica-fig51.typ"),
     )
   ]
 )
@@ -872,7 +872,7 @@ Per verificare un componente a vita illimitata si posiziona $P(sigma_m^P, sigma_
 - *Tensione alternata costante e tensione media crescente.* Si presenta quando la pressione di esercizio subisce una deriva lenta mentre i disturbi vibratori restano invariati. A ordinata $sigma_a^P$ fissa, $P$ scorre in orizzontale verso destra fino a $sigma_m^"lim"$: è l'unico caso valutato sulle ascisse, con $C S = sigma_m^"lim" / sigma_m^P$.
 
 #figure(
-  box(width: 92%)[#fit-box(include "figs/fatica/fatica-fig100.typ")],
+  box(width: 92%)[#fit-box(include "figs/fatica/fatica-fig52.typ")],
 )
 
 Nel caso proporzionale verrebbe spontaneo confrontare le lunghezze dei due segmenti obliqui dall'origine al bordo e a $P$, ma calcolare le ipotenuse espone a errori operativi evitabili. Le normative impiegano perciò direttamente i rapporti sulle coordinate cartesiane, unificando la lettura sulle ordinate ($sigma_D^"lim" / sigma_a^P$) nei primi tre casi e riservando le ascisse al quarto.
@@ -894,7 +894,7 @@ $ sigma_m = sigma_m^"carichi" + sigma_"res" $
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig101.typ"),
+      fit-box(include "figs/fatica/fatica-fig100.typ"),
     )
   ],
 )
@@ -912,7 +912,7 @@ $ sigma_m = sigma_m^"carichi" + sigma_"res" $
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig102.typ"),
+      fit-box(include "figs/fatica/fatica-fig101.typ"),
     )
   ],
 )
@@ -937,7 +937,7 @@ La curva SN del componente si stima a partire da quella sperimentale della prove
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig104.typ"),
+      fit-box(include "figs/fatica/fatica-fig102.typ"),
     )
   ],
 )
@@ -979,7 +979,7 @@ I processi si dividono in *trattamenti meccanici*, *rivestimenti superficiali* e
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig105.typ"),
+      fit-box(include "figs/fatica/fatica-fig104.typ"),
     )
   ],
 )
@@ -993,7 +993,7 @@ I processi si dividono in *trattamenti meccanici*, *rivestimenti superficiali* e
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig107.typ"),
+      fit-box(include "figs/fatica/fatica-fig105.typ"),
     )
   ],
 )
@@ -1014,7 +1014,7 @@ I rivestimenti superficiali rispondono a requisiti estetici o proteggono da *cor
   {
     set par(justify: false)
     set text(hyphenate: false)
-    box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig109.typ")]
+    box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig107.typ")]
   },
 )
 
@@ -1052,7 +1052,7 @@ Mentre un corpo libero si dilata senza tensioni, in una struttura vincolata — 
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig110.typ"),
+      fit-box(include "figs/fatica/fatica-fig109.typ"),
     )
   ],
 )
@@ -1087,7 +1087,7 @@ Nei componenti reali l'esercizio attiva simultaneamente più componenti di tensi
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig111.typ"),
+      fit-box(include "figs/fatica/fatica-fig110.typ"),
     )
   ],
 )
@@ -1109,7 +1109,7 @@ La trattazione di base affronta gli *stati multiassiali semplici*: la coincidenz
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig112.typ"),
+      fit-box(include "figs/fatica/fatica-fig111.typ"),
     )
   ],
 )
@@ -1168,7 +1168,7 @@ Il fattore di carico $C_L$ va escluso da $sigma_(D-1)^C$: la correzione $0.85$ �
 $ "CS" = frac(overline("LH"), overline("PH")) = frac(sigma_D^"lim", sigma_(a,"eq")) $
 
 #figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig119.typ")],
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig112.typ")],
 ) <fig:haigh-multi>
 
 Poiché a $sigma_(m,"eq")$ costante la similitudine dei triangoli con vertice in $R_m$ dà $sigma_D^"lim" / "CS" = (sigma_(D-1)^C / "CS")(1 - sigma_(m,"eq") / R_m)$, la @fig:haigh-multi (b) traccia direttamente la retta limite ridotta tra $sigma_(D-1)^C / "CS"$ e $R_m$: fissato il $"CS"$ minimo di progetto o normativa, ogni punto $P$ interno al triangolo ridotto è verificato.
@@ -1227,7 +1227,7 @@ Quando $sigma_m$ resta costante su tutti i blocchi, l'intera storia di carico af
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig120.typ"),
+      fit-box(include "figs/fatica/fatica-fig123.typ"),
     )
   ],
 )
@@ -1293,7 +1293,7 @@ $ sigma_"a,eq"^k N_"TOT" = B arrow.r.double sigma_"a,eq" = root(k, sum_(sigma_"a
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig121.typ"),
+      fit-box(include "figs/fatica/fatica-fig124.typ"),
     )
   ],
 )
@@ -1315,7 +1315,7 @@ Per descrivere lo spettro di missione nelle specifiche tecniche tra costruttore 
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig122.typ"),
+      fit-box(include "figs/fatica/fatica-fig125.typ"),
     )
   ],
 )
@@ -1332,7 +1332,7 @@ $ N_"TOT" = frac(1, sum frac(alpha_i, N_i (sigma_"mi"))) $
 #v(0.4em)
 
 #figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig123.typ")],
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig126.typ")],
 ) <fig:haigh-wohler>
 
 Operativamente la durata $N_"TOT"$ si calcola seguendo una di due procedure normative equivalenti (@fig:haigh-wohler), illustrabili analiticamente adottando ad esempio la retta di Goodman per $sigma_"mi" > 0$:
@@ -1381,7 +1381,7 @@ Si applichi il metodo del serbatoio alla sequenza di estremi $300 -> 0 -> 200 ->
 - *Cicli 4 e 5 (sottolivelli residui).* Le ultime due valvole svuotano le sacche residue da $100" MPa"$ rispettivamente fino a $0" MPa"$ ($Delta sigma_4 = 100" MPa"$) e fino a $-100" MPa"$ ($Delta sigma_5 = 200" MPa"$), lasciando il profilo completamente asciutto.
 #figure(
       
-      include("figs/_doppioni/fatica/fatica-fig128.typ"))
+      include("figs/fatica/fatica-fig128.typ"))
 
 
 

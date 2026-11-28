@@ -1,90 +1,114 @@
-// Figura estratta da fatica.typ (riga 5103) con LocalTypst
+// Figura estratta da fatica.typ (riga 5297) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 1.04cm, {
-  // BBox: x in [-1.35, 15.35] (dx=16.7), y in [-0.65, 5.15], length=0.94cm -> larghezza = 15.70 cm <= 17.0 cm
-  import draw: *
+#canvas(length: 0.68cm, {
+  // BBox: x in [-1.6, 26.8] (dx=28.4), y in [-3.8, 5.5], length=0.58cm -> larghezza = 16.47 cm <= 17.0 cm
+  import draw: line, circle, content
 
-  // --- Pannello sinistro: Diagramma di Haigh ---
-  content((2.9, 4.95), anchor: "center", text(size: 8.5pt, weight: "bold")[Diagramma di Haigh])
-  line((0, 0), (0, 4.65), stroke: 0.9pt, mark: (end: ">"))
-  line((0, 0), (6.15, 0), stroke: 0.9pt, mark: (end: ">"))
-  content((-0.18, 4.55), anchor: "east", text(size: 8.5pt)[$sigma_a$])
-  content((6.25, 0.0), anchor: "west", text(size: 8.5pt)[$sigma_m$])
+  let ym(v) = v / 100.0 * 1.35
+  let raw-pts = (
+    (0, 300), (1, 0), (2, 200), (3, -200), (4, 200),
+    (5, -150), (6, 100), (7, 0), (8, 100), (9, -100), (10, 300),
+  )
 
-  // Retta limite di Goodman da sigma_D-1 (2.85) a R_m (5.70)
-  line((0, 2.85), (5.70, 0), stroke: 1.1pt)
-  content((-0.15, 2.85), anchor: "east", text(size: 8pt)[$sigma_"D-1"$])
-  content((5.70, -0.18), anchor: "north", text(size: 8pt)[$R_m$])
-
-  // Lettura di sigma_D,i (1.95) in corrispondenza di sigma_m,i (1.80)
-  line((1.80, 0), (1.80, 1.95), stroke: (dash: "dotted", thickness: 0.75pt, paint: red.transparentize(10%)))
-  line((1.80, 1.95), (0, 1.95), stroke: (dash: "dotted", thickness: 0.75pt, paint: red.transparentize(10%)), mark: (end: ">", scale: 0.6))
-  circle((1.80, 1.95), radius: 0.065, fill: red.transparentize(10%), stroke: none)
-  content((1.80, -0.18), anchor: "north", text(size: 8pt, fill: red.transparentize(10%))[$sigma_"m,i"$])
-  content((-0.15, 1.95), anchor: "east", text(size: 8pt, fill: red.transparentize(10%))[$sigma_"D,i"$])
-
-  // Punto di lavoro (sigma_m,i, sigma_ai) = (1.80, 2.40) e riduzione a sigma_m = 0 -> sigma_a,eq,0 = 3.508
-  line((5.70, 0), (1.80, 2.40), stroke: (dash: "dashed", thickness: 0.6pt, paint: blue.transparentize(35%)))
-  line((1.80, 2.40), (0, 3.508), stroke: (dash: "dashed", thickness: 0.85pt, paint: blue), mark: (end: ">", scale: 0.6))
-  line((1.80, 1.95), (1.80, 2.40), stroke: (dash: "dotted", thickness: 0.65pt, paint: black.transparentize(35%)))
-  circle((1.80, 2.40), radius: 0.075, fill: blue, stroke: none)
-  circle((0, 3.508), radius: 0.065, fill: blue, stroke: none)
-  content((-0.15, 3.508), anchor: "east", text(size: 8pt, fill: blue)[$sigma_"a,eq,0"$])
-  content((1.98, 2.48), anchor: "south-west", text(size: 7.2pt, fill: blue)[$(sigma_"m,i", sigma_"ai")$])
-  content((1.05, 3.48), anchor: "west", text(size: 7pt, fill: blue)[Riduzione a $sigma_m = 0$])
-
-  // --- Freccia di raccordo Haigh -> Wohler ---
-  line((6.25, 1.95), (7.42, 1.95), stroke: (paint: red.transparentize(10%), thickness: 1.25pt), mark: (end: ">", scale: 0.78))
-  content((6.84, 2.18), anchor: "south", text(size: 7.2pt, fill: red.transparentize(10%))[Raccordo $sigma_"D,i"$])
-
-  // --- Pannello destro: Famiglia di curve S-N ---
-  content((11.75, 4.95), anchor: "center", text(size: 8.5pt, weight: "bold")[Famiglia di curve #box[$S$–$N$]])
-  for gx in (9.9, 11.268, 12.2, 13.2, 14.3) {
-    line((gx, 0), (gx, 4.45), stroke: (paint: black.transparentize(88%), thickness: 0.4pt))
-  }
-  for gy in (0.95, 1.95, 2.85, 3.95) {
-    line((8.5, gy), (14.8, gy), stroke: (paint: black.transparentize(88%), thickness: 0.4pt))
+  // --- Helper di griglia per un pannello ---
+  let draw-grid(x0) = {
+    for v in (-200, -150, -100, -50, 0, 50, 100, 150, 200, 250, 300) {
+      let yy = ym(v)
+      let is-major = calc.rem(v, 100) == 0
+      if is-major {
+        let p-col = if v == 0 { luma(165) } else { luma(215) }
+        line((x0, yy), (x0 + 10, yy), stroke: (paint: p-col, thickness: 0.45pt))
+        content((x0 - 0.18, yy), anchor: "east", text(size: 7pt)[#v])
+      } else {
+        line((x0, yy), (x0 + 10, yy), stroke: (paint: luma(230), thickness: 0.35pt, dash: "dotted"))
+      }
+    }
+    for gx in range(1, 11) {
+      line((x0 + gx, ym(-200)), (x0 + gx, ym(300)), stroke: (paint: luma(222), thickness: 0.35pt, dash: "dotted"))
+    }
+    line((x0, ym(-200)), (x0, ym(348)), mark: (end: ">", scale: 0.5), stroke: 0.65pt)
+    line((x0, ym(-200)), (x0 + 10.25, ym(-200)), mark: (end: ">", scale: 0.5), stroke: 0.65pt)
+    content((x0 - 0.15, ym(352)), anchor: "east", text(size: 7pt)[$sigma$ (MPa)])
+    content((x0 + 10.05, ym(-212)), anchor: "north", text(size: 7pt)[$t$])
   }
 
-  line((8.5, 0), (8.5, 4.65), stroke: 0.9pt, mark: (end: ">"))
-  line((8.5, 0), (15.05, 0), stroke: 0.9pt, mark: (end: ">"))
-  content((8.35, 4.55), anchor: "east", text(size: 8.5pt)[$sigma_a$])
-  content((15.10, -0.18), anchor: "north", text(size: 8.5pt)[$N$])
-  content((8.80, -0.18), anchor: "north", text(size: 7.5pt)[$10^2$])
-  content((10.05, -0.18), anchor: "north", text(size: 7.5pt)[$10^4$])
-  content((13.2, -0.18), anchor: "north", text(size: 8pt)[$N_G$])
+  // --- Pannello (a): Bacino colmo (300 MPa) e ciclo 1 ---
+  draw-grid(0)
+  let pts-a = raw-pts.map(p => (p.at(0), ym(p.at(1))))
+  line(..pts-a, close: true, fill: rgb("#1f77b4").transparentize(84%), stroke: none)
+  line((0, ym(300)), (10, ym(300)), stroke: (paint: rgb("#1f77b4"), thickness: 0.85pt, dash: "dashed"))
+  line(..pts-a, stroke: (paint: black, thickness: 1.05pt))
 
-  // Curva sigma_m = 0 (ginocchio a 2.85)
-  line((8.8, 4.35), (13.2, 2.85), stroke: (paint: black.transparentize(20%), thickness: 0.95pt))
-  line((13.2, 2.85), (14.8, 2.85), stroke: (paint: black.transparentize(20%), thickness: 0.95pt))
-  content((8.35, 2.85), anchor: "east", text(size: 7.5pt)[$sigma_"D-1"$])
-  content((13.35, 3.00), anchor: "south-west", text(size: 7.5pt)[$sigma_m = 0$])
+  // Valvola 1
+  circle((3, ym(-200)), radius: 0.095, fill: white, stroke: (paint: red.transparentize(10%), thickness: 0.9pt))
+  line((3, ym(-200) - 0.10), (3, ym(-258)), mark: (end: ">", scale: 0.5), stroke: (paint: red.transparentize(10%), thickness: 0.9pt))
+  content((3, ym(-266)), anchor: "north", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[Ciclo 1])
 
-  // Curva sigma_m = sigma_m,i (ginocchio a 1.95)
-  line((8.8, 2.976), (13.2, 1.95), stroke: 1.2pt)
-  line((13.2, 1.95), (14.8, 1.95), stroke: 1.2pt)
-  line((8.5, 1.95), (13.10, 1.95), stroke: (dash: "dashed", thickness: 0.8pt, paint: red.transparentize(10%)), mark: (end: ">", scale: 0.62))
-  circle((13.2, 1.95), radius: 0.075, fill: red.transparentize(10%), stroke: none)
-  content((8.35, 1.95), anchor: "east", text(size: 8pt, fill: red.transparentize(10%))[$sigma_"D,i"$])
-  content((13.35, 2.10), anchor: "south-west", text(size: 7.5pt, fill: red.transparentize(10%))[$sigma_m = sigma_"m,i"$])
+  // Quota Delta sigma_1
+  line((3, ym(-200)), (10.75, ym(-200)), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dotted"))
+  line((10, ym(300)), (10.75, ym(300)), stroke: (paint: luma(120), thickness: 0.5pt, dash: "dotted"))
+  line((10.62, ym(-200)), (10.62, ym(300)), mark: (start: "triangle", end: "triangle", fill: white, scale: 0.5), stroke: 0.65pt)
+  content((10.78, ym(55)), anchor: "west", text(size: 7pt)[$Delta sigma_1$ \ 500])
 
-  // Lettura concorde di N_i (x = 11.268) dalle due procedure
-  let xni = 11.268
-  line((8.5, 2.40), (xni, 2.40), stroke: (dash: "dotted", thickness: 0.7pt))
-  line((8.5, 3.508), (xni, 3.508), stroke: (dash: "dashed", thickness: 0.75pt, paint: blue))
-  line((xni, 3.508), (xni, 0), stroke: (dash: "dotted", thickness: 0.75pt, paint: blue))
-  circle((xni, 2.40), radius: 0.068, fill: black, stroke: none)
-  circle((xni, 3.508), radius: 0.072, fill: blue, stroke: none)
-  content((8.35, 2.40), anchor: "east", text(size: 7.5pt)[$sigma_"ai"$])
-  content((8.35, 3.508), anchor: "east", text(size: 7.5pt, fill: blue)[$sigma_"a,eq,0"$])
-  content((xni, -0.18), anchor: "north", text(size: 8pt, fill: blue)[$N_i$])
+  content((5.0, ym(368)), anchor: "south", text(size: 7.5pt, weight: "bold")[(a) Bacino colmo e scarico principale])
 
-  // Curva sigma_m > sigma_m,i
-  line((8.8, 2.15), (13.2, 0.95), stroke: (paint: black.transparentize(45%), thickness: 0.85pt))
-  line((13.2, 0.95), (14.8, 0.95), stroke: (paint: black.transparentize(45%), thickness: 0.85pt))
-  content((13.35, 0.78), anchor: "north-west", text(size: 7.5pt, fill: black.transparentize(35%))[$sigma_m > sigma_"m,i"$])
+  // --- Pannello (b): Svuotamento delle sacche residue (cicli 2-5) ---
+  let xb = 13.8
+  draw-grid(xb)
 
-  // Proiezione verticale al ginocchio N_G
-  line((13.2, 2.85), (13.2, 0), stroke: (dash: "dotted", thickness: 0.6pt))
+  // Sacca 2 (200 -> 0)
+  line((xb + 0.333, ym(200)), (xb + 1, ym(0)), (xb + 2, ym(200)), close: true, fill: rgb("#1f77b4").transparentize(78%), stroke: none)
+  line((xb + 0.333, ym(200)), (xb + 2, ym(200)), stroke: (paint: rgb("#1f77b4"), thickness: 0.85pt))
+
+  // Sacca 3 (200 -> -150)
+  line((xb + 4, ym(200)), (xb + 5, ym(-150)), (xb + 6, ym(100)), (xb + 7, ym(0)), (xb + 8, ym(100)), (xb + 9, ym(-100)), (xb + 9.75, ym(200)), close: true, fill: rgb("#1f77b4").transparentize(89%), stroke: none)
+  line((xb + 4, ym(200)), (xb + 9.75, ym(200)), stroke: (paint: rgb("#1f77b4"), thickness: 0.8pt, dash: "dashed"))
+
+  // Sacca 4 (100 -> 0) e Sacca 5 (100 -> -100)
+  line((xb + 6, ym(100)), (xb + 7, ym(0)), (xb + 8, ym(100)), close: true, fill: rgb("#1f77b4").transparentize(66%), stroke: none)
+  line((xb + 6, ym(100)), (xb + 8, ym(100)), stroke: (paint: rgb("#1f77b4"), thickness: 0.85pt))
+  line((xb + 8, ym(100)), (xb + 9, ym(-100)), (xb + 9.5, ym(100)), close: true, fill: rgb("#1f77b4").transparentize(66%), stroke: none)
+  line((xb + 8, ym(100)), (xb + 9.5, ym(100)), stroke: (paint: rgb("#1f77b4"), thickness: 0.85pt))
+
+  // Profilo spezzato
+  let pts-b = raw-pts.map(p => (xb + p.at(0), ym(p.at(1))))
+  line(..pts-b, stroke: (paint: black, thickness: 1.05pt))
+
+  // Valvole 2..5 (con valvola 3 portata sotto quota -200 per zero collisioni)
+  for vpair in ((1, 0, "Ciclo 2"), (5, -150, "Ciclo 3"), (7, 0, "Ciclo 4"), (9, -100, "Ciclo 5")) {
+    let vx = xb + vpair.at(0)
+    let vy = ym(vpair.at(1))
+    let lbl = vpair.at(2)
+    circle((vx, vy), radius: 0.09, fill: white, stroke: (paint: red.transparentize(10%), thickness: 0.85pt))
+    if lbl == "Ciclo 3" {
+      line((vx, vy - 0.10), (vx, ym(-258)), mark: (end: ">", scale: 0.5), stroke: (paint: red.transparentize(10%), thickness: 0.85pt))
+      content((vx, ym(-266)), anchor: "north", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[#lbl])
+    } else {
+      line((vx, vy - 0.10), (vx, vy - 0.68), mark: (end: ">", scale: 0.48), stroke: (paint: red.transparentize(10%), thickness: 0.85pt))
+      content((vx, vy - 0.74), anchor: "north", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[#lbl])
+    }
+  }
+
+  // Quota Delta sigma_2 (0..200) centrata sulla sacca 2 senza toccare i versanti
+  line((xb + 1.0, ym(0) + 0.11), (xb + 1.0, ym(200)), mark: (start: "triangle", end: "triangle", fill: white, scale: 0.44), stroke: 0.6pt)
+  content((xb + 0.80, ym(216)), anchor: "south-west", text(size: 7pt)[$Delta sigma_2 = 200$])
+
+  // Quota Delta sigma_4 (0..100) lungo la verticale della valvola 4 senza intersecare il versante
+  line((xb + 7.0, ym(0) + 0.11), (xb + 7.0, ym(100)), mark: (start: "triangle", end: "triangle", fill: white, scale: 0.42), stroke: 0.6pt)
+  content((xb + 7.0, ym(116)), anchor: "south", text(size: 7pt)[$Delta sigma_4 = 100$])
+
+  // Quota interna Delta sigma_5 (-100..100)
+  line((xb + 9.15, ym(-100)), (xb + 10.55, ym(-100)), stroke: (paint: luma(120), thickness: 0.45pt, dash: "dotted"))
+  line((xb + 9.50, ym(100)), (xb + 10.55, ym(100)), stroke: (paint: luma(120), thickness: 0.45pt, dash: "dotted"))
+  line((xb + 10.45, ym(-100)), (xb + 10.45, ym(100)), mark: (start: "triangle", end: "triangle", fill: white, scale: 0.48), stroke: 0.6pt)
+  content((xb + 10.60, ym(0)), anchor: "west", text(size: 7pt)[$Delta sigma_5$ \ 200])
+
+  // Quota esterna Delta sigma_3 (-150..200) senza incroci con quote interne
+  line((xb + 5.15, ym(-150)), (xb + 11.95, ym(-150)), stroke: (paint: luma(120), thickness: 0.45pt, dash: "dotted"))
+  line((xb + 9.75, ym(200)), (xb + 11.95, ym(200)), stroke: (paint: luma(120), thickness: 0.45pt, dash: "dotted"))
+  line((xb + 11.82, ym(-150)), (xb + 11.82, ym(200)), mark: (start: "triangle", end: "triangle", fill: white, scale: 0.48), stroke: 0.6pt)
+  content((xb + 11.96, ym(135)), anchor: "west", text(size: 7pt)[$Delta sigma_3$ \ 350])
+
+  content((xb + 5.0, ym(368)), anchor: "south", text(size: 7.5pt, weight: "bold")[(b) Svuotamento delle sacche residue])
 })

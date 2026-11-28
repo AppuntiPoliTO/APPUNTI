@@ -1,86 +1,72 @@
-// Figura estratta da fatica.typ (riga 4067) con LocalTypst
+// Figura estratta da fatica.typ (riga 4196) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 0.85cm, {
-  // BBox: x in [0.0, 10.6] (dx=10.6), y in [0.1, 5.6], length=0.75cm -> larghezza = 7.95 cm <= 8.2 cm
-  import draw: *
+#let circ = sym.degree
+#let circ = sym.degree
 
-  // --- Pannello sinistro: prova di creep (asse provetta x = 2.45) ---
-  line((1.45, 5.2), (3.45, 5.2), stroke: 1.1pt)
-  for hx in (1.55, 1.80, 2.05, 2.30, 2.55, 2.80, 3.05, 3.30) {
-    line((hx, 5.2), (hx + 0.2, 5.45), stroke: 0.65pt)
-  }
+#canvas(length: 1.25cm, {
+  // BBox: x in [-0.6, 6.2] (dx=6.8), y in [-1.05, 5.35], length=1.15cm -> larghezza = 7.82 cm <= 8.2 cm
+  import draw: line, circle, bezier, content
 
-  // Asse di simmetria e afferraggio superiore
-  line((2.45, 1.8), (2.45, 5.2), stroke: (dash: "dashed", thickness: 0.5pt, paint: black.transparentize(55%)))
-  rect((2.25, 4.6), (2.65, 5.2), fill: black.transparentize(86%), stroke: 0.9pt)
+  // Legenda orizzontale in alto
+  line((0.1, 5.20), (0.5, 5.20), stroke: (paint: blue, thickness: 1.1pt))
+  content((0.58, 5.20), anchor: "west", text(size: 7pt)[$sigma(t)$])
+  line((1.50, 5.20), (1.90, 5.20), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
+  content((1.98, 5.20), anchor: "west", text(size: 7pt)[$tau(t)$ ($0^circ$ / sfas.)])
+  line((3.80, 5.20), (4.20, 5.20), stroke: (paint: orange, thickness: 0.95pt, dash: "dotted"))
+  content((4.28, 5.20), anchor: "west", text(size: 7pt)[$tau(t)$ ($180^circ$)])
 
-  // Provetta a osso di cane
-  line(
-    (2.20, 4.6), (2.20, 4.45), (2.32, 4.3), (2.32, 2.7), (2.20, 2.55), (2.20, 2.4),
-    (2.70, 2.4), (2.70, 2.55), (2.58, 2.7), (2.58, 4.3), (2.70, 4.45), (2.70, 4.6),
-    close: true, fill: black.transparentize(72%), stroke: 1pt,
-  )
+  // Sottografico superiore: Carichi semplici (y0 = 3.35)
+  content((0.18, 4.78), anchor: "west", text(size: 7.5pt, weight: "bold")[Carichi semplici (in fase / controfase)])
+  line((0, 2.35), (0, 4.55), mark: (end: ">", scale: 0.65), stroke: 0.7pt)
+  line((0, 3.35), (5.80, 3.35), mark: (end: ">", scale: 0.65), stroke: 0.7pt)
+  content((-0.10, 4.45), anchor: "east", text(size: 7.5pt)[$sigma, tau$])
+  content((5.85, 3.35), anchor: "west", text(size: 7.5pt)[$t$])
 
-  // Afferraggio inferiore e peso costante
-  rect((2.25, 1.8), (2.65, 2.4), fill: black.transparentize(86%), stroke: 0.9pt)
-  rect((1.80, 0.75), (3.10, 1.8), fill: black.transparentize(72%), stroke: 1pt)
-  content((2.45, 1.27), text(size: 7.5pt, weight: "bold")[Peso], anchor: "center")
-  line((2.45, 0.75), (2.45, 0.15), stroke: 1.1pt, mark: (end: ">"))
-  content((2.63, 0.38), text(size: 7.5pt)[$F = "cost"$], anchor: "west")
+  // sigma(t) superiore (A = 0.80, W = 1.80, 1.333*A = 1.066)
+  bezier((0.0, 3.35), (1.8, 3.35), (0.594, 4.416), (1.206, 4.416), stroke: (paint: blue, thickness: 1.1pt))
+  bezier((1.8, 3.35), (3.6, 3.35), (2.394, 2.284), (3.006, 2.284), stroke: (paint: blue, thickness: 1.1pt))
+  bezier((3.6, 3.35), (5.4, 3.35), (4.194, 4.416), (4.806, 4.416), stroke: (paint: blue, thickness: 1.1pt))
 
-  // Camera e bobina termica
-  rect(
-    (1.68, 2.75), (3.22, 4.25),
-    fill: red.transparentize(92%),
-    stroke: (paint: red.transparentize(25%), dash: "dashed", thickness: 0.7pt),
-  )
-  for cy in (2.98, 3.33, 3.68, 4.03) {
-    circle((1.90, cy), radius: 0.11, fill: orange.transparentize(45%), stroke: (paint: orange, thickness: 0.7pt))
-    circle((3.00, cy), radius: 0.11, fill: orange.transparentize(45%), stroke: (paint: orange, thickness: 0.7pt))
-  }
+  // tau(t) in fase 0° (A = 0.50, W = 1.80, 1.333*A = 0.667)
+  bezier((0.0, 3.35), (1.8, 3.35), (0.594, 4.017), (1.206, 4.017), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
+  bezier((1.8, 3.35), (3.6, 3.35), (2.394, 2.683), (3.006, 2.683), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
+  bezier((3.6, 3.35), (5.4, 3.35), (4.194, 4.017), (4.806, 4.017), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
 
-  // Richiami e annotazioni pannello sinistro senza collisioni
-  content((1.22, 3.5), align(right, text(size: 7.2pt)[Bobina\ termica]), anchor: "east")
-  line((1.30, 3.5), (1.76, 3.66), stroke: 0.6pt, mark: (end: ">", scale: 0.6))
-  content((3.35, 4.75), text(size: 7.2pt)[Provetta], anchor: "west")
-  line((3.30, 4.72), (2.73, 4.52), stroke: 0.6pt, mark: (end: ">", scale: 0.6))
-  content((3.35, 3.5), text(size: 7.2pt, fill: red.transparentize(10%))[$T = "cost"$], anchor: "west")
+  // tau(t) controfase 180° (A = 0.42, W = 1.80, 1.333*A = 0.560)
+  bezier((0.0, 3.35), (1.8, 3.35), (0.594, 2.790), (1.206, 2.790), stroke: (paint: orange, thickness: 0.95pt, dash: "dotted"))
+  bezier((1.8, 3.35), (3.6, 3.35), (2.394, 3.910), (3.006, 3.910), stroke: (paint: orange, thickness: 0.95pt, dash: "dotted"))
+  bezier((3.6, 3.35), (5.4, 3.35), (4.194, 2.790), (4.806, 2.790), stroke: (paint: orange, thickness: 0.95pt, dash: "dotted"))
 
-  // --- Pannello destro: curva epsilon(t) ---
-  line((4.9, 2.0), (10.2, 2.0), stroke: 0.9pt, mark: (end: ">"))
-  line((4.9, 2.0), (4.9, 5.5), stroke: 0.9pt, mark: (end: ">"))
-  content((4.68, 5.42), text(size: 8pt)[$epsilon$], anchor: "east")
-  content((10.28, 2.0), text(size: 8pt)[$t$], anchor: "west")
-  content((4.78, 2.45), text(size: 7.5pt)[$epsilon_0$], anchor: "east")
+  // Allineamento picchi/valli simultanei a x = 0.9
+  line((0.9, 2.82), (0.9, 4.30), stroke: (dash: "dotted", thickness: 0.6pt, paint: luma(80)))
+  circle((0.9, 4.15), radius: 0.045, fill: blue, stroke: none)
+  circle((0.9, 3.85), radius: 0.045, fill: red.transparentize(10%), stroke: none)
+  circle((0.9, 2.93), radius: 0.045, fill: orange, stroke: none)
 
-  // Curva di creep (elastico, primario, secondario, terziario)
-  line((4.9, 2.0), (4.95, 2.45), stroke: (paint: blue, thickness: 1.1pt))
-  bezier((4.95, 2.45), (5.88, 3.05), (5.1, 2.85), (5.48, 2.95), stroke: (paint: blue, thickness: 1.1pt))
-  line((5.88, 3.05), (7.85, 3.55), stroke: (paint: blue, thickness: 1.1pt))
-  bezier((7.85, 3.55), (9.35, 5.15), (8.45, 3.70), (9.15, 4.35), stroke: (paint: blue, thickness: 1.1pt))
+  // Sottografico inferiore: Carichi complessi (y0 = 0.0)
+  content((0.18, 1.62), anchor: "west", text(size: 7.5pt, weight: "bold")[Carichi complessi (sfasati)])
+  line((0, -1.00), (0, 1.25), mark: (end: ">", scale: 0.65), stroke: 0.7pt)
+  line((0, 0.0), (5.80, 0.0), mark: (end: ">", scale: 0.65), stroke: 0.7pt)
+  content((-0.10, 1.15), anchor: "east", text(size: 7.5pt)[$sigma, tau$])
+  content((5.85, 0.0), anchor: "west", text(size: 7.5pt)[$t$])
 
-  // Crocetta di rottura
-  line((9.25, 5.05), (9.45, 5.25), stroke: (paint: red.transparentize(10%), thickness: 1.1pt))
-  line((9.25, 5.25), (9.45, 5.05), stroke: (paint: red.transparentize(10%), thickness: 1.1pt))
-  content((9.10, 5.15), align(right, text(size: 7.2pt, fill: red.transparentize(10%))[Instabilità\ e rottura]), anchor: "east")
+  // sigma(t) inferiore (A = 0.80, W = 1.80)
+  bezier((0.0, 0.0), (1.8, 0.0), (0.594, 1.066), (1.206, 1.066), stroke: (paint: blue, thickness: 1.1pt))
+  bezier((1.8, 0.0), (3.6, 0.0), (2.394, -1.066), (3.006, -1.066), stroke: (paint: blue, thickness: 1.1pt))
+  bezier((3.6, 0.0), (5.4, 0.0), (4.194, 1.066), (4.806, 1.066), stroke: (paint: blue, thickness: 1.1pt))
 
-  // Guide verticali stadi
-  line((5.88, 2.0), (5.88, 3.05), stroke: (dash: "dotted", thickness: 0.6pt))
-  line((7.85, 2.0), (7.85, 3.55), stroke: (dash: "dotted", thickness: 0.6pt))
-  line((9.35, 2.0), (9.35, 5.15), stroke: (dash: "dotted", thickness: 0.6pt))
-  content((5.40, 2.25), text(size: 7pt)[I], anchor: "center")
-  content((6.86, 2.25), text(size: 7pt)[II], anchor: "center")
-  content((8.60, 2.25), text(size: 7pt)[III], anchor: "center")
+  // tau(t) sfasata di Δφ = 72° (dx = 0.72, A = 0.50, W = 1.80)
+  bezier((0.0, -0.480), (0.72, 0.0), (0.242, -0.427), (0.482, -0.267), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
+  bezier((0.72, 0.0), (2.52, 0.0), (1.314, 0.667), (1.926, 0.667), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
+  bezier((2.52, 0.0), (4.32, 0.0), (3.114, -0.667), (3.726, -0.667), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
+  bezier((4.32, 0.0), (5.40, 0.480), (4.676, 0.400), (5.039, 0.560), stroke: (paint: red.transparentize(10%), thickness: 0.95pt, dash: "dashed"))
 
-  // Barra soglie termiche T / T_f
-  rect((4.9, 0.75), (6.45, 1.05), fill: black.transparentize(90%), stroke: 0.7pt)
-  rect((6.45, 0.75), (8.48, 1.05), fill: orange.transparentize(70%), stroke: 0.7pt)
-  rect((8.48, 0.75), (10.2, 1.05), fill: red.transparentize(65%), stroke: 0.7pt)
-  content((6.45, 1.15), text(size: 7pt)[0.3–0.4 $T_f$], anchor: "south")
-  content((8.48, 1.15), text(size: 7pt)[0.6–0.7 $T_f$], anchor: "south")
-  content((10.2, 1.15), text(size: 7pt)[$T_f$], anchor: "south")
-  content((4.9, 0.63), text(size: 7pt)[$0$], anchor: "north")
-  content((7.46, 0.63), text(size: 7pt)[Attivazione], anchor: "north")
-  content((9.34, 0.63), align(center, text(size: 7pt)[Creep\ dominante]), anchor: "north")
+  // Linee di proiezione e quota Δφ tra i picchi (x = 0.9 e x = 1.62)
+  line((0.9, 0.0), (0.9, 1.12), stroke: (dash: "dotted", thickness: 0.6pt, paint: luma(80)))
+  line((1.62, 0.0), (1.62, 1.12), stroke: (dash: "dotted", thickness: 0.6pt, paint: luma(80)))
+  circle((0.9, 0.80), radius: 0.045, fill: blue, stroke: none)
+  circle((1.62, 0.50), radius: 0.045, fill: red.transparentize(10%), stroke: none)
+  line((0.9, 0.98), (1.62, 0.98), mark: (start: ">", end: ">", scale: 0.5), stroke: 0.65pt)
+  content((1.26, 1.07), anchor: "south", text(size: 7.5pt)[$Delta phi$])
 })
