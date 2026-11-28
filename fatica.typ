@@ -416,7 +416,7 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
 
 In campo statico, grandezze come il carico unitario di rottura $R_m$ e il limite di snervamento convenzionale $R_"p0.2"$ (o superiore $R_"eH"$ negli acciai con pianerottolo netto) misurate su un campione semplice valgono direttamente anche per il pezzo reale. A fatica questa equivalenza cade: scala dimensionale, geometria, intagli, finitura superficiale e processo tecnologico abbattono quasi sempre la resistenza del componente rispetto al campione (salvo specifici trattamenti superficiali compressivi).
 
-La caratterizzazione sperimentale richiede quindi due livelli di prova. Si parte da *provette* normate (termine tecnico preferito al gergale *provino*), con forma e finitura controllate per isolare il comportamento del materiale; si passa poi a componenti in scala o al vero e a interi assiemi, come cellule aeronautiche testate su banchi multi-attuatore.
+La caratterizzazione sperimentale richiede quindi due livelli di prova. Si parte da *provette* normate, con forma e finitura controllate per isolare il comportamento del materiale; si passa poi a componenti in scala o al vero e a interi assiemi, come cellule aeronautiche testate su banchi multi-attuatore.
 
 I dati di base si ricavano con sollecitazioni *nominali* (prive di intagli o concentrazioni locali di tensione), *uniassiali*, *cicliche* e ad *ampiezza costante*. Le prove multiassiali o ad ampiezza variabile restano invece riservate alle campagne industriali avanzate per riprodurre gli spettri reali di esercizio.
 
