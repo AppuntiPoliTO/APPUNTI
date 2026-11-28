@@ -1,180 +1,118 @@
-// Disegno creato con Studio di LocalTypst
+// Figura estratta da fatica.typ (riga 934) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
-#canvas(length: 1cm, {
+
+#let circ = sym.degree
+#let circ = sym.degree
+
+#canvas(length: 1.45cm, {
+  // BBox: x in [-4.55, 4.75] (dx=9.30), y in [-0.65, 4.68], length=1.35cm -> larghezza = 12.56 cm <= 17.0 cm
   import draw: *
 
-  rect((0, 0), (12, 10), stroke: 1.0pt + black)
+  let rm = 4.0
+  let rp = 3.0
+  let sd = 1.6
+  // Intersezione Goodman-snervamento trazione: (2.333, 0.667)
+  let x_gt = 2.333
+  let y_gt = 0.667
+  // Intersezione plateau-snervamento compressione: (-1.40, 1.60)
+  let x_pc = -1.40
 
-  line((2, 0), (2, 10), stroke: 0.8pt + black)
-  line((4, 0), (4, 10), stroke: 0.8pt + black)
-  line((6, 0), (6, 10), stroke: 0.8pt + black)
-  line((8, 0), (8, 10), stroke: 0.8pt + black)
-  line((10, 0), (10, 10), stroke: 0.8pt + black)
+  // Triangolo di plasticizzazione (sicuro a fatica, plasticizzato staticamente)
+  line(
+    (x_gt, y_gt), (rm, 0), (rp, 0),
+    close: true,
+    fill: orange.transparentize(82%),
+    stroke: none,
+  )
 
-  line((0, 0.5), (12, 0.5), stroke: 0.8pt + black)
-  line((0, 1.0), (12, 1.0), stroke: 0.8pt + black)
-  line((0, 1.5), (12, 1.5), stroke: 0.8pt + black)
-  line((0, 2.0), (12, 2.0), stroke: 0.8pt + black)
-  line((0, 2.5), (12, 2.5), stroke: 0.8pt + black)
-  line((0, 3.0), (12, 3.0), stroke: 0.8pt + black)
-  line((0, 3.5), (12, 3.5), stroke: 0.8pt + black)
-  line((0, 4.0), (12, 4.0), stroke: 0.8pt + black)
-  line((0, 4.5), (12, 4.5), stroke: 0.8pt + black)
-  line((0, 5.0), (12, 5.0), stroke: 0.8pt + black)
-  line((0, 5.5), (12, 5.5), stroke: 0.8pt + black)
-  line((0, 6.0), (12, 6.0), stroke: 0.8pt + black)
-  line((0, 6.5), (12, 6.5), stroke: 0.8pt + black)
-  line((0, 7.0), (12, 7.0), stroke: 0.8pt + black)
-  line((0, 7.5), (12, 7.5), stroke: 0.8pt + black)
-  line((0, 8.0), (12, 8.0), stroke: 0.8pt + black)
-  line((0, 8.5), (12, 8.5), stroke: 0.8pt + black)
-  line((0, 9.0), (12, 9.0), stroke: 0.8pt + black)
-  line((0, 9.5), (12, 9.5), stroke: 0.8pt + black)
+  // Poligono di sicurezza campito (fatica + snervamento)
+  line(
+    (-rp, 0), (x_pc, sd), (0, sd), (x_gt, y_gt), (rp, 0),
+    close: true,
+    fill: black.transparentize(86%),
+    stroke: 1.2pt,
+  )
 
-  line((0.4, 0), (0.4, 0.25), stroke: 0.7pt + black)
-  line((0.8, 0), (0.8, 0.25), stroke: 0.7pt + black)
-  line((1.2, 0), (1.2, 0.25), stroke: 0.7pt + black)
-  line((1.6, 0), (1.6, 0.25), stroke: 0.7pt + black)
-  line((2.4, 0), (2.4, 0.25), stroke: 0.7pt + black)
-  line((2.8, 0), (2.8, 0.25), stroke: 0.7pt + black)
-  line((3.2, 0), (3.2, 0.25), stroke: 0.7pt + black)
-  line((3.6, 0), (3.6, 0.25), stroke: 0.7pt + black)
-  line((4.4, 0), (4.4, 0.25), stroke: 0.7pt + black)
-  line((4.8, 0), (4.8, 0.25), stroke: 0.7pt + black)
-  line((5.2, 0), (5.2, 0.25), stroke: 0.7pt + black)
-  line((5.6, 0), (5.6, 0.25), stroke: 0.7pt + black)
-  line((6.4, 0), (6.4, 0.25), stroke: 0.7pt + black)
-  line((6.8, 0), (6.8, 0.25), stroke: 0.7pt + black)
-  line((7.2, 0), (7.2, 0.25), stroke: 0.7pt + black)
-  line((7.6, 0), (7.6, 0.25), stroke: 0.7pt + black)
-  line((8.4, 0), (8.4, 0.25), stroke: 0.7pt + black)
-  line((8.8, 0), (8.8, 0.25), stroke: 0.7pt + black)
-  line((9.2, 0), (9.2, 0.25), stroke: 0.7pt + black)
-  line((9.6, 0), (9.6, 0.25), stroke: 0.7pt + black)
-  line((10.4, 0), (10.4, 0.25), stroke: 0.7pt + black)
-  line((10.8, 0), (10.8, 0.25), stroke: 0.7pt + black)
-  line((11.2, 0), (11.2, 0.25), stroke: 0.7pt + black)
-  line((11.6, 0), (11.6, 0.25), stroke: 0.7pt + black)
+  // Assi principali
+  line((-4.45, 0), (4.55, 0), stroke: 0.9pt, mark: (end: ">", fill: black, scale: 0.75))
+  line((0, -0.15), (0, 4.52), stroke: 0.9pt, mark: (end: ">", fill: black, scale: 0.75))
+  content((4.58, -0.12), anchor: "north", text(size: 8.5pt)[$sigma_m$])
+  content((0, 4.58), anchor: "south", text(size: 8.5pt)[$sigma_a$])
 
-  line((0.4, 10), (0.4, 9.75), stroke: 0.7pt + black)
-  line((0.8, 10), (0.8, 9.75), stroke: 0.7pt + black)
-  line((1.2, 10), (1.2, 9.75), stroke: 0.7pt + black)
-  line((1.6, 10), (1.6, 9.75), stroke: 0.7pt + black)
-  line((2.4, 10), (2.4, 9.75), stroke: 0.7pt + black)
-  line((2.8, 10), (2.8, 9.75), stroke: 0.7pt + black)
-  line((3.2, 10), (3.2, 9.75), stroke: 0.7pt + black)
-  line((3.6, 10), (3.6, 9.75), stroke: 0.7pt + black)
-  line((4.4, 10), (4.4, 9.75), stroke: 0.7pt + black)
-  line((4.8, 10), (4.8, 9.75), stroke: 0.7pt + black)
-  line((5.2, 10), (5.2, 9.75), stroke: 0.7pt + black)
-  line((5.6, 10), (5.6, 9.75), stroke: 0.7pt + black)
-  line((6.4, 10), (6.4, 9.75), stroke: 0.7pt + black)
-  line((6.8, 10), (6.8, 9.75), stroke: 0.7pt + black)
-  line((7.2, 10), (7.2, 9.75), stroke: 0.7pt + black)
-  line((7.6, 10), (7.6, 9.75), stroke: 0.7pt + black)
-  line((8.4, 10), (8.4, 9.75), stroke: 0.7pt + black)
-  line((8.8, 10), (8.8, 9.75), stroke: 0.7pt + black)
-  line((9.2, 10), (9.2, 9.75), stroke: 0.7pt + black)
-  line((9.6, 10), (9.6, 9.75), stroke: 0.7pt + black)
-  line((10.4, 10), (10.4, 9.75), stroke: 0.7pt + black)
-  line((10.8, 10), (10.8, 9.75), stroke: 0.7pt + black)
-  line((11.2, 10), (11.2, 9.75), stroke: 0.7pt + black)
-  line((11.6, 10), (11.6, 9.75), stroke: 0.7pt + black)
+  // Inviluppo statico Rm (45 deg esterno)
+  line((-rm, 0), (0, rm), (rm, 0), stroke: (paint: black.transparentize(55%), thickness: 0.65pt, dash: "dotted"))
 
-  content((-0.15, 0.0), text(size: 9pt)[1.0], anchor: "east")
-  content((-0.15, 0.5), text(size: 9pt)[1.1], anchor: "east")
-  content((-0.15, 1.0), text(size: 9pt)[1.2], anchor: "east")
-  content((-0.15, 1.5), text(size: 9pt)[1.3], anchor: "east")
-  content((-0.15, 2.0), text(size: 9pt)[1.4], anchor: "east")
-  content((-0.15, 2.5), text(size: 9pt)[1.5], anchor: "east")
-  content((-0.15, 3.0), text(size: 9pt)[1.6], anchor: "east")
-  content((-0.15, 3.5), text(size: 9pt)[1.7], anchor: "east")
-  content((-0.15, 4.0), text(size: 9pt)[1.8], anchor: "east")
-  content((-0.15, 4.5), text(size: 9pt)[1.9], anchor: "east")
-  content((-0.15, 5.0), text(size: 9pt)[2.0], anchor: "east")
-  content((-0.15, 5.5), text(size: 9pt)[2.1], anchor: "east")
-  content((-0.15, 6.0), text(size: 9pt)[2.2], anchor: "east")
-  content((-0.15, 6.5), text(size: 9pt)[2.3], anchor: "east")
-  content((-0.15, 7.0), text(size: 9pt)[2.4], anchor: "east")
-  content((-0.15, 7.5), text(size: 9pt)[2.5], anchor: "east")
-  content((-0.15, 8.0), text(size: 9pt)[2.6], anchor: "east")
-  content((-0.15, 8.5), text(size: 9pt)[2.7], anchor: "east")
-  content((-0.15, 9.0), text(size: 9pt)[2.8], anchor: "east")
-  content((-0.15, 9.5), text(size: 9pt)[2.9], anchor: "east")
-  content((-0.15, 10.0), text(size: 9pt)[3.0], anchor: "east")
+  // Prosecuzioni rette di snervamento a 45 deg
+  line((x_pc, sd), (0, rp), stroke: (dash: "dashed", thickness: 0.75pt))
+  line((0, rp), (x_gt, y_gt), stroke: (dash: "dashed", thickness: 0.75pt))
 
-  content((-1.15, 6.3), text(size: 11pt)[$K_t$], anchor: "center")
+  // Prosecuzione retta di Goodman
+  line((x_gt, y_gt), (rm, 0), stroke: (dash: "dashed", thickness: 0.85pt))
 
-  content((0.0, -0.35), text(size: 9.5pt)[0], anchor: "center")
-  content((4.0, -0.35), text(size: 9.5pt)[0.1], anchor: "center")
-  content((8.0, -0.35), text(size: 9.5pt)[0.2], anchor: "center")
-  content((12.0, -0.35), text(size: 9.5pt)[0.3], anchor: "center")
-  content((6.0, -0.8), text(size: 11pt)[r/d], anchor: "center")
+  // Parabola di Gerber (17 punti da x=0 a x=rm)
+  let gerber = ()
+  for k in range(0, 17) {
+    let xk = rm * k / 16
+    let yk = sd * (1 - (xk / rm) * (xk / rm))
+    gerber.push((xk, yk))
+  }
+  line(..gerber, stroke: (paint: rgb("#1f77b4"), thickness: 0.85pt, dash: "dashed"))
 
-  bezier((1.75, 9.95), (4.0, 6.0), (2.3, 8.3), (3.1, 7.0), stroke: 2.2pt + black)
-  bezier((4.0, 6.0), (8.0, 3.45), (5.0, 4.9), (6.5, 4.0), stroke: 2.2pt + black)
-  bezier((8.0, 3.45), (12.0, 2.35), (9.5, 2.9), (10.8, 2.6), stroke: 2.2pt + black)
+  // Punti sperimentali indicativi intorno alla parabola di Gerber
+  let exp_pts = ((0.45, 1.56), (0.95, 1.49), (1.68, 1.34), (2.25, 1.06), (2.90, 0.72), (3.45, 0.38))
+  for (px, py) in exp_pts {
+    circle((px, py), radius: 0.045, fill: black, stroke: none)
+  }
 
-  bezier((0.82, 10.0), (4.0, 4.5), (1.3, 7.7), (2.4, 5.6), stroke: 2.2pt + black)
-  bezier((4.0, 4.5), (8.0, 2.75), (5.2, 3.7), (6.5, 3.15), stroke: 2.2pt + black)
-  bezier((8.0, 2.75), (12.0, 2.1), (9.5, 2.4), (10.8, 2.22), stroke: 2.2pt + black)
+  // Raggi a rapporto di ciclo costante (R=0 e R=-inf)
+  line((0, 0), (2.70, 2.70), stroke: (paint: black.transparentize(40%), thickness: 0.65pt, dash: "dashed"))
+  content((2.76, 2.76), anchor: "south-west", text(size: 7.5pt)[$R = 0$])
 
-  bezier((0.75, 6.95), (4.0, 3.15), (0.9, 5.2), (2.2, 4.0), stroke: 2.2pt + black)
-  bezier((4.0, 3.15), (8.0, 2.0), (5.2, 2.65), (6.6, 2.25), stroke: 2.2pt + black)
-  bezier((8.0, 2.0), (12.0, 1.5), (9.5, 1.75), (10.8, 1.6), stroke: 2.2pt + black)
+  line((0, 0), (-2.70, 2.70), stroke: (paint: black.transparentize(40%), thickness: 0.65pt, dash: "dashed"))
+  content((-2.76, 2.76), anchor: "south-east", text(size: 7.5pt)[$R = -infinity$])
 
-  bezier((0.88, 4.15), (4.0, 2.05), (0.95, 3.2), (2.2, 2.55), stroke: 2.2pt + black)
-  bezier((4.0, 2.05), (8.0, 1.3), (5.2, 1.75), (6.6, 1.48), stroke: 2.2pt + black)
-  bezier((8.0, 1.3), (12.0, 1.07), (9.5, 1.18), (10.8, 1.12), stroke: 2.2pt + black)
+  // Punto di lavoro sicuro P e confronto verticale ISO con sigma_D
+  let wx = 1.30
+  let wy = 0.52
+  let wy_lim = sd * (1 - wx / rm) // 1.08
+  line((wx, 0), (wx, wy), (0, wy), stroke: (paint: red.transparentize(20%), thickness: 0.65pt, dash: "dotted"))
+  line((wx, wy), (wx, wy_lim), stroke: (paint: red.transparentize(20%), thickness: 0.65pt, dash: "dashed"))
+  circle((wx, wy_lim), radius: 0.045, fill: white, stroke: 0.75pt + red.transparentize(10%))
+  content((wx + 0.06, wy_lim + 0.03), anchor: "south-west", text(size: 7pt, fill: red.transparentize(10%))[$sigma_D$])
+  circle((wx, wy), radius: 0.06, fill: red.transparentize(10%), stroke: 0.7pt + black)
+  content((wx + 0.09, wy), anchor: "west", text(size: 7pt, fill: red.transparentize(10%), weight: "bold")[Lavoro])
 
-  content((12.9, 2.9), text(size: 9.5pt)[D/d], anchor: "center")
+  // Etichette assi (senza collisioni)
+  content((-rm, -0.10), anchor: "north", text(size: 7.5pt)[$-R_m$])
+  content((-rp, -0.10), anchor: "north", text(size: 7.5pt)[$-R_"p0.2"$])
+  content((rp, -0.10), anchor: "north", text(size: 7.5pt)[$R_"p0.2"$])
+  content((rm, -0.10), anchor: "north", text(size: 7.5pt)[$R_m$])
 
-  content((12.75, 2.35), text(size: 9.5pt)[>2], anchor: "west")
-  line((12.68, 2.35), (12.08, 2.35), stroke: 0.75pt + black, mark: (end: ">", fill: black, scale: 0.5))
+  content((-0.12, sd + 0.14), anchor: "south-east", text(size: 7.5pt)[$sigma_(D-1)$])
+  content((0.12, rp + 0.05), anchor: "south-west", text(size: 7.5pt)[$R_"p0.2"$])
+  content((0.12, rm + 0.03), anchor: "south-west", text(size: 7.5pt)[$R_m$])
 
-  content((12.75, 1.8), text(size: 9.5pt)[1.1], anchor: "west")
-  line((12.68, 1.82), (12.08, 2.05), stroke: 0.75pt + black, mark: (end: ">", fill: black, scale: 0.5))
+  // Etichette interne ed esterne con richiami
+  content((-1.08, 0.48), anchor: "center", text(size: 7.2pt, weight: "bold")[Poligono \ sicuro])
 
-  content((12.75, 1.32), text(size: 9.5pt)[1.03], anchor: "west")
-  line((12.68, 1.36), (12.08, 1.48), stroke: 0.75pt + black, mark: (end: ">", fill: black, scale: 0.5))
+  content((2.35, 2.05), anchor: "west", text(size: 7.2pt, fill: rgb("#1f77b4"))[Parabola di Gerber])
+  line((2.30, 2.03), (1.85, 1.28), stroke: (paint: rgb("#1f77b4"), thickness: 0.55pt), mark: (end: ">", fill: rgb("#1f77b4"), scale: 0.55))
 
-  content((12.75, 0.82), text(size: 9.5pt)[1.01], anchor: "west")
-  line((12.68, 0.88), (12.08, 1.06), stroke: 0.75pt + black, mark: (end: ">", fill: black, scale: 0.5))
+  content((3.40, 1.48), anchor: "south", text(size: 7.2pt)[Retta di Goodman])
+  line((3.28, 1.44), (2.72, 0.54), stroke: 0.55pt, mark: (end: ">", fill: black, scale: 0.55))
 
-  rect((8.7, 3.65), (11.3, 5.05), fill: white, stroke: 0.8pt + black)
-  content((10.0, 4.35), text(size: 10.5pt)[$sigma_"nom" = display((4 P) / (pi d^2))$], anchor: "center")
+  content((3.85, 0.92), anchor: "west", text(size: 6.8pt, fill: rgb("#b85d00"))[Plasticizzazione])
+  line((3.80, 0.88), (3.12, 0.20), stroke: (paint: rgb("#b85d00"), thickness: 0.55pt), mark: (end: ">", fill: rgb("#b85d00"), scale: 0.55))
 
-  rect((6.0, 5.5), (12.0, 9.5), fill: white, stroke: 0.8pt + black)
+  content((-3.55, 1.45), anchor: "center", text(size: 7pt)[Snervamento \ ($plus.minus 45^circ$)])
+  line((-3.15, 1.20), (-2.30, 0.72), stroke: 0.55pt, mark: (end: ">", fill: black, scale: 0.55))
 
-  line((7.8, 7.5), (10.6, 7.5), stroke: (dash: "dash-dotted", thickness: 0.7pt, paint: black))
-  line((7.95, 6.3), (7.95, 8.7), stroke: (dash: "dash-dotted", thickness: 0.7pt, paint: black))
-  line((10.45, 6.3), (10.45, 8.7), stroke: (dash: "dash-dotted", thickness: 0.7pt, paint: black))
-
-  line((7.95, 8.4), (9.02, 8.4), stroke: 1.5pt + black)
-  arc((9.2, 8.33), start: 180deg, stop: 360deg, radius: 0.18, anchor: "origin", stroke: 1.5pt + black)
-  line((9.38, 8.4), (10.45, 8.4), stroke: 1.5pt + black)
-
-  line((7.95, 6.6), (9.02, 6.6), stroke: 1.5pt + black)
-  arc((9.2, 6.67), start: 0deg, stop: 180deg, radius: 0.18, anchor: "origin", stroke: 1.5pt + black)
-  line((9.38, 6.6), (10.45, 6.6), stroke: 1.5pt + black)
-
-  line((9.02, 6.67), (9.02, 8.33), stroke: 1.0pt + black)
-  line((9.38, 6.67), (9.38, 8.33), stroke: 1.0pt + black)
-
-  line((8.5, 6.6), (8.5, 8.4), stroke: 0.7pt + black, mark: (start: ">", end: ">", fill: black, scale: 0.45))
-  content((8.73, 7.72), text(size: 9.5pt)[D], anchor: "center")
-
-  line((9.28, 8.15), (10.1, 8.15), stroke: 0.7pt + black)
-  line((9.28, 6.85), (10.1, 6.85), stroke: 0.7pt + black)
-  line((9.75, 6.85), (9.75, 8.15), stroke: 0.7pt + black, mark: (start: ">", end: ">", fill: black, scale: 0.45))
-  content((9.85, 7.62), text(size: 9.5pt)[d], anchor: "west")
-
-  line((9.45, 8.85), (9.2, 8.18), stroke: 0.7pt + black, mark: (end: ">", fill: black, scale: 0.45))
-  content((9.52, 8.98), text(size: 9.5pt)[r], anchor: "west")
-
-  line((7.58, 7.5), (6.8, 7.5), stroke: 1.6pt + black, mark: (end: ">", fill: black, scale: 0.65))
-  content((7.15, 7.9), text(size: 9.5pt)[P], anchor: "center")
-
-  line((10.75, 7.5), (11.53, 7.5), stroke: 1.6pt + black, mark: (end: ">", fill: black, scale: 0.65))
-  content((11.15, 7.9), text(size: 9.5pt)[P], anchor: "center")
+  // Riquadro N = costante
+  rect((2.55, 3.45), (4.55, 4.30), fill: white, stroke: 0.7pt)
+  content((3.55, 3.875), anchor: "center", text(size: 7pt)[
+    #align(center)[
+      $N = text("costante")$ \
+      ($2 dot.op 10^6$ acciai)
+    ]
+  ])
 })
