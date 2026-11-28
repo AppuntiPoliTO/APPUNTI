@@ -320,9 +320,6 @@ In fase di dimensionamento dell'attuazione motrice, è indispensabile stimare la
 $ M_("attrito") = 0.5 mu F d $
 Dove $mu$ varia tra $0.0015$ e $0.0050$ in base alla geometria del componente, $F$ è il carico dinamico equivalente e $d$ è il diametro del foro interno. Tale momento, sommato a quello dissipato da eventuali guarnizioni striscianti, si somma alla coppia inerziale che l'utenza e la motrice devono superare per avviare l'albero dallo stato di quiete.
 == Criteri di Montaggio
-
-=== Teoria
-
 ==== Regole Essenziali e Gradi di Libertà
 Un aspetto fondamentale relativo alla teoria dei cuscinetti a corpi volventi riguarda i criteri di montaggio, ovvero le regole utilizzate per la selezione e il posizionamento di cuscinetti e corpi volventi all'interno di un sistema meccanico. Durante il funzionamento, l'albero può essere sollecitato in direzione assiale; pertanto, il vincolamento del cuscinetto (le condizioni con cui esso collega l'albero alla parte statorica) deve essere attentamente valutato. 
 
