@@ -75,11 +75,10 @@ Per gestire carichi assiali bidirezionali si ricorre a un sistema multiplo a tre
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + top, center + top),[Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
-#align(center)[
+
   #image("images/fig_cuscinetti_7991.png", width: 90%)
 ]
-
-])
+)
 Data la loro geometria, questi cuscinetti reagiscono al carico assiale in un solo verso; un carico opposto comporterebbe lo sfilamento dell'anello privo di bordino di ritegno.
 Per ottenere una reazione bidirezionale e bloccare eventuali momenti di ribaltamento, si ricorre a soluzioni a doppia corona di sfere (integrate nello stesso anello) oppure al montaggio in coppia di due cuscinetti obliqui singoli (configurazioni a "O" o ad "X").
 ==== Montaggio e Precarico
@@ -473,7 +472,7 @@ A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato 
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Se si desidera realizzare una cerniera pura (libertà di orientamento totale), si può ricorrere alla combinazione di un cuscinetto assiale (reggispinta) a sede sferica e un cuscinetto radiale orientabile a rulli, facendo coincidere i relativi centri di oscillazione delle due superfici sferiche. Questo permette all'intero assieme di ruotare, garantendo al contempo il supporto dei carichi assiali e radiali.],[
 #align(center)[
-  #image("images/fig_cuscinetti_9911.png", width: 75%)
+  #image("images/fig_cuscinetti_9911.png", width: 60%)
 ]
 
 ])
@@ -483,7 +482,7 @@ A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato 
   align: (left + horizon, center + horizon),[La risposta al momento di ribaltamento dipende fortemente dalla configurazione. Le rette d'azione intersecano l'asse del rotore in punti che fungono da "fuochi" per l'applicazione delle forze di reazione. 
 Nella configurazione a 'O', le rette sono divergenti e la distanza tra i fuochi (braccio $h_2$) è notevole. A parità di momento esterno $M_f$, le forze di reazione $F$ richieste ai corpi volventi per generare la coppia equilibrante sono minori. La configurazione a 'O' resiste quindi molto meglio al momento flettente.
 Nella configurazione a 'X', le rette sono convergenti, il braccio $h_1$ è ridotto ($h_2 > h_1$) e la capacità anti-ribaltamento è minore. Tuttavia, la soluzione risulta più compatta assialmente ed è preferibile se si vuole evitare di sovraccaricare il sistema opponendosi in modo troppo rigido alla flessione.],[#align(center)[
-  #image("images/fig_cuscinetti_0276.png", width: 100%)
+  #image("images/fig_cuscinetti_0276.png", width:80%)
 ]
 ])
 
