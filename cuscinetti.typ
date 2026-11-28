@@ -74,7 +74,7 @@ Per gestire carichi assiali bidirezionali si ricorre a un sistema multiplo a tre
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + top, center + top),[Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
+  align: (left + horizon, center + horizon),[Per sopportare carichi cospicui che presentano simultaneamente componenti assiali e radiali, si usano i cuscinetti obliqui. Le piste sono sagomate in modo asimmetrico: su un lato presentano uno spallamento pronunciato, mentre sull'altro risultano più libere. La retta d'azione della forza di contatto tra sfere e piste risulta perciò inclinata rispetto al piano radiale.],[
 
   #image("images/fig_cuscinetti_7991.png", width: 90%)
 ]
@@ -472,7 +472,7 @@ A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato 
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Se si desidera realizzare una cerniera pura (libertà di orientamento totale), si può ricorrere alla combinazione di un cuscinetto assiale (reggispinta) a sede sferica e un cuscinetto radiale orientabile a rulli, facendo coincidere i relativi centri di oscillazione delle due superfici sferiche. Questo permette all'intero assieme di ruotare, garantendo al contempo il supporto dei carichi assiali e radiali.],[
 #align(center)[
-  #image("images/fig_cuscinetti_9911.png", width: 60%)
+  #image("images/fig_cuscinetti_9911.png", width: 50%)
 ]
 
 ])
