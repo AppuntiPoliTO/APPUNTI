@@ -473,7 +473,7 @@ Nel progetto ordinario si usa la curva mediana $B_50$ (50% di probabilità di ro
   *Il metodo stair-case (Dixon–Mood).* Per stimare il limite mediano $B_50$ di $sigma_(D-1)$ si testano in sequenza almeno 15 provini a passo costante $d$: se il provino $i$-esimo si rompe si scende a $sigma_(i+1) = sigma_i - d$, se supera il troncamento (*run-out*) si sale a $sigma_i + d$. Elaborando l'evento meno frequente (es. filetti M8 a $sigma_m = 400$ MPa, $d = 10$ MPa, $N = 5 dot.op 10^6$, 7 non rotture su 15 da $sigma_0 = 30" MPa"$), si ricavano $sigma_(D,50) = sigma_0 + d(A \/ N plus.minus 0.5) approx 47.9" MPa"$ ($+0.5$ per le non rotture, $-0.5$ per le rotture) e la deviazione standard. Alla frequenza massima ammissibile ($f = 100$ Hz), con $approx 5$ ore medie a provino fino a $2 dot.op 10^6$ cicli, un lotto di 15 campioni richiede comunque $t_"tot" approx 75$ ore ($approx 3$ giorni continui) per un singolo punto della curva S–N.
 ]
 
-[==== Stime empiriche preliminari dalla resistenza statica
+#block(breakable: false)[==== Stime empiriche preliminari dalla resistenza statica
 
 Nelle prime fasi di progetto, alcune correlazioni empiriche evitano campagne lunghe stimando il limite di fatica dal solo carico unitario di rottura $R_m$, ricavabile con una rapida prova di trazione. Sono stime orientative valide soprattutto per metalli duttili e acciai strutturali non intagliati.
 
@@ -488,8 +488,6 @@ Nelle prime fasi di progetto, alcune correlazioni empiriche evitano campagne lun
 #nota[
   *Ambito applicativo delle stime empiriche.* Le relazioni di Bach e Fuchs servono solo per predimensionamenti di massima e confronti rapidi tra materiali. Per la progettazione esecutiva e la certificazione normativa, la dispersione statistica della fatica impone campagne sperimentali dedicate o banche dati certificate.
 ]
-
-=== Influenza della tensione media e diagramma di Haigh
 
 ==== Effetto della tensione media sul limite di fatica
 
