@@ -346,6 +346,9 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 #image("images/cuscinetti/dettaglio raccordo.png",width:75%)
 ])
 
+#align(center)[
+  #image("images/fig_cuscinetti_4691.png", width: 75%)
+]
 
 
 Per il bloccaggio radiale, si ricorre a un'interferenza, particolarmente importante in presenza di carichi rotanti. L'anello esterno si comporta come un albero forato, mentre il corpo statorico funge da mozzo.
