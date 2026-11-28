@@ -220,12 +220,12 @@ Di norma si seleziona un lubrificante tale per cui si abbia $1 < k < 4$. Il valo
 === Contaminazione e determinazione di $a_("SKF")$  
   L'influenza dell'ambiente e della pulizia del lubrificante è riassunta dal fattore $eta_c$. Per una condizione di massima pulizia (es. laboratorio), questo valore è unitario. Degradando le condizioni ambientali verso contaminazioni più pesanti, il fattore decresce; l'impatto è proporzionalmente più gravoso nei cuscinetti di dimensioni inferiori, dove lo spazio ristretto rende l'azione abrasiva del contaminante più severa. Il calcolo finale del coefficiente $a_("SKF")$ avviene tramite un apposito diagramma in cui le ascisse sono costituite dal parametro $eta_c frac(P_u, P)$, combinando l'effetto della pulizia e del carico rispetto al limite di fatica.
 
-
+Per garantire affidabilità e continuità di esercizio, il cuscinetto necessita di una minima quantità di lubrificante; un quantitativo eccessivo altererebbe il meccanismo di contatto e ostacolerebbe la regolarità operativa. Il lubrificante, soggetto a usura, va periodicamente ripristinato (nel caso dei grassi) o filtrato (per gli oli), tranne nei casi di cuscinetti dotati di protezioni incorporate (schermati) pre-lubrificati a vita.
 === Tipologie di lubrificante
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Per garantire affidabilità e continuità di esercizio, il cuscinetto necessita di una minima quantità di lubrificante; un quantitativo eccessivo altererebbe il meccanismo di contatto e ostacolerebbe la regolarità operativa. Il lubrificante, soggetto a usura, va periodicamente ripristinato (nel caso dei grassi) o filtrato (per gli oli), tranne nei casi di cuscinetti dotati di protezioni incorporate (schermati) pre-lubrificati a vita.
+  align: (left + horizon, center + horizon),[
 
 - #strong[Lubrificazione a grasso:] Particolarmente indicata per mantenere il sistema confinato. Trattiene gli agenti contaminanti e protegge da umidità e acqua. Ha uno spettro di temperature operative limitato tra una minima (LTL, oltre la quale vi è difficoltà di avviamento) e una massima (HTL, oltre la quale perde consistenza). Un eccesso di velocità produce un aumento termico severo del grasso.],[#image("images/fig_cuscinetti_6020.png", width: 100%)],[
 - #strong[Lubrificazione a olio:] Indicata dove le alte velocità o l'ambiente precludono l'uso del grasso, oppure quando le parti adiacenti del carter (es. ingranaggi) richiedono già una lubrificazione ad olio. Si distingue in #emph[bagno d'olio] (immersione parziale dei corpi volventi nella coppa) o #emph[a ricircolo] (pompe e iniettori con filtrazione costante, ideali per asportare calore ad alte velocità per prevenire l'invecchiamento del fluido).],[

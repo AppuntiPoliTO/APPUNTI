@@ -199,6 +199,7 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
 
  *Influenza combinata del tipo di sollecitazione e dell'effetto d'intaglio (Atlante Frattografico):* Incrociando la modalità di carico, il livello di tensione nominale (alta vs bassa) e la severità dell'intaglio (assente, debole o elevato) su sezioni circolari e rettangolari, la superficie di frattura assume configurazioni diagnostiche ben precise: la regione di rottura fragile finale (schianto) risulta *sempre più estesa nel pezzo intagliato* rispetto a quello liscio.
 - *Sezioni quadrate e rettangolari:* Quando la sezione trasversale passa da circolare a quadrata o rettangolare, valgono i medesimi criteri interpretativi ma con l'*aggravante degli spigoli vivi* del profilo prismatico, i quali agiscono come ulteriori concentratori di tensione modificando localmente il contorno della zona martellata rispetto alla zona di schianto finale.
+
  #grid(
   columns: (0.7fr, 1fr),
   column-gutter: 1em,
