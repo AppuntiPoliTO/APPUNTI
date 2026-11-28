@@ -101,11 +101,12 @@ Queste tensioni di contatto sono particolarmente attive nella zona subsuperficia
 
 La durata del cuscinetto, in definite condizioni di funzionamento, è definita e valutata proprio in termini di numero di giri al quale compaiono le prime cricche che affiorano in superficie. Quando la durata a fatica viene raggiunta o superata e si presentano questi sintomi, l'unico rimedio è sostituire l'intero cuscinetto, eventualmente installandone uno con una capacità di carico maggiore.
 
-=== Cedimento per sovraccarico statico
+
 #grid(
   columns: (1.2fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + top),[Un'altra forma di danneggiamento deriva da carichi eccessivi che agiscono quando il cuscinetto è fermo o in condizioni di bassissima velocità. Un sovraccarico statico elevato può essere dovuto a urti in esercizio, inceppamenti della linea di trasmissione, impuntamenti, carichi eccessivi allo spunto o semplicemente al peso eccessivo dell'albero in fase di montaggio. L'effetto principale di questo sovraccarico è un'indentazione o improntatura: i corpi volventi vengono premuti contro il materiale della pista causando deformazioni permanenti (plastiche), localizzate o distribuite.],[#include "figs/cuscinetti/cuscinetti-fig04.typ"
+  align: (left + horizon, center + top),[=== Cedimento per sovraccarico statico 
+  Un'altra forma di danneggiamento deriva da carichi eccessivi che agiscono quando il cuscinetto è fermo o in condizioni di bassissima velocità. Un sovraccarico statico elevato può essere dovuto a urti in esercizio, inceppamenti della linea di trasmissione, impuntamenti, carichi eccessivi allo spunto o semplicemente al peso eccessivo dell'albero in fase di montaggio. L'effetto principale di questo sovraccarico è un'indentazione o improntatura: i corpi volventi vengono premuti contro il materiale della pista causando deformazioni permanenti (plastiche), localizzate o distribuite.],[#include "figs/cuscinetti/cuscinetti-fig04.typ" 
 ])
 
  Tali deformazioni alterano la regolarità della geometria di rotolamento, provocando vibrazioni, rumorosità, maggiore attrito e una sensibile diminuzione della durata utile del componente.
