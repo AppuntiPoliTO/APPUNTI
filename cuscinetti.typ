@@ -451,7 +451,7 @@ Esistono limiti stringenti per il riscaldamento, dettati dalle proprietà chimic
   gutter: 1em,
   [I cuscinetti obliqui (a sfere o a rulli) sopportano carichi radiali e assiali. A causa della loro forma, un carico radiale genera una forza assiale interna che deve essere equilibrata da un'azione in senso opposto; per questo vengono montati in opposizione. I cuscinetti obliqui possono essere montati in tre disposizioni: in tandem (rette d'azione parallele, sopportano carichi assiali in un solo senso), a 'O' (rette d'azione divergenti verso l'asse di rotazione), o a 'X' (rette d'azione convergenti incrociandosi verso l'asse). La denominazione 'O' o 'X' si riferisce esclusivamente alla geometria delle rette d'azione (la risultante applicata dal corpo volvente sulle piste), mai agli assi geometrici dei corpi volventi.],
   [#align(center)[
-  #image("images/fig_cuscinetti_4314.png", width: 110%)
+  #image("images/fig_cuscinetti_4314.png", width: 100%)
 ]],
 )
 
