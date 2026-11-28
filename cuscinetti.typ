@@ -195,18 +195,17 @@ Il fattore $a_1$ è il coefficiente correttivo per i livelli di affidabilità ri
 Il fattore $a_(x y z)$ (denominato $a_("SKF")$ o con altre sigle ISO a seconda del costruttore) tiene conto degli aspetti pratici del contatto tra corpi volventi e piste. Esso è funzione del limite di fatica del materiale ($P_u$), del rapporto di viscosità $k$ e del livello di contaminazione e pulizia dell'ambiente in cui opera il lubrificante ($eta_c$):
 $ a_("SKF") = f( eta_c frac(P_u, P) ; k ) $
 
-=== Viscosità e lubrificazione
+
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Il corretto comportamento del cuscinetto è fortemente vincolato alla lubrificazione. Si definisce in primo luogo una viscosità cinematica necessaria $nu_1$ (in $m m^2 / s$), dipendente dalla dimensione caratteristica del cuscinetto e dalla sua velocità di rotazione. Nei cuscinetti veloci si limita la viscosità per non generare un eccessivo sviluppo di calore a causa della resistenza viscosa, mentre nei cuscinetti lenti e maggiormente caricati si cerca una viscosità più alta per sostenere i carichi ed evitare la rottura del meato di lubrificante.],[#include "figs/cuscinetti/cuscinetti-fig08.typ"])
+  align: (left + top, center + horizon),[=== Viscosità e lubrificazione 
+  Il corretto comportamento del cuscinetto è fortemente vincolato alla lubrificazione. Si definisce in primo luogo una viscosità cinematica necessaria $nu_1$ (in $m m^2 / s$), dipendente dalla dimensione caratteristica del cuscinetto e dalla sua velocità di rotazione. Nei cuscinetti veloci si limita la viscosità per non generare un eccessivo sviluppo di calore a causa della resistenza viscosa, mentre nei cuscinetti lenti e maggiormente caricati si cerca una viscosità più alta per sostenere i carichi ed evitare la rottura del meato di lubrificante.],[#include "figs/cuscinetti/cuscinetti-fig08.typ"])
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[
-Si introduce poi la viscosità cinematica effettiva $nu$ (in $m m^2 / s$) dell'olio nelle reali condizioni di funzionamento, fortemente dipendente dalla temperatura di esercizio. Il rapporto tra la viscosità operativa e quella necessaria definisce il parametro $k$:
-$ k = frac(nu, nu_1) $
 
 Di norma si seleziona un lubrificante tale per cui si abbia $1 < k < 4$. Il valore di $k$ definisce fisicamente la natura del contatto nel meato:
 - #strong[$k = 0.1$:] Condizione di meato esiguo in cui le asperità superficiali del corpo volvente e della pista entrano diffusamente in contatto solido. Si garantisce un'ottima stabilità e aderenza, ma la dissipazione energetica e l'usura superficiale risultano elevate.

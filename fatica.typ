@@ -173,7 +173,7 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
 - *Fase 3: Rottura Finale Instabile (Schianto)* \
   Rappresenta il collasso istantaneo: quando la sezione residua non sopporta più il carico e supera la tenacità a frattura, i due lembi si separano di colpo senza martellamento. La zona di schianto appare *ruvida, scabrosa e fragile* anche nei materiali duttili (per la severa triassialità tensionale), separata dalla regione martellata da una *linea di demarcazione netta*; sui bordi liberi possono comparire *bordi di scorrimento a taglio* (*shear lips*, inclinati a $45^circ$) per stato di tensione piana locale.
 
-*Anatomia completa di una superficie di frattura a fatica:* Osservando macroscopicamente la sezione di un componente ceduto a fatica, si individuano sei regioni caratteristiche:
+#block(breakable: false)[Osservando macroscopicamente la sezione di un componente ceduto a fatica, si individuano sei regioni caratteristiche:
 1. *Zona di nucleazione (innesco):* punto o area perimetrale di origine della cricca (difetti superficiali, spallamenti, usura).
 2. *Linee di arresto e di "spiaggia" (beachmarks):* bande concentriche attorno all'innesco che si propagano radialmente segnando le soste o variazioni di carico.
 3. *Zone con diversa granulosità:* rugosità crescente dall'innesco (fine e liscia) verso la zona di schianto (più grossolana).
@@ -187,7 +187,7 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
   [
 #figure(
   fit-box(include "figs/fatica/fatica-fig08.typ")
-)],[#image("images/fatica/linee_di_spiaggia.jpg", width: 80%)])
+)],[#image("images/fatica/linee_di_spiaggia.jpg", width: 80%)])]
 
 
 *Esempi reali di innesco su organi di macchine:* Nella pratica ingegneristica l'innesco è spesso dovuto alla sinergia tra geometria e condizioni superficiali:
