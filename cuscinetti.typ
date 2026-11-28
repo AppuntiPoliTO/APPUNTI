@@ -332,7 +332,7 @@ Le scelte progettuali si dividono tipicamente in due direzioni: vincolare in man
 - Un cuscinetto deve essere fissato assialmente per sopportare i carichi assiali e definire la posizione dell'albero.
 - Un cuscinetto deve permettere gli spostamenti assiali dell'albero (dovuti a dilatazioni termiche o tolleranze). 
 - Per alberi corti è possibile prevedere un montaggio in opposizione, dove ciascun cuscinetto provvede alla guida assiale in una sola direzione.
-],[#image("images/fig_cuscinetti_6229.png", width: 100%)
+],[)
 
 ])
 - Gli anelli soggetti a carico rotante devono essere montati con interferenza.
