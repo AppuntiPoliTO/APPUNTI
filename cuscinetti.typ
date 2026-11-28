@@ -46,9 +46,10 @@ La scelta del tipo di cuscinetto è dettata da fattori spaziali, dalle velocità
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Il cuscinetto radiale a sfere è simmetrico rispetto al piano diametrale e nasce per sopportare spinte radiali. Tuttavia, grazie alla curvatura avvolgente delle piste, è in grado di gestire carichi assiali moderati. Se, ad esempio, l'albero subisce una dilatazione termica, si genera una spinta laterale. La sfera viene premuta contro un lato della pista interna e trasferisce la pressione sul lato opposto della pista esterna, creando una reazione inclinata senza smontare il sistema, purché il carico resti moderato.
 
-],[
+],[#align(center)[
+  #image("images/fig_cuscinetti_9708.png", width: 100%)
+]
 
-#include "figs/cuscinetti/cuscinetti-fig01.typ"
 ])
 Per carichi radiali molto elevati, si utilizzano i #strong[cuscinetti a rulli cilindrici]. In questo caso il contatto è di tipo lineare (lungo una generatrice del cilindro), permettendo di distribuire pressioni molto superiori rispetto al contatto puntuale della sfera. Il comportamento assiale di questi cuscinetti dipende dai bordini degli anelli:
 - Se l'anello esterno possiede i bordini e l'anello interno ne è privo, il cuscinetto permette lo scorrimento assiale relativo. Questo è utilissimo per assecondare le dilatazioni termiche dell'albero senza generare tensioni assiali parassite.
