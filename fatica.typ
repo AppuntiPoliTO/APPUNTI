@@ -499,7 +499,7 @@ Per lavorare sul piano anziché sulla superficie 3D, alla curva S–N (sezione a
 
 ==== Costruzione del diagramma di Haigh e retta di Goodman
 
-Il diagramma di Haigh riporta $sigma_m$ in ascissa e la tensione alternata limite $sigma_a$ in ordinata per un fissato numero di cicli (tipicamente $N = 2 dot.op 10^6$ negli acciai). In trazione ($sigma_m > 0$), la nuvola sperimentale delle rotture segue un andamento concavo verso l'origine
+Il diagramma di Haigh riporta $sigma_m$ in ascissa e la tensione alternata limite $sigma_a$ in ordinata per un fissato numero di cicli (tipicamente $N = 2 dot.op 10^6$ negli acciai). Sperimentalmente si ricava tracciando più curve S–N a diversi livelli di tensione media $sigma_m$ e leggendo su ciascuna l'ampiezza limite al numero di cicli $N$ prefissato. In trazione ($sigma_m > 0$), la nuvola sperimentale delle rotture segue un andamento concavo verso l'origine, approssimabile dalla *parabola di Gerber* tra $(0, sigma_(D-1))$ e $(R_m, 0)$; poiché tale parabola è più scomoda da tracciare e lascia una parte dei cedimenti sperimentali al di sotto, in sede progettuale si adotta una frontiera lineare cautelativa.
 
 #grid(
   columns: (1fr, 1fr),
@@ -513,24 +513,29 @@ $ frac(sigma_D, sigma_(D-1)) + frac(sigma_m, R_m) = 1 arrow.r.double sigma_D = s
   [#include "figs/fatica-fig01.typ"]
 )
 
+Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
 
-#block(breakable: false)[Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
+==== Chiusura a snervamento, compressione e rapporti di ciclo
 
-Con i soli tre parametri $sigma_(D-1)$, $R_"p0.2"$ e $R_m$, il diagramma si traccia subito anche su carta quadrettata per una prima verifica d'officina. Dato il punto di lavoro $(sigma_m, sigma_a)$, la norma ISO confronta direttamente l'ampiezza applicata $sigma_a$ con l'ordinata limite $sigma_D$ letta sulla verticale a $sigma_m$ costante ($sigma_a < sigma_D$).
+Nei materiali duttili la sola retta di Goodman non impedisce lo snervamento statico al picco del ciclo: occorre imporre $sigma_"max" = sigma_m + sigma_a lt.eq R_"p0.2"$ in trazione e $sigma_"min" = sigma_m - sigma_a gt.eq -R_"p0.2"$ in compressione, ottenendo due rette inclinate a $plus.minus 45^circ$ di equazione $plus.minus sigma_m + sigma_a = R_"p0.2"$ (parallele all'inviluppo statico esterno $plus.minus sigma_m + sigma_a = R_m$). In compressione ($sigma_m < 0$), inoltre, le prove mostrano inizialmente un lieve aumento di resistenza seguito da una stabilizzazione orizzontale; a favore di sicurezza si adotta un plateau costante $sigma_a = sigma_(D-1)$.
+
+In assenza dell'intera campagna sperimentale a medie diverse, con i soli tre parametri $sigma_(D-1)$, $R_"p0.2"$ e $R_m$ il diagramma completo si costruisce passo per passo anche su carta quadrettata per una prima verifica d'officina:
+
+1. *Retta di Goodman (trazione, $sigma_m > 0$).* Si individua $R_m$ sul semiasse positivo delle ascisse e $sigma_(D-1)$ sull'asse delle ordinate, congiungendoli con la retta di Goodman da $(0, sigma_(D-1))$ a $(R_m, 0)$.
+2. *Chiusura a snervamento in trazione.* Si riporta $R_"p0.2"$ su entrambi gli assi positivi e si traccia la retta a $-45^circ$ tra $(0, R_"p0.2")$ e $(R_"p0.2", 0)$. Essa interseca la retta di Goodman dividendo il confine: fino all'intersezione domina la fatica (retta di Goodman), oltre l'intersezione domina lo snervamento e il contorno scende lungo la retta a $-45^circ$ fino a $(R_"p0.2", 0)$.
+3. *Plateau in compressione e chiusura a snervamento ($sigma_m < 0$).* Da $(0, sigma_(D-1))$ si traccia verso sinistra la semiretta orizzontale costante $sigma_a = sigma_(D-1)$. Si segna quindi $-R_"p0.2"$ sul semiasse negativo delle ascisse (adottando cautelativamente lo stesso limite della trazione) e lo si congiunge con $(0, R_"p0.2")$ tramite la retta a $+45^circ$: l'intersezione tronca il plateau e chiude il contorno in $(-R_"p0.2", 0)$.
+4. *Verifica del punto di lavoro.* Noto il ciclo operativo $(sigma_m, sigma_a)$, se ne colloca il punto sul piano: il componente è verificato se ricade dentro il poligono chiuso; in particolare, nella verifica secondo norma ISO, fissata l'ascissa $sigma_m$ si legge sulla verticale l'ordinata limite $sigma_D$ sul confine di fatica e si impone $sigma_a < sigma_D$.
+
+#block(breakable: false)[
+La costruzione suddivide il piano $(sigma_m, sigma_a)$ in tre zone:
+
+- *Poligono di sicurezza.* L'area grigia racchiusa tra il plateau in compressione, la retta di Goodman e le due chiusure a $plus.minus 45^circ$ su $R_"p0.2"$ garantisce l'assenza sia di rottura per fatica (entro $N$ cicli) sia di deformazioni plastiche permanenti.
+- *Triangolo di plasticizzazione.* La zona ambrata tra la retta di snervamento in trazione e la retta di Goodman è sicura rispetto alla rottura per fatica, ma causa plasticizzazione locale, inaccettabile in organi con tolleranze strette.
+- *Regione esterna.* Oltre le chiusure a $plus.minus R_"p0.2"$ insorge la plasticizzazione (in compressione, sotto $sigma_(D-1)$, senza rottura a fatica), mentre al di sopra del confine di fatica si sommano plasticizzazione e cedimento a fatica, fino al collasso statico oltre le rette esterne per $plus.minus R_m$.
 
 #figure(
   box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig75.typ")],
 )]
-
-==== Chiusura a snervamento, compressione e rapporti di ciclo
-
-Nei materiali duttili la retta di Goodman non impedisce lo snervamento statico al picco del ciclo. Imponendo $sigma_"max" = sigma_m + sigma_a lt.eq R_"p0.2"$ in trazione e $sigma_"min" = sigma_m - sigma_a gt.eq -R_"p0.2"$ in compressione, compaiono le due rette a $plus.minus 45^circ$ di equazione $plus.minus sigma_m + sigma_a = R_"p0.2"$ (analoghe all'inviluppo statico esterno $plus.minus sigma_m + sigma_a = R_m$), che dividono il piano in tre zone:
-
-- *Poligono di sicurezza.* L'area grigia delimitata insieme da Goodman e dalle rette di snervamento garantisce l'assenza sia di rottura per fatica sia di deformazioni plastiche permanenti.
-- *Triangolo di plasticizzazione.* La zona ambrata tra la retta di snervamento e la retta di Goodman è sicura rispetto alla rottura per fatica per quel numero di cicli, ma causa plasticizzazione locale, inaccettabile in organi con tolleranze strette.
-- *Regione esterna.* Oltre l'inviluppo combinato insorgono insieme plasticizzazione e rottura per fatica, fino al collasso statico oltre $R_m$.
-
-In compressione ($sigma_m < 0$) le prove mostrano inizialmente un lieve aumento di resistenza seguito da una stabilizzazione orizzontale. A favore di sicurezza, il diagramma di Haigh adotta un plateau costante $sigma_a = sigma_(D-1)$, chiuso a sinistra dalla retta $-sigma_m + sigma_a = R_"p0.2"$ (oltre la quale si plasticizza pur senza rottura a fatica, fino al collasso statico sulla retta per $-R_m$).
 
 Ogni punto sul piano $(sigma_m, sigma_a)$ giace su un raggio uscente dall'origine a rapporto di asimmetria $R$ o rapporto di ampiezza $R_a$ costante:
 
