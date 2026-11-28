@@ -291,30 +291,7 @@ Se il materiale possiede un vero asintoto orizzontale, qualsiasi ciclo con $sigm
 
 Nella regione a termine, invece, il progettista entra in ordinata con la tensione alternata nominale $sigma_a$ e legge sulla curva la vita ammissibile $overline(N)$: se la durata richiesta in esercizio supera $overline(N)$, occorre ridurre le tensioni o scendere sotto $sigma_D$.
 
-=== Architetture di prova e condizioni standard
 
-Le norme definiscono schemi di prova capaci di imporre cicli controllati con macchine semplici ed economiche. La soluzione di riferimento per i cicli alterni simmetrici ($sigma_m = 0$) è la *flessione rotante*, in cui il carico rimane statico mentre ruota il provino.
-
-#figure(
-  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig38.typ")],
-)
-
-Una provetta cilindrica ruota a velocità angolare $omega$ sotto un momento flettente costante applicato tramite pesi statici $P$. Ogni fibra periferica $P_0$ passa così dal lembo teso ($+sigma_"max"$) a quello compresso ($-sigma_"max"$), generando una sinusoide $sigma(t)$ pura a media nulla senza bisogno di attuatori dinamici.
-
-- *Macchina su quattro appoggi*: i due pesi simmetrici $P$ generano un momento flettente $M_f$ costante lungo l'intero tratto calibrato centrale. La rottura può avvenire in qualsiasi punto del tratto utile senza ambiguità sul momento applicato, a costo però di una macchina più ingombrante, pesante e costosa.
-- *Macchina a sbalzo*: la provetta è vincolata su cuscinetti a sinistra e caricata con $P$ all'estremità libera, producendo un diagramma di $M_f$ lineare triangolare. Si sagoma la provetta a clessidra per localizzare la frattura nella gola, ma minimi errori assiali nell'individuare la sezione di rottura alterano il valore di $M_f$ letto sulla rampa.
-- *Vincoli e metrologia meccanica*: nelle macchine puramente meccaniche (come negli schemi costruttivi di Giovannozzi), giochi e attriti dei cuscinetti generano momenti parassiti. La *metrologia meccanica* interviene progettando gli snodi per disaccoppiare gli attriti dalla grandezza nominale misurata.
-
-*Prove in flessione piana, assiali e a torsione.* In flessione piana, la provetta incastrata a sbalzo oscilla sotto una manovella eccentrica rotante a velocità $omega$: un registro verticale regola la componente media $sigma_m$, mentre l'eccentricità fissa l'ampiezza $sigma_a$ (sollecitando però i soli due lembi estremi anziché l'intera circonferenza). Le moderne macchine di trazione integrano inoltre attuatori bidirezionali per prove di *trazione-compressione dinamica* e banchi di *torsione alternata*: poiché in trazione-compressione l'intera sezione sopporta la tensione massima (senza il gradiente lineare della flessione), i limiti di fatica differiscono e vengono ricondotti con fattori di scala sperimentali.
-
-La cricca nuclea quasi sempre in superficie per scorrimento di dislocazioni, estrusioni e intrusioni: una rugosità incontrollata creerebbe micro-intagli acuti casuali che falserebbero i risultati. Anche il diametro incide, variando il volume esposto al picco tensionale (*effetto scala*). Le norme fissano perciò condizioni standard rigorose per il materiale base:
-
-#nota[
-  *Condizioni standard per il limite di fatica $sigma_(D-1)$:*
-  - *Sollecitazione:* flessione rotante pura ($sigma_m = 0$, rapporto di ciclo $R = -1$);
-  - *Geometria:* provetta cilindrica calibrata di diametro $d approx 10" mm"$ (intervallo normato $8"–"12" mm"$);
-  - *Stato superficiale:* superficie esterna lucidata a specchio (lappata) per eliminare irregolarità d'innesco.
-]
 
 === Dispersione statistica, metodo stair-case e stime empiriche
 
