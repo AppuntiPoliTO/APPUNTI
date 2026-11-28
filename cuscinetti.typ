@@ -22,7 +22,7 @@ Un elemento fondamentale nella trasmissione di potenza e nel supporto degli albe
 - #strong[Anello esterno:] è generalmente solidale alla parte fissa (l'alloggiamento o statore). La sua superficie interna costituisce la pista esterna.
 - #strong[Corpi volventi:] possono essere sfere, rulli o rullini. Costituiscono una o più corone e hanno il compito di trasmettere le sollecitazioni meccaniche (forze e momenti) rotolando sulle piste.
 ],[
-#image("images/fig_cuscinetti_7288.png", width: %)
+#image("images/fig_cuscinetti_7288.png", width: 85%)
 
 ])
 - #strong[Gabbia rotante:] è una struttura che ha la funzione fondamentale di mantenere i corpi volventi equidistanziati lungo la direzione circonferenziale. Evita che i corpi volventi entrino in contatto reciproco sfregando tra loro e garantisce che il carico si distribuisca uniformemente, impedendo l'addensamento degli elementi in una singola porzione della circonferenza. La gabbia è solidale al set di corpi volventi e ruota con essi.
@@ -47,7 +47,7 @@ La scelta del tipo di cuscinetto è dettata da fattori spaziali, dalle velocità
   align: (left + horizon, center + horizon),[Il cuscinetto radiale a sfere è simmetrico rispetto al piano diametrale e nasce per sopportare spinte radiali. Tuttavia, grazie alla curvatura avvolgente delle piste, è in grado di gestire carichi assiali moderati. Se, ad esempio, l'albero subisce una dilatazione termica, si genera una spinta laterale. La sfera viene premuta contro un lato della pista interna e trasferisce la pressione sul lato opposto della pista esterna, creando una reazione inclinata senza smontare il sistema, purché il carico resti moderato.
 
 ],[#align(center)[
-  #image("images/fig_cuscinetti_9708.png", width: 100%)
+  #image("images/fig_cuscinetti_9708.png", width: 90%)
 ]
 
 ])
@@ -272,33 +272,37 @@ ovvero $C_0 gt.eq s_0 dot P_0$.
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Il parametro $s_0$ tiene conto dell'accettabilità di piccole deformazioni permanenti sulle piste e del grado di certezza sul calcolo delle sollecitazioni gravitazionali e inerziali. In scenari in cui la deformazione è tollerata e la certezza di carico è elevata, $s_0$ può assumere valori persino inferiori a 1 (es. $0.4$).],[#let tabella-carico = table(
-  columns: (3.4fr, 1.1fr, 1.3fr, 1fr, 2.4fr),
-  fill: rgb("#d8eff5"),
-  stroke: none,
-  align: left + top,
-  inset: (x: 6pt, y: 6pt),
+  align: (left + horizon, center + horizon),[Il parametro $s_0$ tiene conto dell'accettabilità di piccole deformazioni permanenti sulle piste e del grado di certezza sul calcolo delle sollecitazioni gravitazionali e inerziali. In scenari in cui la deformazione è tollerata e la certezza di carico è elevata, $s_0$ può assumere valori persino inferiori a 1 (es. $0.4$).],[#let tabella-carico = block(breakable: false)[
+  #set text(size: 7.5pt, hyphenate: false)
+  #set par(justify: false, leading: 0.45em)
 
-  table.header(
-    table.cell(rowspan: 3)[*Certezza del livello di carico*],
-    table.cell(colspan: 3)[*Movimento continuo*],
-    [*Movimento poco frequente*],
+  #table(
+    columns: (1.6fr, auto, auto, auto, 1.1fr),
+    fill: rgb("#d8eff5"),
+    stroke: none,
+    align: left + top,
+    inset: (x: 3.5pt, y: 3.5pt),
 
-    table.cell(colspan: 3)[Accettabilità deformazione permanente],
-    [Accettazione deformazione permanente],
+    table.header(
+      table.cell(rowspan: 3)[*Certezza del livello di carico*],
+      table.cell(colspan: 3)[*Movimento continuo*],
+      [*Movimento poco frequente*],
 
-    [Sì], [Limitata], [No], [Sì],
-    table.hline(stroke: 1pt + rgb("#222222")),
-  ),
+      table.cell(colspan: 3)[Accettabilità deformazione permanente],
+      [Accettazione deformazione permanente],
 
-  [*Elevata certezza* \ Ad esempio, carichi gravitazionali e nessuna vibrazione],
-  [0,5], [1], [2], [0,4],
+      [Sì], [Limitata], [No], [Sì],
+      table.hline(stroke: 0.8pt + rgb("#222222")),
+    ),
 
-  [*Bassa certezza* \ Per esempio, carichi di picco.],
-  [≥ 1,5], [≥ 1,5], [≥ 2], [≥ 1],
-)
+    [*Elevata certezza* \ Ad esempio, carichi gravitazionali e nessuna vibrazione],
+    [0,5], [1], [2], [0,4],
 
-// Mostra la tabella nel documento
+    [*Bassa certezza* \ Per esempio, carichi di picco.],
+    [≥~1,5], [≥~1,5], [≥~2], [≥~1],
+  )
+]
+
 #tabella-carico])
 
   
