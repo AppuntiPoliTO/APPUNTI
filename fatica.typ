@@ -501,9 +501,18 @@ Per lavorare sul piano anziché sulla superficie 3D, alla curva S–N (sezione a
 
 Il diagramma di Haigh riporta $sigma_m$ in ascissa e la tensione alternata limite $sigma_a$ in ordinata per un fissato numero di cicli (tipicamente $N = 2 dot.op 10^6$ negli acciai). In trazione ($sigma_m > 0$), la nuvola sperimentale delle rotture segue un andamento concavo verso l'origine, interpolabile in media con la *parabola di Gerber* $sigma_D \/ sigma_(D-1) + (sigma_m \/ R_m)^2 = 1$.
 
-Interpolando il centro della nuvola, però, la parabola di Gerber richiede molti punti sperimentali e lascia circa metà delle rotture *al di sotto* della curva (lato insicuro). Goodman adotta quindi una retta cautelativa che sottende l'intera fascia dei cedimenti congiungendo due soli valori noti: il limite alterno simmetrico $(0, sigma_(D-1))$ e la rottura statica $(R_m, 0)$:
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    Interpolando il centro della nuvola, però, la parabola di Gerber richiede molti punti sperimentali e lascia circa metà delle rotture *al di sotto* della curva (lato insicuro). Goodman adotta quindi una retta cautelativa che sottende l'intera fascia dei cedimenti congiungendo due soli valori noti: il limite alterno simmetrico $(0, sigma_(D-1))$ e la rottura statica $(R_m, 0)$:
 
 $ frac(sigma_D, sigma_(D-1)) + frac(sigma_m, R_m) = 1 arrow.r.double sigma_D = sigma_(D-1) - frac(sigma_(D-1), R_m) sigma_m $
+  ],
+  [#image("images/fig_fatica_1450.png", width: 100%)]
+)
+
 
 Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
 
