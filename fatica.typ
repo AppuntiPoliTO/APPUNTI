@@ -55,9 +55,9 @@ $ sigma(t) = sigma_"max" sin(omega t) $
 
 La condizione dell'assale di Wöhler si riproduce in laboratorio con la *macchina a flessione rotante* su quattro appoggi (momento flettente costante nel tratto calibrato centrale). Due fenomeni critici emergono dalla prova:
 
-*Influenza della frequenza di carico e fatica termomeccanica:* a velocità corrette, la rottura di un provino d'acciaio richiede milioni di cicli senza alterazioni visibili fino al collasso. Se però la frequenza di rotazione è eccessiva, lo *smorzamento strutturale interno* dissipa calore non smaltibile, portando il tratto centrale all'incandescenza: alla fatica meccanica si sovrappone così una *fatica termica* che conduce al collasso in pochi secondi.
+#block(breakable: false )[*Influenza della frequenza di carico e fatica termomeccanica:* a velocità corrette, la rottura di un provino d'acciaio richiede milioni di cicli senza alterazioni visibili fino al collasso. Se però la frequenza di rotazione è eccessiva, lo *smorzamento strutturale interno* dissipa calore non smaltibile, portando il tratto centrale all'incandescenza: alla fatica meccanica si sovrappone così una *fatica termica* che conduce al collasso in pochi secondi.
 
-*Influenza degli intagli:* brusche variazioni di sezione (*intagli*, come spallamenti, fori, gole o cave) generano severi picchi locali di tensione proprio nello strato superficiale in cui nuclea il danno, riducendo drasticamente la resistenza a fatica.
+*Influenza degli intagli:* brusche variazioni di sezione (*intagli*, come spallamenti, fori, gole o cave) generano severi picchi locali di tensione proprio nello strato superficiale in cui nuclea il danno, riducendo drasticamente la resistenza a fatica.]
 
 
 === Ciclo di sollecitazione e parametrizzazione <ciclo-di-sollecitazione-e-parametrizzazione>
