@@ -519,7 +519,7 @@ Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'asc
 
 Nei materiali duttili la sola retta di Goodman non impedisce lo snervamento statico al picco del ciclo: occorre imporre $sigma_"max" = sigma_m + sigma_a lt.eq R_"p0.2"$ in trazione e $sigma_"min" = sigma_m - sigma_a gt.eq -R_"p0.2"$ in compressione, ottenendo due rette inclinate a $plus.minus 45^circ$ di equazione $plus.minus sigma_m + sigma_a = R_"p0.2"$ (parallele all'inviluppo statico esterno $plus.minus sigma_m + sigma_a = R_m$). In compressione ($sigma_m < 0$), inoltre, le prove mostrano inizialmente un lieve aumento di resistenza seguito da una stabilizzazione orizzontale; a favore di sicurezza si adotta un plateau costante $sigma_a = sigma_(D-1)$.
 
-In assenza dell'intera campagna sperimentale a medie diverse, con i soli tre parametri $sigma_(D-1)$, $R_"p0.2"$ e $R_m$ il diagramma completo si costruisce passo per passo anche su carta quadrettata per una prima verifica d'officina:
+
 
 1. *Retta di Goodman (trazione, $sigma_m > 0$).* Si individua $R_m$ sul semiasse positivo delle ascisse e $sigma_(D-1)$ sull'asse delle ordinate, congiungendoli con la retta di Goodman da $(0, sigma_(D-1))$ a $(R_m, 0)$.
 2. *Chiusura a snervamento in trazione.* Si riporta $R_"p0.2"$ su entrambi gli assi positivi e si traccia la retta a $-45^circ$ tra $(0, R_"p0.2")$ e $(R_"p0.2", 0)$. Essa interseca la retta di Goodman dividendo il confine: fino all'intersezione domina la fatica (retta di Goodman), oltre l'intersezione domina lo snervamento e il contorno scende lungo la retta a $-45^circ$ fino a $(R_"p0.2", 0)$.
