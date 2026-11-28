@@ -126,9 +126,9 @@ Un minimo livello di deformazione è fisicamente inevitabile quando elementi ela
 
 #grid(
   columns: (1fr, 1fr),
-  column-gutter: 1em,
+  column-gutter: 3em,
   align: (left + horizon, center + horizon),[È molto frequente, specialmente su rotori lunghi (come nelle turbine idroelettriche), che i piani di appoggio dei supporti non siano perfettamente allineati e orizzontali. In altri casi, la snellezza dell'albero può comportare una linea elastica molto flessa. Questo genera errori di posizionamento, come il disassamento dei supporti o la flessione dell'albero stesso. Sotto l'azione di questi carichi, la rotazione (a flessione) relativa fra l'anello interno e l'anello esterno può superare il limite previsto dalla geometria del cuscinetto. La condizione di contatto si altera drasticamente: l'usura diventa asimmetrica e diagonale rispetto alle piste, si innescano rumorosità, sollecitazioni eccessive e si può arrivare allo "sgabbiamento", situazione in cui il cuscinetto perde spontaneamente la configurazione di assemblaggio.],[
-#image("images/fig_cuscinetti_0506.png", width: 100%)
+#image("images/fig_cuscinetti_0506.png", width: 120%)
 
 ])
 

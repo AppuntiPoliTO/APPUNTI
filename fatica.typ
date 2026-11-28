@@ -58,12 +58,6 @@ $ sigma(t) = sigma_"max" sin(omega t) $
 
 La condizione dell'assale di Wöhler si riproduce in laboratorio con la *macchina a flessione rotante* su quattro appoggi (momento flettente costante nel tratto calibrato centrale). Due fenomeni critici emergono dalla prova:
 
-#nota[
-  *Condizioni standard per il limite di fatica $sigma_(D-1)$:*
-  - *Sollecitazione:* flessione rotante pura ($sigma_m = 0$, rapporto di ciclo $R = -1$);
-  - *Geometria:* provetta cilindrica calibrata di diametro $d approx 10" mm"$ (intervallo normato $8"–"12" mm"$);
-  - *Stato superficiale:* superficie esterna lucidata a specchio (lappata) per eliminare irregolarità d'innesco.
-]
 
 #block(breakable: false )[*Influenza della frequenza di carico e fatica termomeccanica:* a velocità corrette, la rottura di un provino d'acciaio richiede milioni di cicli senza alterazioni visibili fino al collasso. Se però la frequenza di rotazione è eccessiva, lo *smorzamento strutturale interno* dissipa calore non smaltibile, portando il tratto centrale all'incandescenza: alla fatica meccanica si sovrappone così una *fatica termica* che conduce al collasso in pochi secondi.
 
@@ -149,12 +143,12 @@ $ sigma_"max" = 0, quad sigma_"min" = -2 sigma_a = 2 sigma_m < 0, quad R = lim_(
    - #text(fill:red.transparentize(10%), weight: "bold")[*Ciclo pulsante di compressione:*] $sigma_"min" < 0$ e $sigma_"max" < 0$ (con $1 < R < +oo$).],[#figure(
   fit-box(include "figs/fatica/fatica-fig06.typ"))])
 
-== Danneggiamento <analisi-delle-rotture-per-fatica>
+[== Danneggiamento <analisi-delle-rotture-per-fatica>
 
 *Caratteristiche Generali:* Il cedimento a fatica è un fenomeno intrinsecamente *permanente* (non esiste recupero del danno), *progressivo* (basato sull'accumulo del danno ciclo dopo ciclo) e fortemente *localizzato*. Il processo si divide rigorosamente in tre fasi temporali distinte:
 
  *Fase 1: Nucleazione (o Innesco)* \
-  Si innesca sempre a livello superficiale. L'azione dei carichi dinamici produce scorrimenti microscopici che generano ondulazioni, intrusioni ed estrusioni. Queste alterano la regolarità microscopica agendo come micro-intagli, che concentrano le tensioni e fessurano il materiale.
+  Si innesca sempre a livello superficiale. L'azione dei carichi dinamici produce scorrimenti microscopici che generano ondulazioni, intrusioni ed estrusioni. Queste alterano la regolarità microscopica agendo come micro-intagli, che concentrano le tensioni e fessurano il materiale.]
 
 
   _Meccanismo microstrutturale e paradosso elastico-plastico:_ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione nominale è ampiamente inferiore al limite di snervamento del materiale, alcuni *grani cristallini superficiali favorevolmente orientati* reagiscono generando e muovendo *dislocazioni*. 
