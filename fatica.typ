@@ -420,9 +420,6 @@ La caratterizzazione sperimentale richiede quindi due livelli di prova. Si parte
 
 I dati di base si ricavano con sollecitazioni *nominali* (prive di intagli o concentrazioni locali di tensione), *uniassiali*, *cicliche* e ad *ampiezza costante*. Le prove multiassiali o ad ampiezza variabile restano invece riservate alle campagne industriali avanzate per riprodurre gli spettri reali di esercizio.
 
-August Wöhler introdusse questa impostazione analizzando assali ferroviari e carrelli da miniera che cedevano ben al di sotto dei limiti statici. Le curve di *Wöhler* propriamente dette si riferiscono a prove all'inversione con tensione media nulla ($sigma_m = 0$, rapporto di ciclo $R = -1$), mentre la normativa anglosassone generalizza la rappresentazione nei diagrammi *S–N* (*Stress vs Number of cycles*) per qualunque livello dichiarato e costante di $sigma_m$.
-
-Le prove standard operano tra $1" Hz"$ e circa $100" Hz"$, in funzione del tipo di sollecitazione e di macchina. Oltre tale soglia lo smorzamento isteretico interno dissipa più calore di quanto il campione riesca a cedere all'ambiente: la provetta si surriscalda durante il test e insorge un accoppiamento termo-meccanico che altera la risposta puramente meccanica del materiale.
 
 === Diagramma S–N (curva di Wöhler) e regimi di fatica
 
@@ -476,7 +473,7 @@ Nel progetto ordinario si usa la curva mediana $B_50$ (50% di probabilità di ro
   *Il metodo stair-case (Dixon–Mood).* Per stimare il limite mediano $B_50$ di $sigma_(D-1)$ si testano in sequenza almeno 15 provini a passo costante $d$: se il provino $i$-esimo si rompe si scende a $sigma_(i+1) = sigma_i - d$, se supera il troncamento (*run-out*) si sale a $sigma_i + d$. Elaborando l'evento meno frequente (es. filetti M8 a $sigma_m = 400$ MPa, $d = 10$ MPa, $N = 5 dot.op 10^6$, 7 non rotture su 15 da $sigma_0 = 30" MPa"$), si ricavano $sigma_(D,50) = sigma_0 + d(A \/ N plus.minus 0.5) approx 47.9" MPa"$ ($+0.5$ per le non rotture, $-0.5$ per le rotture) e la deviazione standard. Alla frequenza massima ammissibile ($f = 100$ Hz), con $approx 5$ ore medie a provino fino a $2 dot.op 10^6$ cicli, un lotto di 15 campioni richiede comunque $t_"tot" approx 75$ ore ($approx 3$ giorni continui) per un singolo punto della curva S–N.
 ]
 
-==== Stime empiriche preliminari dalla resistenza statica
+[==== Stime empiriche preliminari dalla resistenza statica
 
 Nelle prime fasi di progetto, alcune correlazioni empiriche evitano campagne lunghe stimando il limite di fatica dal solo carico unitario di rottura $R_m$, ricavabile con una rapida prova di trazione. Sono stime orientative valide soprattutto per metalli duttili e acciai strutturali non intagliati.
 
@@ -486,7 +483,7 @@ Nelle prime fasi di progetto, alcune correlazioni empiriche evitano campagne lun
 - #block(breakable: false)[
     *Criterio di Fuchs (acciai legati).* Corregge la sovrastima del criterio di Bach negli acciai ad alta resistenza, dove l'elevata sensibilità ai microdifetti satura il limite di fatica oltre $R_m = 1400$ MPa:
     $ sigma_(D-1) = 0.5 R_m quad (R_m < 1400 text(" MPa")) , quad sigma_(D-1) = 700 text(" MPa") quad (R_m >= 1400 text(" MPa")) $
-  ]
+  ]]
 
 #nota[
   *Ambito applicativo delle stime empiriche.* Le relazioni di Bach e Fuchs servono solo per predimensionamenti di massima e confronti rapidi tra materiali. Per la progettazione esecutiva e la certificazione normativa, la dispersione statistica della fatica impone campagne sperimentali dedicate o banche dati certificate.
