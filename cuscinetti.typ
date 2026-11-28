@@ -314,7 +314,10 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 ]
 
 ],[Infine, se è necessario permettere all'albero di inflettersi liberamente (ad esempio per non usurare ingranaggi sensibili ai disallineamenti), si utilizza un cuscinetto orientabile a rulli. I rulli a botte scorrono sull'arco di circonferenza della pista esterna sferica, permettendo la rotazione della sezione trasversale. Dal lato opposto, viene montato un cuscinetto toroidale (tipo CARB), la cui pista leggermente curva asseconda la rotazione e, non avendo bordini di contenimento, permette un moderato adattamento assiale.],[
-#image("images/cuscinetti/4 configurazione.png")
+#align(center)[
+  #image("images/fig_cuscinetti_4983.png", width: 100%)
+]
+
 ],[Un'alternativa consiste nello *spostamento esterno* (uno di vincolo e uno non di vincolo con scorrimento nella sede): il cuscinetto radiale a sfere di sinistra è completamente bloccato sia sull'albero sia sullo statore, mentre sul cuscinetto di destra l'anello esterno è lasciato libero di traslare assialmente rispetto alla sede. In presenza di dilatazioni termiche dell'albero, l'anello interno trascina le sfere (impegnate nella pista curva) e quindi l'intero cuscinetto scorre coerentemente nella sede statorica; la geometria a sfere consente inoltre una moderata rotazione della sezione trasversale.],[
 #image("images/cuscinetti/esterno 1.png")
 ],[La medesima architettura a *spostamento esterno* può essere realizzata in forma simmetrica con due *cuscinetti orientabili a rulli a botte*: un cuscinetto è totalmente vincolato assialmente, mentre sull'altro l'anello esterno rimane libero di scorrere rispetto all'interfaccia statorica. Rispetto alla coppia radiale a sfere, la pista esterna sferica e i rulli a botte offrono una capacità di carico nettamente superiore e un arco di oscillazione più ampio, lasciando l'albero libero di adattarsi alle inflessioni e ai momenti di ribaltamento.],[
