@@ -234,166 +234,173 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
   fit-box(include "figs/fatica/fatica-fig12.typ")
 )]
 
-#grid(
-  columns: 2,
-  gutter: 1em,
-  [=== Confronto trazione e torsione: statica vs fatica
-- *Caso Statico ($F$ costante):* Superato il carico di snervamento su tutta la sezione, il materiale duttile subisce una forte deformazione plastica macroscopica (strizione) e cede per scorrimento lungo i piani di massima tensione tangenziale ($tau_"max" = sigma / 2$), inclinati di *$45^circ$* rispetto all'asse del carico .
+=== Confronto trazione e torsione: statica vs fatica
+
+- *Sollecitazione di Trazione:*
+  - *Caso Statico ($F$ costante):* Superato il carico di snervamento su tutta la sezione, il materiale duttile subisce una forte deformazione plastica macroscopica (strizione) e cede per scorrimento lungo i piani di massima tensione tangenziale ($tau_"max" = sigma / 2$), inclinati di *$45^circ$* rispetto all'asse del carico.
   - *Caso a Fatica ($F'(t)$ ciclico):* La tensione nominale resta in campo elastico; la cricca nuclea localmente e si propaga in direzione normale alla tensione principale massima $sigma_"max"$, producendo una *decoesione frontale netta a $90^circ$* rispetto all'asse del carico, *priva di strizione* e con aspetto macroscopico da *rottura fragile*.
 
 - *Sollecitazione di Torsione (Sezioni circolari lisce e intagliate):* Nello stato di pura torsione, i piani trasversali ($90^circ$) e longitudinali ($0^circ$) sono soggetti alla tensione tangenziale massima $tau_"max"$, mentre le tensioni principali di trazione e compressione ($sigma_1 = +tau_"max"$, $sigma_3 = -tau_"max"$) agiscono su piani inclinati a *$plus.minus 45^circ$* rispetto all'asse dell'albero:
   - *Caso Statico:* Un albero duttile cede per scorrimento plastico torsionale lungo il piano dove agisce direttamente $tau_"max"$, producendo una *recisione piana netta a $90^circ$* (ortogonale all'asse).
-  - *Caso a Fatica (Sezione circolare liscia):* Dopo il micro-innesco, la cricca si propaga ortogonalmente alla massima tensione normale di trazione $sigma_"max"$, sviluppandosi lungo un'elica inclinata a *$45^circ$*. Se la torsione è *alternata*, si attivano entrambe le direzioni principali coniugate a $plus.minus 45^circ$, generando caratteristiche ramificazioni simmetriche a *"X"* sulla superficie cilindrica.],
-  [#canvas(length: 1cm, {
-  import draw: *
+  - *Caso a Fatica (Sezione circolare liscia):* Dopo il micro-innesco, la cricca si propaga ortogonalmente alla massima tensione normale di trazione $sigma_"max"$, sviluppandosi lungo un'elica inclinata a *$45^circ$*. Se la torsione è *alternata*, si attivano entrambe le direzioni principali coniugate a $plus.minus 45^circ$, generando caratteristiche ramificazioni simmetriche a *"X"* sulla superficie cilindrica.
 
-  rect((0.00, 6.60), (10.20, 7.30), fill: gray.transparentize(85%), stroke: none)
-  rect((0.00, 0.00), (1.40, 6.60), fill: gray.transparentize(88%), stroke: none)
-  rect((0.00, 0.00), (10.20, 7.30), stroke: 0.85pt + gray.darken(25%))
-  line((0.00, 6.60), (10.20, 6.60), stroke: 0.75pt + gray.darken(20%))
-  line((0.00, 3.30), (10.20, 3.30), stroke: 0.65pt + gray.darken(10%))
-  line((1.40, 0.00), (1.40, 7.30), stroke: 0.75pt + gray.darken(20%))
-  line((5.80, 0.00), (5.80, 7.30), stroke: 0.65pt + gray.darken(10%))
+#v(0.8em)
 
-  content((0.70, 6.95), text(size: 7.2pt)[*Carico*])
-  content((3.60, 6.95), text(size: 8.5pt)[*Caso Statico*])
-  content((8.00, 6.95), text(size: 8.5pt)[*Caso a Fatica*])
-  content((0.70, 4.95), text(size: 8pt)[*Trazione*])
-  content((0.70, 1.65), text(size: 8pt)[*Torsione*])
+#align(center)[
+  #canvas(length: 1cm, {
+    import draw: *
 
-  content((3.60, 6.28), text(size: 7.4pt)[$F$ costante])
-  circle((2.30, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
-  line(
-    (2.30, 5.55), (2.80, 5.55), (3.00, 5.525), (3.17, 5.47), (3.33, 5.415),
-    (3.50, 5.39), (3.67, 5.409), (3.80, 5.45), (3.641, 5.362), (3.40, 5.15),
-    (3.217, 4.938), (3.20, 4.85), (3.02, 4.781), (2.80, 4.75), (2.30, 4.75),
-    close: true, fill: blue.transparentize(85%), stroke: none
-  )
-  line(
-    (3.80, 5.45), (3.641, 5.362), (3.40, 5.15), (3.217, 4.938),
-    (3.20, 4.85), (3.359, 4.938), (3.60, 5.15), (3.783, 5.362),
-    close: true, fill: red.transparentize(80%), stroke: none
-  )
-  line(
-    (4.00, 5.45), (4.18, 5.519), (4.40, 5.55), (4.90, 5.55), (4.90, 4.75),
-    (4.40, 4.75), (4.20, 4.775), (4.03, 4.83), (3.87, 4.885), (3.70, 4.91),
-    (3.53, 4.891), (3.40, 4.85), (3.417, 4.938), (3.60, 5.15), (3.841, 5.362),
-    close: true, fill: blue.transparentize(85%), stroke: none
-  )
-  arc((2.30, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
-  arc((2.30, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  line((2.30, 5.55), (2.80, 5.55), stroke: 0.95pt)
-  bezier((2.80, 5.55), (3.50, 5.39), (3.10, 5.55), (3.25, 5.39), stroke: 0.95pt)
-  bezier((3.50, 5.39), (3.80, 5.45), (3.63, 5.39), (3.72, 5.42), stroke: 0.95pt)
-  line((2.30, 4.75), (2.80, 4.75), stroke: 0.95pt)
-  bezier((2.80, 4.75), (3.20, 4.85), (2.96, 4.75), (3.08, 4.80), stroke: 0.95pt)
-  bezier((3.80, 5.45), (3.40, 5.15), (3.745, 5.45), (3.566, 5.316), stroke: 1.05pt + red.darken(20%))
-  bezier((3.40, 5.15), (3.20, 4.85), (3.234, 4.984), (3.145, 4.85), stroke: 1.05pt + red.darken(20%))
-  bezier((3.20, 4.85), (3.60, 5.15), (3.255, 4.85), (3.434, 4.984), stroke: 1.05pt + red.darken(20%))
-  bezier((3.60, 5.15), (3.80, 5.45), (3.766, 5.316), (3.855, 5.45), stroke: 1.05pt + red.darken(20%))
-  bezier((4.00, 5.45), (4.40, 5.55), (4.12, 5.50), (4.24, 5.55), stroke: 0.95pt)
-  line((4.40, 5.55), (4.90, 5.55), stroke: 0.95pt)
-  bezier((3.40, 4.85), (3.70, 4.91), (3.48, 4.88), (3.57, 4.91), stroke: 0.95pt)
-  bezier((3.70, 4.91), (4.40, 4.75), (3.95, 4.91), (4.10, 4.75), stroke: 0.95pt)
-  line((4.40, 4.75), (4.90, 4.75), stroke: 0.95pt)
-  bezier((4.00, 5.45), (3.60, 5.15), (3.945, 5.45), (3.766, 5.316), stroke: 1.05pt + red.darken(20%))
-  bezier((3.60, 5.15), (3.40, 4.85), (3.434, 4.984), (3.345, 4.85), stroke: 1.05pt + red.darken(20%))
-  bezier((3.40, 4.85), (3.80, 5.15), (3.455, 4.85), (3.634, 4.984), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
-  bezier((3.80, 5.15), (4.00, 5.45), (3.966, 5.316), (4.055, 5.45), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
-  circle((4.90, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
-  line((3.80, 5.45), (4.25, 5.90), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  line((3.90, 5.55), (4.40, 5.55), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  arc((3.90, 5.55), start: 0deg, stop: 45deg, radius: 0.28, anchor: "origin", stroke: 0.65pt + gray.darken(30%))
-  content((4.24, 5.71), text(size: 7pt)[$45^circ$], anchor: "west")
-  line((2.08, 5.15), (1.58, 5.15), mark: (end: ">"), stroke: 1.1pt + blue.darken(25%))
-  line((5.12, 5.15), (5.62, 5.15), mark: (end: ">"), stroke: 1.1pt + blue.darken(25%))
-  content((1.83, 5.32), text(size: 7.5pt)[$F$], anchor: "south")
-  content((5.37, 5.32), text(size: 7.5pt)[$F$], anchor: "south")
-  content((3.60, 4.18), text(size: 6.8pt)[Strizione plastica (duttile)])
-  content((3.60, 3.74), text(size: 6.8pt)[Scorrimento a $45^circ$ ($tau_"max" = sigma\/2$)])
+    rect((0.00, 6.60), (10.20, 7.30), fill: gray.transparentize(85%), stroke: none)
+    rect((0.00, 0.00), (1.40, 6.60), fill: gray.transparentize(88%), stroke: none)
+    rect((0.00, 0.00), (10.20, 7.30), stroke: 0.85pt + gray.darken(25%))
+    line((0.00, 6.60), (10.20, 6.60), stroke: 0.75pt + gray.darken(20%))
+    line((0.00, 3.30), (10.20, 3.30), stroke: 0.65pt + gray.darken(10%))
+    line((1.40, 0.00), (1.40, 7.30), stroke: 0.75pt + gray.darken(20%))
+    line((5.80, 0.00), (5.80, 7.30), stroke: 0.65pt + gray.darken(10%))
 
-  content((8.00, 6.28), text(size: 7.4pt)[$F'(t)$ ciclico])
-  circle((6.70, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
-  rect((6.70, 4.75), (7.88, 5.55), fill: blue.transparentize(85%), stroke: none)
-  circle((7.88, 5.15), radius: (0.13, 0.40), fill: red.transparentize(80%), stroke: 1.05pt + red.darken(20%))
-  arc((6.70, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
-  arc((6.70, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  line((6.70, 5.55), (7.88, 5.55), stroke: 0.95pt)
-  line((6.70, 4.75), (7.88, 4.75), stroke: 0.95pt)
-  circle((8.12, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
-  rect((8.12, 4.75), (9.30, 5.55), fill: blue.transparentize(85%), stroke: none)
-  arc((8.12, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 1.05pt + red.darken(20%))
-  arc((8.12, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
-  line((8.12, 5.55), (9.30, 5.55), stroke: 0.95pt)
-  line((8.12, 4.75), (9.30, 4.75), stroke: 0.95pt)
-  circle((9.30, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
-  line((7.88, 5.55), (7.88, 5.95), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  line((7.88, 5.55), (8.30, 5.55), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  line((7.88, 5.72), (8.05, 5.72), (8.05, 5.55), stroke: 0.65pt + gray.darken(30%))
-  content((8.13, 5.74), text(size: 7pt)[$90^circ$], anchor: "west")
-  line((5.98, 5.15), (6.48, 5.15), mark: (start: ">", end: ">"), stroke: 1.1pt + blue.darken(25%))
-  line((9.52, 5.15), (10.02, 5.15), mark: (start: ">", end: ">"), stroke: 1.1pt + blue.darken(25%))
-  content((6.23, 5.32), text(size: 7.5pt)[$F'(t)$], anchor: "south")
-  content((9.77, 5.32), text(size: 7.5pt)[$F'(t)$], anchor: "south")
-  content((8.00, 4.18), text(size: 6.8pt)[Senza strizione (aspetto fragile)])
-  content((8.00, 3.74), text(size: 6.8pt)[Decoesione piana a $90^circ$ ($sigma_"max"$)])
+    content((0.70, 6.95), text(size: 8pt)[*Carico*])
+    content((3.60, 6.95), text(size: 9pt)[*Caso Statico*])
+    content((8.00, 6.95), text(size: 9pt)[*Caso a Fatica*])
+    content((0.70, 4.95), text(size: 8.5pt)[*Trazione*])
+    content((0.70, 1.65), text(size: 8.5pt)[*Torsione*])
 
-  content((3.60, 2.98), text(size: 7.4pt)[$M_t$ costante])
-  line((1.62, 1.85), (2.17, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  line((4.90, 1.85), (5.58, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  circle((2.30, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
-  rect((2.30, 1.45), (3.48, 2.25), fill: blue.transparentize(85%), stroke: none)
-  circle((3.48, 1.85), radius: (0.13, 0.40), fill: red.transparentize(80%), stroke: 1.05pt + red.darken(20%))
-  arc((2.30, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
-  arc((2.30, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  line((2.30, 2.25), (3.48, 2.25), stroke: 0.95pt)
-  line((2.30, 1.45), (3.48, 1.45), stroke: 0.95pt)
-  circle((3.72, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
-  rect((3.72, 1.45), (4.90, 2.25), fill: blue.transparentize(85%), stroke: none)
-  arc((3.72, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 1.05pt + red.darken(20%))
-  arc((3.72, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
-  line((3.72, 2.25), (4.90, 2.25), stroke: 0.95pt)
-  line((3.72, 1.45), (4.90, 1.45), stroke: 0.95pt)
-  circle((4.90, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
-  line((3.48, 2.25), (3.48, 2.65), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  line((3.48, 2.25), (3.90, 2.25), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  line((3.48, 2.42), (3.65, 2.42), (3.65, 2.25), stroke: 0.65pt + gray.darken(30%))
-  content((3.73, 2.44), text(size: 7pt)[$90^circ$], anchor: "west")
-  arc((1.88, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">"), stroke: 1.05pt + blue.darken(25%))
-  arc((5.32, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (end: ">"), stroke: 1.05pt + blue.darken(25%))
-  content((1.88, 2.36), text(size: 7.5pt)[$M_t$], anchor: "south")
-  content((5.32, 2.36), text(size: 7.5pt)[$M_t$], anchor: "south")
-  content((3.60, 0.88), text(size: 6.8pt)[Scorrimento plastico torsionale])
-  content((3.60, 0.44), text(size: 6.8pt)[Recisione piana a $90^circ$ ($tau_"max"$)])
+    // --- Trazione: Caso Statico ---
+    content((3.60, 6.28), text(size: 8pt)[$F$ costante])
+    circle((2.30, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    line(
+      (2.30, 5.55), (2.80, 5.55), (3.00, 5.525), (3.17, 5.47), (3.33, 5.415),
+      (3.50, 5.39), (3.67, 5.409), (3.80, 5.45), (3.641, 5.362), (3.40, 5.15),
+      (3.217, 4.938), (3.20, 4.85), (3.02, 4.781), (2.80, 4.75), (2.30, 4.75),
+      close: true, fill: blue.transparentize(85%), stroke: none
+    )
+    line(
+      (3.80, 5.45), (3.641, 5.362), (3.40, 5.15), (3.217, 4.938),
+      (3.20, 4.85), (3.359, 4.938), (3.60, 5.15), (3.783, 5.362),
+      close: true, fill: red.transparentize(80%), stroke: none
+    )
+    line(
+      (4.00, 5.45), (4.18, 5.519), (4.40, 5.55), (4.90, 5.55), (4.90, 4.75),
+      (4.40, 4.75), (4.20, 4.775), (4.03, 4.83), (3.87, 4.885), (3.70, 4.91),
+      (3.53, 4.891), (3.40, 4.85), (3.417, 4.938), (3.60, 5.15), (3.841, 5.362),
+      close: true, fill: blue.transparentize(85%), stroke: none
+    )
+    arc((2.30, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((2.30, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((2.30, 5.55), (2.80, 5.55), stroke: 0.95pt)
+    bezier((2.80, 5.55), (3.50, 5.39), (3.10, 5.55), (3.25, 5.39), stroke: 0.95pt)
+    bezier((3.50, 5.39), (3.80, 5.45), (3.63, 5.39), (3.72, 5.42), stroke: 0.95pt)
+    line((2.30, 4.75), (2.80, 4.75), stroke: 0.95pt)
+    bezier((2.80, 4.75), (3.20, 4.85), (2.96, 4.75), (3.08, 4.80), stroke: 0.95pt)
+    bezier((3.80, 5.45), (3.40, 5.15), (3.745, 5.45), (3.566, 5.316), stroke: 1.05pt + red.darken(20%))
+    bezier((3.40, 5.15), (3.20, 4.85), (3.234, 4.984), (3.145, 4.85), stroke: 1.05pt + red.darken(20%))
+    bezier((3.20, 4.85), (3.60, 5.15), (3.255, 4.85), (3.434, 4.984), stroke: 1.05pt + red.darken(20%))
+    bezier((3.60, 5.15), (3.80, 5.45), (3.766, 5.316), (3.855, 5.45), stroke: 1.05pt + red.darken(20%))
+    bezier((4.00, 5.45), (4.40, 5.55), (4.12, 5.50), (4.24, 5.55), stroke: 0.95pt)
+    line((4.40, 5.55), (4.90, 5.55), stroke: 0.95pt)
+    bezier((3.40, 4.85), (3.70, 4.91), (3.48, 4.88), (3.57, 4.91), stroke: 0.95pt)
+    bezier((3.70, 4.91), (4.40, 4.75), (3.95, 4.91), (4.10, 4.75), stroke: 0.95pt)
+    line((4.40, 4.75), (4.90, 4.75), stroke: 0.95pt)
+    bezier((4.00, 5.45), (3.60, 5.15), (3.945, 5.45), (3.766, 5.316), stroke: 1.05pt + red.darken(20%))
+    bezier((3.60, 5.15), (3.40, 4.85), (3.434, 4.984), (3.345, 4.85), stroke: 1.05pt + red.darken(20%))
+    bezier((3.40, 4.85), (3.80, 5.15), (3.455, 4.85), (3.634, 4.984), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    bezier((3.80, 5.15), (4.00, 5.45), (3.966, 5.316), (4.055, 5.45), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    circle((4.90, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    line((3.80, 5.45), (4.25, 5.90), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((3.90, 5.55), (4.40, 5.55), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    arc((3.90, 5.55), start: 0deg, stop: 45deg, radius: 0.28, anchor: "origin", stroke: 0.65pt + gray.darken(30%))
+    content((4.24, 5.71), text(size: 7.5pt)[$45^circ$], anchor: "west")
+    line((2.08, 5.15), (1.58, 5.15), mark: (end: ">"), stroke: 1.1pt + blue.darken(25%))
+    line((5.12, 5.15), (5.62, 5.15), mark: (end: ">"), stroke: 1.1pt + blue.darken(25%))
+    content((1.83, 5.32), text(size: 8pt)[$F$], anchor: "south")
+    content((5.37, 5.32), text(size: 8pt)[$F$], anchor: "south")
+    content((3.60, 4.18), text(size: 7.5pt)[Strizione plastica (duttile)])
+    content((3.60, 3.74), text(size: 7.5pt)[Scorrimento a $45^circ$ ($tau_"max" = sigma\/2$)])
 
-  content((8.00, 2.98), text(size: 7.4pt)[$M_t(t)$ alternata])
-  line((6.02, 1.85), (6.57, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  line((9.30, 1.85), (9.98, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  circle((6.70, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
-  rect((6.70, 1.45), (9.30, 2.25), fill: blue.transparentize(85%), stroke: none)
-  line((6.70, 1.85), (9.30, 1.85), stroke: (dash: "dashed", thickness: 0.5pt, paint: gray.darken(10%)))
-  arc((6.70, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
-  arc((6.70, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-  line((6.70, 2.25), (9.30, 2.25), stroke: 0.95pt)
-  line((6.70, 1.45), (9.30, 1.45), stroke: 0.95pt)
-  circle((9.30, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
-  bezier((7.37, 1.45), (7.15, 1.57), (7.30, 1.45), (7.23, 1.50), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
-  bezier((7.37, 1.45), (7.87, 1.85), (7.51, 1.45), (7.66, 1.64), stroke: 1.15pt + red.darken(20%))
-  bezier((7.87, 1.85), (8.63, 2.25), (8.08, 2.06), (8.35, 2.25), stroke: 1.15pt + red.darken(20%))
-  bezier((8.63, 2.25), (9.03, 2.13), (8.77, 2.25), (8.90, 2.20), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
-  bezier((7.37, 2.25), (7.87, 1.85), (7.51, 2.25), (7.66, 2.06), stroke: 1.0pt + red.darken(15%))
-  bezier((7.87, 1.85), (8.63, 1.45), (8.08, 1.64), (8.35, 1.45), stroke: 1.0pt + red.darken(15%))
-  line((7.87, 1.85), (8.62, 2.60), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
-  arc((8.27, 2.25), start: 0deg, stop: 45deg, radius: 0.28, anchor: "origin", stroke: 0.65pt + gray.darken(30%))
-  content((8.60, 2.43), text(size: 7pt)[$plus.minus 45^circ$], anchor: "west")
-  arc((6.28, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">", end: ">"), stroke: 1.05pt + blue.darken(25%))
-  arc((9.72, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">", end: ">"), stroke: 1.05pt + blue.darken(25%))
-  content((6.28, 2.36), text(size: 7.5pt)[$M_t(t)$], anchor: "south")
-  content((9.72, 2.36), text(size: 7.5pt)[$M_t(t)$], anchor: "south")
-  content((8.00, 0.88), text(size: 6.8pt)[Elica a $45^circ$ (a "X" se alternata)])
-  content((8.00, 0.44), text(size: 6.8pt)[Normale a $sigma_"max"$ (piani $plus.minus 45^circ$)])
-})],
-)
+    // --- Trazione: Caso a Fatica ---
+    content((8.00, 6.28), text(size: 8pt)[$F'(t)$ ciclico])
+    circle((6.70, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((6.70, 4.75), (7.88, 5.55), fill: blue.transparentize(85%), stroke: none)
+    circle((7.88, 5.15), radius: (0.13, 0.40), fill: red.transparentize(80%), stroke: 1.05pt + red.darken(20%))
+    arc((6.70, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((6.70, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((6.70, 5.55), (7.88, 5.55), stroke: 0.95pt)
+    line((6.70, 4.75), (7.88, 4.75), stroke: 0.95pt)
+    circle((8.12, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((8.12, 4.75), (9.30, 5.55), fill: blue.transparentize(85%), stroke: none)
+    arc((8.12, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 1.05pt + red.darken(20%))
+    arc((8.12, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    line((8.12, 5.55), (9.30, 5.55), stroke: 0.95pt)
+    line((8.12, 4.75), (9.30, 4.75), stroke: 0.95pt)
+    circle((9.30, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    line((7.88, 5.55), (7.88, 5.95), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((7.88, 5.55), (8.30, 5.55), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((7.88, 5.72), (8.05, 5.72), (8.05, 5.55), stroke: 0.65pt + gray.darken(30%))
+    content((8.13, 5.74), text(size: 7.5pt)[$90^circ$], anchor: "west")
+    line((5.98, 5.15), (6.48, 5.15), mark: (start: ">", end: ">"), stroke: 1.1pt + blue.darken(25%))
+    line((9.52, 5.15), (10.02, 5.15), mark: (start: ">", end: ">"), stroke: 1.1pt + blue.darken(25%))
+    content((6.23, 5.32), text(size: 7.8pt)[$F'(t)$], anchor: "south")
+    content((9.77, 5.32), text(size: 7.8pt)[$F'(t)$], anchor: "south")
+    content((8.00, 4.18), text(size: 7.5pt)[Senza strizione (aspetto fragile)])
+    content((8.00, 3.74), text(size: 7.5pt)[Decoesione piana a $90^circ$ ($sigma_"max"$)])
+
+    // --- Torsione: Caso Statico ---
+    content((3.60, 2.98), text(size: 8pt)[$M_t$ costante])
+    line((1.62, 1.85), (2.17, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((4.90, 1.85), (5.58, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    circle((2.30, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((2.30, 1.45), (3.48, 2.25), fill: blue.transparentize(85%), stroke: none)
+    circle((3.48, 1.85), radius: (0.13, 0.40), fill: red.transparentize(80%), stroke: 1.05pt + red.darken(20%))
+    arc((2.30, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((2.30, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((2.30, 2.25), (3.48, 2.25), stroke: 0.95pt)
+    line((2.30, 1.45), (3.48, 1.45), stroke: 0.95pt)
+    circle((3.72, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((3.72, 1.45), (4.90, 2.25), fill: blue.transparentize(85%), stroke: none)
+    arc((3.72, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 1.05pt + red.darken(20%))
+    arc((3.72, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    line((3.72, 2.25), (4.90, 2.25), stroke: 0.95pt)
+    line((3.72, 1.45), (4.90, 1.45), stroke: 0.95pt)
+    circle((4.90, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    line((3.48, 2.25), (3.48, 2.65), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((3.48, 2.25), (3.90, 2.25), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((3.48, 2.42), (3.65, 2.42), (3.65, 2.25), stroke: 0.65pt + gray.darken(30%))
+    content((3.73, 2.44), text(size: 7.5pt)[$90^circ$], anchor: "west")
+    arc((1.88, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">"), stroke: 1.05pt + blue.darken(25%))
+    arc((5.32, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (end: ">"), stroke: 1.05pt + blue.darken(25%))
+    content((1.88, 2.36), text(size: 8pt)[$M_t$], anchor: "south")
+    content((5.32, 2.36), text(size: 8pt)[$M_t$], anchor: "south")
+    content((3.60, 0.88), text(size: 7.5pt)[Scorrimento plastico torsionale])
+    content((3.60, 0.44), text(size: 7.5pt)[Recisione piana a $90^circ$ ($tau_"max"$)])
+
+    // --- Torsione: Caso a Fatica ---
+    content((8.00, 2.98), text(size: 8pt)[$M_t (t)$ alternata])
+    line((6.02, 1.85), (6.57, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((9.30, 1.85), (9.98, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    circle((6.70, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((6.70, 1.45), (9.30, 2.25), fill: blue.transparentize(85%), stroke: none)
+    line((6.70, 1.85), (9.30, 1.85), stroke: (dash: "dashed", thickness: 0.5pt, paint: gray.darken(10%)))
+    arc((6.70, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((6.70, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((6.70, 2.25), (9.30, 2.25), stroke: 0.95pt)
+    line((6.70, 1.45), (9.30, 1.45), stroke: 0.95pt)
+    circle((9.30, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    bezier((7.37, 1.45), (7.15, 1.57), (7.30, 1.45), (7.23, 1.50), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    bezier((7.37, 1.45), (7.87, 1.85), (7.51, 1.45), (7.66, 1.64), stroke: 1.15pt + red.darken(20%))
+    bezier((7.87, 1.85), (8.63, 2.25), (8.08, 2.06), (8.35, 2.25), stroke: 1.15pt + red.darken(20%))
+    bezier((8.63, 2.25), (9.03, 2.13), (8.77, 2.25), (8.90, 2.20), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    bezier((7.37, 2.25), (7.87, 1.85), (7.51, 2.25), (7.66, 2.06), stroke: 1.0pt + red.darken(15%))
+    bezier((7.87, 1.85), (8.63, 1.45), (8.08, 1.64), (8.35, 1.45), stroke: 1.0pt + red.darken(15%))
+    line((7.87, 1.85), (8.62, 2.60), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    arc((8.27, 2.25), start: 0deg, stop: 45deg, radius: 0.28, anchor: "origin", stroke: 0.65pt + gray.darken(30%))
+    content((8.60, 2.43), text(size: 7.5pt)[$plus.minus 45^circ$], anchor: "west")
+    arc((6.28, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">", end: ">"), stroke: 1.05pt + blue.darken(25%))
+    arc((9.72, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">", end: ">"), stroke: 1.05pt + blue.darken(25%))
+    content((6.28, 2.36), text(size: 7.8pt)[$M_t (t)$], anchor: "south")
+    content((9.72, 2.36), text(size: 7.8pt)[$M_t (t)$], anchor: "south")
+    content((8.00, 0.88), text(size: 7.5pt)[Elica a $45^circ$ (a "X" se alternata)])
+    content((8.00, 0.44), text(size: 7.5pt)[Normale a $sigma_"max"$ (piani $plus.minus 45^circ$)])
+  })
+]
   
 
 
