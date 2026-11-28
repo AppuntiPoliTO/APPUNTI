@@ -322,7 +322,8 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 #image("images/fig_cuscinetti_1048.png", width: 75%)
 
 ],[La medesima architettura a *spostamento esterno* può essere realizzata in forma simmetrica con due *cuscinetti orientabili a rulli a botte*: un cuscinetto è totalmente vincolato assialmente, mentre sull'altro l'anello esterno rimane libero di scorrere rispetto all'interfaccia statorica. Rispetto alla coppia radiale a sfere, la pista esterna sferica e i rulli a botte offrono una capacità di carico nettamente superiore e un arco di oscillazione più ampio, lasciando l'albero libero di adattarsi alle inflessioni e ai momenti di ribaltamento.],[
-#include "figs/cuscinetti/cuscinetti-fig13.typ"
+#image("images/fig_cuscinetti_4166.png", width: 75%)
+
 ],[Nelle configurazioni in opposizione (utilizzate ad esempio per ingranaggi lunghi e massivi che richiedono precisione e orizzontalità), due cuscinetti obliqui a sfere o a rulli conici vengono montati alle estremità dell'albero. Le piste avvolgono i corpi volventi in modo asimmetrico, creando rette d'azione inclinate che si oppongono a spinte assiali opposte, garantendo reazioni al momento di ribaltamento. Il sistema viene precaricato per annullare i giochi.],[
 #image("images/cuscinetti/opposizione.png", width:100%)
 ],[Nelle configurazioni flottanti, invece, si lascia un grado di libertà a entrambi i cuscinetti per permettere un adattamento bidirezionale senza sovraccaricare la struttura. Questo si ottiene lasciando un certo gioco assiale agli anelli esterni rispetto alla sede statorica, oppure, nel caso dei rulli, utilizzando anelli interni con un bordino solo da un lato. In questo modo si rende reversibile il grado di libertà assiale, suddividendolo tra i due cuscinetti della coppia.],[
