@@ -353,12 +353,12 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 #image("images/fig_cuscinetti_8772.png", width: 90%)
 
 ],[Un'altra opzione prevede l'utilizzo di una coppia di cuscinetti obliqui a sfere montati in configurazione a "X" (con le rette d'azione convergenti verso l'asse). Questa soluzione sostituisce la funzione del cuscinetto a quattro punti in forma compatta, garantendo reazioni radiali e assiali in entrambi i versi, mantenendo sempre il grado di libertà assiale sul cuscinetto a rulli opposto.],[#align(center)[
-  #image("images/fig_cuscinetti_0264.png", width: 100%)
+  #image("images/fig_cuscinetti_0264.png", width: 90%)
 ]
 
 ],[Infine, se è necessario permettere all'albero di inflettersi liberamente (ad esempio per non usurare ingranaggi sensibili ai disallineamenti), si utilizza un cuscinetto orientabile a rulli. I rulli a botte scorrono sull'arco di circonferenza della pista esterna sferica, permettendo la rotazione della sezione trasversale. Dal lato opposto, viene montato un cuscinetto toroidale (tipo CARB), la cui pista leggermente curva asseconda la rotazione e, non avendo bordini di contenimento, permette un moderato adattamento assiale.],[
 #align(center)[
-  #image("images/fig_cuscinetti_4983.png", width: 100%)
+  #image("images/fig_cuscinetti_4983.png", width: 90%)
 ]
 
 ],[Un'alternativa consiste nello *spostamento esterno* (uno di vincolo e uno non di vincolo con scorrimento nella sede): il cuscinetto radiale a sfere di sinistra è completamente bloccato sia sull'albero sia sullo statore, mentre sul cuscinetto di destra l'anello esterno è lasciato libero di traslare assialmente rispetto alla sede. In presenza di dilatazioni termiche dell'albero, l'anello interno trascina le sfere (impegnate nella pista curva) e quindi l'intero cuscinetto scorre coerentemente nella sede statorica; la geometria a sfere consente inoltre una moderata rotazione della sezione trasversale.],[
