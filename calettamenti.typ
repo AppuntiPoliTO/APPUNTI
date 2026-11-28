@@ -1,18 +1,11 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 = *Calettamenti e Collegamenti Mozzo-Albero*
@@ -34,43 +27,43 @@ rottura per fatica* dei due elementi. Il calettamento viene effettuato industria
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[La relazione tra il momento torcente trasmissibile e la pressione di forzamento si ricava analizzando le forze all'interfaccia. Sulla superficie di contatto agisce una forza normale di forzamento radiale. Considerando un elemento infinitesimo di superficie avente lunghezza pari a un arco $r dot.op d theta$ e profondità assiale $b$ (lunghezza dell'accoppiamento forzato), la forza normale è: $ d N = p dot.op b dot.op r dot.op d theta $ 
+  align: (left + horizon, center + horizon),[La relazione tra il momento torcente trasmissibile e la pressione di forzamento si ricava analizzando le forze all'interfaccia. Sulla superficie di contatto agisce una forza normale di forzamento radiale. Considerando un elemento infinitesimo di superficie avente lunghezza pari a un arco $r dot d theta$ e profondità assiale $b$ (lunghezza dell'accoppiamento forzato), la forza normale è: $ d N = p dot b dot r dot d theta $ 
 ],[#include "figs/calettamenti/calettamenti-fig01.typ"])
 Questa forza normale genera un'azione di attrito di direzione
 tangenziale se $f$ è il coefficiente di attrito tra i materiali la forza è definita come: 
-$ d T = f dot.op d N = f dot.op p dot.op b dot.op r dot.op d theta $  \
+$ d T = f dot d N = f dot p dot b dot r dot d theta $  \
 Il momento torcente totale si ottiene integrando questa forza elementare d'attrito per il rispettivo braccio (il raggio di calettamento $r = D_c\/2$) sull'intera
 circonferenza:
 
-$ M_t = integral_0^(2 pi) d T dot.op r = 2 pi dot.op r^2 dot.op b dot.op f dot.op p $
+$ M_t = integral_0^(2 pi) d T dot r = 2 pi dot r^2 dot b dot f dot p $
 
 Esplicitando la pressione $p$ in funzione del diametro di calettamento,
 si ottiene la pressione minima necessaria per garantire la trasmissione
 del momento richiesto:
 
-$ p = frac(2 dot.op M_t, pi dot.op D_c^2 dot.op b dot.op f) $
+$ p = frac(2 dot M_t, pi dot D_c^2 dot b dot f) $
 
 === Tensioni e Spostamenti Radiali
 Il calcolo delle tensioni si basa sul modello dei solidi
 assialsimmetrici. L'albero si comporta come un cilindro soggetto a pressione esterna $p_i = 0$ e $p_e = p$, mentre il mozzo è
 modellabile come un cilindro soggetto a pressione interna $p_i = p$e $p_e = 0$. Per l'albero, le tensioni radiale ($sigma_r$) e circonferenziale ($sigma_c$) valutate a un raggio generico $D\/2$ sono:
 $ sigma_r = - p frac(1 - (D_(a i) / D)^2, 1 - (D_(a i) / D_(a e))^2) quad sigma_c = - p frac(1 + (D_(a i) / D)^2, 1 - (D_(a i) / D_(a e))^2) $
-Lo spostamento radiale per un* albero cavo* valutato al bordo *esterno* risulta:
-$ u_(a) = - p frac(D, 2 E) frac(\(1 - nu\)+ (D_(a i) / D)^2\(1 + nu\), 1 - (D_(a i) / D_(a e))^2) $
+Lo spostamento radiale per un *albero cavo* valutato al bordo *esterno* risulta:
+$ u_(a) = - p frac(D, 2 E) frac((1 - nu) + (D_(a i) / D)^2 (1 + nu), 1 - (D_(a i) / D_(a e))^2) $
 
 Per il *mozzo*, analogamente, le tensioni valutate al raggio generico
-$D\/2$ sono:
+$D/2$ sono:
 $ sigma_r = - p frac((D_(m i) / D)^2 - (D_(m i) / D_(m e))^2, 1 - (D_(m i) / D_(m e))^2) quad sigma_c = p frac((D_(m i) / D)^2 + (D_(m i) / D_(m e))^2, 1 - (D_(m i) / D_(m e))^2) $
 E lo *spostamento radiale* valutato al *bordo interno* risulta:
-$ u_(m) = p frac(D, 2 E) frac(\(1 + nu\)(D_(m i) / D)^2 +\(1 - nu\) (D_(m i) / D_(m e))^2, 1 - (D_(m i) / D_(m e))^2) $
+$ u_(m) = p frac(D, 2 E) frac((1 + nu) (D_(m i) / D)^2 + (1 - nu) (D_(m i) / D_(m e))^2, 1 - (D_(m i) / D_(m e))^2) $
 
 Per semplificare la trattazione formale, l'intera parte dell'equazione
-che dipende dalle proprietà elastiche ($E\,nu$) e dalla geometria viene
+che dipende dalle proprietà elastiche ($E, nu$) e dalla geometria viene
 racchiusa all'interno di un parametro definito "deformabilità". Si
 definisce quindi la deformabilità del mozzo $delta_m$:
-$ delta_m = 1 / E frac(\(1 + nu\)+ (D_(m i) / D_(m e))^2\(1 - nu\), 1 - (D_(m i) / D_(m e))^2) $
-E la deformabilità dell'albero $delta_a$ (nel caso di albero cavo):
-$ delta_a = 1 / E frac(\(1 - nu\)+ (D_(a i) / D_(a e))^2\(1 + nu\), 1 - (D_(a i) / D_(a e))^2) $
+$ delta_m = 1 / E frac((1 + nu) + (D_(m i) / D_(m e))^2 (1 - nu), 1 - (D_(m i) / D_(m e))^2) $
+E la deformabilità dell'albero $delta_a$ (nel caso di albero cavo e, come caso limite per $D_(a i) = 0$, di *albero pieno*):
+$ delta_a = 1 / E frac((1 - nu) + (D_(a i) / D_(a e))^2 (1 + nu), 1 - (D_(a i) / D_(a e))^2) quad arrow.r.double quad delta_(a,"pieno") = frac(1 - nu, E) $
 #grid(
   columns: (0.7fr, 1fr),
   column-gutter: -3cm,
@@ -83,16 +76,16 @@ l'interno, negativo) e del bordo interno del mozzo (teso verso
 l'esterno, positivo) definiscono geometricamente l'interferenza
 diametrale. Quest'ultima rappresenta di fatto la "sovrapposizione"
 teorica dei due materiali prima del forzamento, ed è misurata come:
-$ i = 2\(\|u_(a e)\|+\|u_(m i)\|\)  = i = p dot.op (D_(a e) dot.op delta_a + D_(m i) dot.op delta_m) $ 
+$ i = 2 (abs(u_(a e)) + abs(u_(m i))) = p dot (D_(a e) dot delta_a + D_(m i) dot delta_m) $
 Si ricava la pressione generata
-per una data interferenza: $ p = frac(i, (D_(a e) dot.op delta_a + D_(m i) dot.op delta_m)) $
+per una data interferenza: $ p = frac(i, D_(a e) dot delta_a + D_(m i) dot delta_m) $
 Poiché alla condizione di equilibrio
 $D_(a e) tilde.eq D_(m i) tilde.eq D_c$, si ricava la pressione generata
-per una data interferenza: $ p = frac(i, D_c\(delta_a + delta_m\)) $
+per una data interferenza: $ p = frac(i, D_c (delta_a + delta_m)) $
  Se l'interferenza è fornita in
 micrometri, per allinearla dimensionalmente ai millimetri dei diametri,
 si introduce il fattore di correzione:
-$ p = frac(i, D_c\(delta_a + delta_m\)dot.op 10^3) $
+$ p = frac(i, D_c (delta_a + delta_m) dot 10^3) $
 
 === Diagramma di Interferenza
 #grid(
@@ -112,7 +105,7 @@ di equilibrio elastico del sistema. La proiezione di questo punto
 sull'asse delle ordinate fornisce la pressione effettiva di forzamento
 $p$. La coordinata associata all'intersezione permette inoltre di
 determinare il diametro di calettamento esatto:
-$ D_c = frac(D_(a e) dot.op D_(m i) dot.op\(delta_a + delta_m\), delta_a dot.op D_(a e) + delta_m dot.op D_(m i)) $],[#include "figs/calettamenti/calettamenti-fig02.typ"])
+$ D_c = frac(D_(a e) dot D_(m i) dot\(delta_a + delta_m\), delta_a dot D_(a e) + delta_m dot D_(m i)) $],[#include "figs/calettamenti/calettamenti-fig02.typ"])
 
 === Sistema di Tolleranze e Condizioni Estreme
 #grid(
@@ -133,12 +126,12 @@ due condizioni estreme dell'accoppiamento:],[#include "figs/calettamenti/caletta
 
 
  1. #strong[Interferenza
-massima ($i_(m a x)$):] Si ottiene sottraendo il diametro minimo del
+massima ($i_"max"$):] Si ottiene sottraendo il diametro minimo del
 foro (mozzo) dal diametro massimo dell'albero. Questa condizione
 garantisce la massima trasmissione del momento torcente ma genera le
 pressioni più elevate, le quali andranno utilizzate per la verifica
 tensionale strutturale contro i rischi di plasticizzazione o rottura. \ 2.
-#strong[Interferenza minima ($i_(m i n)$):] Si ottiene calcolando la
+#strong[Interferenza minima ($i_"min"$):] Si ottiene calcolando la
 differenza tra il diametro minimo dell'albero e il diametro massimo del
 foro. Tale valore determina la pressione di contatto più bassa possibile
 e deve essere utilizzato per condurre la verifica funzionale,
@@ -152,7 +145,7 @@ coincide con quella che i due elementi percepiranno in effettiva
 condizione di esercizio. Intervengono infatti fenomeni parassiti e
 condizioni operative che ne causano una variazione. L'interferenza
 effettiva è espressa come:
-$ i_(e f f e t t i v a) = i - Delta i^R - Delta i^T - Delta i^omega $
+$ i_"effettiva" = i - Delta i^R - Delta i^T - Delta i^omega $
 Tale espressione indica che l'interferenza utile viene decurtata dei
 seguenti fattori:
 
@@ -163,7 +156,7 @@ profilo di rugosità delle superfici a contatto. Questo appiattimento,
 valutabile tipicamente in una perdita del 40% dell'altezza delle creste,
 si traduce in una perdita permanente di interferenza valutata sui
 diametri:
-$ Delta i^R = 2 dot.op 0.4 dot.op\(R_a^(a l b e r o) + R_a^(m o z z o)\) $
+$ Delta i^R = 2 dot 0.4 dot\(R_a^(a l b e r o) + R_a^(m o z z o)\) $
 Il calcolo viene svolto in micrometri ed è fondamentale che la rugosità
 superficiale prescritta sia coerente con la classe di tolleranza IT
 scelta.
@@ -175,11 +168,11 @@ differenziale. Nel caso in cui i due materiali differiscano per
 coefficiente di dilatazione termica lineare ($alpha_m$ per il mozzo,
 $alpha_a$ per l'albero), un salto termico $Delta T$ modificherà i
 diametri operativi secondo la relazione:
-$ i_(e f f e t t i v a) =\(D_(a e) + D_(a e) alpha_a Delta T\)-\(D_(m i) + D_(m i) alpha_m Delta T\) $
+$ i_"effettiva" =\(D_(a e) + D_(a e) alpha_a Delta T\)-\(D_(m i) + D_(m i) alpha_m Delta T\) $
 Raccogliendo rispetto al diametro di calettamento nominale
 $D_c tilde.eq D_(a e) tilde.eq D_(m i)$, si estrapola la perdita
 termica:
-$ Delta i^T = D_c\(alpha_m - alpha_a\)Delta T dot.op 10^3 quad\[mu m\] $
+$ Delta i^T = D_c\(alpha_m - alpha_a\)Delta T dot 10^3 quad\[mu"m"\] $
 Se i materiali sono identici, il termine $Delta i^T$ si annulla poiché
 sia l'albero che il mozzo si dilatano di pari passo. Se sono differenti,
 il segno del salto termico e la combinazione dei coefficienti possono
@@ -193,7 +186,7 @@ accessori come corone dentate o volani apportano masse collocate a un
 raggio molto maggiore, subendo una dilatazione radiale ben superiore a
 quella dell'albero. Questo fenomeno determina uno scostamento
 differenziale radiale:
-$ Delta i^omega = 2 dot.op\(u_(m i)^omega - u_(a e)^omega\) $ A favore
+$ Delta i^omega = 2 dot\(u_(m i)^omega - u_(a e)^omega\) $ A favore
 di sicurezza, trascurando la debole dilatazione dell'albero
 ($u_(a e) = 0$) e trattando il mozzo come un anello sottile, lo
 scostamento è dato da:
@@ -214,17 +207,17 @@ influenzato pesantemente anche dalle specifiche dei fluidi lubrificanti
 se presenti (es. cuscinetti). Per il raffreddamento si usano ghiaccio
 secco (-72°C) o aria/azoto liquido (-190°C). Il salto termico totale
 $Delta T$ richiesto agli operatori in officina per ottenere sia
-l'assorbimento dell'interferenza massima tollerata ($i_(m a x)$) sia un
+l'assorbimento dell'interferenza massima tollerata ($i_"max"$) sia un
 franco di gioco aggiuntivo ($s$, compreso solitamente tra 30 e 100
-$mu m$) per permettere l'ingresso senza impuntamenti è:
-$ Delta T = frac(i_(m a x) + s, alpha dot.op D_c dot.op 10^3) $
+$mu"m"$) per permettere l'ingresso senza impuntamenti è:
+$ Delta T = frac(i_"max" + s, alpha dot D_c dot 10^3) $
 
 Il #strong[montaggio alla pressa] forza meccanicamente l'albero nel
 mozzo. Tale operazione, facilitata applicando uno smusso d'invito di 5°
 lungo almeno 2-5 mm sull'albero e utilizzando lubrificante (che verrà in
 parte raschiato non inficiando gravemente l'interferenza finale),
 richiede una forza assiale di calettamento pari a:
-$ F = p dot.op A_(l a t e r a l e) dot.op f_e $ dove $f_e$ è il
+$ F = p dot A_"laterale" dot f_e $ dove $f_e$ è il
 coefficiente di attrito per scorrimento assiale (diverso da quello
 torsionale per rotazione $f$).
 
@@ -236,7 +229,7 @@ dell'albero. Per mitigare tale intensificazione e salvaguardare la
 resistenza a fatica, si prevede una "mazzetta" (o risalto), ovvero un
 incremento locale del diametro nella sola zona cerchiata dal mozzo.
 L'esperienza suggerisce la proporzione:
-$ D_(n o m i n a l e) tilde.eq 1.3 nothing_(a l b e r o) $ Lo
+$ D_"nominale" tilde.eq 1.3 d_"albero" $ Lo
 schiacciamento radiale di questo collare da parte del mozzo lo riporterà
 circa al diametro nominale del corpo dell'albero, rendendo il flusso
 delle tensioni più uniforme.
@@ -251,22 +244,57 @@ e materiali (Approccio dimensionale):]
 - Si verifica lo stato di tensione ($sigma_r$, $sigma_c$) in funzione della pressione trovata. Se i limiti elastici vengono superati, si torna allo step 1 modificando le geometrie o i materiali. 
 2. #strong[Fissando la resistenza del materiale
 (Approccio strutturale):] 
-- Si fissa la pressione massima ammissibile dai materiali del mozzo $p_(a m m) = sigma_(a m m) frac(1 - beta_m^2, sqrt(3 + beta_m^4))$. 
+- Si fissa la pressione massima ammissibile dai materiali del mozzo $p_"amm" = sigma_"amm" frac(1 - beta_m^2, sqrt(3 + beta_m^4))$. 
 - In funzione del momento $M_t$ voluto, si ricava la lunghezza di accoppiamento $b$ necessaria $arrow.double b= (2 dot M_t)/(pi dot D_c^2 dot p_("amm") dot f)$
 - Se tale $b$ è incompatibile con gli ingombri assiali disponibili sulla macchina, occorre iterare l'ottimizzazione.
 
 Una volta accertata la coerenza di pressioni, materiali e geometrie per
 trasmettere il moto, il progettista deve definire l'accoppiamento in
-officina. Si calcola l'interferenza effettiva $i_(n e c)$ strettamente
+officina. Si calcola l'interferenza effettiva $i_"nec"$ strettamente
 necessaria per avere la pressione $p$ di progetto:
-$ i_(n e c) = p dot.op D_c\(delta_a + delta_m\)dot.op 10^3 quad\[mu m\] $
+$ i_"nec" = p dot D_c (delta_a + delta_m) dot 10^3 quad [mu"m"] $
 A questo valore minimo vitale, occorre addizionare algebricamente tutte
 le perdite per determinare l'interferenza minima di montaggio $i_0$ che
 gli operatori dovranno garantire a banco:
-$ i_0 = i_(n e c) + Delta i^R + Delta i^T + Delta i^omega $ La scelta
+$ i_0 = i_"nec" + Delta i^R + Delta i^T + Delta i^omega $ La scelta
 sul manuale ISO ricadrà su un accoppiamento che possegga una
-$i_(m i n) gt.eq i_0$. Parallelamente, la $i_(m a x)$ fornita
-dall'accoppiamento scelto determinerà la $p_(m a x)$, che verrà
+$i_"min" gt.eq i_0$. Parallelamente, la $i_"max"$ fornita
+dall'accoppiamento scelto determinerà la $p_"max"$, che verrà
 impiegata per effettuare le riverifiche ultime di resistenza per
 scongiurare rotture o snervamento sotto le pressioni di punta della
 tolleranza peggiore.
+
+==== Coefficienti di attrito di riferimento (alberi in acciaio)
+In fase di dimensionamento (calcolo della coppia trasmissibile e della forza di forzamento/estrazione) si assumono valori indicativi del coefficiente di attrito in funzione del materiale del mozzo e della modalità di montaggio (con $f$ coefficiente di forzamento/esercizio e $f_e$ di estrazione alla pressa):
+
+#align(center)[
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.2em,
+    [
+      *Montaggio alla pressa*
+      #table(
+        columns: (auto, auto, auto),
+        align: (left, center, center),
+        fill: (x, y) => if y == 0 { luma(235) } else { none },
+        [*Mozzo*], [*$f$*], [*$f_e$*],
+        [Acciaio + olio], [$0.05 div 0.17$], [$0.054 div 0.22$],
+        [Ghisa], [$0.07 div 0.12$], [$0.07 div 0.13$],
+        [Leghe Al/Mg], [$0.02 div 0.06$], [$0.02 div 0.08$],
+      )
+    ],
+    [
+      *Montaggio a caldo*
+      #table(
+        columns: (auto, auto, auto),
+        align: (left, center, center),
+        fill: (x, y) => if y == 0 { luma(235) } else { none },
+        [*Mozzo*], [*$f_"torsione"$*], [*$f_"assiale"$*],
+        [Acciaio + olio], [$0.08 div 0.19$], [$0.055 div 0.12$],
+        [Acciaio], [$0.065 div 0.16$], [$0.065 div 0.16$],
+        [Ghisa], [$0.07 div 0.09$], [$0.07 div 0.09$],
+        [Leghe Al/Mg], [$0.05 div 0.06$], [$0.05 div 0.06$],
+      )
+    ],
+  )
+]

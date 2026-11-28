@@ -1,33 +1,18 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 
 = *Cuscinetti a corpi volventi*
 
 == Introduzione e Funzione dei Cuscinetti
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Un elemento fondamentale nella trasmissione di potenza e nel supporto degli alberi di trasmissione è il cuscinetto a corpi volventi. A differenza di altri organi di macchine che vengono progettati ad hoc per specifiche applicazioni, i cuscinetti sono prodotti commerciali standardizzati. Vengono realizzati dai costruttori in diverse taglie e architetture, e il progettista li seleziona direttamente da catalogo in base ai parametri di progetto, ai calcoli di durata e alle prestazioni richieste.
-
-],[
-#image("images/cuscinetti/Albero e cuscinetti.png",width:80%)
-])
-Lo scopo principale del cuscinetto è quello di permettere la rotazione relativa di un componente (generalmente un albero, ovvero il rotore) rispetto ad un altro (l'alloggiamento o statore), evitando l'attrito di strisciamento. Nelle bronzine, ad esempio, l'interposizione di un materiale soggetto a frizione genera una notevole dissipazione di energia e un'usura rapida. Nei cuscinetti volventi, invece, il moto relativo avviene tramite il libero rotolamento di appositi corpi volventi all'interno di piste dedicate. Questa condizione offre una resistenza alla rotazione nettamente inferiore, paragonabile concettualmente all'attrito di puro rotolamento che si instaura tra lo pneumatico di un autoveicolo e il manto stradale.
+Un elemento fondamentale nella trasmissione di potenza e nel supporto degli alberi di trasmissione è il cuscinetto a corpi volventi. A differenza di altri organi di macchine che vengono progettati ad hoc per specifiche applicazioni, i cuscinetti sono prodotti commerciali standardizzati. Vengono realizzati dai costruttori in diverse taglie e architetture, e il progettista li seleziona direttamente da catalogo in base ai parametri di progetto, ai calcoli di durata e alle prestazioni richieste. Lo scopo principale del cuscinetto è quello di permettere la rotazione relativa di un componente (generalmente un albero, ovvero il rotore) rispetto ad un altro (l'alloggiamento o statore), evitando l'attrito di strisciamento. Nelle bronzine, ad esempio, l'interposizione di un materiale soggetto a frizione genera una notevole dissipazione di energia e un'usura rapida. Nei cuscinetti volventi, invece, il moto relativo avviene tramite il libero rotolamento di appositi corpi volventi all'interno di piste dedicate. Questa condizione offre una resistenza alla rotazione nettamente inferiore, paragonabile concettualmente all'attrito di puro rotolamento che si instaura tra lo pneumatico di un autoveicolo e il manto stradale.
 === Componenti e Geometria
 #grid(
   columns: (1fr, 1fr),
@@ -117,7 +102,7 @@ La durata del cuscinetto, in definite condizioni di funzionamento, è definita e
 
  Tali deformazioni alterano la regolarità della geometria di rotolamento, provocando vibrazioni, rumorosità, maggiore attrito e una sensibile diminuzione della durata utile del componente.
 
-Un minimo livello di deformazione è fisicamente inevitabile quando elementi elastici sono premuti tra loro, pertanto esiste una soglia di tolleranza. La deformazione plastica ammissibile è fissata a circa $1/10000$ della dimensione del corpo volvente. A titolo di esempio, per una sfera con diametro $D_w = 10 quad [m m]$, la deformazione plastica massima tollerata equivale a $1 quad [mu m]$.
+Un minimo livello di deformazione è fisicamente inevitabile quando elementi elastici sono premuti tra loro, pertanto esiste una soglia di tolleranza. La deformazione plastica ammissibile è fissata a circa $1/10000$ della dimensione del corpo volvente. A titolo di esempio, per una sfera con diametro $D_w = 10 quad [m m]$, la deformazione plastica massima tollerata equivale a $1 quad [mu"m"]$.
 
 #grid(
   columns: (1.2fr, 1fr),
@@ -134,7 +119,8 @@ Un minimo livello di deformazione è fisicamente inevitabile quando elementi ela
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[È molto frequente, specialmente su rotori lunghi (come nelle turbine idroelettriche), che i piani di appoggio dei supporti non siano perfettamente allineati e orizzontali. In altri casi, la snellezza dell'albero può comportare una linea elastica molto flessa. Questo genera errori di posizionamento, come il disassamento dei supporti o la flessione dell'albero stesso. Sotto l'azione di questi carichi, la rotazione (a flessione) relativa fra l'anello interno e l'anello esterno può superare il limite previsto dalla geometria del cuscinetto. La condizione di contatto si altera drasticamente: l'usura diventa asimmetrica e diagonale rispetto alle piste, si innescano rumorosità, sollecitazioni eccessive e si può arrivare allo "sgabbiamento", situazione in cui il cuscinetto perde spontaneamente la configurazione di assemblaggio.],[
-#image("images/cuscinetti/disassamento e flessione.png")
+#image("images/fig_cuscinetti_0506.png", width: 100%)
+
 ])
 
 Per prevenire questo collasso, si impone una rigorosa verifica della rotazione flessionale degli alberi e, come rimedio costruttivo, l'utilizzo di cuscinetti orientabili, capaci di auto-adattarsi.
@@ -171,7 +157,7 @@ Il concetto per limitare questo danno si estende a tutta la meccanica (es. siste
 ])
 
 La relazione teorica è definita dalla Formula base (ISO), che impone la costanza del prodotto tra il numero di cicli e il carico elevato a potenza:
-$ P^p dot.op N = "cost" = C^p dot.op 10^6 $
+$ P^p dot N = "cost" = C^p dot 10^6 $
 
 Da cui si ricava la durata in milioni di cicli $L_10$:
 $ L_10 = frac(N, 10^6) = ( frac(C, P) )^p $
@@ -182,7 +168,7 @@ Dove:
 - $p$ è un esponente legato alla tipologia di corpo volvente: vale $3$ per i cuscinetti a sfere e $10/3$ per i cuscinetti a rulli.
 
 Se la velocità di rotazione $n$ (espressa in giri/min o rpm) è costante, la durata può essere espressa in ore di funzionamento $L_(10 h)$:
-$ L_(10 h) = frac(10^6, 60 dot.op n) ( frac(C, P) )^p $
+$ L_(10 h) = frac(10^6, 60 dot n) ( frac(C, P) )^p $
 
 #grid(
   columns: (1fr, 1fr),
@@ -233,19 +219,20 @@ Di norma si seleziona un lubrificante tale per cui si abbia $1 < k < 4$. Il valo
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Per garantire affidabilità e continuità di esercizio, il cuscinetto necessita di una minima quantità di lubrificante; un quantitativo eccessivo altererebbe il meccanismo di contatto e ostacolerebbe la regolarità operativa. Il lubrificante, soggetto a usura, va periodicamente ripristinato (nel caso dei grassi) o filtrato (per gli oli), tranne nei casi di cuscinetti dotati di protezioni incorporate (schermati) pre-lubrificati a vita.
 
-- #strong[Lubrificazione a grasso:] Particolarmente indicata per mantenere il sistema confinato. Trattiene gli agenti contaminanti e protegge da umidità e acqua. Ha uno spettro di temperature operative limitato tra una minima (LTL, oltre la quale vi è difficoltà di avviamento) e una massima (HTL, oltre la quale perde consistenza). Un eccesso di velocità produce un aumento termico severo del grasso.
+- #strong[Lubrificazione a grasso:] Particolarmente indicata per mantenere il sistema confinato. Trattiene gli agenti contaminanti e protegge da umidità e acqua. Ha uno spettro di temperature operative limitato tra una minima (LTL, oltre la quale vi è difficoltà di avviamento) e una massima (HTL, oltre la quale perde consistenza). Un eccesso di velocità produce un aumento termico severo del grasso.],[#image("images/fig_cuscinetti_6020.png", width: 100%)],[
 - #strong[Lubrificazione a olio:] Indicata dove le alte velocità o l'ambiente precludono l'uso del grasso, oppure quando le parti adiacenti del carter (es. ingranaggi) richiedono già una lubrificazione ad olio. Si distingue in #emph[bagno d'olio] (immersione parziale dei corpi volventi nella coppa) o #emph[a ricircolo] (pompe e iniettori con filtrazione costante, ideali per asportare calore ad alte velocità per prevenire l'invecchiamento del fluido).],[
-#image("images/cuscinetti/lubrificazione.png")
+#image("images/fig_cuscinetti_4101.png", width: 100%)
 ])
+
 
 === Carico dinamico equivalente (costante nel tempo)
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Quando il cuscinetto è sottoposto a carichi combinati (forza radiale $F_r$ e forza assiale $F_a$), si fa riferimento a un carico dinamico equivalente $P$, tale per cui la risultante sia considerabile costante nel tempo:
-$ P = X dot.op F_r + Y dot.op F_a $
-I coefficienti $X$ e $Y$ sono tabulati a catalogo in funzione del parametro $f_0 dot.op frac(F_a, C_0)$ e del gioco del cuscinetto (dove $C_0$ è il coefficiente di carico statico e $f_0$ è a sua volta un fattore tabulato). 
-Qualora il carico assiale sia trascurabile o al di sotto di un limite definito empiricamente ($F_a / F_r lt.eq e$, con $e = f(f_0 dot.op F_a / C_0)$), il termine assiale viene omesso e si pone direttamente $P = F_r$.],[#include "figs/cuscinetti/cuscinetti-fig11.typ"])
+$ P = X dot F_r + Y dot F_a $
+I coefficienti $X$ e $Y$ sono tabulati a catalogo in funzione del parametro $f_0 dot frac(F_a, C_0)$ e del gioco del cuscinetto (dove $C_0$ è il coefficiente di carico statico e $f_0$ è a sua volta un fattore tabulato). 
+Qualora il carico assiale sia trascurabile o al di sotto di un limite definito empiricamente ($F_a / F_r lt.eq e$, con $e = f(f_0 dot F_a / C_0)$), il termine assiale viene omesso e si pone direttamente $P = F_r$.],[#include "figs/cuscinetti/cuscinetti-fig11.typ"])
 
 === Condizioni di lavoro variabili (Regola di Miner)
 #grid(
@@ -267,10 +254,10 @@ Il dimensionamento in base al coefficiente di carico statico $C_0$ è obbligator
 - Opera in condizioni di carico stazionario ma con severi urti/sovraccarichi transitori.
 
 Si procede determinando un carico statico equivalente $P_0$:
-$ P_0 = X_0 dot.op F_r + Y_0 dot.op F_a $
+$ P_0 = X_0 dot F_r + Y_0 dot F_a $
 La verifica statica esige che il rapporto tra il coefficiente statico a catalogo e il carico effettivo risulti superiore a un fattore di sicurezza $s_0$:
 $ frac(C_0, P_0) gt.eq s_0 $
-ovvero $C_0 gt.eq s_0 dot.op P_0$. 
+ovvero $C_0 gt.eq s_0 dot P_0$. 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
@@ -278,8 +265,8 @@ ovvero $C_0 gt.eq s_0 dot.op P_0$.
 
 === Limitazioni operative: carico minimo, velocità massima e momento di attrito
 Durante la rotazione del cuscinetto deve essere garantita la presenza di un #strong[carico minimo] che vincoli il sistema; la mancanza di carico sufficiente permetterebbe alle forze di inerzia dei corpi volventi e della gabbia di innescare scorrimenti dannosi (strisciamento tra sfere e piste). Empiricamente questo limite è fissato a:
-- $P_("min") = 0.01 dot.op C$ (per i cuscinetti a sfere)
-- $P_("min") = 0.02 dot.op C$ (per i cuscinetti a rulli)
+- $P_("min") = 0.01 dot C$ (per i cuscinetti a sfere)
+- $P_("min") = 0.02 dot C$ (per i cuscinetti a rulli)
 La richiesta è superiore nei rulli in quanto l'estensione dell'area di contatto richiede pressioni minime maggiori per superare la dissipazione.
 
 La #strong[velocità di rotazione massima] è invece imposta dalle temperature operative del lubrificante e dal calore prodotto dall'attrito. Superato questo limite, la temperatura compromette sia il materiale dell'anello che la struttura chimica del fluido. I cataloghi permettono di dedurre tale asintoto cinematico in funzione delle proprietà di scambio termico della geometria installata.
@@ -304,8 +291,8 @@ Le scelte progettuali si dividono tipicamente in due direzioni: vincolare in man
 - Un cuscinetto deve permettere gli spostamenti assiali dell'albero (dovuti a dilatazioni termiche o tolleranze). 
 - Per alberi corti è possibile prevedere un montaggio in opposizione, dove ciascun cuscinetto provvede alla guida assiale in una sola direzione.
 - Gli anelli soggetti a carico rotante devono essere montati con interferenza.
-- I cuscinetti soggetti a carichi con direzione indeterminata devono avere entrambi gli anelli montati con interferenza.],[
-#image("images/cuscinetti/movimento.png")
+- I cuscinetti soggetti a carichi con direzione indeterminata devono avere entrambi gli anelli montati con interferenza.],[#image("images/fig_cuscinetti_6229.png", width: 100%)
+
 ])
 
 La scelta tra locazione fissa o mobile dipende dall'interfaccia e determina come avviene lo spostamento assiale. Nel caso di movimento interno al cuscinetto, si utilizza ad esempio un cuscinetto a rulli cilindrici in cui l'anello interno è privo di bordini laterali; la variazione geometrica del sistema permette lo scorrimento assiale dei rulli direttamente sulla pista dell'anello. Nel caso di movimento esterno, i corpi volventi (sfere o rulli) sono vincolati tra le piste di entrambi gli anelli, opponendosi a moti relativi interni; l'adattamento è quindi garantito lasciando l'anello esterno libero di scorrere assialmente all'interno della sede statorica (accoppiamento libero).
@@ -316,30 +303,25 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
   columns: (1fr, 1fr),
   rows: (8),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[In una prima configurazione classica, l'albero è supportato da un cuscinetto radiale a sfere da un lato e da uno a rulli cilindrici dall'altro. Il cuscinetto a sfere è totalmente bloccato: l'anello esterno è fissato da un coperchio e da un anello elastico, mentre l'interno è bloccato da uno spallamento e da una ghiera filettata. Le sfere si impegnano nelle piste a sezione semicircolare impedendo moti relativi assiali, rendendo il sistema perfettamente vincolato. Il grado di libertà termico è fornito dal cuscinetto a rulli opposto, il cui anello interno è privo di bordini, permettendo lo scorrimento.],[
-#image("images/cuscinetti/prima configurazione.png")
+  align: (left + horizon, center + horizon),[In una prima configurazione classica, l'albero è supportato da un cuscinetto radiale a sfere da un lato e da uno a rulli cilindrici dall'altro. Il cuscinetto a sfere è totalmente bloccato: l'anello esterno è fissato da un coperchio e da un anello elastico, mentre l'interno è bloccato da uno spallamento e da una ghiera filettata. Le sfere si impegnano nelle piste a sezione semicircolare impedendo moti relativi assiali, rendendo il sistema perfettamente vincolato. Il grado di libertà termico è fornito dal cuscinetto a rulli opposto, il cui anello interno è privo di bordini, permettendo lo scorrimento.],[#image("images/fig_cuscinetti_6021.png", width: 75%)
+
 ],[In una configurazione più complessa a tre cuscinetti, il contenimento della spinta assiale può essere affidato a un cuscinetto a sfere a quattro punti di contatto, affiancato a un cuscinetto a rulli. Il cuscinetto a quattro punti ha l'anello interno diviso in due parti e funge da cuscinetto obliquo compatto reversibile. Per evitare che collabori all'azione radiale (che deve essere sostenuta interamente dal rullo adiacente), viene lasciato un gioco in direzione radiale. Anche in questo caso, il grado di libertà per la dilatazione dell'intero albero è demandato al cuscinetto a rulli posto all'estremità opposta.],[
-#image("images/cuscinetti/seconda configurazione.png")
+
+#image("images/fig_cuscinetti_8772.png", width: 90%)
+
 ],[Un'altra opzione prevede l'utilizzo di una coppia di cuscinetti obliqui a sfere montati in configurazione a "X" (con le rette d'azione convergenti verso l'asse). Questa soluzione sostituisce la funzione del cuscinetto a quattro punti in forma compatta, garantendo reazioni radiali e assiali in entrambi i versi, mantenendo sempre il grado di libertà assiale sul cuscinetto a rulli opposto.],[
 #image("images/cuscinetti/3 configurazione.png")
 ],[Infine, se è necessario permettere all'albero di inflettersi liberamente (ad esempio per non usurare ingranaggi sensibili ai disallineamenti), si utilizza un cuscinetto orientabile a rulli. I rulli a botte scorrono sull'arco di circonferenza della pista esterna sferica, permettendo la rotazione della sezione trasversale. Dal lato opposto, viene montato un cuscinetto toroidale (tipo CARB), la cui pista leggermente curva asseconda la rotazione e, non avendo bordini di contenimento, permette un moderato adattamento assiale.],[
 #image("images/cuscinetti/4 configurazione.png")
-],[],[
+],[Un'alternativa consiste nello *spostamento esterno* (uno di vincolo e uno non di vincolo con scorrimento nella sede): il cuscinetto radiale a sfere di sinistra è completamente bloccato sia sull'albero sia sullo statore, mentre sul cuscinetto di destra l'anello esterno è lasciato libero di traslare assialmente rispetto alla sede. In presenza di dilatazioni termiche dell'albero, l'anello interno trascina le sfere (impegnate nella pista curva) e quindi l'intero cuscinetto scorre coerentemente nella sede statorica; la geometria a sfere consente inoltre una moderata rotazione della sezione trasversale.],[
 #image("images/cuscinetti/esterno 1.png")
-],[],[
+],[La medesima architettura a *spostamento esterno* può essere realizzata in forma simmetrica con due *cuscinetti orientabili a rulli a botte*: un cuscinetto è totalmente vincolato assialmente, mentre sull'altro l'anello esterno rimane libero di scorrere rispetto all'interfaccia statorica. Rispetto alla coppia radiale a sfere, la pista esterna sferica e i rulli a botte offrono una capacità di carico nettamente superiore e un arco di oscillazione più ampio, lasciando l'albero libero di adattarsi alle inflessioni e ai momenti di ribaltamento.],[
 #include "figs/cuscinetti/cuscinetti-fig13.typ"
 ],[Nelle configurazioni in opposizione (utilizzate ad esempio per ingranaggi lunghi e massivi che richiedono precisione e orizzontalità), due cuscinetti obliqui a sfere o a rulli conici vengono montati alle estremità dell'albero. Le piste avvolgono i corpi volventi in modo asimmetrico, creando rette d'azione inclinate che si oppongono a spinte assiali opposte, garantendo reazioni al momento di ribaltamento. Il sistema viene precaricato per annullare i giochi.],[
 #image("images/cuscinetti/opposizione.png", width:100%)
 ],[Nelle configurazioni flottanti, invece, si lascia un grado di libertà a entrambi i cuscinetti per permettere un adattamento bidirezionale senza sovraccaricare la struttura. Questo si ottiene lasciando un certo gioco assiale agli anelli esterni rispetto alla sede statorica, oppure, nel caso dei rulli, utilizzando anelli interni con un bordino solo da un lato. In questo modo si rende reversibile il grado di libertà assiale, suddividendolo tra i due cuscinetti della coppia.],[
 #image("images/cuscinetti/flottanti.png", width:100%)
 ])
-
-
-
-//fede marco manca la parte sui vincoli per spostamento esterno
-
-
-
 
 ==== Bloccaggio Assiale e Radiale
 #grid(
@@ -374,8 +356,7 @@ $ i_("effettivo") = i_("min") - Delta i^R - Delta i^T - Delta i^omega $
 
 Dove $i_("min")$ è ricavata dalle tabelle. La perdita per rugosità è:
 
-$ Delta i^R = 2 dot.op 0.4 dot.op (R_a^("albero") + R_a^("anello")) quad [mu m] $
-// 0.4 deriva dall'assunzione che $R_a \approx 0.4 \mu m$ come indicato nell'OCR.
+$ Delta i^R = 2 dot 0.4 dot (R_a^("albero") + R_a^("anello")) quad [mu"m"] $
 
 La perdita per dilatazione termica (se i materiali hanno coefficienti diversi, altrimenti per albero in acciaio $Delta i^T = 0$):
 
@@ -383,16 +364,16 @@ $ Delta i^T = D_c (alpha_m - alpha_a) Delta T $
 
 La perdita per centrifugazione (considerando l'albero indeformabile):
 
-$ Delta i^omega = frac(d dot.op rho dot.op omega^2 dot.op d_("e anello")^2, 4 dot.op E) $
+$ Delta i^omega = frac(d dot rho dot omega^2 dot d_("e anello")^2, 4 dot E) $
 
 La velocità limite di "scalettamento" (perdita totale di aderenza) si ottiene ponendo $i_("effettivo") = 0$:
 
-$ omega^2 = frac(4 dot.op E dot.op (i_("min") - Delta i^R - Delta i^T), d dot.op rho dot.op d_("e anello")^2) $
-// [DA SLIDE]
+$ omega^2 = frac(4 dot E dot (i_"min" - Delta i^R - Delta i^T), d dot rho dot d_("e anello")^2) $
+
 Per comprendere il significato fisico e le ipotesi alla base dei singoli termini della verifica in esercizio riportati nelle relazioni precedenti, si osserva quanto segue:
 
 1. *Perdita per rugosità ($Delta i^R$)*: durante il calettamento, le creste delle asperità superficiali dell'albero e dell'anello vengono schiacciate plasticamente, riducendo l'interferenza geometrica iniziale. Nella formula della slide il fattore $2$ tiene conto che la perdita è valutata sul diametro (quindi su due lati opposti), mentre il primo coefficiente $0.4$ è un fattore adimensionale di spianamento delle creste. Per l'anello del cuscinetto si assume invece il valore specifico di rugosità superficiale indicato a catalogo:
-   $ R_a^("anello") = 0.4\ mu"m" $
+   $ R_a^("anello") = 0.4 thin mu"m" $
    mentre $R_a^("albero")$ dipende dal grado di finitura della lavorazione della sede sull'albero.
 
 2. *Perdita per effetto termico ($Delta i^T$)*: nella relazione $Delta i^T = D_c (alpha_m - alpha_a) Delta T$, $D_c$ rappresenta il diametro di calettamento, $alpha_m$ è il coefficiente di dilatazione termica lineare del mozzo (ossia l'anello del cuscinetto, in acciaio), $alpha_a$ è quello dell'albero e $Delta T$ è la variazione di temperatura in esercizio rispetto al montaggio. Se anche l'albero è in acciaio ($alpha_m = alpha_a$), non vi è dilatazione differenziale e risulta:
@@ -403,9 +384,9 @@ Per comprendere il significato fisico e le ipotesi alla base dei singoli termini
 ==== Esecuzione del Montaggio
 Il montaggio può avvenire a freddo (eseguito alla pressa, calcolando la forza necessaria per vincere l'attrito) o a caldo. Per il montaggio a caldo, si calcola il salto termico necessario:
 
-$ Delta T = frac(i_("max") + s, alpha dot.op d dot.op 10^3) $
+$ Delta T = frac(i_("max") + s, alpha dot d dot 10^3) $
 
-Dove $i_("max")$ è l'interferenza massima in $mu m$ e $s$ è il gioco aggiuntivo per il montaggio (ulteriori $30 div 100  mu m$).
+Dove $i_("max")$ è l'interferenza massima in $mu"m"$ e $s$ è il gioco aggiuntivo per il montaggio (ulteriori $30 div 100  mu"m"$).
 Esistono limiti stringenti per il riscaldamento, dettati dalle proprietà chimico-fisiche dei lubrificanti più che dai materiali strutturali: i cuscinetti non devono essere riscaldati oltre i 120°C e, se dotati di lubrificazione a vita, non oltre gli 80°C (indicativamente 70-80°C).
 #pagebreak()
 === Disposizioni Particolari: Cuscinetti Obliqui e Precarico
@@ -426,7 +407,7 @@ Gli effetti di un opportuno precarico sono:
 
 Tuttavia, un precarico eccessivo produce maggiore attrito, temperature elevate e riduzione della durata. Un gioco eccessivo, d'altro canto, riduce la capacità di carico e genera non linearità dinamiche.
 
-A causa dell'inclinazione delle rette d'azione, i centri di pressione del cuscinetto risultano spostati rispetto al centro geometrico. Il carico radiale agisce in questi centri di pressione. La forza assiale indotta internamente si somma alla forza assiale esterna e deve essere considerata nel calcolo del carico equivalente per la stima della durata (utilizzando le formule fornite dai cataloghi, es. SKF).
+A causa dell'inclinazione delle rette d'azione, un carico radiale $R$ applicato a un cuscinetto obliquo (o a un gruppo montato in tandem) provoca una *forza assiale interna* distribuita su metà circonferenza. Tale forza indotta si somma al *carico assiale esterno* ($K_a$) e deve essere inclusa nel calcolo della forza assiale totale $F_a$ ai fini della determinazione del carico dinamico equivalente $P$ e della durata (le formule specifiche per i diversi casi di montaggio sono tabellate sui cataloghi dei costruttori, ad esempio SKF 401 per cuscinetti obliqui a sfere e SKF 682 per cuscinetti a rulli conici). Ai fini dell'equilibrio dell'albero occorre inoltre considerare che i carichi radiali agiscono nei *centri di pressione* dei cuscinetti — spostati assialmente rispetto al centro geometrico del singolo cuscinetto (individuando la distanza effettiva $H$ tra i vincoli) — e che per la taratura del precarico di montaggio hanno un ruolo decisivo l'esperienza progettuale e la sperimentazione (catalogo SKF 182–187).
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,

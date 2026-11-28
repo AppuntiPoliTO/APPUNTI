@@ -1,22 +1,15 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 = *Accoppiamenti*
-=== Introduzione ai collegamenti mozzo-albero
+== Introduzione ai collegamenti mozzo-albero
 La naturale estensione dell'analisi dei collegamenti albero-mozzo prevede lo studio di geometrie di forzamento diverse da quella puramente cilindrica, oppure l'impiego di corpi aggiuntivi interposti tra le parti. I collegamenti possono essere suddivisi in tre macro-categorie principali:
 - #strong[Collegamenti ad attrito:] la trasmissione del momento torcente è affidata all'attrito generato da una pressione di contatto. Vi rientrano l'accoppiamento conico, il serraggio tramite bulloni e l'utilizzo di chiavette.
 - #strong[Collegamenti di forma] la trasmissione avviene per ostacolo cinematico (interferenza geometrica) nel movimento relativo tra albero e mozzo. Vi rientrano le linguette, i profili scanalati e le spine.
@@ -37,7 +30,7 @@ dove $L$ è la lunghezza dell'accoppiamento nella direzione assiale.],[
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[La determinazione della pressione di contatto $p$ in funzione della forza assiale $F_a$ impressa al sistema si fonda sull'equilibrio vettoriale. In direzione normale alla superficie agisce una forza di forzamento $F_N$, data dal prodotto tra la pressione e l'area della superficie laterale troncoconica:
-$ F_N = p dot.op A_l = p pi D_m L $
+$ F_N = p dot A_l = p pi D_m L $
 L'azione di pressione genera una forza di attrito in direzione tangenziale (lungo la generatrice del cono). La forza totale risultante $F$ è legata alla forza normale tramite l'angolo di attrito $phi$, dove il coefficiente di attrito $f$ è pari a $tan phi$:
 $ F = frac(F_N, cos phi) $
 ],[
@@ -53,9 +46,9 @@ Per angoli piccoli, è possibile approssimare la formula assumendo che la differ
 $ p tilde.eq frac(F_a, pi D_m L tan(alpha + phi)) $
 
 Il momento torcente $M_t$ trasmissibile è proporzionale alla superficie laterale, alla pressione, al coefficiente di attrito e al braccio, che mediamente corrisponde al raggio medio $D_m/2$. Si dimostra che il momento trasmesso è equivalente a quello di un accoppiamento cilindrico di diametro $D_m$:
-$ M_t = (pi dot.op D_m dot.op L) dot.op mu dot.op p dot.op frac(D_m, 2) $
+$ M_t = (pi dot D_m dot L) dot mu dot p dot frac(D_m, 2) $
 Affinché il collegamento sia sicuro, la pressione esercitata non deve superare la pressione ammissibile $p_("amm")$ dei materiali a contatto (es. 50÷90 MPa per acciaio su acciaio, 30÷50 MPa per ghisa grigia su acciaio). Pertanto, il momento massimo trasmissibile è:
-$ M_t lt.eq (pi dot.op D_m dot.op L) dot.op mu dot.op p_("amm") dot.op frac(D_m, 2) $
+$ M_t lt.eq (pi dot D_m dot L) dot mu dot p_("amm") dot frac(D_m, 2) $
 
 === Collegamenti per serraggio con bulloni
 
@@ -65,13 +58,13 @@ $ M_t lt.eq (pi dot.op D_m dot.op L) dot.op mu dot.op p_("amm") dot.op frac(D_m,
   align: (left + horizon, center + horizon),[#strong[Mozzo realizzato in due metà (Semigusci)] \ Un'alternativa al forzamento diretto consiste nell'utilizzare elementi filettati (viti o bulloni) per generare la pressione di contatto necessaria. Questa soluzione è ampiamente utilizzata per la sua facilità di smontaggio, fondamentale per le operazioni di manutenzione. Un esempio classico è il collegamento della testa di biella nei motori a combustione interna. Il mozzo è diviso in due semigusci che vengono serrati attorno all'albero tramite bulloni.],[#include "figs/accoppiamenti/accoppiamenti-fig03.typ"])
 
 Supponendo una distribuzione uniforme della pressione, il momento torcente trasmissibile corrisponde all'integrale delle forze di attrito tangenziali lungo la circonferenza dell'interfaccia:
-$ M_t = integral_0^(2 pi) d T dot.op r = 2 pi dot.op r^2 dot.op L dot.op f dot.op p arrow.double p = frac(pi dot.op D_c^2 dot.op L dot.op f dot.op p, 2) $
+$ M_t = integral_0^(2 pi) d T dot r = 2 pi dot r^2 dot L dot f dot p arrow.double p = frac(pi dot D_c^2 dot L dot f dot p, 2) $
 La pressione di contatto è generata dalla forza totale di serraggio $F_("tot viti")$ esercitata dall'insieme dei bulloni. La relazione tra la forza dei bulloni e la pressione è:
-$ F_("tot viti") = p dot.op D_c dot.op L gt.eq frac(2 dot.op M_t, pi dot.op D_c dot.op f) $
+$ F_("tot viti") = p dot D_c dot L gt.eq frac(2 dot M_t, pi dot D_c dot f) $
 Per garantire la trasmissione senza superare i limiti del materiale, il momento deve rispettare la condizione:
-$ M_t lt.eq 2 pi dot.op r^2 dot.op L dot.op f dot.op p_("amm") $
+$ M_t lt.eq 2 pi dot r^2 dot L dot f dot p_("amm") $
 La forza totale di serraggio necessaria per raggiungere la pressione ammissibile è quindi:
-$ F = F_("tot viti") = p_("amm") dot.op D_c dot.op L $
+$ F = F_("tot viti") = p_("amm") dot D_c dot L $
 La forza specifica da applicare al singolo bullone si otterrà dividendo $F_("tot viti")$ per il numero di elementi di collegamento presenti.
 
 #grid(
@@ -82,12 +75,12 @@ Per elementi semplici e non soggetti a dinamiche inerziali gravose, si utilizza 
 #include "figs/accoppiamenti/accoppiamenti-fig04.typ"
 ])
 #v(1em)
- $ F_("tot viti") dot.op a = F dot.op b $ La forza $F$ genera una pressione tra mozzo e albero pari a:
-$ p = frac(F, D_c dot.op L) $
+ $ F_("tot viti") dot a = F dot b $ La forza $F$ genera una pressione tra mozzo e albero pari a:
+$ p = frac(F, D_c dot L) $
 
 
 Sostituendo l'equilibrio dei momenti, occorre verificare che la pressione generata non superi quella ammissibile:
-$ p = frac(F_("tot viti") dot.op a, D_c dot.op b dot.op L) lt.eq p_("amm") $
+$ p = frac(F_("tot viti") dot a, D_c dot b dot L) lt.eq p_("amm") $
 Calibrando la forza di serraggio delle viti, si garantisce una pressione sufficiente per la trasmissione del momento torcente, mantenendosi entro i limiti di resistenza.
 
 ==== Chiavette
@@ -104,7 +97,7 @@ I principali vantaggi di questo collegamento sono l'economicità, la facilità d
 Sotto l'azione del momento torcente, la chiavetta tende a ruotare nella sua sede, modificando ulteriormente la distribuzione del carico.
 
 Poiché non si conosce a priori la distribuzione esatta delle forze di attrito, ci si affida a formule empiriche fornite dalla letteratura tecnica e confermate da analisi FEM. Il momento trasmissibile è dato da:
-$ M_T tilde.eq 0.04 dot.op (2.28 dot.op d + h) dot.op b dot.op L dot.op p_("amm") $
+$ M_T tilde.eq 0.04 dot (2.28 dot d + h) dot b dot L dot p_("amm") $
 dove $d$ è il diametro dell'albero, $h$ e $b$ sono le dimensioni unificate della chiavetta e $L$ è la sua lunghezza.
 ==== Linguette
 A differenza delle chiavette, le linguette lavorano esclusivamente sui fianchi. Esse interpongono un ostacolo cinematico che impedisce la rotazione relativa tra albero e mozzo, rendendoli solidali nella trasmissione della coppia, ma lasciando libero lo spostamento assiale del mozzo (collegamenti scorrevoli).
@@ -114,16 +107,16 @@ Le linguette a disco (o a mezzaluna) permettono un leggero basculamento per adat
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Il dimensionamento della linguetta consiste nel calcolo della lunghezza utile $L$. La forza $F$ trasmessa sulla superficie laterale (il fianco) è data dal momento torcente diviso per il raggio dell'albero:
-$ F = frac(2 dot.op M_T, d) $
+$ F = frac(2 dot M_T, d) $
 La pressione si esercita sulle superfici di contatto laterali di altezza $t_1$ (nell'albero) e $t_2$ (nel mozzo). Generalmente, la sede nell'albero è più profonda per garantire un buon alloggiamento, rendendo $t_2 < t_1$. Poiché la forza $F$ è la medesima, la pressione risulta massima e critica sulla superficie più piccola, ovvero sul fianco del mozzo di altezza $t_2$.],[
 #include "figs/accoppiamenti/accoppiamenti-fig06.typ"
 ])
 La pressione sui fianchi è pari a:
-$ p = frac(F, t_2 dot.op L) $
+$ p = frac(F, t_2 dot L) $
 Il calcolo della lunghezza viene svolto imponendo che tale pressione non superi la pressione ammissibile $p_("amm")$ dei materiali a contatto (es. 45÷65 MPa per acciaio-ghisa, 75÷115 MPa per acciaio-acciaio):
-$ p = frac(2 dot.op M_T, t_2 dot.op L dot.op d) lt.eq p_("amm") $
+$ p = frac(2 dot M_T, t_2 dot L dot d) lt.eq p_("amm") $
 Da cui si ricava la lunghezza minima necessaria per evitare lo schiacciamento dei fianchi:
-$ L gt.eq frac(2 dot.op M_T, d dot.op t_2 dot.op p_("amm")) $
+$ L gt.eq frac(2 dot M_T, d dot t_2 dot p_("amm")) $
 
 == Profili Scanalati: Caratteristiche e Produzione
 #grid(
@@ -134,7 +127,7 @@ $ L gt.eq frac(2 dot.op M_T, d dot.op t_2 dot.op p_("amm")) $
 
 === Classificazione e Tipi di Centraggio
 Gli accoppiamenti scanalati si classificano in base al tipo di centraggio che si realizza tra albero e mozzo. Dal momento che queste geometrie costituiscono degli elementi di intaglio, generano un'intensificazione locale delle tensioni riconducibile a un fattore di forma a fatica $K_f$ compreso tra $2.5$ e $3.5$ (particolarmente per superfici cementate e temprate). Il parametro geometrico $lambda$ che concorre alla classificazione è definito come:
-$ lambda = frac((D - d) dot.op z, 2 dot.op d) $
+$ lambda = frac((D - d) dot z, 2 dot d) $
 
 I due principali tipi di centraggio sono:
 1. #strong[Centraggio interno:] È il sistema più preciso. Lo scanalato si inserisce nella sede prodotta nel mozzo e il posizionamento relativo è dettato dal contatto tra il diametro interno dell'albero e il diametro interno del mozzo. 
@@ -142,37 +135,37 @@ I due principali tipi di centraggio sono:
   
 
 La superficie di contatto utile $S$ di un singolo risalto è proporzionale alla lunghezza assiale dell'accoppiamento $L$ e all'altezza efficace del risalto stesso, al netto degli smussi $c$ presenti sia sul profilo dell'albero che del mozzo:
-$ S = L dot.op (h - 2 dot.op c) quad "con" quad h = frac(D - d, 2) $
+$ S = L dot (h - 2 dot c) quad "con" quad h = frac(D - d, 2) $
 Questa definizione permette di quantificare l'area resistente una volta definita la geometria normata dello scanalato.
 
 === Calcolo del Momento Trasmissibile
 A causa di errori tecnologici e inevitabili deformazioni elastiche locali, le forze dovute al momento torcente non si ripartiscono in modo perfettamente uniforme su tutti gli $z$ risalti. Per tenere conto di questo fenomeno, si introduce un coefficiente di utilizzazione $Phi < 1$. 
 
 Assumendo una pressione uniforme $p$ sulle facce degli $z$ risalti, la forza tangenziale totale è data dalla pressione sull'area utile. Il momento trasmesso $M_t$ si ottiene moltiplicando questa forza per il braccio, pari al raggio medio $d_m/2$:
-$ M_t = z dot.op P_("amm") dot.op Phi dot.op S dot.op frac(d_m, 2) quad "con" quad d_m = frac(D + d, 2) $
+$ M_t = z dot P_("amm") dot Phi dot S dot frac(d_m, 2) quad "con" quad d_m = frac(D + d, 2) $
 
 Parallelamente, il momento torcente massimo ammissibile che il corpo dell'albero può sopportare (considerando la teoria della trave e la riduzione per fatica legata a $K_f$) è proporzionale al modulo di resistenza a torsione:
-$ M_(T "albero") = frac(pi dot.op d^3, 16) dot.op tau_("amm") $
+$ M_(T "albero") = frac(pi dot d^3, 16) dot tau_("amm") $
 
 Eguagliando le due espressioni, si ottiene la relazione di equilibrio tra la funzionalità geometrica e la resistenza del materiale:
-$ z dot.op P_("amm") dot.op Phi dot.op S dot.op frac(d_m, 2) = frac(pi dot.op d^3, 16) dot.op tau_("amm") $
+$ z dot P_("amm") dot Phi dot S dot frac(d_m, 2) = frac(pi dot d^3, 16) dot tau_("amm") $
 Da questa si ricava una relazione geometrica in funzione del rapporto $L/d$:
 $ frac(L, d) = frac("funzione della geometria", k) quad "con" quad k = frac(p_("amm"), tau_("amm")) = 0.2 div 1.25 $
 Il coefficiente $k$ risulta basso per gli accoppiamenti scorrevoli sotto carico e alto per gli accoppiamenti fissi sotto carico o scorrevoli non sotto carico.
 
 Nella pratica ingegneristica, l'accoppiamento viene spesso dimensionato sfruttando apposite tabelle fornite dalla normativa o dai costruttori. Queste tabelle forniscono un "momento trasmissibile per unità di lunghezza" ($M T'$ espresso in $N m m \/ m m$). Il confronto tra il momento di progetto $M_T$ e il valore tabulato $M T'$ restituisce la lunghezza minima richiesta per l'accoppiamento. La logica impone che lo scanalato debba sempre poter lavorare su tutta la superficie disponibile, onde evitare concentrazioni anomale di pressione se vi fossero scorrimenti assiali. Le lunghezze minime sono modulate dal rischio di scorrimento:
 - #strong[Accoppiamenti fissi:] Nessun rischio di scorrimento. Si adotta $L = frac(M_T, M T')$ con il vincolo geometrico $L > d$.
-- #strong[Accoppiamenti scorrevoli non sotto carico:] Vi è un leggero rischio di scorrimento per azioni di disturbo. Si sovradimensiona la lunghezza introducendo un fattore al denominatore: $L = frac(M_T, 0.85 dot.op M T')$ con il vincolo $L > 1.5 dot.op d$.
-- #strong[Accoppiamenti scorrevoli sotto carico:] L'accoppiamento è esplicitamente sollecitato a scorrere sotto l'azione dei carichi. La lunghezza viene maggiorata notevolmente moltiplicando di fatto per quattro: $L = frac(M_T, 0.25 dot.op M T')$ con il vincolo stringente $L gt.eq 3 dot.op d$.
+- #strong[Accoppiamenti scorrevoli non sotto carico:] Vi è un leggero rischio di scorrimento per azioni di disturbo. Si sovradimensiona la lunghezza introducendo un fattore al denominatore: $L = frac(M_T, 0.85 dot M T')$ con il vincolo $L > 1.5 dot d$.
+- #strong[Accoppiamenti scorrevoli sotto carico:] L'accoppiamento è esplicitamente sollecitato a scorrere sotto l'azione dei carichi. La lunghezza viene maggiorata notevolmente moltiplicando di fatto per quattro: $L = frac(M_T, 0.25 dot M T')$ con il vincolo stringente $L gt.eq 3 dot d$.
 
 === Profili Scanalati ad Evolvente e a Trapezio
 Oltre ai classici profili a denti diritti, esistono geometrie alternative con profili sagomati che mitigano l'effetto di intaglio. In questi casi, il fattore $K_f$ scende a valori compresi tra $1.5$ e $2$, comparabili a quelli delle sedi per chiavette.
 1. #strong[Innesti dentati CUNA (NC 008-01):] Presentano un profilo ad evolvente di cerchio, estremamente simile a quello delle ruote dentate. La formula per il dimensionamento della lunghezza caratteristica $l$ è:
-$ l = frac(2 dot.op M_T, 0.75 dot.op h dot.op d dot.op z dot.op p_("amm")) $
+$ l = frac(2 dot M_T, 0.75 dot h dot d dot z dot p_("amm")) $
 Dove $z$ è il numero di denti, $h$ è l'altezza radiale della zona di contatto e $p_("amm") = 75 div 115$ MPa.
 
 2. #strong[Innesti con profilo a trapezio:] L'espressione di calcolo assume una forma leggermente diversa nel coefficiente al denominatore:
-$ l = frac(2 dot.op M_T, 0.5 dot.op h dot.op d dot.op z dot.op p_("amm")) $
+$ l = frac(2 dot M_T, 0.5 dot h dot d dot z dot p_("amm")) $
 Con $p_("amm") = 75 div 115$ MPa.
 
 === Collegamenti Tramite Spine
@@ -184,12 +177,12 @@ Con $p_("amm") = 75 div 115$ MPa.
 
 
 
-Il principio meccanico si basa sull'equilibrio a piselli. La forza scambiata tra le superfici di interfaccia crea un momento torcente pari al taglio $T$ moltiplicato per il braccio (il diametro esterno dell'albero $D$):
-$ M_T = T dot.op D $
+Il principio meccanico si basa sull'equilibrio a taglio. La forza scambiata tra le superfici di interfaccia crea un momento torcente pari al taglio $T$ moltiplicato per il braccio (il diametro esterno dell'albero $D$):
+$ M_T = T dot D $
 La spina essendo passante, è sollecitata su due sezioni resistenti, ma considerando la tensione tangenziale media $tau = T/A$, si ha:
-$ tau = frac(T, A) = frac(M_T, D) dot.op frac(4, pi dot.op d^2) $
+$ tau = frac(T, A) = frac(M_T, D) dot frac(4, pi dot d^2) $
 Da cui il momento massimo trasmissibile, o momento di tranciatura, risulta proporzionale al diametro $d$ della spina, al diametro $D$ dell'albero e alla tensione ammissibile a taglio del materiale della spina:
-$ M_(T, m a x) = tau_("amm") dot.op frac(pi dot.op d^2 dot.op D, 4) $
+$ M_(T, "max") = tau_("amm") dot frac(pi dot d^2 dot D, 4) $
 
 === Calettatori Commerciali e Industriali
 Qualora sia necessario accoppiare un albero e un mozzo cilindrici senza eseguire lavorazioni interne di cave o scanalature, si ricorre ai calettatori commerciali ad attrito. Questi dispositivi interposti si deformano o si posizionano in modo da generare una forte pressione radiale tra le parti, rendendole solidali.
@@ -235,5 +228,5 @@ Avvicinando i corpi sul loro piano inclinato interno tramite l'avvitatura, il di
 La procedura di installazione richiede l'inserimento in configurazione "scarica". Il serraggio delle viti deve avvenire rigorosamente lavorando per diametri opposti (fase di accostamento a croce), al fine di portare i corpi in battuta uniformemente senza farli basculare o incastrare obliquamente; solo successivamente si effettua il serraggio in sequenza circonferenziale continua per la calibrazione finale della pressione.
 
 Per il dimensionamento del mozzo al di sopra del Tollok, assimilato a un cilindro cavo di grosso spessore, si verifica che il diametro minimo esterno del mozzo $D M$ rispetti la proporzione:
-$ D M gt.eq D dot.op K $
+$ D M gt.eq D dot K $
 Dove $D$ è il diametro di contatto esterno del calettatore e $K$ è un coefficiente fornito dalle tabelle del catalogo del costruttore. Il fattore $K$ dipende dalla tensione di snervamento $R_(p 0.2)$ del materiale del mozzo e dalla geometria/pressione sviluppata.

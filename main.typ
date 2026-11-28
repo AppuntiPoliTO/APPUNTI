@@ -1,20 +1,19 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(
+  paper: "a4",
+  margin: 1.5cm,
+  numbering: "1",
+  number-align: bottom + right,
+)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
 
 #set heading(numbering: "1.")
-// --- INTESTAZIONE --- cazzi nel culo pisellatici
+// --- INTESTAZIONE ---
 #align(center)[
   #v(0.5cm)
   #line(length: 100%, stroke: 1.5pt)
@@ -45,17 +44,29 @@
 
 // --- INDICE ---
 #outline(indent: auto, depth: 2)
-#pagebreak()
+#pagebreak(weak: true)
 #include "fatica.typ"
+#pagebreak(weak: true)
 #include "alberi.typ"
+#pagebreak(weak: true)
 #include "ruote dentate.typ"
+#pagebreak(weak: true)
 #include "hertz.typ"
+#pagebreak(weak: true)
 #include "solidi.typ"
+#pagebreak(weak: true)
 #include "calettamenti.typ"
+#pagebreak(weak: true)
 #include "accoppiamenti.typ"
+#pagebreak(weak: true)
 #include "cuscinetti.typ"
+#pagebreak(weak: true)
 #include "molle.typ"
+#pagebreak(weak: true)
 #include "collegamenti filettati.typ"
+#pagebreak(weak: true)
 #include "collegamenti saldati.typ"
+#pagebreak(weak: true)
 #include "giunti.typ"
+#pagebreak(weak: true)
 #include "innesti.typ"

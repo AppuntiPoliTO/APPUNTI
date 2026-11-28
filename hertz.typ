@@ -1,24 +1,16 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 = *Meccanica del Contatto (Teoria di Hertz)*
 
 == Ipotesi del contatto hertziano
-// [DA AUDIO]
 Si esamina il contatto tra due corpi premuti l'uno contro l'altro in contatto tra di loro attraverso superfici curve, a causa dell'elasticità dei materiali questo contatto avviene fra aree finite e non in un singolo punto o lungo una linea. Nel nostro studio verranno analizzati solo i casi di contatto sfera-sfera e cilindro-cilindro.
 L'obiettivo dello studio del contatto hertziano è determinare l'andamento della pressione e l'estensione dell'area di impronta a seguito dell'accostamento sotto carico. Noti questi parametri, è possibile calcolare la distribuzione di tensione all'interno dei corpi solidi per verificare la resistenza strutturale nei punti critici, confrontandola con i limiti di rottura, di snervamento o con le condizioni di innesco per fatica superficiale e usura (come ad esempio il fenomeno del _pitting_ nei fianchi delle ruote dentate).
 
@@ -32,7 +24,6 @@ La formulazione del contatto hertziano si basa su una serie di precise assunzion
 
 - *Dimensionalità dell'Area:* Si verifica, a posteriori, che la superficie di contatto formatasi sia sufficientemente piccola rispetto ai raggi di curvatura dei corpi affinché lo stato tensionale locale non interferisca con quello globale dell'intera struttura, ma non così infinitesima da generare singolarità tensionali, cioè in modo che non si possa definire una misura di tensione locale nel punto di contatto.
 
-// [DA AUDIO]
 
 
 #grid(
@@ -54,7 +45,6 @@ La formulazione del contatto hertziano si basa su una serie di precise assunzion
 <geometria-del-contatto-e-curvature>
 Per descrivere la forma dell'area di contatto e l'intensità della pressione, è necessario definire la curvatura locale delle superfici. Ogni superficie solida, nell'intorno del punto di contatto, presenta curvature principali nei due piani ortogonali. La curvatura principale, che in letteratura corrisponde al reciproco del diametro (ovvero la metà del reciproco del raggio di curvatura), si definisce separatamente per il Corpo 1 e per il Corpo 2.
 
-// [DA AUDIO]
 Da qui l'introduzione del termine $1/2$ nelle formule. Inoltre, nei pedici delle curvature la coordinata $z$ è volutamente omessa in quanto è la direzione normale comune a tutti i piani di sezione.
 #pagebreak()
 *Superficie $Z_1$* \
@@ -171,12 +161,8 @@ $ f = root(3, (3 F) / (4 (alpha_x + alpha_y + beta_x + beta_y)) ( (1 - nu_alpha^
 #v(2em)
 #align(center)[
 #include "figs/hertz/hertz-fig10.typ"]
-// TODO: inserire figura della slide 1 del PDF, 'Coefficienti a* e b* in funzione di cos(tau)'
-// didascalia suggerita: Grafici per la determinazione dei coefficienti a* e b* per l'ellisse di contatto in funzione del parametro ausiliario cos(tau).
-// #align(center, image("fig_slide_1_a.png", width: 70%))
 
-
-===== Distribuzione delle pressioni
+==== Distribuzione delle pressioni
 La distribuzione della pressione all'interno dell'area ellittica non è uniforme, ma ricalca la geometria di un semi-ellissoide: la pressione è massima al centro dell'impronta (punto di primo accostamento) e si annulla ai bordi. La pressione in un generico punto $(x, y)$ si calcola come:
 $ p(x,y) = p_"max" sqrt(1 - x^2/a^2 - y^2/b^2) $
 
@@ -241,32 +227,22 @@ In questa elaborazione si apprezza come l'effetto elastico composito del materia
 ==== Tensioni sub-superficiali e cedimento
 Un aspetto fondamentale dell'azione di contatto, responsabile del danneggiamento per "butteratura" (o pitting), è l'andamento sub-superficiale delle tensioni. Sebbene le tensioni normali siano massime in superficie, la dilatazione trasversale del materiale compresso è ostacolata dalle zone circostanti, creando un forte vincolo tridimensionale. 
 
-Per questo motivo, il valore massimo della tensione ideale di von Mises ($sigma_id$) non si registra sulla superficie di contatto, ma ad una profondità $z$ misurata dal piano di carico:
-- *Cilindro*: la massima $sigma_id$ si verifica a $z approx 0.78b$ e vale circa il $60\%$ della $p_"max"$.
-- *Sfera*: la massima $sigma_id$ si verifica a $z approx 0.48a$ e vale circa il $62\%$ della $p_"max"$.
+Per questo motivo, il valore massimo della tensione ideale di von Mises ($sigma_"id"$) non si registra sulla superficie di contatto, ma ad una profondità $z$ misurata dal piano di carico:
+- *Cilindro*: la massima $sigma_"id"$ si verifica a $z approx 0.78 b$ e vale circa il $60\%$ della $p_"max"$.
+- *Sfera*: la massima $sigma_"id"$ si verifica a $z approx 0.48 a$ e vale circa il $62\%$ della $p_"max"$.
 
-I materiali sembrano sopportare pressioni massime di contatto apparentemente superiori al loro limite di snervamento $R_(\eH)$. 
-Il cedimento per snervamento avviene sotto la superficie dove la
-$sigma_id$ è massima, quando:\
-$sigma_id = R_(\eH)$. Imponendo la condizione di snervamento nel punto critico sub-superficiale $sigma_{i d} = R_(\eH)$, si calcola che il cedimento inizia a $p_"max" =R_(\eH)/0.60=1.67 R_(\eH)$ per il cilindro e $p_"max" =R_(\eH)/0.62= 1.61 R_(\eH)$ per la sfera.
-//reminder fede mancano 11 minuti alla videolezione
+I materiali sembrano sopportare pressioni massime di contatto apparentemente superiori al loro limite di snervamento $R_("eH")$.
+Il cedimento per snervamento avviene sotto la superficie dove la $sigma_"id"$ è massima, quando $sigma_"id" = R_("eH")$. Imponendo la condizione di snervamento nel punto critico sub-superficiale $sigma_"id" = R_("eH")$, si calcola che il cedimento inizia a $p_"max" = R_("eH") / 0.60 = 1.67 R_("eH")$ per il cilindro e $p_"max" = R_("eH") / 0.62 = 1.61 R_("eH")$ per la sfera.
+
 ==== Pressione di riferimento e confronto applicativo
 A fini progettuali si utilizza una _pressione nominale di riferimento_ $p_"rif" = F / A$, calcolata supponendo l'indentazione totale del corpo, dividendo il carico per la macro-area proiettata (per la sfera $pi D^2 / 4$, per il cilindro $L D$). Confrontando le due geometrie a parità di carico:
 - *Cuscinetti a rulli (contatto cilindrico)*: Distribuiscono il carico su un'area rettangolare allungata, mantenendo il rapporto $p_"max" / p_"rif"$ basso. Questo garantisce di sopportare carichi elevati senza snervamento locale.
 - *Cuscinetti a sfere*: Concentrano il carico su un'area molto ristretta, generando picchi di pressione massimi elevati. Tuttavia, l'area di contatto limitata minimizza le forze di attrito, rendendoli insostituibili per rotolamenti ad altissima velocità.
 
-
-
- 
-
-
-===== Fatica da rotolamento (Rolling Contact Fatigue)
-In condizioni di rotolamento reciproco, l'elemento di volume sub-superficiale non sperimenta solo una compressione. Spostandosi lateralmente lungo la retta d'azione del carico, il materiale subisce azioni tangenziali $tau_(\yz)$ provocate dalla spinta del corpo sovrastante. A causa della rotazione, queste tensioni tangenziali alternano continuamente la loro direzione (pulsazione), innescando complessi fenomeni di fatica locale.
+==== Fatica da rotolamento (Rolling Contact Fatigue)
+In condizioni di rotolamento reciproco, l'elemento di volume sub-superficiale non sperimenta solo una compressione. Spostandosi lateralmente lungo la retta d'azione del carico, il materiale subisce azioni tangenziali $tau_(y z)$ provocate dalla spinta del corpo sovrastante. A causa della rotazione, queste tensioni tangenziali alternano continuamente la loro direzione (pulsazione), innescando complessi fenomeni di fatica locale.
 
 
 *Limiti del modello:* La teoria di Hertz trascura totalmente l'impatto del moto relativo tangenziale o dello strisciamento. La cinematica reale aggiunge azioni di attrito che alterano profondamente lo stato tensionale locale descritto.
 
-#let aggiunta(body) = block(fill: rgb("#eef6ff"), stroke: (left: 2pt + rgb("#2f6fdb")), inset: 8pt, width: 100%, body)
-
-
-#pagebreak()
+#pagebreak(weak: true)

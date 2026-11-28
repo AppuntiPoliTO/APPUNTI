@@ -1,20 +1,11 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
-// Nota / osservazione
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
-
 
 #set heading(numbering: "1.")
 
@@ -35,8 +26,8 @@ Le molle sono in grado di immagazzinare energia sotto forma di energia potenzial
 Il comportamento di una molla è descritto dalla sua curva caratteristica, che rappresenta la relazione tra l'azione applicata (forza o momento) e la deformazione prodotta (spostamento o rotazione). 
 
 Nella maggior parte delle applicazioni industriali si ricerca un comportamento lineare. In questo caso, il parametro fondamentale è la costante elastica o rigidezza $k$, che definisce il fattore di proporzionalità della relazione:
-- Per una molla di traslazione: $F = k dot.op f$
-- Per una molla di rotazione: $M = k dot.op theta$
+- Per una molla di traslazione: $F = k dot f$
+- Per una molla di rotazione: $M = k dot theta$
 
 dove $F$ e $M$ sono rispettivamente la forza in Newton e il momento in Newton-metro; $f$ e $theta$ sono lo spostamento (o freccia) in metri e la rotazione in radianti; $k$ è la rigidezza, espressa in N/m o Nm/rad.
 
@@ -59,10 +50,10 @@ $ W = frac(F f, 2) $ A seconda della legge di variazione della rigidezza, la car
 #grid(
   columns: (1.2fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[La forma di molla più vicina alla teoria classica della trave, utilizzata come paradigma per lo studio strutturale di molle più complesse (come quelle ad elica cilindrica), è la barra di torsione. Essa è costituita da un cilindro solido (una trave a sezione circolare) incastrato a un'estremità e libero all'altra. All'estremità libera è tipicamente collegato un braccio rigido (piattello o leva) a cui viene applicata una forza $F$. Il comportamento della barra è dominato dal momento torcente $M_t = F dot.op r$, dove $r$ è il braccio rigido. La tensione tangenziale massima $tau_(m a x)$ si calcola dividendo il momento torcente per il modulo di resistenza a torsione $w_t$:],[
+  align: (left + horizon, center + horizon),[La forma di molla più vicina alla teoria classica della trave, utilizzata come paradigma per lo studio strutturale di molle più complesse (come quelle ad elica cilindrica), è la barra di torsione. Essa è costituita da un cilindro solido (una trave a sezione circolare) incastrato a un'estremità e libero all'altra. All'estremità libera è tipicamente collegato un braccio rigido (piattello o leva) a cui viene applicata una forza $F$. Il comportamento della barra è dominato dal momento torcente $M_t = F dot r$, dove $r$ è il braccio rigido. La tensione tangenziale massima $tau_"max"$ si calcola dividendo il momento torcente per il modulo di resistenza a torsione $w_t$:],[
 #image("images/molle/barra di torsione.png",width:90%)
 ])
-$ tau_(m a x) = frac(M_t, w_t) = frac(F r, pi d^3 / 16) $
+$ tau_"max" = frac(M_t, w_t) = frac(F r, pi d^3 / 16) $
 
 L'angolo di torsione $theta$ subito dalla sezione libera rispetto all'incastro si ottiene integrando la deformazione lungo la lunghezza $l$ della barra, in funzione del modulo di elasticità tangenziale $G$ e del momento d'inerzia polare $I_p$:
 
@@ -120,11 +111,11 @@ L'evidenza sperimentale del fenomeno di torsione si osserva confrontando tre con
   columns: (1.4fr, 1fr),
   column-gutter: -4em,
   align: (left + horizon, center + horizon),[- Una componente di momento torcente:
-$ M_t = F cos alpha dot.op r tilde.eq F r $
+$ M_t = F cos alpha dot r tilde.eq F r $
 - Una componente di taglio nel piano della sezione:
 $ T = F cos alpha tilde.eq F $
 - Una componente di momento flettente:
-$ M_f = F sin alpha dot.op r tilde.eq 0 $
+$ M_f = F sin alpha dot r tilde.eq 0 $
 - Una componente di sforzo normale alla superficie trasversale:
 $ N = F sin alpha tilde.eq 0 $],[#include "figs/molle/molle-fig05.typ"])
 
@@ -148,11 +139,11 @@ Nella progettazione questo rapporto viene mantenuto in un intervallo ottimale $c
 
 ==== Calcolo della tensione massima e della freccia (Coefficiente di Wahl)
 Nella barra di torsione rettilinea di lunghezza $l$, applicando la teoria di De Saint-Venant, la tensione tangenziale massima e la freccia (spostamento trasversale correlato all'angolo di torsione $theta$) sono espresse da:
-$ tau_(m a x) = frac(M_t, W_t) = frac(F r, pi d^3 / 16) $
+$ tau_"max" = frac(M_t, W_t) = frac(F r, pi d^3 / 16) $
 $ f = theta r = frac(32 F r^2 l, pi d^4 G) $
 
 Nel caso della molla a elica cilindrica, poiché la struttura non è una trave dritta ma presenta una curvatura che altera sia la distribuzione della torsione sia quella del taglio, invece di utilizzare due formule analitiche distinte per le trave curve si ricorre ancora al paradigma di De Saint-Venant correggendolo mediante i coefficienti correttivi $lambda'$ e $lambda''$:
-$ tau_(m a x) = lambda' frac(F r, pi d^3 / 16) = lambda' frac(8 F D, pi d^3) = lambda' frac(8 F c, pi d^2) $
+$ tau_"max" = lambda' frac(F r, pi d^3 / 16) = lambda' frac(8 F D, pi d^3) = lambda' frac(8 F c, pi d^2) $
 $ f = lambda'' frac(F r^2 l_(e q), pi d^4 G / 32) = lambda'' frac(8 F D^3 i, G d^4) = lambda'' frac(8 F c^3 i, G d) $
 
 Per un rapporto caratteristico nell'intervallo ottimale $c = 7 div 12$, i coefficienti assumono le seguenti espressioni (con $lambda'$ noto come coefficiente di Wahl):
@@ -176,15 +167,15 @@ Dal punto di vista fisico e progettuale, il valore del rapporto $c = D/d$ govern
 
 Scorporando i due contributi che compongono la tensione tangenziale massima nella molla, si ha:
 - #strong[Effetto della curvatura:]
-$ tau_(m a x, t o r s) = frac(4c - 1, 4c - 4) frac(F r, pi d^3 / 16) $
+$ tau_("max,tors") = frac(4c - 1, 4c - 4) frac(F r, pi d^3 / 16) $
 - #strong[Tensioni dovute al taglio:] l'azione tagliante sulla sezione circolare è proporzionale alla forza $F$ divisa per l'area $pi d^2 / 4$, corretta con un fattore $1.23$; esprimendo tale termine in funzione del parametro di progetto $c$, si ottiene il secondo addendo del coefficiente di Wahl:
-$ tau_(m a x, t a g l i o) = 1.23 frac(F, pi d^2 / 4) = frac(0.615, c) frac(F r, pi d^3 / 16) $
+$ tau_("max,taglio") = 1.23 frac(F, pi d^2 / 4) = frac(0.615, c) frac(F r, pi d^3 / 16) $
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   rows:2,
-  align: (left + horizon, center + horizon),[Sebbene l'approccio del coefficiente correttivo sembri analogo a quello del fattore di concentrazione delle tensioni $K_t = frac(sigma_(p e a k), sigma_(n o m i n a l))$ utilizzato per l'effetto di intaglio, i due fenomeni sono concettualmente e fisicamente molto diversi. Nell'effetto di intaglio la variazione brusca di sezione altera il gradiente in modo molto severo ma in una porzione di superficie estremamente localizzata e sottile, rendendo applicabili nei materiali duttili le considerazioni sulla plasticizzazione locale e sulla ridistribuzione delle tensioni (recovering).],[#include "figs/molle/molle-fig09.typ"],[ Nell'effetto di curvatura, invece, lo spostamento dell'asse neutro verso il raggio interno (ad esempio in una molla o in un gancio di un moschettone) altera la forma del gradiente su una porzione di sezione trasversale molto ampia e percentualmente dominante rispetto alla superficie resistente totale. Pertanto, la curvatura è molto dannosa, non consente di fare affidamento sulla ridistribuzione locale delle tensioni e l'intensificazione della tensione tangenziale va sempre inclusa nel calcolo.],[#include "figs/molle/molle-fig10.typ"])
+  align: (left + horizon, center + horizon),[Sebbene l'approccio del coefficiente correttivo sembri analogo a quello del fattore di concentrazione delle tensioni $K_t = frac(sigma_"peak", sigma_"nominal")$ utilizzato per l'effetto di intaglio, i due fenomeni sono concettualmente e fisicamente molto diversi. Nell'effetto di intaglio la variazione brusca di sezione altera il gradiente in modo molto severo ma in una porzione di superficie estremamente localizzata e sottile, rendendo applicabili nei materiali duttili le considerazioni sulla plasticizzazione locale e sulla ridistribuzione delle tensioni (recovering).],[#include "figs/molle/molle-fig09.typ"],[ Nell'effetto di curvatura, invece, lo spostamento dell'asse neutro verso il raggio interno (ad esempio in una molla o in un gancio di un moschettone) altera la forma del gradiente su una porzione di sezione trasversale molto ampia e percentualmente dominante rispetto alla superficie resistente totale. Pertanto, la curvatura è molto dannosa, non consente di fare affidamento sulla ridistribuzione locale delle tensioni e l'intensificazione della tensione tangenziale va sempre inclusa nel calcolo.],[#include "figs/molle/molle-fig10.typ"])
 
 ==== Determinazione delle spire efficaci, lunghezza libera e lunghezza a pacco
 Nota la rigidezza $k$ della molla, il numero di spire efficaci $i$ che partecipano effettivamente alla deformazione elastica si calcola a partire dall'espressione della freccia:
@@ -222,21 +213,21 @@ Il legame tra il numero di spire efficaci $i$, il numero di spire totali $n$ (co
   column-gutter: -2em,
   align: (left + horizon, center + horizon),[La lunghezza a pacco $L_b$ si ottiene quando, comprimendo la molla, tutte le spire vengono portate perfettamente a contatto l'una con l'altra. In questa condizione di impacchettamento si altera completamente il principio di funzionamento meccanico: le spire non lavorano più come barre di torsione sospese libere di ruotare elasticamente, ma diventano anelli adagiati uno sull'altro che trasmettono una pressione di contatto diretta, trasformando la molla in un blocco o tubetto rigido di metallo. ],[#include "figs/molle/molle-fig12.typ"
 ])
-Affinché la molla svolga la propria funzione (restituire forza elastica e assorbire gli urti), l'azione elastica deve essere garantita anche sotto l'azione del carico massimo di esercizio $F_(m a x)$. Bisogna quindi imporre come condizione al contorno di progettazione che con carico massimo la molla non vada completamente "a pacco", garantendo che la lunghezza della molla sotto carico massimo $L_(F m a x)$ soddisfi la disuguaglianza:
-$ L_(F m a x) gt.eq L_b + g_(r e s) i $
-dove $g_(r e s)$ è il gioco residuo (luce minima residua) che deve rimanere tra una spira efficace e l'altra, stimato indicativamente (a seconda dell'applicazione e della normativa) come:
-$ g_(r e s) tilde.eq frac(d, 4) $
-Fissate la lunghezza sotto carico massimo $L_(F m a x)$ e la freccia massima $f_(m a x)$, risulta determinata la lunghezza libera $L_0$ e di conseguenza viene determinato anche il passo $p$ della molla.
+Affinché la molla svolga la propria funzione (restituire forza elastica e assorbire gli urti), l'azione elastica deve essere garantita anche sotto l'azione del carico massimo di esercizio $F_"max"$. Bisogna quindi imporre come condizione al contorno di progettazione che con carico massimo la molla non vada completamente "a pacco", garantendo che la lunghezza della molla sotto carico massimo $L_(F "max")$ soddisfi la disuguaglianza:
+$ L_(F "max") gt.eq L_b + g_"res" i $
+dove $g_"res"$ è il gioco residuo (luce minima residua) che deve rimanere tra una spira efficace e l'altra, stimato indicativamente (a seconda dell'applicazione e della normativa) come:
+$ g_"res" tilde.eq frac(d, 4) $
+Fissate la lunghezza sotto carico massimo $L_(F "max")$ e la freccia massima $f_"max"$, risulta determinata la lunghezza libera $L_0$ e di conseguenza viene determinato anche il passo $p$ della molla.
 #grid(
   columns: (0.6fr, 1fr),
   column-gutter: 0em,
-  align: (left + horizon, center + horizon),[Il funzionamento complessivo della molla nell'intervallo di missione (tra una forza minima $F_(m i n)$ e una forza massima $F_(m a x)$), noti i dati di progetto $d$, $i$ e $k$, viene rappresentato mediante uno schema classico di officina che mette in relazione le diverse lunghezze caratteristiche e le frecce corrispondenti:],[
+  align: (left + horizon, center + horizon),[Il funzionamento complessivo della molla nell'intervallo di missione (tra una forza minima $F_"min"$ e una forza massima $F_"max"$), noti i dati di progetto $d$, $i$ e $k$, viene rappresentato mediante uno schema classico di officina che mette in relazione le diverse lunghezze caratteristiche e le frecce corrispondenti:],[
 #include "figs/molle/molle-fig13.typ"
 ])
 - A carico nullo la molla presenta la lunghezza libera $L_0$.
-- Sotto il carico minimo $F_(m i n)$ la molla subisce una prima freccia, riducendo la sua altezza alla lunghezza $L_(F m i n) < L_0$.
-- Sotto il carico massimo $F_(m a x)$ la molla subisce la freccia massima, portandosi alla lunghezza $L_(F m a x) < L_(F m i n)$.
-- La condizione limite di impacchettamento corrisponde all'altezza minima $L_b$, rispetto alla quale la lunghezza $L_(F m a x)$ deve mantenersi superiore almeno della quantità complessiva $i dot.op g_(r e s)$.
+- Sotto il carico minimo $F_"min"$ la molla subisce una prima freccia, riducendo la sua altezza alla lunghezza $L_(F "min") < L_0$.
+- Sotto il carico massimo $F_"max"$ la molla subisce la freccia massima, portandosi alla lunghezza $L_(F "max") < L_(F "min")$.
+- La condizione limite di impacchettamento corrisponde all'altezza minima $L_b$, rispetto alla quale la lunghezza $L_(F "max")$ deve mantenersi superiore almeno della quantità complessiva $i dot g_"res"$.
 == Processi di lavorazione, Verifiche di resistenza e Complessi di molle
 
 === Processi di lavorazione delle molle a elica
@@ -288,21 +279,21 @@ I metodi di verifica a fatica possono essere quelli generali. I risultati sperim
 === Processo ed effetto della pallinatura (#emph[shot peening])
 La resistenza a fatica dipende in modo decisivo dal processo di produzione e dai trattamenti superficiali. La #strong[pallinatura] (#emph[shot peening]) consiste nel proiettare un getto calibrato di micropallini sulla superficie esterna del filo della molla già formata, tramite una o più giranti centrifughe in rotazione. Le molle avanzano su una guida spinte da appositi pulsori attraverso la zona investita dal flusso dei pallini.
 
-L'impatto di ciascun pallino provoca una deformazione plastica localissima (microcratere) che genera un campo di #strong[tensioni residue di compressione] sulla superficie del filo. Poiché sulla sezione circolare del filo soggetto a torsione la tensione tangenziale è distribuita linearmente con massimo alla superficie esterna, le tensioni residue di compressione fanno sì che la sollecitazione applicata debba prima compensare tale stato residuo prima di raggiungere valori di trazione/taglio critici. Sul diagramma di resistenza a fatica a vita infinita ($tau_(m i n)$ in ascissa, $tau_(m a x)$ in ordinata, per oltre $2 dot.op 10^6$ cicli), l'effetto della pallinatura si manifesta in un netto innalzamento del limite di resistenza.
+L'impatto di ciascun pallino provoca una deformazione plastica localissima (microcratere) che genera un campo di #strong[tensioni residue di compressione] sulla superficie del filo. Poiché sulla sezione circolare del filo soggetto a torsione la tensione tangenziale è distribuita linearmente con massimo alla superficie esterna, le tensioni residue di compressione fanno sì che la sollecitazione applicata debba prima compensare tale stato residuo prima di raggiungere valori di trazione/taglio critici. Sul diagramma di resistenza a fatica a vita infinita ($tau_"min"$ in ascissa, $tau_"max"$ in ordinata, per oltre $2 dot 10^6$ cicli), l'effetto della pallinatura si manifesta in un netto innalzamento del limite di resistenza.
 
 
 === Verifica a fatica secondo le normative DIN
-La verifica a fatica secondo normativa tedesca confronta l'escursione nominale della tensione tangenziale nel ciclo ($Delta tau_("nom")$), legata all'escursione di forza $Delta F = F_(m a x) - F_(m i n)$, con un'escursione ammissibile $Delta tau_("amm")$.
+La verifica a fatica secondo normativa tedesca confronta l'escursione nominale della tensione tangenziale nel ciclo ($Delta tau_("nom")$), legata all'escursione di forza $Delta F = F_"max" - F_"min"$, con un'escursione ammissibile $Delta tau_("amm")$.
 
 Per le #strong[molle formate a freddo (DIN 17223)]:
 
 $ Delta tau_("nom") = lambda' Delta F frac(8 D, pi d^3) lt.eq Delta tau_("amm") $
 
-$ Delta tau_("amm") = b_d Delta tau_0 - b_tau tau_(m i n) $
+$ Delta tau_("amm") = b_d Delta tau_0 - b_tau tau_"min" $
 
-dove $lambda'$ è il coefficiente di Wahl, $Delta tau_0$, $b_d$ e $b_tau$ sono coefficienti tabulati dalla norma ($b_d$ tiene conto dell'effetto scala sul diametro del filo $d$, mentre $b_tau$ pesa l'effetto della tensione media/minima), e la tensione tangenziale minima $tau_(m i n)$ è calcolata includendo un coefficiente correttivo specifico per gli effetti del taglio $lambda'''$:
+dove $lambda'$ è il coefficiente di Wahl, $Delta tau_0$, $b_d$ e $b_tau$ sono coefficienti tabulati dalla norma ($b_d$ tiene conto dell'effetto scala sul diametro del filo $d$, mentre $b_tau$ pesa l'effetto della tensione media/minima), e la tensione tangenziale minima $tau_"min"$ è calcolata includendo un coefficiente correttivo specifico per gli effetti del taglio $lambda'''$:
 
-$ tau_(m i n) = lambda''' frac(8 F_(m i n) D, pi d^3), quad quad lambda''' = 1 + frac(0.5, c) $
+$ tau_"min" = lambda''' frac(8 F_"min" D, pi d^3), quad quad lambda''' = 1 + frac(0.5, c) $
 
 I valori per le tre classi di acciaio (con distinzione tra molla non pallinata e pallinata) sono tabulati ma gli autori degli appunti evitano di inserire tabelle essendo fornite per eventuali esercizi
 
@@ -312,7 +303,7 @@ Per le #strong[molle formate a caldo (DIN 17221)], la verifica mantiene la stess
 
 $ Delta tau_("nom") = lambda' Delta F frac(8 D, pi d^3) lt.eq Delta tau_("amm") $
 
-con $Delta F = F_(m a x) - F_(m i n)$ e $lambda'$ coefficiente di Wahl, ma $Delta tau_("amm")$ è fornito direttamente in tabella come valore limite per fatica all'origine ($F_(m i n) = 0$), in funzione del diametro $d$ e del trattamento superficiale. L'ipotesi di fatica all'origine (carico pulsante da zero, quindi con $tau_m eq.not 0$) risulta generalmente più gravosa rispetto a una sollecitazione puramente alternata ($tau_m = 0$) sul diagramma di Haigh, rendendo tale riferimento utilizzabile in via cautelativa anche qualora il componente operi in regime alternato (come in alcuni attuatori).
+con $Delta F = F_"max" - F_"min"$ e $lambda'$ coefficiente di Wahl, ma $Delta tau_("amm")$ è fornito direttamente in tabella come valore limite per fatica all'origine ($F_"min" = 0$), in funzione del diametro $d$ e del trattamento superficiale. L'ipotesi di fatica all'origine (carico pulsante da zero, quindi con $tau_m eq.not 0$) risulta generalmente più gravosa rispetto a una sollecitazione puramente alternata ($tau_m = 0$) sul diagramma di Haigh, rendendo tale riferimento utilizzabile in via cautelativa anche qualora il componente operi in regime alternato (come in alcuni attuatori).
 
 
 
@@ -334,27 +325,27 @@ In presenza di carichi dinamici alternati con frequenza prossima alla frequenza 
 
 $ lambda_(1, "molla") = frac(d, D l_(e q)) sqrt(frac(G, 8 rho)), quad quad l_(e q) = pi D i $
 
-$ lambda_(1, "molla") gt.eq 20 dot.op lambda_("carico") $
+$ lambda_(1, "molla") gt.eq 20 dot lambda_("carico") $
 
 === Procedura di calcolo per molle di torsione (ad elica cilindrica)
-Il dimensionamento di una molla ad elica cilindrica (lavorante a torsione del filo) è un #strong[calcolo iterativo di verifica]. Sono generalmente noti l'ingombro disponibile ($tilde.eq D$), la freccia e il carico massimi (oppure la rigidezza $k$ e uno dei due parametri, legati da $k = frac(Delta F, Delta f) = frac(F_(m a x), f_(m a x))$), e talvolta la lunghezza sotto carico massimo $L_(F_(m a x))$ (dettati da vincoli di ingombro e dall'esigenza di evitare interferenze o contatti con altre parti).
+Il dimensionamento di una molla ad elica cilindrica (lavorante a torsione del filo) è un #strong[calcolo iterativo di verifica]. Sono generalmente noti l'ingombro disponibile ($tilde.eq D$), la freccia e il carico massimi (oppure la rigidezza $k$ e uno dei due parametri, legati da $k = frac(Delta F, Delta f) = frac(F_"max", f_"max")$), e talvolta la lunghezza sotto carico massimo $L_(F_"max")$ (dettati da vincoli di ingombro e dall'esigenza di evitare interferenze o contatti con altre parti).
 
 La sequenza operativa prevede i seguenti passi:
 1. Scelta di un diametro del filo unificato di tentativo $d = D/7 div D/12$ (in modo che il rapporto $c$ risulti proporzionato), del materiale ($R_m$, $R_"p0.2"$) e del tipo di formatura (a freddo o a caldo).
 2. Calcolo del coefficiente $c = D/d$.
 3. Calcolo della massima tensione statica:
-   $ tau_(m a x) = lambda' frac(8 F_(m a x) D, pi d^3) = lambda' frac(8 F_(m a x) c, pi d^2) $
+   $ tau_"max" = lambda' frac(8 F_"max" D, pi d^3) = lambda' frac(8 F_"max" c, pi d^2) $
 4. Verifica statica (secondo la formula per molle a freddo o a caldo): se non soddisfatta, aumentare $d$ o cambiare materiale e tornare al punto 2.
 5. Verifica a fatica (se necessaria): se non soddisfatta, cambiare $d$ o materiale e tornare al punto 2.
 6. Calcolo del numero di spire efficaci:
    $ i = frac(G d, 8 c^3 k) $
 7. Calcolo della lunghezza a pacco $L_b$ (con apposita tabella).
-8. Calcolo della lunghezza sotto carico massimo (o verifica del gioco residuo tra le spire, generalmente $g_(r e s) = d/4$ o da specifica):
-   $ L_(F_(m a x)) gt.eq L_b + g_(r e s) i $
+8. Calcolo della lunghezza sotto carico massimo (o verifica del gioco residuo tra le spire, generalmente $g_"res" = d/4$ o da specifica):
+   $ L_(F_"max") gt.eq L_b + g_"res" i $
 9. Calcolo della lunghezza libera a riposo:
-   $ L_0 = L_(F_(m a x)) + f_(m a x) $
+   $ L_0 = L_(F_"max") + f_"max" $
 10. Eventuale verifica a sfarfallamento (agendo eventualmente sulla rigidezza $k$).
-11. Eventuale verifica a ingobbamento ($F_(m a x) < F_("crit")$).
+11. Eventuale verifica a ingobbamento ($F_"max" < F_("crit")$).
 
 Un esempio classico di applicazione è la sospensione automobilistica con molla elicoidale, in particolare nella configurazione #strong[sospensione MacPherson], in cui la molla a elica è montata direttamente attorno all'ammortizzatore tra connessione al telaio e connessione al mozzo ruota (con cerniere rispetto al telaio).
 #pagebreak()
@@ -413,48 +404,32 @@ Sussiste un'analogia elettromeccanica con la resistenza elettrica $R$, associand
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Per le molle elicoidali di trazione il punto critico è l'anello terminale (gancio di collegamento). Poiché il gancio è ruotato di $90 degree$ rispetto alle spire normali e la forza $F$ è applicata lungo l'asse dell'elica, nelle estremità si instaura uno stato tensionale complesso (modellabile come trave curva) dovuto all'accoppiamento tra forza normale, momento flettente (prodotto dal braccio della forza $F$ rispetto alla sezione critica) ed effetti di intaglio legati ai piccoli raggi di curvatura ($r_1, r_2, r_3, r_4$). La verifica critica si concentra in particolare sulla sezione trasversale esposta al massimo momento flettente (sezione A-A o B-B).],[
 #include "figs/molle/molle-fig19.typ"
-// FASE 3 - VERIFICA: arc (anchor: "origin", start < stop) per raccordi spire, occhiello (r1=0.66, r3=0.92, punta 168..348deg) e gomito (r2=0.35, r4=0.61); line per tratti rettilinei, quote e assi. Nessuna parola vietata.
 ])
 
 Le molle di trazione vengono realizzate con le spire a contatto e precaricate durante la costruzione; richiedono pertanto un "tiro" iniziale $F_0$ prima di iniziare a deformarsi. Il carico di precarico $F_0$ si calcola imponendo una tensione iniziale $tau_i$:
 
-$ tau_i = (0.4 - 0.8) dot.op frac(d, D) dot.op R_m $
+$ tau_i = (0.4 - 0.8) dot frac(d, D) dot R_m $
 
-$ F_0 = frac(pi dot.op d^2, 8 c) tau_i = frac(pi dot.op d^3, 8 D) tau_i $
+$ F_0 = frac(pi dot d^2, 8 c) tau_i = frac(pi dot d^3, 8 D) tau_i $
 
 La lunghezza libera all'interno degli occhielli vale:
 
-$ L_0 = (i + 1) d + 2 dot.op 0.8 dot.op D_i $
+$ L_0 = (i + 1) d + 2 dot 0.8 dot D_i $
 
 e la forza necessaria per ottenere una freccia $f$ voluta risulta quindi:
 
-$ F = frac(G dot.op d dot.op f, 8 dot.op c^3 dot.op i) + F_0 $
+$ F = frac(G dot d dot f, 8 dot c^3 dot i) + F_0 $
 
-(con la relazione tra carico e tensione tangenziale massima $tau_(m a x) = frac(8 F c, pi d^2)$, ovvero $F = frac(pi d^2, 8 c) dot.op tau_(m a x)$).
+(con la relazione tra carico e tensione tangenziale massima $tau_"max" = frac(8 F c, pi d^2)$, ovvero $F = frac(pi d^2, 8 c) dot tau_"max"$).
 
 === Molle a passo variabile e molle coniche
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Le molle a passo variabile e le molle coniche (ad elica tronco-conica, utilizzate ad esempio nei vani batterie di dispositivi domestici) vengono impiegate per ottenere #strong[caratteristiche forza-spostamento non lineari] di tipo #emph[hardening] (irrigidimento progressivo). Nelle molle coniche, all'applicare del carico si deformano per prime le spire di diametro maggiore, più docili e cedevoli; quando queste arrivano a contatto o si impacchettano, entrano progressivamente in gioco le spire più piccole e rigide, aumentando la rigidezza complessiva del sistema. Questa geometria offre inoltre il vantaggio di evitare o ridurre drasticamente il problema dell'ingobbamento (#emph[buckling]) e consente talvolta alle spire di annidarsi quasi concentricamente.],[// FASE 1 - ANALISI (Script 1: molla cilindrica e molla conica a compressione)
-// 1. PANNELLI E SCALA:
-//    Due molle affiancate, scala unica 100 px = 8.0 cm (larghezza totale ~ 7.6 cm, altezza ~ 5.2 cm).
-//    - Molla cilindrica (sinistra): centrata su x = 0.00, larghezza esterna = 2.40 cm (x in [-1.20, 1.20]),
-//      altezza tra piani di appoggio = 3.44 cm (y in [0.00, 3.44]), raggio filo r = 0.14 cm, passo P = 0.632 cm.
-//      6 raccordi a sinistra (L1..L6), 5 raccordi a destra (R1..R5), 5 spire posteriori (+8.5 deg) e 5 anteriori (-8.5 deg),
-//      piu due estremita molate in piano (inferiore e superiore).
-//    - Molla conica (destra): centrata su x = 4.24, base inferiore y = 0.00 (semilarghezza esterna 2.167 cm),
-//      base superiore y = 3.12 (semilarghezza esterna 1.067 cm), raggio filo r = 0.12 cm.
-//      5 raccordi a sinistra (L1..L5) e 4 a destra (R1..R4), 4 tratti anteriori e 4 posteriori,
-//      piu due estremita molate in piano e inviluppo conico tratto-punto inclinato di +-19.4 deg rispetto alla verticale.
 //    - Assi verticali tratto-punto e frecce di carico assiali (superiore e inferiore) su entrambe le molle.
-// 2. CLASSIFICAZIONE CURVE:
-//    Ogni raccordo laterale di spira e descritto da un arco circolare esatto (arc, raggio 0.14 o 0.12)
-//    tangente ai bordi rettilinei (line) dei tratti elicoidali. Nessuna bezier necessaria.
 
-// FASE 2 - COSTRUZIONE
 #include "figs/molle/molle-fig20.typ"
-// FASE 3 - VERIFICA: arc (anchor: "origin", start < stop) per i raccordi delle spire, line per bordi, assi, inviluppo e frecce. Nessuna parola vietata.
 ])
 == Molle a lamina
 === Generalità, applicazioni e confronto con le molle a elica cilindrica
@@ -500,23 +475,23 @@ Per valutare la capacità di conversione dell'energia meccanica applicata in ene
 
 L'energia di deformazione elastica integrata sul volume $V$ è espressa in generale da:
 
-$ E = integral_V frac(1, 2) dot.op sigma dot.op epsilon.alt dot.op d V $
+$ E = integral_V frac(1, 2) dot sigma dot epsilon.alt dot d V $
 
 Nel caso di #strong[trazione o compressione] su una barra a sezione costante soggetta a sforzo normale, la distribuzione delle tensioni normali sulla sezione trasversale è uniforme e costante lungo tutta la trave, pari a $sigma = overline(sigma)$ (con deformazione corrispondente $overline(epsilon.alt)$). L'energia immagazzinata $E^t$ vale:
 
-$ E^t = integral_V frac(1, 2) dot.op sigma dot.op epsilon.alt dot.op d V = frac(1, 2) dot.op overline(sigma) dot.op overline(epsilon.alt) dot.op h dot.op b dot.op l = frac(1, 2) dot.op frac(overline(sigma)^2, E) dot.op h dot.op b dot.op l $
+$ E^t = integral_V frac(1, 2) dot sigma dot epsilon.alt dot d V = frac(1, 2) dot overline(sigma) dot overline(epsilon.alt) dot h dot b dot l = frac(1, 2) dot frac(overline(sigma)^2, E) dot h dot b dot l $
 
-dove $E$ è il modulo di Young del materiale e $h dot.op b dot.op l$ rappresenta il volume della trave.
+dove $E$ è il modulo di Young del materiale e $h dot b dot l$ rappresenta il volume della trave.
 
 Nel caso di #strong[flessione uniforme], secondo la teoria elementare della trave, la distribuzione delle tensioni normali dovute al momento flettente costante $M$ varia linearmente lungo l'altezza $h$ della sezione in funzione della distanza $y$ dall'asse neutro, raggiungendo il valore massimo $overline(sigma)$ in corrispondenza di $y = plus.minus h/2$:
 
-$ sigma = frac(overline(sigma), h/2) dot.op y $
+$ sigma = frac(overline(sigma), h/2) dot y $
 
 Sostituendo tale espressione nell'integrale dell'energia di deformazione elastica e integrando lungo lo spessore tra $-h/2$ e $+h/2$, si ottiene l'energia immagazzinata a flessione $E^f$:
 
-$ E^f = integral_V frac(1, 2) dot.op sigma dot.op epsilon.alt dot.op d V = integral_V frac(1, 2) dot.op frac(sigma^2, E) dot.op d V = integral_V frac(1, 2) dot.op frac(1, E) dot.op (frac(overline(sigma), h/2) dot.op y)^2 d x dot.op d y dot.op d z $
+$ E^f = integral_V frac(1, 2) dot sigma dot epsilon.alt dot d V = integral_V frac(1, 2) dot frac(sigma^2, E) dot d V = integral_V frac(1, 2) dot frac(1, E) dot (frac(overline(sigma), h/2) dot y)^2 d x dot d y dot d z $
 
-$ E^f = frac(1, 2) dot.op frac(overline(sigma)^2, E) dot.op b dot.op l dot.op frac(4, h^2) integral_(-h/2)^(h/2) y^2 d y = frac(1, 2) dot.op frac(overline(sigma)^2, E) dot.op b dot.op l dot.op frac(4, h^2) dot.op 2 dot.op frac(1, 3) dot.op frac(h^3, 8) = frac(1, 6) dot.op frac(overline(sigma)^2, E) dot.op b dot.op l dot.op h $
+$ E^f = frac(1, 2) dot frac(overline(sigma)^2, E) dot b dot l dot frac(4, h^2) integral_(-h/2)^(h/2) y^2 d y = frac(1, 2) dot frac(overline(sigma)^2, E) dot b dot l dot frac(4, h^2) dot 2 dot frac(1, 3) dot frac(h^3, 8) = frac(1, 6) dot frac(overline(sigma)^2, E) dot b dot l dot h $
 
 Confrontando i due risultati a parità di volume e di tensione massima $overline(sigma)$, si ottiene il fattore di utilizzazione per una trave soggetta a flessione uniforme:
 
@@ -551,9 +526,9 @@ Tale valore ($1/3$ di $1/3$) deriva da due penalizzazioni simultanee:
 1. La distribuzione lineare (non uniforme) della tensione all'interno della singola sezione trasversale dovuta alla flessione (primo fattore $1/3$).
 2. La variazione lineare (triangolare) del momento flettente lungo la linea d'asse, per cui la tensione non è uniformemente pari al valore massimo in tutte le sezioni, ma raggiunge il suo picco solo all'incastro ($x = l$):
 
-$ sigma_(m a x) = frac(F l, b_0 h^2 / 6) $
+$ sigma_"max" = frac(F l, b_0 h^2 / 6) $
 
-La lamina rettangolare non utilizza quindi appieno il materiale. Per recuperare la perdita lungo l'asse conviene ricorrere a una #strong[molla di uniforme resistenza], progettata in modo da mantenere $sigma_(m a x) = "costante"$ lungo l'intera lunghezza.
+La lamina rettangolare non utilizza quindi appieno il materiale. Per recuperare la perdita lungo l'asse conviene ricorrere a una #strong[molla di uniforme resistenza], progettata in modo da mantenere $sigma_"max" = "costante"$ lungo l'intera lunghezza.
 
 === Solidi di uniforme resistenza: alternative progettuali
 Per imporre che la tensione massima sia costante lungo tutta la trave:
@@ -580,11 +555,11 @@ Sostituendo l'espressione della larghezza nella formula della tensione massima s
 ])
 
 
-$ sigma = frac(F x, b h^2 / 6) = frac(F x, b_0 frac(x, l) h^2 / 6) = frac(F l, b_0 h^2 / 6) = "cost" = sigma_(m a x) $
+$ sigma = frac(F x, b h^2 / 6) = frac(F x, b_0 frac(x, l) h^2 / 6) = frac(F l, b_0 h^2 / 6) = "cost" = sigma_"max" $
 
-Il momento d'inerzia locale varia lungo l'asse secondo $I(x) = frac(1, 12) dot.op b(x) dot.op h^3$. Calcolando la curvatura $frac(1, r)$ tramite l'equazione della linea elastica, si osserva che essa è costante su tutta la lunghezza:
+Il momento d'inerzia locale varia lungo l'asse secondo $I(x) = frac(1, 12) dot b(x) dot h^3$. Calcolando la curvatura $frac(1, r)$ tramite l'equazione della linea elastica, si osserva che essa è costante su tutta la lunghezza:
 
-$ frac(1, r) = frac(M, E I) = frac(F x, E dot.op b_0 frac(x, l) h^3 / 12) = frac(12 dot.op F dot.op l, E dot.op b_0 dot.op h^3) = "cost" $
+$ frac(1, r) = frac(M, E I) = frac(F x, E dot b_0 frac(x, l) h^3 / 12) = frac(12 dot F dot l, E dot b_0 dot h^3) = "cost" $
 
 Poiché il raggio di curvatura $r$ è costante, la deformata della lamina a pianta triangolare è esattamente un #strong[arco di circonferenza]. La freccia all'estremità libera $f$ e la rigidezza $k$ (espresse in funzione del momento d'inerzia all'incastro $I$) valgono:
 
@@ -621,7 +596,7 @@ $ alpha = frac(3, 2 + b_0' / b_0) = frac(3 b_0, 2 b_0 + b_0') $
 
 La tensione nella generica sezione, la tensione massima all'incastro, la freccia $f$ e la rigidezza $k$ risultano:
 
-$ sigma = frac(F x, b h^2 / 6), quad sigma_(m a x) = frac(F l, b_0 h^2 / 6) $
+$ sigma = frac(F x, b h^2 / 6), quad sigma_"max" = frac(F l, b_0 h^2 / 6) $
 
 $ f = alpha frac(F l^3, 3 E I) $
 
@@ -654,7 +629,7 @@ Durante la flessione si verifica #strong[strisciamento tra lamina e lamina]; per
 === Equivalenza tra molla a balestra e molla trapezia
 Poiché per una molla a pianta triangolare la linea elastica appartiene a un arco di circonferenza, è ragionevole assumere che tutte le foglie della balestra, obbligate a mantenersi a contatto dai dispositivi di serraggio e quindi ad avere all'incirca la stessa linea elastica, lavorino in modo analogo a quando erano affiancate nella molla a pianta trapezia originale. Nell'ipotesi di attrito nullo tra le foglie e di carico e momento all'incastro ripartiti equamente tra le $n$ foglie, il momento totale all'incastro vale:
 
-$ M = F dot.op L $
+$ M = F dot L $
 
 Su ciascuna delle $n$ foglie all'incastro agisce quindi un momento:
 
@@ -662,7 +637,7 @@ $ M_("foglia") = frac(M, n) $
 
 Poiché la larghezza complessiva $b_0$ è stata suddivisa in $n$ foglie uguali di larghezza $b_0 / n$, la tensione di ogni foglia nella sezione di incastro risulta:
 
-$ sigma = frac(M_("foglia"), W_("foglia")) = frac((M / n) dot.op 6, (b_0 / n) dot.op h^2) = frac(F dot.op L dot.op 6, b_0 dot.op h^2) $
+$ sigma = frac(M_("foglia"), W_("foglia")) = frac((M / n) dot 6, (b_0 / n) dot h^2) = frac(F dot L dot 6, b_0 dot h^2) $
 
 La tensione di ogni foglia all'incastro è pertanto pari alla tensione della molla trapezia equivalente all'incastro.
 
@@ -674,7 +649,7 @@ Nonostante queste differenze, l'esperienza assicura una buona attendibilità dei
 
 $ alpha = frac(3, 2 + b_0' / b_0), quad frac(b_0', b_0) = frac(1, n) arrow.r b_0 = n b_0', quad I = frac(b_0 h^3, 12) $
 
-$ f = alpha frac(F l^3, 3 E I), quad sigma_(m a x) = frac(F l, b_0 h^2 / 6), quad k = frac(3 E I, alpha l^3) $
+$ f = alpha frac(F l^3, 3 E I), quad sigma_"max" = frac(F l, b_0 h^2 / 6), quad k = frac(3 E I, alpha l^3) $
 
 dove $n$ indica il numero di foglie. L'errore commesso con questa schematizzazione è in realtà #strong[a favore di sicurezza], poiché il calcolo approssimato porta alla sovrastima sia della freccia (utile per verificare eventuali interferenze con il telaio o il terreno) sia della tensione massima nel materiale.
 #pagebreak() 
@@ -682,9 +657,9 @@ dove $n$ indica il numero di foglie. L'errore commesso con questa schematizzazio
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + top, center + horizon),[Come visto per il solido di uniforme resistenza, per ottenere $sigma_(m a x) = "cost"$ in ogni sezione si può scegliere tra variare la larghezza in pianta (molla a pianta triangolare, con $b = b_0 dot.op frac(x, l)$) oppure variare lo spessore mantenendo costante la larghezza $b$ (#strong[molla a profilo parabolico]):
+  align: (left + top, center + horizon),[Come visto per il solido di uniforme resistenza, per ottenere $sigma_"max" = "cost"$ in ogni sezione si può scegliere tra variare la larghezza in pianta (molla a pianta triangolare, con $b = b_0 dot frac(x, l)$) oppure variare lo spessore mantenendo costante la larghezza $b$ (#strong[molla a profilo parabolico]):
 
-$ h = sqrt(frac(x, L)) dot.op h_0 $
+$ h = sqrt(frac(x, L)) dot h_0 $
 
 dove $h_0$ è lo spessore all'incastro (sezione centrale della balestra) e $L$ è la semilunghezza.],[#include "figs/molle/molle-fig29.typ"])
 
@@ -699,13 +674,13 @@ Nella pratica della costruzione degli elementi delle macchine si impiegano diver
   column-gutter: 1em,
   align: (left + top, center + horizon),[Uno degli obiettivi fondamentali dell'impiego delle molle nelle macchine è l'assorbimento degli urti. In un primo caso si considera l'assorbimento dell'energia cinetica posseduta da un corpo in movimento di massa $m$ e velocità di traslazione (velocità d'impatto) $v$:
 
-$ W_s = frac(1, 2) dot.op m dot.op v^2 $
+$ W_s = frac(1, 2) dot m dot v^2 $
 
 Nella maggior parte delle applicazioni è necessario trasformare questa energia cinetica in energia di deformazione elastica e/o plastica ($W$) entro uno spazio relativamente contenuto, azzerando la velocità di spostamento del corpo e contenendolo all'interno di un volume definito. Il dimensionamento della molla si basa quindi sulla conversione dell'energia: note la massa da fermare e la velocità massima al momento dell'impatto, occorre tarare la forza massima rispetto alla freccia $f$ sviluppata dal sistema.
 
 L'energia di deformazione è pari all'area sottesa dalla curva caratteristica forza–spostamento (o momento–rotazione):
 
-$ W = integral F dot.op d f $
+$ W = integral F dot d f $
 
 ],[#include "figs/molle/molle-fig30.typ"])
 #pagebreak()
@@ -718,11 +693,11 @@ Più è grande l'area sottesa dalla curva forza–spostamento, più è elevata l
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Un secondo tipo di contenimento riguarda la caduta di un grave su una molla, in cui la sospensione deve assorbire l'impatto al suolo. In questo caso conviene valutare direttamente l'energia potenziale gravitazionale associata alla massa $m$ soggetta all'accelerazione di gravità $g$ (sia sulla Terra sia in ambienti spaziali con diversa costante gravitazionale) e uguagliarla all'energia immagazzinabile dalla molla. Il percorso totale del grave è dato dalla somma dell'altezza di caduta libera $h$ e della freccia $f$ sviluppata dalla molla fino all'arresto del moto ($v = 0$):],[#include "figs/molle/molle-fig31.typ"])
-$ W_p = m dot.op g dot.op (h + f) = W = frac(1, 2) F dot.op f = frac(1, 2) k dot.op f^2 arrow.r.double f $
+$ W_p = m dot g dot (h + f) = W = frac(1, 2) F dot f = frac(1, 2) k dot f^2 arrow.r.double f $
 
 Non è necessario passare attraverso il calcolo della velocità d'impatto e dell'energia cinetica, poiché l'uguaglianza diretta tra energia potenziale gravitazionale ed energia di deformazione elastica consente di determinare la freccia $f$ e i requisiti di rigidezza $k$, esattamente come nel confronto per aree sulla caratteristica della molla. Nota la freccia, si calcola la forza corrispondente tramite la relazione lineare:
 
-$ F = k dot.op f $
+$ F = k dot f $
 === Molle Belleville (a disco conico, a tazza)
 #grid(
   columns: (1fr, 1fr),
@@ -778,7 +753,7 @@ Durante il montaggio tali molle possono inflettersi lateralmente; per limitare l
 
 Trascurando gli attriti e la flessibilità dei bracci, per l'equilibrio il momento flettente agente sulla spira è determinato dalle forze applicate alle estremità e dai rispettivi bracci di leva $a$ e $b$:
 
-$ M = F_1 dot.op a = F_2 dot.op b $
+$ M = F_1 dot a = F_2 dot b $
 
 La tensione normale di flessione $sigma$ si calcola in modo proporzionale a quella di una trave diritta, introducendo un fattore di forma $K_i$ dipendente dalla curvatura (analogo al fattore di tipo Wahl usato per la torsione):
 
@@ -787,9 +762,9 @@ La tensione normale di flessione $sigma$ si calcola in modo proporzionale a quel
 - Sezione rettangolare di lati $b$ e $h$:
   $ sigma = K_i frac(6 M, b h^2) $
 
-L'angolo di rotazione relativo $phi.alt$ tra le due estremità è direttamente proporzionale al momento flettente e alla lunghezza complessiva $L$ del filo (pari al prodotto del numero di spire $n$ per la circonferenza della singola spira), e inversamente proporzionale alla rigidezza flessionale $E dot.op J$ della sezione trasversale:
+L'angolo di rotazione relativo $phi.alt$ tra le due estremità è direttamente proporzionale al momento flettente e alla lunghezza complessiva $L$ del filo (pari al prodotto del numero di spire $n$ per la circonferenza della singola spira), e inversamente proporzionale alla rigidezza flessionale $E dot J$ della sezione trasversale:
 
-$ phi.alt = frac(M, E dot.op J) dot.op L quad "con" quad L = n pi D $
+$ phi.alt = frac(M, E dot J) dot L quad "con" quad L = n pi D $
 === Molle ad anelli a forza normale
 #grid(
   columns: (1fr, 1fr),

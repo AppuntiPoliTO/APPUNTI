@@ -1,5 +1,5 @@
 #import "../../figs/comuni/_helpers.typ": fig-safe, img-flag
-#set page(margin: 1.5cm)
+#pagebreak(weak: true)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,
 )
@@ -118,7 +118,7 @@ Anche a $M_1$ e $Omega_1$ costanti, sia $Omega_2$ sia $M_2$ oscillano periodicam
 
     $ F_1 = frac(M_1, h) , quad F_2 = frac(M_1, h) cos beta , quad Q = frac(M_1, h) sin beta $
   ],
-  [// far capire cosa cazzo è h sistemare le proporzioni e far capire dove si trova beta meglio 
+  [
     #fig-safe(include "../../figs/giunti/ecm-c12-p4-06.typ", max-h: 5.2cm)
   ],
 )

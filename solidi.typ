@@ -1,18 +1,11 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 = *Solidi Assialsimmetrici e Recipienti in Pressione*
@@ -81,11 +74,11 @@ dominante imposto dall'interno: $ sigma_r = - p_i $
 studiando una sezione diametrale longitudinale. La pressione interna
 tende a distaccare in due i semigusci del recipiente. La spinta di
 distacco totale corrisponde alla pressione moltiplicata per l'area
-rettangolare diametrale proiettata, ovvero $p_i dot.op D_i dot.op L$.
+rettangolare diametrale proiettata, ovvero $p_i dot D_i dot L$.
 Questa forza è bilanciata esclusivamente dalla reazione offerta dalle
 due "bretelle" laterali (lo spessore del mantello $s$ tagliato su due
 fronti lunghi $L$), dove agisce in estensione la tensione $sigma_c$:
-$ sigma_c dot.op s dot.op L dot.op 2 = p_i dot.op D_i dot.op L $
+$ sigma_c dot s dot L dot 2 = p_i dot D_i dot L $
 Semplificando la lunghezza assiale, si ottiene:
 $ sigma_c = p_i frac(D_i, 2 s) = c o s t $ Poiché $D_i gt.double s$,
 l'entità della tensione circonferenziale risulta notevolmente superiore
@@ -109,7 +102,7 @@ $r + u$, con lunghezza circonferenziale finale $l_f = 2 pi\(r + u\)$.
   align: (left + horizon, center + horizon),[La
 deformazione circonferenziale è per definizione il rapporto percentuale
 dell'allungamento: \ $ epsilon.alt_c = frac(l_f - l_i, l_i) = frac(2 pi\(r + u\)- 2 pi r, 2 pi r) = u / r $ Da questa si ricava la relazione inversa che permette il calcolo dello
-spostamento radiale, di estremo interesse in progettazione: \ $ u = epsilon.alt_c dot.op r = epsilon.alt_c D/2 $],[
+spostamento radiale, di estremo interesse in progettazione: \ $ u = epsilon.alt_c dot r = epsilon.alt_c D/2 $],[
 #include "figs/solidi/solidi-fig05.typ"
 ]
 ) 
@@ -304,7 +297,6 @@ Come esempio si consideri qui il caso del disco con “tensione piana” $=> sig
 Mettendo a sistema l'equazione di equilibrio e l'equazione di congruenza tramite le equazioni costitutive del materiale (legge di Hooke generalizzata), si ottiene un sistema di equazioni differenziali la cui integrazione fornisce la soluzione di Lamé per le tensioni nel piano:
 $ sigma_r &= A - B/r^2 \ 
   sigma_c &= A + B/r^2 $
-//fede arrivato fino a qui
 Da queste espressioni si nota che, in ogni punto dello spessore, la somma delle tensioni principali nel piano è costante: $sigma_r + sigma_c = 2 A$. Le costanti di integrazione $A$ e $B$ si calcolano imponendo le condizioni al contorno, ovvero uguagliando la tensione radiale alle superfici interna ed esterna alle rispettive pressioni (considerate negative in quanto sforzi di compressione):
 $ sigma_(r i) &= -p_i \ 
   sigma_(r e) &= -p_e $
@@ -344,9 +336,10 @@ $ sigma_c = p_i frac((D_i / D)^2 + (D_i / D_e)^2, 1 - (D_i / D_e)^2) - p_e frac(
 La variabile indipendente è nascosta nel termine $D$ posto al
 denominatore.
 #pagebreak()
-==== Solo pressione interna Le condizioni al contorno sono 
-$ cases( sigma_r\(r_i\)= - p_i,
- sigma_r\(r_e\)= 0 ) arrow.double A = p_i D_i^2/(D_e^2 - D_i^2) quad sigma_r + sigma_c = 2A = "cost" $ 
+==== Solo pressione interna
+Le condizioni al contorno sono:
+$ cases( sigma_r(r_i)= - p_i,
+ sigma_r(r_e)= 0 ) arrow.double A = p_i D_i^2/(D_e^2 - D_i^2) quad sigma_r + sigma_c = 2A = "cost" $ 
 #v(1em)
 #grid(
   columns: (1fr, 1fr),
@@ -437,7 +430,6 @@ estrema precisione e senza alcun dubbio sulle pendenze.],[#include "figs/solidi/
 
 
 
-//aggiungere immagine slide
 
 
 == Condizioni di vincolo assiale per il tubo spesso
@@ -541,7 +533,7 @@ angolare $omega$ costante. L'azione non è una pressione statica, ma una
 forza centrifuga originata dalla massa del corpo in rotazione.
 
 ],[#include "figs/solidi/solidi-fig15.typ"
-],[Sull'elemento infinitesimo di volume $d V = s B dot.op r d phi.alt$ (con
+],[Sull'elemento infinitesimo di volume $d V = s B dot r d phi.alt$ (con
 spessore radiale $s$ e profondità assiale $B$), agisce una forza
 centrifuga radiale:
 $ d F = d m omega^2 r = rho d V omega^2 r = rho s B omega^2 r^2 d phi.alt $],[
@@ -557,7 +549,7 @@ dell'anello:
 $ F^omega = integral_0^pi d F sin phi.alt = 2 rho omega^2 r^2 s B $
 L'equilibrio radiale dell'anello è garantito dalla reazione opposta
 fornita dalla tensione circonferenziale centrifuga $sigma_c^omega$ su
-due facce di area $s dot.op B$:
+due facce di area $s dot B$:
 $ 2 T = F^omega arrow.r.double.long 2 sigma_c^omega s B = 2 rho omega^2 r^2 s B arrow.r.double.long sigma_c^omega = rho omega^2 r^2 $
 Dato che lo spessore dell'anello è esiguo, è lecito approssimare
 $r tilde.equiv D_e\/2$, ottenendo un valore costante:
@@ -578,4 +570,4 @@ Si nota l'uso ibrido del diametro interno $D_i$ (posizione in cui si
 calcola fisicamente l'aderenza) e del diametro esterno $D_e$ (impiegato
 in senso conservativo per il calcolo della forza centrifuga, essendo il
 punto a massima energia cinetica).
-#pagebreak()
+#pagebreak(weak: true)
