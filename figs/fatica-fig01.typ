@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
-#canvas(length: 0.6cm, {
+#canvas(length: 0.9cm, {
   import draw: *
 
   line((-0.15, 0), (8.2, 0), stroke: 1.1pt, mark: (end: "stealth", fill: black, scale: 0.7))
@@ -34,8 +34,5 @@
   content((5.1, 2.98), text(size: 8.5pt)[retta di Goodman ($sigma_D$)], anchor: "center")
   line((4.85, 2.82), (3.54, 1.51), stroke: 1.0pt, mark: (end: "stealth", fill: black, scale: 0.65))
 
-  content((9.85, 3.35), text(size: 8.5pt)[$N = "costante"$], anchor: "center")
-
-  
-  content((10.0, 1.5), text(size: 8.5pt)[$N = 2 dot 10^6$ per acciaio], anchor: "center")
+ 
 })

@@ -514,13 +514,13 @@ $ frac(sigma_D, sigma_(D-1)) + frac(sigma_m, R_m) = 1 arrow.r.double sigma_D = s
 )
 
 
-Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
+#block(breakable: false)[Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
 
 Con i soli tre parametri $sigma_(D-1)$, $R_"p0.2"$ e $R_m$, il diagramma si traccia subito anche su carta quadrettata per una prima verifica d'officina. Dato il punto di lavoro $(sigma_m, sigma_a)$, la norma ISO confronta direttamente l'ampiezza applicata $sigma_a$ con l'ordinata limite $sigma_D$ letta sulla verticale a $sigma_m$ costante ($sigma_a < sigma_D$).
 
 #figure(
   box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig75.typ")],
-)
+)]
 
 ==== Chiusura a snervamento, compressione e rapporti di ciclo
 
