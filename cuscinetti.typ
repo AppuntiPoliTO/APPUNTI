@@ -319,7 +319,8 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 ]
 
 ],[Un'alternativa consiste nello *spostamento esterno* (uno di vincolo e uno non di vincolo con scorrimento nella sede): il cuscinetto radiale a sfere di sinistra è completamente bloccato sia sull'albero sia sullo statore, mentre sul cuscinetto di destra l'anello esterno è lasciato libero di traslare assialmente rispetto alla sede. In presenza di dilatazioni termiche dell'albero, l'anello interno trascina le sfere (impegnate nella pista curva) e quindi l'intero cuscinetto scorre coerentemente nella sede statorica; la geometria a sfere consente inoltre una moderata rotazione della sezione trasversale.],[
-#image("images/cuscinetti/esterno 1.png")
+#image("images/fig_cuscinetti_1048.png", width: 75%)
+
 ],[La medesima architettura a *spostamento esterno* può essere realizzata in forma simmetrica con due *cuscinetti orientabili a rulli a botte*: un cuscinetto è totalmente vincolato assialmente, mentre sull'altro l'anello esterno rimane libero di scorrere rispetto all'interfaccia statorica. Rispetto alla coppia radiale a sfere, la pista esterna sferica e i rulli a botte offrono una capacità di carico nettamente superiore e un arco di oscillazione più ampio, lasciando l'albero libero di adattarsi alle inflessioni e ai momenti di ribaltamento.],[
 #include "figs/cuscinetti/cuscinetti-fig13.typ"
 ],[Nelle configurazioni in opposizione (utilizzate ad esempio per ingranaggi lunghi e massivi che richiedono precisione e orizzontalità), due cuscinetti obliqui a sfere o a rulli conici vengono montati alle estremità dell'albero. Le piste avvolgono i corpi volventi in modo asimmetrico, creando rette d'azione inclinate che si oppongono a spinte assiali opposte, garantendo reazioni al momento di ribaltamento. Il sistema viene precaricato per annullare i giochi.],[
