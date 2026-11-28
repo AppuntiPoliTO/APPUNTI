@@ -240,7 +240,10 @@ Di norma si seleziona un lubrificante tale per cui si abbia $1 < k < 4$. Il valo
   align: (left + horizon, center + horizon),[Quando il cuscinetto è sottoposto a carichi combinati (forza radiale $F_r$ e forza assiale $F_a$), si fa riferimento a un carico dinamico equivalente $P$, tale per cui la risultante sia considerabile costante nel tempo:
 $ P = X dot F_r + Y dot F_a $
 I coefficienti $X$ e $Y$ sono tabulati a catalogo in funzione del parametro $f_0 dot frac(F_a, C_0)$ e del gioco del cuscinetto (dove $C_0$ è il coefficiente di carico statico e $f_0$ è a sua volta un fattore tabulato). 
-Qualora il carico assiale sia trascurabile o al di sotto di un limite definito empiricamente ($F_a / F_r lt.eq e$, con $e = f(f_0 dot F_a / C_0)$), il termine assiale viene omesso e si pone direttamente $P = F_r$.],[#include "figs/cuscinetti/cuscinetti-fig11.typ"])
+Qualora il carico assiale sia trascurabile o al di sotto di un limite definito empiricamente ($F_a / F_r lt.eq e$, con $e = f(f_0 dot F_a / C_0)$), il termine assiale viene omesso e si pone direttamente $P = F_r$.],[#align(center)[
+  #image("images/fig_cuscinetti_9150.png", width: 75%)
+]
+])
 
 === Condizioni di lavoro variabili (Regola di Miner)
 #grid(
