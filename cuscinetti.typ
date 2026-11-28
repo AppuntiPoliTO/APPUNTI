@@ -388,14 +388,14 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[È cruciale che il bloccaggio assiale tenga conto dei raggi di raccordo. La superficie dell'anello non deve mai interferire con il raccordo dello spallamento dell'albero: ci deve essere sempre un vuoto (passaggio d'aria) per evitare incollamenti e garantire che l'anello vada in battuta perfetta sulla superficie verticale. Se il raccordo dell'albero è troppo ampio rispetto allo smusso del cuscinetto, si interpone un collare distanziale sagomato per fornire una superficie di riscontro piana compatibile.],[
-#image("images/fig_cuscinetti_4691.png", width: 100%)
+  align: (left + horizon, center + horizon),[È cruciale che il bloccaggio assiale tenga conto dei raggi di raccordo. La superficie dell'anello non deve mai interferire con il raccordo dello spallamento dell'albero: ci deve essere sempre un vuoto (passaggio d'aria) per evitare incollamenti e garantire che l'anello vada in battuta perfetta sulla superficie verticale. Se il raccordo dell'albero è troppo ampio rispetto allo smusso del cuscinetto, si interpone un collare distanziale sagomato per fornire una superficie di riscontro piana compatibile.Per il bloccaggio radiale, si ricorre a un'interferenza, particolarmente importante in presenza di carichi rotanti. L'anello esterno si comporta come un albero forato, mentre il corpo statorico funge da mozzo.],[
+#image("images/fig_cuscinetti_4691.png", width: 95%)
 ])
 
 
 
 
-Per il bloccaggio radiale, si ricorre a un'interferenza, particolarmente importante in presenza di carichi rotanti. L'anello esterno si comporta come un albero forato, mentre il corpo statorico funge da mozzo.
+
 
 La scelta delle tolleranze agisce sulle dimensioni degli anelli secondo lo schema foro base o albero base. L'interferenza non serve per bloccare assialmente i cuscinetti, ma per evitare che l'anello si distacchi o si allenti in esercizio per effetto della centrifugazione o della temperatura.
 Le interferenze (o i giochi) che si ottengono con i vari accoppiamenti normalizzati sono riportate direttamente nei cataloghi dei costruttori. In particolare, nelle tabelle per ogni accoppiamento vengono forniti:
