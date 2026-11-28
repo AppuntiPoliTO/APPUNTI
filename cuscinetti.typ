@@ -272,7 +272,36 @@ ovvero $C_0 gt.eq s_0 dot P_0$.
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Il parametro $s_0$ tiene conto dell'accettabilità di piccole deformazioni permanenti sulle piste e del grado di certezza sul calcolo delle sollecitazioni gravitazionali e inerziali. In scenari in cui la deformazione è tollerata e la certezza di carico è elevata, $s_0$ può assumere valori persino inferiori a 1 (es. $0.4$).],[#image("images/cuscinetti/tabella valori statico.png")])
+  align: (left + horizon, center + horizon),[Il parametro $s_0$ tiene conto dell'accettabilità di piccole deformazioni permanenti sulle piste e del grado di certezza sul calcolo delle sollecitazioni gravitazionali e inerziali. In scenari in cui la deformazione è tollerata e la certezza di carico è elevata, $s_0$ può assumere valori persino inferiori a 1 (es. $0.4$).],[#let tabella-carico = table(
+  columns: (3.4fr, 1.1fr, 1.3fr, 1fr, 2.4fr),
+  fill: rgb("#d8eff5"),
+  stroke: none,
+  align: left + top,
+  inset: (x: 6pt, y: 6pt),
+
+  table.header(
+    table.cell(rowspan: 3)[*Certezza del livello di carico*],
+    table.cell(colspan: 3)[*Movimento continuo*],
+    [*Movimento poco frequente*],
+
+    table.cell(colspan: 3)[Accettabilità deformazione permanente],
+    [Accettazione deformazione permanente],
+
+    [Sì], [Limitata], [No], [Sì],
+    table.hline(stroke: 1pt + rgb("#222222")),
+  ),
+
+  [*Elevata certezza* \ Ad esempio, carichi gravitazionali e nessuna vibrazione],
+  [0,5], [1], [2], [0,4],
+
+  [*Bassa certezza* \ Per esempio, carichi di picco.],
+  [≥ 1,5], [≥ 1,5], [≥ 2], [≥ 1],
+)
+
+// Mostra la tabella nel documento
+#tabella-carico])
+
+  
 
 === Limitazioni operative: carico minimo, velocità massima e momento di attrito
 Durante la rotazione del cuscinetto deve essere garantita la presenza di un #strong[carico minimo] che vincoli il sistema; la mancanza di carico sufficiente permetterebbe alle forze di inerzia dei corpi volventi e della gabbia di innescare scorrimenti dannosi (strisciamento tra sfere e piste). Empiricamente questo limite è fissato a:
