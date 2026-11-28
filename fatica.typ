@@ -243,12 +243,6 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
   - *Caso a Fatica (Sezione circolare liscia):* Dopo il micro-innesco, la cricca si propaga ortogonalmente alla massima tensione normale di trazione $sigma_"max"$, sviluppandosi lungo un'elica inclinata a *$45^circ$*. Se la torsione è *alternata*, si attivano entrambe le direzioni principali coniugate a $plus.minus 45^circ$, generando caratteristiche ramificazioni simmetriche a *"X"* sulla superficie cilindrica.
   
 
-#figure(
-
-fit-box(include "figs/fatica/fatica-fig13.typ")
-
-)
-
 
 
 

@@ -332,11 +332,11 @@ Le scelte progettuali si dividono tipicamente in due direzioni: vincolare in man
 - Un cuscinetto deve essere fissato assialmente per sopportare i carichi assiali e definire la posizione dell'albero.
 - Un cuscinetto deve permettere gli spostamenti assiali dell'albero (dovuti a dilatazioni termiche o tolleranze). 
 - Per alberi corti è possibile prevedere un montaggio in opposizione, dove ciascun cuscinetto provvede alla guida assiale in una sola direzione.
-- Gli anelli soggetti a carico rotante devono essere montati con interferenza.
-- I cuscinetti soggetti a carichi con direzione indeterminata devono avere entrambi gli anelli montati con interferenza.],[#image("images/fig_cuscinetti_6229.png", width: 100%)
+],[#image("images/fig_cuscinetti_6229.png", width: 100%)
 
 ])
-
+- Gli anelli soggetti a carico rotante devono essere montati con interferenza.
+- I cuscinetti soggetti a carichi con direzione indeterminata devono avere entrambi gli anelli montati con interferenza.
 La scelta tra locazione fissa o mobile dipende dall'interfaccia e determina come avviene lo spostamento assiale. Nel caso di movimento interno al cuscinetto, si utilizza ad esempio un cuscinetto a rulli cilindrici in cui l'anello interno è privo di bordini laterali; la variazione geometrica del sistema permette lo scorrimento assiale dei rulli direttamente sulla pista dell'anello. Nel caso di movimento esterno, i corpi volventi (sfere o rulli) sono vincolati tra le piste di entrambi gli anelli, opponendosi a moti relativi interni; l'adattamento è quindi garantito lasciando l'anello esterno libero di scorrere assialmente all'interno della sede statorica (accoppiamento libero).
 
 ==== Configurazioni di Montaggio: Vincolo e Adattamento
