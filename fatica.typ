@@ -29,8 +29,6 @@ Per un materiale metallico *duttile*, il fenomeno della fatica introduce dunque 
 1. *Abbassamento della soglia di cedimento:* la rottura si verifica per ampiezze di sollecitazione che sono ben al di sotto della tensione di snervamento statico ($sigma_"max" < sigma_s$).
 2. *Inversione del comportamento meccanico a rottura:* pur essendo il materiale intrinsecamente duttile, sotto carichi affaticanti esso non sviluppa una riserva di plasticizzazione macroscopica e manifesta una *frattura di carattere fragile*.
 
-Si parla pertanto di *cedimento per fatica* nel materiale (termine introdotto per analogia con l'affaticamento fisico umano) e, conseguentemente, di *carichi e condizioni affaticanti*.
-
 
 
 === Classificazione temporale dei carichi affaticanti
