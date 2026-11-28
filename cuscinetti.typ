@@ -371,7 +371,7 @@ L'articolazione dei supporti richiede lo studio di combinazioni specifiche per g
 #image("images/fig_cuscinetti_3163.png", width: 90%)
 
 ],[Nelle configurazioni flottanti, invece, si lascia un grado di libertà a entrambi i cuscinetti per permettere un adattamento bidirezionale senza sovraccaricare la struttura. Questo si ottiene lasciando un certo gioco assiale agli anelli esterni rispetto alla sede statorica, oppure, nel caso dei rulli, utilizzando anelli interni con un bordino solo da un lato. In questo modo si rende reversibile il grado di libertà assiale, suddividendolo tra i due cuscinetti della coppia.],[
-#image("images/fig_cuscinetti_1249.png", width: 75%)
+#image("images/fig_cuscinetti_1249.png", width: 90%)
 
 ])
 
