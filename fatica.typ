@@ -776,14 +776,74 @@ $ sigma_n = frac(P, pi a^2) , quad tau_n = frac(2 M_t, pi a^3) $
 
 #v(0.6em)
 
-*Lastra piana intagliata.* In una lastra sottile di spessore $d$ e semi-larghezza minima $a$ (larghezza netta $2 a$) con intagli laterali di raggio $rho$, la tensione nello spessore svanisce e il campo resta *biassiale*. Per trazione assiale $P$ e momento flettente nel piano $M$ le tensioni nominali sono:
+#grid(
+  columns: (1fr,1fr),
+  gutter: 3em,
+  [*Lastra piana intagliata.* In una lastra sottile di spessore $d$ e semi-larghezza minima $a$ (larghezza netta $2 a$) con intagli laterali di raggio $rho$, la tensione nello spessore svanisce e il campo resta *biassiale*. Per trazione assiale $P$ e momento flettente nel piano $M$ le tensioni nominali sono:
 
 $ sigma_n = frac(P, 2 a d) , quad sigma_n = frac(3 M, 2 d a^2) $
 
+],
+  [#canvas(length: 1.2cm, {
+  // BBox: x in [0.0, 7.8] (dx=7.8), y in [-0.7, 7.5], length=1.0cm -> larghezza = 7.8 cm <= 8.2 cm
+  import draw: *
+
+  // --- (b) Lastra intagliata in flessione ---
+  content((3.90, 2.52), text(size: 8.5pt, weight: "bold")[(b) Lastra intagliata in flessione], anchor: "north")
+
+  // Lastra con intagli semicircolari laterali (asse x = 1.65, y0 = 0.85, rho = 0.35 -> a = 0.65)
+  line((1.65, -0.25), (1.65, 1.95), stroke: (dash: "dashed", thickness: 0.55pt, paint: luma(110)))
+  line((0.65, 1.95), (2.65, 1.95), stroke: 1.0pt)
+  line((0.65, -0.25), (2.65, -0.25), stroke: 1.0pt)
+  line((0.65, 1.95), (0.65, 1.20), stroke: 1.0pt)
+  arc((0.65, 0.85), start: 90deg, stop: -90deg, radius: 0.35, anchor: "origin", stroke: 1.0pt)
+  line((0.65, 0.50), (0.65, -0.25), stroke: 1.0pt)
+  line((2.65, 1.95), (2.65, 1.20), stroke: 1.0pt)
+  arc((2.65, 0.85), start: 90deg, stop: 270deg, radius: 0.35, anchor: "origin", stroke: 1.0pt)
+  line((2.65, 0.50), (2.65, -0.25), stroke: 1.0pt)
+
+  // Momenti flettenti M (fibre destre +a tese, fibre sinistre -a compresse)
+  arc((1.65, 1.98), start: 35deg, stop: 145deg, radius: (0.85, 0.24), anchor: "origin", stroke: 0.75pt, mark: (end: ">", scale: 0.5))
+  content((0.88, 2.15), text(size: 7.5pt)[$M$], anchor: "east")
+  arc((1.65, -0.28), start: 325deg, stop: 215deg, radius: (0.85, 0.24), anchor: "origin", stroke: 0.75pt, mark: (end: ">", scale: 0.5))
+  content((0.88, -0.45), text(size: 7.5pt)[$M$], anchor: "east")
+
+  // Sezione minima e quota a
+  line((1.00, 0.85), (2.30, 0.85), stroke: (dash: "dotted", thickness: 0.6pt))
+  line((2.30, 0.85), (2.30, 0.12), stroke: (dash: "dotted", thickness: 0.5pt))
+  line((1.65, 0.16), (2.30, 0.16), stroke: 0.6pt, mark: (start: "triangle", end: "triangle", fill: white, scale: 0.5))
+  content((1.98, 0.04), text(size: 7.5pt)[$a$], anchor: "north")
+
+  // Profilo a farfalla distorto (x in [4.2, 6.7], centro x = 5.45, base y = 0.85)
+  line((4.2, 0.85), (6.7, 0.85), stroke: 0.75pt)
+  line((4.2, -0.25), (4.2, 1.95), stroke: (dash: "dotted", thickness: 0.55pt))
+  line((5.45, 0.15), (5.45, 1.55), stroke: (dash: "dotted", thickness: 0.55pt))
+  line((6.7, -0.25), (6.7, 1.95), stroke: (dash: "dotted", thickness: 0.55pt))
+
+  // Farfalla nominale lineare
+  line((4.2, 0.20), (6.7, 1.50), stroke: (dash: "dashed", thickness: 0.75pt, paint: luma(80)))
+  content((6.78, 1.48), text(size: 7pt, fill: luma(80))[$sigma_n$], anchor: "west")
+
+  // Profilo reale non lineare
+  bezier((5.45, 0.85), (6.7, 1.92), (6.00, 1.12), (6.50, 1.42), stroke: (paint: blue, thickness: 1.1pt))
+  bezier((5.45, 0.85), (4.2, -0.22), (4.90, 0.58), (4.40, 0.28), stroke: (paint: blue, thickness: 1.1pt))
+  content((6.78, 1.92), text(size: 7.5pt, fill: blue)[$sigma_"max"$], anchor: "west")
+
+  // Frecce tensione nella farfalla
+  line((5.98, 0.85), (5.98, 1.15), stroke: (paint: blue, thickness: 0.55pt), mark: (end: ">", scale: 0.42))
+  line((6.38, 0.85), (6.38, 1.45), stroke: (paint: blue, thickness: 0.55pt), mark: (end: ">", scale: 0.42))
+  line((4.92, 0.85), (4.92, 0.55), stroke: (paint: blue, thickness: 0.55pt), mark: (end: ">", scale: 0.42))
+  line((4.52, 0.85), (4.52, 0.25), stroke: (paint: blue, thickness: 0.55pt), mark: (end: ">", scale: 0.42))
+
+  content((4.10, 0.85), text(size: 7pt)[$-a$], anchor: "east")
+  content((5.36, 0.98), text(size: 7pt)[$0$], anchor: "south-east")
+  content((6.78, 0.85), text(size: 7pt)[$+a$], anchor: "west")
+  })],
+)
 Per $a slash rho = 4$, il picco al bordo sale a circa $3 sigma_n$ in trazione e $2 sigma_n$ in flessione: lontano dalle gole il diagramma mantiene l'andamento uniforme o lineare a *farfalla*, mentre presso il bordo subisce un brusco incremento non lineare di ampiezza e gradiente.
 
 Nei calcoli manuali di progetto si amplifica la sola componente principale già attiva nel caso nominale, lasciando al coefficiente di sicurezza la copertura delle componenti trasversali secondarie ($sigma_r$, $sigma_t$).
-
+#break
 === Fattore di concentrazione statico $K_t$ e diagrammi di Peterson
 
 ==== Procedura di calcolo in statica e definizione di $K_t$
