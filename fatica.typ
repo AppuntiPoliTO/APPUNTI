@@ -187,7 +187,7 @@ Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione
   [
 #figure(
   fit-box(include "figs/fatica/fatica-fig08.typ")
-)],[#image("images/fatica/linee_di_spiaggia.jpg", width: 80%)])]
+)],[#image("images/fatica/linee_di_spiaggia.jpg", width: 50%)])]
 
 
 
