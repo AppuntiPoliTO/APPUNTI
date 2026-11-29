@@ -1,16 +1,16 @@
 #import "../../figs/comuni/_helpers.typ": fig-safe, img-flag
 
 #let nota(body) = block(
-  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,
+  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, breakable: false, body,
 )
 
-= *Giunti*
+= Giunti
 
 == Introduzione
 
 === Traccia metodologica per l'analisi costruttiva
 
-Per analizzare e descrivere sistematicamente un organo di collegamento a partire dal suo disegno in sezione (tipico della prova scritta), si segue una traccia in cinque punti:
+Questo capitolo e il successivo sugli innesti coprono la *terza domanda della prova scritta*, in cui si richiede di analizzare un organo di collegamento a partire dal suo *disegno meccanico complessivo in sezione*. Per rispondere sistematicamente si segue una traccia in cinque punti:
 - *A) Tipologia:* macro-classe del componente (giunto, innesto, freno, cuscinetto, calettatore, ecc.).
 - *B) Tipo:* modello specifico e, se presente, denominazione commerciale o di letteratura (es. giunto rigido a manicotto, giunto elastico *Bibby*, giunto omocinetico *Rzeppa*).
 - *C) Funzione:* finalità primaria nella linea di trasmissione.
@@ -31,7 +31,7 @@ Si definisce *giunto* un organo meccanico che, in configurazione *smontabile ma 
     + *Suddivisione dell'albero:* frazionare linee d'asse lunghe in tronchi più corti per agevolare trasporto, montaggio e smontaggio.
     + *Compensazione di spostamenti relativi:* consentire traslazioni e/o rotazioni dovute a errori di posizionamento, tolleranze, deformazioni elastiche o dilatazioni termiche, senza sovraccaricare i supporti.
     + *Smorzamento delle vibrazioni:* attenuare urti e oscillazioni torsionali lungo la trasmissione.
-    + *Limitazione della coppia massima:* interrompere la trasmissione oltre una soglia prefissata (per rottura di un elemento sacrificale o apertura automatica nei giunti di sicurezza).
+    + *Limitazione della coppia massima:* interrompere il moto oltre una soglia critica (elemento sacrificale o giunto di sicurezza).
   ],
   [
     #fig-safe(include "../../figs/giunti/ecm-c12-p1-01.typ", max-h: 6.8cm)
@@ -41,14 +41,14 @@ Si definisce *giunto* un organo meccanico che, in configurazione *smontabile ma 
 #v(0.3em)
 
 #nota[
-  *Giunto vs innesto:* il *giunto* viene assemblato a macchina ferma e rimane stabilmente chiuso in esercizio (può aprirsi solo per rottura di un elemento sacrificale o, nei giunti di sicurezza, per sole azioni dinamiche di sovraccarico). L'*innesto* (es. frizione automobilistica) dispone invece di un *comando esterno* (manuale o automatico) che consente di aprire e chiudere il collegamento *con la macchina in moto*.
+  *Giunto vs innesto:* il *giunto* viene assemblato a macchina ferma e rimane stabilmente chiuso in esercizio (può aprirsi _solo_ per rottura di un elemento sacrificale o, nei giunti di sicurezza, per effetto delle sole azioni dinamiche di sovraccarico). L'*innesto* (es. frizione automobilistica) dispone invece di un *comando esterno* (manuale o automatico) che consente di aprire e chiudere il collegamento _con la macchina in moto_.
 ]
 
 === Categorie principali di giunti
 
 In base al comportamento meccanico e ai movimenti relativi consentiti, i giunti si dividono in quattro famiglie:
-- *Giunti rigidi (o fissi):* collegano due alberi *perfettamente coassiali*, impedendo qualsiasi movimento relativo o disallineamento. Eventuali errori di allineamento al montaggio generano elevate sovrasollecitazioni su alberi e cuscinetti.
-- *Giunti elastici:* interpongono *elementi elastici deformabili* (metallici o polimerici) che tollerano *piccoli disallineamenti* assiali, radiali e angolari, assorbono gli urti dovuti a brusche variazioni di coppia e smorzano le vibrazioni.
+- *Giunti rigidi (o fissi):* collegano due alberi _perfettamente_ coassiali, impedendo qualsiasi movimento relativo o disallineamento. Eventuali errori di allineamento al montaggio generano elevate sovrasollecitazioni su alberi e cuscinetti.
+- *Giunti elastici:* interpongono *elementi elastici deformabili* (metallici o polimerici) che tollerano _piccoli disallineamenti_ assiali, radiali e angolari, assorbono gli urti dovuti a brusche variazioni di coppia e smorzano le vibrazioni.
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1.2em,
@@ -65,8 +65,6 @@ In base al comportamento meccanico e ai movimenti relativi consentiti, i giunti 
   ],
 )
 - *Giunti di sicurezza:* limitatori di coppia assemblati e tarati a macchina ferma che, al superamento di una soglia critica (coppia, velocità o inversione di rotazione), si aprono autonomamente per effetto delle sole azioni dinamiche e inerziali senza comando esterno, lasciando l'albero condotto libero di ruotare.
-
-
 
 === Momento torcente applicato al giunto
 
@@ -88,7 +86,7 @@ Per scegliere o dimensionare un giunto non basta la coppia nominale a regime $M_
   ],
 )
 
-All'avviamento l'accelerazione angolare dell'intera linea vale $alpha = M_(t,"max") / (I_m + I_u)$, per cui il momento torcente $M_G$ cui è sottoposto il giunto per accelerare l'utilizzatore risulta:
+All'avviamento l'accelerazione angolare dell'intera linea vale $alpha = M_(t,"max") \/ (I_m + I_u)$, per cui il momento torcente $M_G$ cui è sottoposto il giunto per accelerare l'utilizzatore risulta:
 
 $ M_G = I_u dot alpha = M_(t,"max") dot frac(I_u, I_m + I_u) = M_(t,"max") dot frac(1, m + 1) , quad "con" quad m = frac(I_m, I_u) $
 
@@ -96,17 +94,17 @@ Moltiplicando e dividendo per la coppia nominale $M_n$, si esprime il momento di
 
 $ M_G = frac(M_(t,"max"), m + 1) dot frac(M_n, M_n) = frac(M_(t,"max"), M_n) dot frac(M_n, m + 1) = K_0 dot M_n , quad K_0 = frac(M_(t,"max"), M_n dot (m + 1)) $
 
-Il coefficiente $K_0$ è il *fattore d'urto (o di servizio)*. Quando le inerzie non sono note con precisione, $K_0$ si stima empiricamente nell'intervallo *$1.2 - 2.5$* in funzione di urti e contraccolpi attesi, calibrando anche l'eventuale soglia di intervento come fusibile meccanico.
+Il coefficiente $K_0$ è il *fattore d'urto (o di servizio)*. Quando le inerzie non sono note con precisione, $K_0$ si stima empiricamente nell'intervallo *1.2–2.5* in funzione di urti e contraccolpi attesi, calibrando anche l'eventuale soglia di intervento come fusibile meccanico.
 
 === Classificazione dei principali giunti
 
-La tassonomia di riferimento articola le principali soluzioni costruttive in tre grandi famiglie:
+La tassonomia di riferimento articola le principali soluzioni costruttive in tre grandi famiglie (oltre ai *giunti di sicurezza* trattati in chiusura). Per l'esame è utile ricordare le macro-classi, le relative sottocategorie e almeno un esempio rappresentativo per ciascuna, poiché nello scritto si parte generalmente dal disegno in sezione del singolo modello risalendo ai cinque punti A–E:
 - *Giunti rigidi:* a manicotto, a flange (o a dischi), a gusci.
 - *Giunti elastici:*
   - *Metallici:* torsionalmente elastici (*Forst*, *Bibby*); torsionalmente rigidi (*a biellette*, es. *Arpex*).
-  - *Elastomerici:* torsionalmente elastici (*Periflex*); torsionalmente rigidi (*Norton*, *SteckFlex*).
+  - *Elastomerici:* torsionalmente elastici (*Periflex*); torsionalmente rigidi (*Norton*, *Steckflex*).
 - *Giunti articolati:*
   - *Assiali:* a perni.
   - *Trasversali:* *Oldham*.
-  - *Angolari:* comuni (*cardano semplice*, *cardano doppio*); omocinetici (*Rzeppa*, *Weiss*).
+  - *Angolari:* comuni (*Cardano semplice*, *Cardano doppio*, quest'ultimo _omocinetico_ se opportunamente fasato); omocinetici (*Rzeppa*, *Weiss*).
   - *Misti:* a denti, *Rzeppa* modificato, a tripode.
