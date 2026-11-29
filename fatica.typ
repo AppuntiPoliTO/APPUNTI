@@ -663,7 +663,7 @@ In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta l
   ],
   [
     #figure(
-      fit-box(include "figs/fatica/fatica-fig82.typ")
+      include ("figs/fatica/fatica-fig82.typ")
     )
   ],
 )
