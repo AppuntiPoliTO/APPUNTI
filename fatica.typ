@@ -843,7 +843,7 @@ $ sigma_n = frac(P, 2 a d) , quad sigma_n = frac(3 M, 2 d a^2) $
 Per $a slash rho = 4$, il picco al bordo sale a circa $3 sigma_n$ in trazione e $2 sigma_n$ in flessione: lontano dalle gole il diagramma mantiene l'andamento uniforme o lineare a *farfalla*, mentre presso il bordo subisce un brusco incremento non lineare di ampiezza e gradiente.
 
 Nei calcoli manuali di progetto si amplifica la sola componente principale già attiva nel caso nominale, lasciando al coefficiente di sicurezza la copertura delle componenti trasversali secondarie ($sigma_r$, $sigma_t$).
-#break(breakable: false)[=== Fattore di concentrazione statico $K_t$ e diagrammi di Peterson
+#block(breakable: false )[=== Fattore di concentrazione statico $K_t$ e diagrammi di Peterson
 
 ==== Procedura di calcolo in statica e definizione di $K_t$
 
