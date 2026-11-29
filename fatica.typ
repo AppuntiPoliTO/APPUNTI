@@ -697,13 +697,12 @@ In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta l
 *Limite inferiore della correzione.* La retta rossa a $0.70$ delimita inferiormente l'intervallo di variazione di $C_S$: in flessione e torsione l'abbattimento per effetto scala non scende oltre il livello medio della trazione-compressione ($C_L = 0.6 div 0.85$):
 
 $ C_S = 1 " per " d <= 10 thin "mm", quad lim_(d -> oo) C_S approx C_(L,"medio") = 0.70 $
-
-=== Effetto della finitura superficiale ($C_F$)
+#block(breakable: false)[=== Effetto della finitura superficiale ($C_F$)
 
 La nucleazione del danno nasce sempre da micro-irregolarità superficiali (*creste e avvallamenti*, *ondulazioni*, *estrusioni a bande*, già illustrate nella Sez. 1.2).
 
 #grid(
-  columns: (1.15fr, 0.85fr),
+  columns: (1.2fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),
   [
@@ -711,10 +710,11 @@ La nucleazione del danno nasce sempre da micro-irregolarità superficiali (*cres
   ],
   [
     #figure(
-      image("images/fatica/ECM01-4_topografia_rugosita.png", width: 76%)
+      image("images/fatica/ECM01-4_topografia_rugosita.png", width: 65%)
     )
   ],
-)
+)]
+
 
 ==== Sensibilità alla fragilità e lettura del diagramma $C_F (R_m, R_a)$
 
