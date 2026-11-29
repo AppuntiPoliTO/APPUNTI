@@ -743,7 +743,7 @@ Il coefficiente $C_F$ non dipende solo dalla rugosità $R_a$, ma è diagrammato 
 #nota[
   *Degrado superficiale in esercizio.* Lo stato di finitura misurato alla consegna può peggiorare sensibilmente durante la vita operativa. Agenti aggressivi come umidità o acqua salmastra innescano vaiolature da corrosione che innalzano $R_a$ e degradano la chimica superficiale, facendo crollare $C_F$ ben sotto il valore di progetto: in ambienti severi occorre quindi proteggere il pezzo con rivestimenti o trattamenti superficiali dedicati.
 ]
-
+#pagebreak()
 == Intaglio a fatica
 
 === Fenomenologia e meccanica dell'intaglio
