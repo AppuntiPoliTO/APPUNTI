@@ -514,7 +514,7 @@ $ frac(sigma_D, sigma_(D-1)) + frac(sigma_m, R_m) = 1 arrow.r.double sigma_D = s
 
 Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
 
-#block(breakable: false)[==== Chiusura a snervamento, compressione e rapporti di ciclo
+==== Chiusura a snervamento, compressione e rapporti di ciclo
 
 Nei materiali duttili la sola retta di Goodman non impedisce lo snervamento statico al picco del ciclo: occorre imporre $sigma_"max" = sigma_m + sigma_a lt.eq R_"p0.2"$ in trazione e $sigma_"min" = sigma_m - sigma_a gt.eq -R_"p0.2"$ in compressione, ottenendo due rette inclinate a $plus.minus 45^circ$ di equazione $plus.minus sigma_m + sigma_a = R_"p0.2"$ (parallele all'inviluppo statico esterno $plus.minus sigma_m + sigma_a = R_m$). In compressione ($sigma_m < 0$), inoltre, le prove mostrano inizialmente un lieve aumento di resistenza seguito da una stabilizzazione orizzontale; a favore di sicurezza si adotta un plateau costante $sigma_a = sigma_(D-1)$.
 
@@ -534,7 +534,7 @@ La costruzione suddivide il piano $(sigma_m, sigma_a)$ in tre zone:
 
 #figure(
   box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig75.typ")],
-)]]
+)]
 
 Ogni punto sul piano $(sigma_m, sigma_a)$ giace su un raggio uscente dall'origine a rapporto di asimmetria $R$ o rapporto di ampiezza $R_a$ costante:
 
