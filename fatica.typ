@@ -542,13 +542,13 @@ $ R = frac(sigma_"min", sigma_"max") , quad R_a = frac(sigma_a, sigma_m) = frac(
 
 Ogni raggio raggruppa i cicli con lo stesso rapporto di sollecitazione: l'asse verticale corrisponde al ciclo simmetrico ($R = -1$), la bisettrice del primo quadrante al ciclo all'origine ($R = 0$, $sigma_a = sigma_m$), la bisettrice del secondo al ciclo pulsante negativo ($R = -infinity$, $sigma_"max" = 0$) e l'asse orizzontale al carico statico puro ($R = 1$). Da questa lettura su $(sigma_m, sigma_a)$ derivano anche le varianti di Goodman–Smith, Moore e Rös.
 
-
+#block(breakable: false)[]
 ==== Diagramma di Goodman--Smith
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),
+  align: (left + top, center + horizon),
   [
     Il diagramma di *Goodman--Smith* riporta $sigma_m$ in ascissa e sullo stesso asse verticale sia $sigma_"max" = sigma_m + sigma_a$ sia $sigma_"min" = sigma_m - sigma_a$, simmetrici rispetto alla bisettrice $sigma = sigma_m$. Un ciclo è quindi un segmento verticale di altezza $2 sigma_a$ centrato sulla bisettrice, sicuro se entrambi gli apici restano nel poligono limite.
 
