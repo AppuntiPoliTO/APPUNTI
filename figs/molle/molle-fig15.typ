@@ -2,7 +2,7 @@
 #import "@preview/cetz:0.3.4": canvas, draw
 // Figura estratta da molle.typ (riga 1598) con LocalTypst
 
-#canvas(length: 0.8cm, {
+#canvas(length: 0.9cm, {
 import draw: *
 
 // Linee verticali della griglia e tacche asse X
