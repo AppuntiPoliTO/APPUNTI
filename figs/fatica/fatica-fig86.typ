@@ -73,8 +73,12 @@
   line((5.25, 3.32), (5.50, 3.93), stroke: 0.55pt, mark: (end: ">", scale: 0.45))
   content((5.25, 3.28), text(size: 11pt)[$sigma_r / sigma_n$], anchor: "north")
 
-  // Separatore
-  line((0.2, 2.68), (7.5, 2.68), stroke: (thickness: 0.4pt, paint: luma(190)))
+
+
+})
+#canvas(length: 1.2cm, {
+  // BBox: x in [0.0, 7.8] (dx=7.8), y in [-0.7, 7.5], length=1.0cm -> larghezza = 7.8 cm <= 8.2 cm
+  import draw: *
 
   // --- (b) Lastra intagliata in flessione ---
   content((3.90, 2.52), text(size: 8.5pt, weight: "bold")[(b) Lastra intagliata in flessione], anchor: "north")
@@ -126,4 +130,4 @@
   content((4.10, 0.85), text(size: 7pt)[$-a$], anchor: "east")
   content((5.36, 0.98), text(size: 7pt)[$0$], anchor: "south-east")
   content((6.78, 0.85), text(size: 7pt)[$+a$], anchor: "west")
-})
+  }
