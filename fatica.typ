@@ -679,14 +679,14 @@ In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta l
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (center + horizon, left + horizon),
-  [
-    #fit-box(include "figs/fatica/fatica-fig83.typ")
-  ],
-  [
-    *Lettura del diagramma $C_S (d)$.* Fino al diametro normato della provetta ($d = 10 thin "mm"$, o $8"–"12 thin "mm"$ secondo lo standard) vale $C_S = 1$. Oltre questa soglia, la curva per flessione e torsione scende rapidamente raggiungendo $C_S approx 0.81$ a $d = 50 thin "mm"$ e $C_S = 0.75$ a $d = 90 thin "mm"$.
+  align: (left + horizon, center + horizon),
+  [*Lettura del diagramma $C_S (d)$.* Fino al diametro normato della provetta ($d = 10 thin "mm"$, o $8"–"12 thin "mm"$ secondo lo standard) vale $C_S = 1$. Oltre questa soglia, la curva per flessione e torsione scende rapidamente raggiungendo $C_S approx 0.81$ a $d = 50 thin "mm"$ e $C_S = 0.75$ a $d = 90 thin "mm"$.
 
     *Limite asintotico.* Per grandi diametri ($170"–"200 thin "mm"$), la retta di distribuzione si raddrizza fin quasi alla verticale nella fascia corticale, riproducendo uno stato localmente uniforme: $C_S$ converge così a $0.70$, pari al valore medio di $C_L$ in trazione-compressione.
+    
+  ],
+  [
+    #fit-box(include "figs/fatica/fatica-fig83.typ")
   ],
 )
 
