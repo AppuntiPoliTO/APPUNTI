@@ -1,6 +1,15 @@
 // Helper per figure sicure e flag automatici (installato in figs/_helpers.typ)
 #import "_index.typ": fig-registry
 
+#let nota(body) = block(
+  width: 100%,
+  fill: luma(240),
+  inset: 8pt,
+  radius: 3pt,
+  breakable: false,
+  body,
+)
+
 #let fig-safe(body, max-h: 6cm, caption: none) = layout(size => {
   let m = measure(body)
   let kw = if m.width > 0pt { size.width / m.width } else { 1 }
