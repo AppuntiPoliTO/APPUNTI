@@ -4,7 +4,7 @@
 #let circ = sym.degree
 #let circ = sym.degree
 
-#canvas(length: 0.95cm, {
+#canvas(length: 0.80cm, {
   import draw: *
   // BBox: x in [-5.1, 6.8] (dx=11.9), y in [-5.0, 6.4], length=0.95cm -> larghezza = 11.31 cm <= 11.5 cm
 
