@@ -555,12 +555,10 @@ Ogni raggio raggruppa i cicli con lo stesso rapporto di sollecitazione: l'asse v
     Partendo da soli tre dati ($sigma_(D-1)$, $R_"eH"$ o $R_"p0.2"$, $R_m$): (1) si traccia la bisettrice fino a $(R_m, R_m)$ e si segnano $plus.minus sigma_(D-1)$ a $sigma_m = 0$; (2) si congiungono $plus.minus sigma_(D-1)$ con $(R_m, R_m)$; (3) si tronca in orizzontale a $R_"eH"$ fino alla bisettrice in $B = (R_"eH", R_"eH")$ chiudendo in verticale su $A$; (4) in compressione ($sigma_m < 0$) si estendono due rami paralleli alla bisettrice ($45^circ$) fino a $-R_"eH"$ (adottato per sicurezza anche in compressione).
   ],
   [
-    #figure(
-      fit-box(include "figs/fatica/fatica-fig76.typ"),
-    )
-  ],
+    #figure(include "figs/fatica/fatica-fig76.typ"),
+    
+  ]
 )
-
 ==== Cenni sui diagrammi di Moore--Kommer--Jasper e di Rös
 
 - *Diagramma di Moore--Kommer--Jasper:* porta in ascissa il rapporto di ciclo $R = sigma_"min" \/ sigma_"max" in [-1, 1]$ e in ordinata $sigma_"max"$. Poiché $R$ è legato in modo non lineare a $(sigma_m, sigma_a)$, la retta di Goodman diventa un arco crescente da $sigma_(D-1)$ verso $R_m$ troncato a $R_"p0.2"$, risultando scomodo per il tracciamento manuale.
