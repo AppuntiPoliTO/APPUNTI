@@ -721,7 +721,7 @@ La nucleazione del danno nasce sempre da micro-irregolarità superficiali (*cres
 Il coefficiente $C_F$ non dipende solo dalla rugosità $R_a$, ma è diagrammato anche in funzione del carico di rottura statico $R_m$. Sebbene un alto $R_m$ sembri ostacolare la frattura, negli acciai riduce la duttilità: nell'abaco *$R_m$ funge quindi da indice indiretto di fragilità*.
 
 #grid(
-  columns: (0.90fr, 1fr),
+  columns: (0.90fr, 1.1fr),
   column-gutter: 0.9em,
   align: (left + horizon, center + horizon),
   [
