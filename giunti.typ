@@ -3,10 +3,8 @@
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
 #let nota(body) = block(
-  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,
+  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, breakable: false, body,
 )
-#let circ = sym.degree
-#let varphi = $phi$
 
 #set heading(numbering: "1.")
 #set figure(numbering: none)
@@ -14,7 +12,5 @@
 
 #include "_parts/giunti/p1.typ"
 #include "_parts/giunti/p2.typ"
-
 #include "_parts/giunti/p3.typ"
-
 #include "_parts/giunti/p4.typ"
