@@ -843,22 +843,7 @@ $ sigma_n = frac(P, 2 a d) , quad sigma_n = frac(3 M, 2 d a^2) $
 Per $a slash rho = 4$, il picco al bordo sale a circa $3 sigma_n$ in trazione e $2 sigma_n$ in flessione: lontano dalle gole il diagramma mantiene l'andamento uniforme o lineare a *farfalla*, mentre presso il bordo subisce un brusco incremento non lineare di ampiezza e gradiente.
 
 Nei calcoli manuali di progetto si amplifica la sola componente principale già attiva nel caso nominale, lasciando al coefficiente di sicurezza la copertura delle componenti trasversali secondarie ($sigma_r$, $sigma_t$).
-#break
-=== Fattore di concentrazione statico $K_t$ e diagrammi di Peterson
-
-==== Procedura di calcolo in statica e definizione di $K_t$
-
-Per evitare modelli analitici complessi diversi per ogni forma, la verifica statica mantiene le formule elementari delle travi (o di dischi e tubi) correggendole in tre passi:
-
-+ *Calcolo della tensione nominale.* Individuata la sezione minima dell'intaglio, si calcola la tensione massima che vi agirebbe in assenza di discontinuità ($sigma_"nom"$ o $tau_"nom"$) mediante De Saint-Venant.
-+ *Applicazione del coefficiente correttivo.* Noti geometria, proporzioni e tipo di carico, si ricava da diagrammi sperimentali o modelli numerici il fattore di concentrazione statico per valutare la *tensione effettiva* di picco.
-+ *Verifica di resistenza.* Si confronta la tensione locale (oppure quella nominale, in base alla duttilità del materiale e allo stato limite adottato) con la resistenza limite divisa per il coefficiente di sicurezza.
-
-Il rapporto tra la tensione principale massima effettiva all'apice dell'intaglio e la tensione nominale nella sezione ristretta definisce il *fattore di concentrazione delle tensioni* (o *fattore di forma*), indicato con $K_t$ o $alpha_k$:
-
-$ K_t = frac(sigma^"max", sigma_"nom") $
-
-Per un albero con gola (diametro minimo $d$, diametro esterno $D$, raggio di fondo $r$) soggetto a forza assiale $F$, vale $sigma_"nom" = (4 F) / (pi d^2)$: la gola attiva la terna $sigma_z$, $sigma_c$, $sigma_r$ (con $sigma_r = 0$ sul bordo), ma $K_t$ amplifica la sola componente assiale dominante $sigma_z$. Per le geometrie comuni $K_t$ deriva per *via sperimentale* (fotoelasticità, estensimetri, vernici fragili); per forme non tabellate si ricorre alla *via numerica* (FEM o BEM).
+#break(breakable:false)[]
 
 ==== Limite teorico per raggio nullo e risposta elastoplastica
 
