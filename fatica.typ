@@ -487,14 +487,14 @@ Nelle prime fasi di progetto, alcune correlazioni empiriche evitano campagne lun
 #nota[
   *Ambito applicativo delle stime empiriche.* Le relazioni di Bach e Fuchs servono solo per predimensionamenti di massima e confronti rapidi tra materiali. Per la progettazione esecutiva e la certificazione normativa, la dispersione statistica della fatica impone campagne sperimentali dedicate o banche dati certificate.
 ]
-
-==== Effetto della tensione media sul limite di fatica
+#block(breakable: false)[==== Effetto della tensione media sul limite di fatica
 
 Sovrapponendo una tensione media statica $sigma_m$, il limite di fatica cambia sensibilmente: in trazione ($sigma_m > 0$) lo sforzo medio apre i microdifetti superficiali e abbatte rapidamente l'ampiezza ammissibile $sigma_a$ fino ad annullarla a $R_m$.
 
 Nei dati su acciaio raccolti da Collins, passare dal ciclo simmetrico ($sigma_m = 0$) a una tensione media di trazione di $60 thin 000$ psi ($approx 400$ MPa) quasi dimezza il limite a vita infinita. In compressione ($sigma_m < 0$), al contrario, la resistenza cresce leggermente perché il carico statico ostacola l'apertura della cricca, almeno finché non subentra la plasticizzazione.
 
 Per lavorare sul piano anziché sulla superficie 3D, alla curva S–N (sezione a $sigma_m$ costante) si affianca in coppia il *diagramma di Haigh*, ottenuto sezionando la superficie a numero di cicli $N$ costante.
+]
 
 ==== Costruzione del diagramma di Haigh e retta di Goodman
 
