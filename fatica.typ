@@ -653,7 +653,7 @@ In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta l
 #v(0.5em)
 
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1fr, 1.2fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),
   [
