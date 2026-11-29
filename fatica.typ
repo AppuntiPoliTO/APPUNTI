@@ -443,8 +443,7 @@ Se il materiale possiede un vero asintoto orizzontale, qualsiasi ciclo con $sigm
 
 Nella regione a termine, invece, il progettista entra in ordinata con la tensione alternata nominale $sigma_a$ e legge sulla curva la vita ammissibile $overline(N)$: se la durata richiesta in esercizio supera $overline(N)$, occorre ridurre le tensioni o scendere sotto $sigma_D$.
 
-
-=== Dispersione statistica, metodo stair-case e stime empiriche
+#block(breakable: false)[=== Dispersione statistica, metodo stair-case e stime empiriche
 
 Le prove di fatica hanno una dispersione intrinseca elevata, dovuta a micro-eterogeneità del materiale, tolleranze geometriche e variabilità superficiale. A parità di $sigma_a$, le vite a rottura possono spaziare su oltre un ordine di grandezza, rendendo indispensabile un approccio probabilistico.
 
@@ -464,7 +463,8 @@ Le prove di fatica hanno una dispersione intrinseca elevata, dovuta a micro-eter
   ],
 )
 
-#v(0.5em)
+#v(0.5em)]
+
 
 
 
