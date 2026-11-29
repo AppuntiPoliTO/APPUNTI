@@ -456,7 +456,7 @@ Le prove di fatica hanno una dispersione intrinseca elevata, dovuta a micro-eter
   [
     Nel diagramma S–N le rotture (`x`) e i campioni sospesi senza cedimento o *run-outs* (`o`) formano una fascia dispersa, interpolata con modelli statistici come la distribuzione di Weibull a due parametri.
 
-    Le curve iso-probabilità indicano la frazione di rotture: $B_90$ (90% di rotture, superata solo dal 10% dei provini migliori), la mediana $B_50$ (50% di rotture) e la cautelativa $B_10$ (10% di rotture, ossia *affidabilità del 90%*).
+    Le curve iso-probabilità indicano la frazione di rotture: $B_90$ (90% di rotture, superata solo dal 10% dei provini migliori), la mediana $B_50$ (50% di rotture) e la cautelativa $B_10$ (10% di rotture, ossia *affidabilità del 90%*). Nel progetto ordinario si usa la curva mediana $B_50$ (50% di probabilità di rottura), affidando le incertezze al coefficiente di sicurezza; nei settori ad alta affidabilità o vincolati da prassi normativa, come i cuscinetti a corpi volventi, si adotta direttamente la curva conservativa $B_10$ (90% di sopravvivenza).
   ],
   [
     #figure(
@@ -467,7 +467,7 @@ Le prove di fatica hanno una dispersione intrinseca elevata, dovuta a micro-eter
 
 #v(0.5em)
 
-Nel progetto ordinario si usa la curva mediana $B_50$ (50% di probabilità di rottura), affidando le incertezze al coefficiente di sicurezza; nei settori ad alta affidabilità o vincolati da prassi normativa, come i cuscinetti a corpi volventi, si adotta direttamente la curva conservativa $B_10$ (90% di sopravvivenza).
+
 
 #nota[
   *Il metodo stair-case (Dixon–Mood).* Per stimare il limite mediano $B_50$ di $sigma_(D-1)$ si testano in sequenza almeno 15 provini a passo costante $d$: se il provino $i$-esimo si rompe si scende a $sigma_(i+1) = sigma_i - d$, se supera il troncamento (*run-out*) si sale a $sigma_i + d$. Elaborando l'evento meno frequente (es. filetti M8 a $sigma_m = 400$ MPa, $d = 10$ MPa, $N = 5 dot.op 10^6$, 7 non rotture su 15 da $sigma_0 = 30" MPa"$), si ricavano $sigma_(D,50) = sigma_0 + d(A \/ N plus.minus 0.5) approx 47.9" MPa"$ ($+0.5$ per le non rotture, $-0.5$ per le rotture) e la deviazione standard. Alla frequenza massima ammissibile ($f = 100$ Hz), con $approx 5$ ore medie a provino fino a $2 dot.op 10^6$ cicli, un lotto di 15 campioni richiede comunque $t_"tot" approx 75$ ore ($approx 3$ giorni continui) per un singolo punto della curva S–N.
