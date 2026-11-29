@@ -1,7 +1,7 @@
 // Figura estratta da fatica.typ (riga 1793) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 1.55cm, {
+#canvas(length: 1.2cm, {
   // BBox: x in [-2.05, 2.90] (dx=4.95), y in [-2.20, 3.85], length=1.55cm -> larghezza = 7.67 cm <= 8.2 cm
   import draw: *
 
