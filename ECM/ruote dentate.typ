@@ -1,9 +1,7 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
@@ -13,25 +11,20 @@
   let k = if m.width > 0pt { calc.min(1, size.width / m.width) } else { 1 }
   scale(k * 100%, body, reflow: true)
 })
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 = *Ruote Dentate e Trasmissioni ad Ingranaggi*
 
-La trasmissione del moto tramite ingranaggi avviene per *ingranamento* tra i denti a *profilo coniugato* di due ruote. Si tratta quindi di una trasmissione per contatto diretto tra superfici, attraverso il quale viene trasferita la coppia dalla ruota che impone il moto (detta *conduttrice*, *motrice* o *pignone*) alla ruota che viene trascinata in rotazione, detta *condotta*.
+La trasmissione del moto tramite ingranaggi avviene per *ingranamento* tra i denti a *profilo coniugato* di due ruote. Si tratta quindi di una trasmissione per contatto diretto tra superfici, attraverso il quale viene trasferita la coppia dalla ruota che impone il moto (detta *conduttrice*, *motrice* o *pignone*) alla ruota che viene trascinata in rotazione, detta *condotta*. Rispetto alle trasmissioni flessibili (*cinghia-puleggia*), gli ingranaggi garantiscono *precisione e costanza dell'interasse*, *elevata capacità di trasmissione di coppie e potenze*, *costanza del rapporto di trasmissione $tau$* ed elevati regimi di rotazione (in applicazioni speciali anche *senza contatto* tramite *ingranaggi magnetici*).
 
 A seconda delle condizioni di carico e della disposizione geometrica degli alberi tra i quali si trasmette il moto, le ruote dentate si dividono in diverse famiglie (cilindriche, coniche, a vite senza fine) e possono essere dotate di *denti diritti* oppure *elicoidali*.
 
-== Classificazione geometrica 
+== Classificazione geometrica
 
-/ Ruote cilindriche a denti diritti (_spur gears_): impiegate per collegare alberi ad *assi paralleli* in applicazioni caratterizzate da velocità e potenze non eccessivamente elevate. Lo sviluppo longitudinale del dente risulta parallelo all'asse di rotazione della ruota.
+/ Ruote cilindriche a denti diritti (_spur gears_): impiegate per collegare alberi ad *assi paralleli* in applicazioni caratterizzate da velocità e potenze non eccessivamente elevate. Lo sviluppo longitudinale del dente risulta parallelo all'asse di rotazione della ruota. Rientrano tra le configurazioni ad assi paralleli anche il *sistema rocchetto-dentiera* (caso limite con una ruota di raggio infinito) e i *rotismi epicicloidali* (o *planetari*), usati per realizzare elevati rapporti di riduzione tra alberi coassiali.
 / Ruote cilindriche a denti elicoidali: impiegate anch'esse per *assi paralleli*; in questo caso i denti si sviluppano lungo la larghezza di fascia seguendo un tratto di elica, risultando quindi obliqui rispetto all'asse della ruota.
-/ Ruote coniche (o troncoconiche): utilizzate per trasmettere il moto tra alberi con *assi incidenti* (tipicamente ortogonali a $90^degree$). La parte solida della ruota è costituita da un tronco di cono sulla cui superficie laterale sono ricavati i denti, i quali possono avere sviluppo sia diritto sia elicoidale.
-/ Vite senza fine e ruota elicoidale coniugata: impiegate per alberi con *assi sghembi* (solitamente ruotati nello spazio di $90^degree$). La vite presenta una dentatura elicoidale continua del tutto analoga a una filettatura: ruotando attorno al proprio asse senza traslare, essa produce l'effetto apparente di un avanzamento continuo (_"senza fine"_) che ingrana e trascina in rotazione la ruota dentata coniugata.
+/ Ruote coniche (o troncoconiche): utilizzate per trasmettere il moto tra alberi con *assi incidenti* (tipicamente ortogonali a $90^degree$, come nei differenziali). La parte solida della ruota è costituita da un tronco di cono sulla cui superficie laterale sono ricavati i denti, i quali possono avere sviluppo sia diritto sia elicoidale.
+/ Vite senza fine e ruota elicoidale coniugata (e ruote ipoidi): impiegate per alberi con *assi sghembi* (solitamente ruotati nello spazio di $90^degree$). La vite presenta una dentatura elicoidale continua del tutto analoga a una filettatura: ruotando attorno al proprio asse senza traslare, essa produce l'effetto apparente di un avanzamento continuo (_"senza fine"_) che ingrana e trascina in rotazione la ruota dentata coniugata.
 
 #v(1em)
 
@@ -106,14 +99,14 @@ Tra le infinite curve matematiche che soddisfano la condizione di coniugazione, 
 
 
 === Generazione geometrica e cinematica dell'evolvente
- il profilo ad evolvente può essere interpretato fisicamente come la traccia lasciata su un'ala cartacea $B$ (solidale al contorno di un cilindro di base ideale $A$) quando il cilindro ruota, da una punta scrivente mantenuta in posizione $b$ a distanza fissa dal punto di tangenza $e$ (come se appartenesse a un tratto rigido che si svolge dal cilindro).
+Il profilo ad evolvente può essere interpretato fisicamente come la traccia lasciata su un'ala cartacea $B$ (solidale al contorno di un cilindro di base ideale $A$) quando il cilindro ruota, da una punta scrivente mantenuta in posizione $b$ a distanza fissa dal punto di tangenza $e$ (come se appartenesse a un tratto rigido che si svolge dal cilindro).
 
 #grid(
   columns: (1.2fr, 1fr),
   column-gutter: 1.5em,
   align: (left + horizon, center + horizon),
   [
-===== Elementi del tracciamento    
+==== Elementi del tracciamento
     / Cilindro (o cerchio) di base ($A$): disco ideale di centro $O$ attorno al quale si avvolge il filo generatore.
     / Piano solidale ($B$): settore anulare solidale al disco $A$ su cui viene tracciata la curva del fianco del dente.
     / Filo inestensibile ($f$-$e$-$d$): avvolto sul disco nel tratto $f$-$e$ e mantenuto perfettamente teso, rettilineo e tangente al cerchio di base nel punto $e$.
@@ -158,7 +151,6 @@ Nel caso dell'ingranamento tra due ruote dentate, la geometria che governa la ci
     / Punto generatore ($g$): punto di contatto istantaneo che, muovendosi lungo la generatrice $a$-$b$, traccia idealmente e simultaneamente i due profili coniugati ad evolvente $c$-$d$ (sulla Ruota $1$) ed $e$-$f$ (sulla Ruota $2$).
   ],
   [
-// FASE 2 - COSTRUZIONE
 #include "figs/ruote-dentate/ruote-dentate-fig03.typ"
   ]
 )
@@ -173,7 +165,7 @@ Nel caso dell'ingranamento tra due ruote dentate, la geometria che governa la ci
 
 #v(1em)
 
-===== Relazioni cinematiche e geometriche fondamentali
+==== Relazioni cinematiche e geometriche fondamentali
 Dallo studio dell'accoppiamento ad evolvente di cerchio discendono tre proprietà analitiche fondamentali:
 
 #set enum(numbering: "a)")
@@ -191,7 +183,7 @@ Dallo studio dell'accoppiamento ad evolvente di cerchio discendono tre propriet�
   column-gutter: 1.5em,
   align: (left + horizon, center + horizon),
   [
-===== Parametri geometrici    
+==== Parametri geometrici
     / Centro di rotazione ($O$): asse fisso della ruota dentata.
     / Punto primitivo ($P$): punto di tangenza sulla circonferenza primitiva, per il quale passano sia la tangente orizzontale sia la linea di pressione.
     / Raggio primitivo ($r$): raggio della circonferenza primitiva (tratteggiata).
@@ -199,10 +191,7 @@ Dallo studio dell'accoppiamento ad evolvente di cerchio discendono tre propriet�
     / Angolo di pressione ($Phi$ o $alpha$): angolo formato dalla linea di pressione con la tangente orizzontale in $P$ (uguale, per lati mutuamente perpendicolari, all'angolo al centro compreso tra $O P$ e $r_B$).
   ],
   move(dx: 0.4cm)[
-
-// FASE 2 - COSTRUZIONE
 #include "figs/ruote-dentate/ruote-dentate-fig04.typ"
-
   ]
 )
 
@@ -215,9 +204,6 @@ Dallo studio dell'accoppiamento ad evolvente di cerchio discendono tre propriet�
     *Scelta progettuale dell'angolo di pressione $Phi$* \
     Un'inclinazione $Phi > 0$ (o $alpha$) è indispensabile affinché il sistema possa lavorare secondo lo schema equivalente della coppia di pulegge di base collegate dalla retta d'azione, ma nelle applicazioni comuni è mantenuta *compresa tra $20^degree$ e $25^degree$*. \
     Un angolo $Phi$ troppo elevato genererebbe infatti una componente della forza di contatto dominante in *direzione radiale* (verticale, che sollecita inutilmente alberi e cuscinetti) e una componente molto ridotta in *direzione tangenziale* (orizzontale), penalizzando fortemente la coppia utile trasmessa sull'albero.
-
-
-//da qui revisiona
 
 === Geometria e proprietà delle ruote dentate
 Durante l'ingranamento, ciascun dente di una ruota si inserisce ciclicamente nel vano compreso tra due denti consecutivi della ruota coniugata. È quindi indispensabile attribuire al dente un'*estensione radiale finita e calibrata* affinché il punto di contatto possa scorrere liberamente sul fianco per tutta la durata dell'angolo di rotazione previsto, il quale risulta suddiviso in *angolo di accesso* (prima del centro di istantanea rotazione $P$) e *angolo di recesso* (dopo $P$). Tale proporzionamento deve evitare sia condizioni di *interferenza o incastro* geometrico, sia condizioni eccessivamente lasche che impedirebbero di mantenere la continuità del contatto lungo il *segmento di ingranamento* $a$-$b$.
@@ -264,7 +250,7 @@ Indicato con $z$ (oppure $N$) il *numero di denti* complessivo della ruota e con
     
     Dividendo lo sviluppo totale della circonferenza primitiva ($2 pi r = pi D$) per il numero totale di denti $z$ che equipaggia la corona, si ottiene la porzione di circonferenza destinata a ciascun dente (_pieno_ + _vano_):
     $ p = frac(2 pi r, z) = frac(pi D, z) $
-==== Modulo ($m$)
+===== Modulo ($m$)
     Poiché il passo $p$ contiene il numero irrazionale $pi$, per disporre di un *parametro razionale* comodo nei calcoli e nelle tabelle di unificazione si definisce il *modulo* $m$ come il rapporto tra il passo primitivo $p$ e $pi$. 
     
     Esso risulta quindi pari al rapporto diretto tra il diametro primitivo $D$ e il numero dei denti $z$:
@@ -615,13 +601,6 @@ Anche per le operazioni di dimensionamento delle *ruote cilindriche a dentatura 
 #include "figs/ruote-dentate/ruote-dentate-fig12.typ"
 
 #include "figs/ruote-dentate/ruote-dentate-fig13.typ"
-// FASE 3 - VERIFICA
-// 1. Verifica allineamento del fianco sinistro del dente centrale e della linea di quota:
-//    - Fianco: da (-0.70, 0.65) a (-0.34, 1.65) -> pendenza dy/dx = 1.00 / 0.36 = 2.778 (angolo 70.2deg, cioè phi_t = 19.8deg ~ 20deg).
-//    - Intersezione con la linea primitiva y = 1.15: x = -0.70 + 0.50 * 0.36 = -0.52 -> P = (-0.52, 1.15).
-//    - Prolungamento da (-0.30, 1.76) a (0.20, 3.13): per x = -0.30, y = 1.15 + 0.22 * 2.75 = 1.755; per x = 0.20, y = 1.15 + 0.72 * 2.75 = 3.13. Allineato esattamente col fianco e col centro degli archi P = (-0.52, 1.15). OK.
-// 2. Tutte le 27 linee verticali di campitura terminano esattamente sul contorno superiore della cremagliera. OK.
-// 3. Regole del codice: nessuna parola vietata, tutti gli arc hanno anchor: "origin" e start < stop, entrambe le etichette sono avvolte in text(size: 7pt)[...].
   ]
 )
 
@@ -709,50 +688,9 @@ dove $f$ rappresenta il *numero di filetti* (o principi) della vite e $N$ il num
   Anche nel caso dell'accoppiamento tra vite senza fine (caratterizzata dall'angolo di avvolgimento del filetto) e ruota elicoidale, l'approccio progettuale mantiene come *paradigma di riferimento la dentatura diritta delle ruote cilindriche*, alla quale si riconducono i calcoli di verifica e dimensionamento mediante opportune trasformazioni e correzioni geometriche specifiche per l'ingranamento vite-ruota.
 
 
-#v(1.2em)
+#pagebreak(weak: true)
 
-== Generalità e classificazione delle trasmissioni mediante ingranaggi
-
-Gli *alberi di trasmissione* consentono di trasferire potenza e moto rotatorio mediante l'applicazione di una coppia e di una velocità angolare. Quando è necessario trasmettere il moto tra alberi diversi (con assi *paralleli*, *incidenti* oppure *sghembi*) garantendo un preciso rapporto di trasmissione, si ricorre agli *ingranaggi*, ovvero dispositivi accessori costituiti da coppie di ruote dentate coniugate che ingranano tra loro.
-
-=== Peculiarità degli ingranaggi rispetto alle trasmissioni flessibili
-
-La trasmissione di potenza e coppia mediante ruote dentate presenta vantaggi strutturali e cinematici fondamentali rispetto ad altri sistemi di collegamento, come le trasmissioni flessibili *cinghia-puleggia*:
-
-#grid(
-  columns: (1fr, 1fr),
-  gutter: 1.2em,
-  [
-    *Precisione e costanza dell'interasse* \
-    Viene garantito il mantenimento di una misura precisa e costante dell'interasse tra gli alberi, condizione non assicurata nelle trasmissioni a cinghia a causa dell'*elasticità della cinghia* stessa e dell'*inflessione degli alberi* sotto carico.
-  ],
-  [
-    *Coppie e potenze molto elevate* \
-    Il sistema è in grado di trasmettere carichi gravosi grazie all'*elevata rigidezza e resistenza* meccanica del materiale metallico costituente il corpo della ruota.
-  ],
-  [
-    *Precisione cinematica e costanza di $tau$* \
-    La lavorazione di precisione delle superfici laterali (*fianchi*) dei denti assicura un'elevata regolarità nel trasferimento del moto e la *costanza nel tempo del rapporto di trasmissione* $tau$.
-  ],
-  [
-    *Regimi di rotazione e varianti speciali* \
-    Consentono di operare a *velocità di rotazione elevate*. Inoltre, oltre al tradizionale contatto meccanico tra i fianchi, per applicazioni particolari l'accoppiamento può essere realizzato _senza contatto_ tramite forze magnetiche permanenti (*ingranaggi magnetici*).
-  ]
-)
-
-#v(1em)
-
-=== Classificazione geometrica in base alla disposizione degli assi
-
-La geometria delle ruote dentate viene classificata in primo luogo in funzione della posizione reciproca nello spazio degli assi degli alberi da connettere:
-
-/ Alberi ad assi paralleli: si impiegano *ruote a corpo cilindrico* con *denti diritti* oppure con *denti elicoidali*. Rientrano in questa categoria due configurazioni particolari: il *sistema rocchetto-dentiera*, caso limite di accoppiamento ad assi paralleli in cui una ruota cilindrica ingrana con un elemento rettilineo dentato (*dentiera*, corrispondente a una ruota di _raggio infinito_), e i *rotismi epicicloidali* (o *planetari*), impiegati quando è necessario mantenere il medesimo verso di rotazione o realizzare elevati rapporti di riduzione tra due alberi *coassiali allineati*.
-
-/ Alberi ad assi incidenti: si impiegano *ruote coniche* (o più propriamente *troncoconiche*, poiché il corpo solido della ruota occupa fisicamente un tronco di cono), con assi tipicamente disposti a $90^circ$, largamente utilizzate ad esempio nei *meccanismi differenziali*.
-
-/ Alberi ad assi sghembi: gli assi non sono paralleli e non si intersecano nello spazio, ma sono posti a una certa distanza minima (*interasse*) e ruotati tra loro, tipicamente di $90^circ$. Per realizzare la trasmissione si ricorre all'accoppiamento *vite senza fine - ruota elicoidale* oppure alle *ruote ipoidi*.
-
-#v(1em)
+== Carichi, danneggiamento e dimensionamento degli ingranaggi
 
 === Determinazione dei carichi agenti sulle ruote dentate e sugli alberi
 Per analizzare le azioni mutue scambiate tra gli elementi della trasmissione, si adotta la seguente convenzione di nomenclatura (valida anche permutando i pedici per indicare le reazioni uguali e contrarie):
@@ -802,7 +740,6 @@ Nelle *ruote cilindriche a denti elicoidali*, i denti si sviluppano lungo la lar
     / Angoli caratteristici ($phi_n$, $phi_t$, $psi$): l'orientamento spaziale del parallelepipedo delle forze è governato dall'angolo d'elica $psi$, dall'*angolo di pressione normale* $phi_n$ (misurato nel piano normale al dente) e dall'*angolo di pressione trasversale* $phi_t$ (misurato nel piano di rotazione $x$-$y$).
   ],
   align(center)[
-// FASE 2 - COSTRUZIONE
 #include "figs/ruote-dentate/ruote-dentate-fig16.typ"
   ]
 )
@@ -851,23 +788,16 @@ In ognuno dei casi esaminati, lo scopo della verifica strutturale e del dimensio
 
 #v(1em)
 
-=== Cinematica dell'ingranamento e azione coniugata dei profili
-Affinché la trasmissione del moto tra due ruote dentate avvenga correttamente, è indispensabile garantire la *continuità del contatto* durante l'intera rotazione relativa, evitando istanti di perdita di presa (stasi o _"blackout"_ nella trasmissione di potenza) e discontinuità cinematiche che produrrebbero urti e saltellamenti. Durante la rotazione, il punto di contatto scorre lungo il fianco dei denti in presa e non deve abbandonare una coppia di denti finché la coppia di denti successiva non sia già entrata in contatto.
+=== Tipici danneggiamenti e rotture caratteristiche negli ingranaggi
+In esercizio i denti delle ruote dentate sono soggetti a sollecitazioni cicliche ripetute (ogni volta che il singolo dente entra ed esce dalla presa) sia di flessione al piede sia di pressione di contatto sui fianchi. Le modalità di danneggiamento caratteristiche sono riconducibili a due grandi famiglie:
 
-Questa condizione si realizza se i fianchi dei denti (che non possono avere semplice forma rettilinea o a parallelepipedo) sono disegnati secondo *profili coniugati*. Due profili in rotazione relativa attorno ai rispettivi centri fissi $A$ e $B$ si dicono coniugati se soddisfano le seguenti proprietà geometriche e cinematiche:
+- *Cedimento strutturale del dente per fatica a flessione:* la cricca si innesca tipicamente al *piede del dente*, dove il piccolo raggio di raccordo genera una severa intensificazione delle tensioni (effetto d'intaglio). La superficie di frattura mostra la tipica morfologia bimodale della fatica: una zona liscia/martellata di propagazione progressiva e una zona ruvida di rottura fragile finale.
+- *Cedimento statico per sovraccarico:* qualora la coppia applicata superi bruscamente la resistenza statica della dentatura, si verifica il tranciamento improvviso di uno o più denti; la superficie di frattura presenta un aspetto uniformemente ruvido/statico, privo della distinzione fra zona di propagazione e rottura finale.
+- *Danneggiamento superficiale per contatto (pitting):* l'applicazione ciclica della pressione hertziana di contatto lungo il fianco del dente genera un massimo tensionale *sub-superficiale* (in profondità, non esattamente sulla superficie). Quando tale stato tensionale induce micro-cedimenti locali che propagano fino in superficie, si verifica il distacco di piccole scaglie di materiale (*butteratura* o *pitting*), che degrada progressivamente il profilo del dente, aumenta rumorosità e vibrazioni e può innescare la rottura finale.
 
-/ Costanza del rapporto di trasmissione ($tau$): il rapporto tra le velocità angolari dei due corpi si mantiene rigorosamente costante nel tempo:
-  $ tau = omega_B / omega_A = "cost" $
-/ Tangenza geometrica in $C$: in ogni istante, nel punto geometrico di contatto $C$ le superfici dei due profili ammettono un *piano di tangenza comune*.
-/ Direzione di scambio delle forze (Retta d'azione): trascurando l'attrito, la forza risultante dalla pressione di contatto che i due profili si scambiano agisce lungo la direzione *normale* (ortogonale) al piano di tangenza comune nel punto $C$, denominata *retta d'azione* (o *linea d'azione*).
+Di conseguenza, le normative di progetto (AGMA, ISO) articolano il calcolo strutturale di una coppia di ingranaggi su due verifiche parallele e indispensabili: la *verifica a flessione a fatica al piede del dente* (e statica) e la *verifica a fatica da contatto superficiale (pitting)* sui fianchi.
 
-#block[
-  *Legge fondamentale dell'ingranamento:* \
-  Comunque si sposti il punto di contatto $C$ lungo i profili durante la rotazione relativa dei due corpi, la *retta d'azione* interseca il segmento congiungente i centri di rotazione $A$ e $B$ (*linea dei centri* o *interasse*) sempre nel medesimo punto fisso $P$, detto *centro di istantanea rotazione relativo* (o *punto di contatto primitivo*).
-]
-
-
-=== Progettazione di ingranaggi cilindrici a denti diritti// [DA AUDIO]
+=== Progettazione di ingranaggi cilindrici a denti diritti
 Nelle ruote cilindriche a denti diritti la linea longitudinale di sviluppo del profilo del dente è parallela all'asse di rotazione della ruota e dell'albero. Questa configurazione è impiegata per velocità periferiche e potenze non eccessivamente elevate. Durante l'ingranamento, il contatto tra due denti affacciati avviene simultaneamente lungo un'intera retta di contatto parallela agli assi, poiché tutta la larghezza del fianco si interfaccia istantaneamente con il fianco coniugato.
 
 
@@ -881,7 +811,6 @@ Il problema dell'analisi delle tensioni nel dente è tutt'altro che banale perch
 
 #v(1em)
 
-// [DA AUDIO]
 ==== Produzione per generazione mediante utensile creatore
 Le ruote dentate cilindriche vengono comunemente realizzate per asportazione di truciolo a partire da un corpo cilindrico grezzo pieno (privo di denti) mediante un utensile denominato *creatore* (in inglese *rack*). Il creatore ha la forma di una dentiera rettilinea dotata di profili taglienti coniugati a quelli dei denti da ottenere. L'utensile compie un moto di lavoro rettilineo alternativo di taglio lungo la direzione assiale della lunghezza del dente; contemporaneamente, il cilindro grezzo ruota e trasla gradualmente rispetto al creatore in modo da esporre porzioni successive della superficie laterale e tagliare in successione tutti i vani tra i denti.
 #v(1em)
@@ -1041,7 +970,7 @@ Il flusso logico-iterativo per il dimensionamento e la verifica della coppia di 
 A partire dall'albero di trasmissione — a sua volta preliminarmente dimensionato a torsione — si fissa un *diametro primitivo indicativo del pignone* $d_1$, sufficientemente più ampio rispetto al diametro dell'albero stesso per consentire il calettamento o la lavorazione integrale. Noto il rapporto di trasmissione $tau$, resta preliminarmente definito anche il *diametro primitivo della ruota* $d_2$, verificando immediatamente la compatibilità geometrica della coppia con l'*interasse da specifica*. Dalle grandezze cinematiche e dinamiche note (potenza $P$ e velocità angolare $omega_1$) si ricava quindi la coppia motrice $M_1 = P / omega_1$ e, dividendo per il raggio primitivo $d_1 / 2$, si determinano le *azioni scambiate sul dente* (a partire dalla forza tangenziale $F_t$).
 
 *2. Scelta del numero di denti e modulo di primo tentativo* \
-Consultando i diagrammi disponibili in letteratura per un dato *angolo di pressione* (noto a progetto, tipicamente $alpha = 20^circle$), si individua il *numero di denti minimo* $z_1$ del pignone (ad esempio per evitare il fenomeno dell'interferenza al piede). Dal rapporto tra il diametro primitivo preliminare $d_1$ e il numero di denti $z_1$ si determina quindi un *valore di primo tentativo del modulo* $m = d_1 / z_1$ (da ricondurre ai valori unificati da normativa).
+Consultando i diagrammi disponibili in letteratura per un dato *angolo di pressione* (noto a progetto, tipicamente $alpha = 20^circ$), si individua il *numero di denti minimo* $z_1$ del pignone (ad esempio per evitare il fenomeno dell'interferenza al piede). Dal rapporto tra il diametro primitivo preliminare $d_1$ e il numero di denti $z_1$ si determina quindi un *valore di primo tentativo del modulo* $m = d_1 / z_1$ (da ricondurre ai valori unificati da normativa).
 
 *3. Dimensionamento iterativo a flessione e verifica finale a Pitting* \
 Si imposta la disuguaglianza di sicurezza tra la *tensione massima di fatica a flessione* e la *tensione ammissibile a flessione* ($sigma_(max, "FATICA") <= sigma_("amm,FATICA")$). Inserendo il valore di primo tentativo del modulo $m$ e vincolando la *larghezza di fascia* $b$ in modo che il rapporto caratteristico $b / m$ resti compreso nell'intervallo ottimale:
@@ -1049,4 +978,4 @@ $ 9 <= b / m <= 14 $
 si procede per *successive iterazioni* assestando i valori di $b$ e $m$ fino al pieno soddisfacimento della disuguaglianza _(ricordando che, ad ogni tentativo di modifica del modulo $m$, varia proporzionalmente anche l'altezza complessiva del dente, data dalla somma di addendum e dedendum)_. 
 
 Consolidati infine i parametri geometrici definitivi della dentatura — larghezza di fascia $b$, modulo $m$, numero di denti $z$ e diametro primitivo $d_p$ (o $D$) — si procede alla necessaria *verifica ad usura superficiale (pitting)* controllando che risulti soddisfatta anche la condizione $sigma_(max, "USURA") <= sigma_("amm,CONTATTO")$.
-#pagebreak()
+#pagebreak(weak: true)

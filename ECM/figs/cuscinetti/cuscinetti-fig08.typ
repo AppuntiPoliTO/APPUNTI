@@ -1,7 +1,7 @@
 // Figura estratta da cuscinetti.typ (riga 744) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 1cm, {
+#canvas(length: 0.7cm, {
 import draw: *
 let axis-lbl(pos, body, ..args) = content(pos, text(size: 6.5pt, body), ..args)
 let n-lbl(pos, body, angle) = content(pos, text(size: 4.5pt, body), anchor: "south-west", angle: angle)

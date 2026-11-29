@@ -1,18 +1,11 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
-// Nota / osservazione
 #let nota(body) = block(
   width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
 #set heading(numbering: "1.")
 = *Collegamenti filettati*
 == Serraggio
@@ -106,7 +99,7 @@ A differenza del collegamento albero-mozzo, in cui l'interferenza è di natura g
   [#include "figs/collegamenti-filettati/collegamenti-filettati-fig05.typ"],
 )
 
-$ i = p dot.op n_("giri") $
+$ i = p dot n_("giri") $
 
 
 
@@ -153,30 +146,30 @@ Per ricavare la relazione analitica tra il momento di serraggio $M_T$ e la forza
   align: (left + horizon, center + horizon),[#strong[Avvitamento e serraggio:]
 Durante il serraggio, il filetto della vite (il blocco) tende a risalire lungo il piano inclinato della madrevite. Sulla superficie di contatto si sviluppano:
 - Una componente di reazione normale alla superficie di contatto, $F_N$.
-- Una forza di attrito $F_("attrito") = f dot.op F_N$, parallela al piano inclinato e opposta al verso del moto relativo.
+- Una forza di attrito $F_("attrito") = f dot F_N$, parallela al piano inclinato e opposta al verso del moto relativo.
 
-La somma vettoriale di $F_N$ e $F_("attrito")$ fornisce la forza resistente all'avvitamento $F_(R E S)$, inclinata rispetto alla normale $F_N$ dell'angolo di attrito $phi.alt$, definito dalla relazione:
+La somma vettoriale di $F_N$ e $F_("attrito")$ fornisce la forza resistente all'avvitamento $F_"RES"$, inclinata rispetto alla normale $F_N$ dell'angolo di attrito $phi.alt$, definito dalla relazione:
 
 $ tan phi.alt = f $
 
 dove $f$ è il coefficiente di attrito tra i materiali della vite e della madrevite.
 
-Per riportare l'equilibrio nel sistema di riferimento globale del bullone (direzione assiale $V$ e direzione tangenziale/circonferenziale $U$), la forza applicata dall'esterno che equilibra $F_(R E S)$ (uguale in modulo e opposta in verso) viene scomposta in una componente assiale $F_V$ e in una componente circonferenziale $F_U$. Poiché l'angolo complessivo formato tra $F_(R E S)$ e la direzione verticale $V$ è pari a $(alpha_m + phi.alt)$, dalla trigonometria si ottiene:
+Per riportare l'equilibrio nel sistema di riferimento globale del bullone (direzione assiale $V$ e direzione tangenziale/circonferenziale $U$), la forza applicata dall'esterno che equilibra $F_"RES"$ (uguale in modulo e opposta in verso) viene scomposta in una componente assiale $F_V$ e in una componente circonferenziale $F_U$. Poiché l'angolo complessivo formato tra $F_"RES"$ e la direzione verticale $V$ è pari a $(alpha_m + phi.alt)$, dalla trigonometria si ottiene:
 
 $ F_U = F_V tan(alpha_m + phi.alt) $
 
 ], [#include "figs/collegamenti-filettati/collegamenti-filettati-fig09.typ"])
 Poiché la forza tangenziale $F_U$ agisce mediamente a una distanza dall'asse della vite pari al raggio medio $frac(d_m, 2)$ (dove $d_m$ è il diametro medio della filettatura, corrispondente a $d_2$), il momento torcente di serraggio necessario a vincere la resistenza sui filetti vale:
 
-$ M_T = F_U frac(d_m, 2) = frac(F_V, 2) [ d_m dot.op tan(alpha_m + phi.alt) ] $
+$ M_T = F_U frac(d_m, 2) = frac(F_V, 2) [ d_m dot tan(alpha_m + phi.alt) ] $
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[#strong[Svitamento e condizione di svitamento spontaneo:]
-In fase di svitamento, il moto relativo lungo il piano inclinato si inverte (il filetto scende) e di conseguenza la forza di attrito $F_("attrito")$ si ribalta di $180degree$ per opporsi alla discesa. Nel caso generale in cui l'angolo d'attrito è maggiore dell'angolo d'inclinazione dell'elica ($phi.alt > alpha_m$), la risultante $F_(R E S)$ cade dalla parte opposta rispetto alla verticale, formando con $F_V$ l'angolo $(phi.alt - alpha_m)$ e invertendo il verso di $F_U$. Il momento necessario allo svitamento risulta opposto a quello di serraggio:
+In fase di svitamento, il moto relativo lungo il piano inclinato si inverte (il filetto scende) e di conseguenza la forza di attrito $F_("attrito")$ si ribalta di $180degree$ per opporsi alla discesa. Nel caso generale in cui l'angolo d'attrito è maggiore dell'angolo d'inclinazione dell'elica ($phi.alt > alpha_m$), la risultante $F_"RES"$ cade dalla parte opposta rispetto alla verticale, formando con $F_V$ l'angolo $(phi.alt - alpha_m)$ e invertendo il verso di $F_U$. Il momento necessario allo svitamento risulta opposto a quello di serraggio:
 
-$ M_("svit") = -F_U frac(d_m, 2) = -frac(F_V, 2) [d_m dot.op tan(phi.alt - alpha_m)] =\  frac(F_V, 2) [d_m dot.op tan(alpha_m - phi.alt)] $
+$ M_("svit") = -F_U frac(d_m, 2) = -frac(F_V, 2) [d_m dot tan(phi.alt - alpha_m)] =\  frac(F_V, 2) [d_m dot tan(alpha_m - phi.alt)] $
  Pertanto, se $phi.alt > alpha_m$, si ha $M_("svit") < 0$: il collegamento non si svita da solo ma richiede l'applicazione di un momento di segno opposto per effettuare lo svitamento comandato.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig10.typ"])
 
 
@@ -184,16 +177,16 @@ $ M_("svit") = -F_U frac(d_m, 2) = -frac(F_V, 2) [d_m dot.op tan(phi.alt - alpha
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Nel caso particolare in cui l'angolo di attrito sia invece inferiore all'angolo dell'elica ($phi.alt < alpha_m$), la risultante $F_(R E S)$ rimane dallo stesso lato della verticale rispetto all'avvitamento e la componente $F_U$ mantiene lo stesso verso del serraggio:
+  align: (left + horizon, center + horizon),[Nel caso particolare in cui l'angolo di attrito sia invece inferiore all'angolo dell'elica ($phi.alt < alpha_m$), la risultante $F_"RES"$ rimane dallo stesso lato della verticale rispetto all'avvitamento e la componente $F_U$ mantiene lo stesso verso del serraggio:
 
-$ M = F_U frac(d_m, 2) = frac(F_V, 2) [d_m dot.op tan(alpha_m - phi.alt)] > 0 quad "se " phi.alt < alpha_m $ In tale condizione, il collegamento tende allo #strong[svitamento spontaneo] (autosvitamento, specialmente in presenza di piccoli disturbi o vibrazioni), e un eventuale momento positivo applicato nel verso di serraggio agirebbe in realtà per frenare lo svitamento spontaneo.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig11.typ"])
+$ M = F_U frac(d_m, 2) = frac(F_V, 2) [d_m dot tan(alpha_m - phi.alt)] > 0 quad "se " phi.alt < alpha_m $ In tale condizione, il collegamento tende allo #strong[svitamento spontaneo] (autosvitamento, specialmente in presenza di piccoli disturbi o vibrazioni), e un eventuale momento positivo applicato nel verso di serraggio agirebbe in realtà per frenare lo svitamento spontaneo.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig11.typ"])
 
 ==== Attrito al sottotesta
 Per tenere conto anche dell'attrito sviluppato sulla superficie di contatto anulare del sottotesta (o del dado) in rotazione rispetto al pezzo o alla rondella, si aggiunge il contributo di un momento resistente di attrito agente su un diametro efficace del sottotesta $d_t$, caratterizzato da un coefficiente di attrito specifico $f_s = tan phi.alt_s$ (generalmente distinto da $f = tan phi.alt$, poiché i materiali di vite e dado/madrevite possono essere uguali tra loro mentre i materiali tra sottotesta e pezzo o rondella sono spesso diversi):
 
-$ M_T = frac(F_V, 2) [d_m dot.op tan(alpha_m + phi.alt) + d_t dot.op tan phi.alt_s] $
+$ M_T = frac(F_V, 2) [d_m dot tan(alpha_m + phi.alt) + d_t dot tan phi.alt_s] $
 
-$ M_("svit") = frac(F_V, 2) [d_m dot.op tan(alpha_m - phi.alt) - d_t dot.op tan phi.alt_s] $
+$ M_("svit") = frac(F_V, 2) [d_m dot tan(alpha_m - phi.alt) - d_t dot tan phi.alt_s] $
 
 ==== Effetto della forma triangolare o trapezoidale del filetto
 #grid(
@@ -201,11 +194,11 @@ $ M_("svit") = frac(F_V, 2) [d_m dot.op tan(alpha_m - phi.alt) - d_t dot.op tan 
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Nei filetti a profilo triangolare e trapezoidale esiste un secondo piano inclinato dovuto all'inclinazione $alpha$ del fianco del filetto rispetto alla direzione radiale (per le filettature metriche, $2 alpha = 60degree arrow.r.double alpha = 30degree$). La forza normale effettiva agente perpendicolarmente al fianco del filetto non è $F_N$, bensì la sua proiezione $frac(F_N, cos alpha)$. Di conseguenza, la forza d'attrito reale vale:
 
-$ F_("attrito") = tan phi.alt dot.op frac(F_N, cos alpha) $
+$ F_("attrito") = tan phi.alt dot frac(F_N, cos alpha) $
 
 da cui si ricava:
 
-$ tan phi.alt = frac(F_("attrito") dot.op cos alpha, F_N) quad arrow.l.r.double quad frac(tan phi.alt, cos alpha) = frac(F_("attrito"), F_N) $
+$ tan phi.alt = frac(F_("attrito") dot cos alpha, F_N) quad arrow.l.r.double quad frac(tan phi.alt, cos alpha) = frac(F_("attrito"), F_N) $
 
 ], [#include "figs/collegamenti-filettati/collegamenti-filettati-fig12.typ"])
 Per mantenere la medesima struttura formale dell'equazione di serraggio, si definisce un #strong[coefficiente d'attrito apparente] (o equivalente) $tan phi.alt'$ (talvolta indicato come $tan phi.alt^*$):
@@ -215,9 +208,9 @@ $ tan phi.alt' = frac(tan phi.alt, cos alpha) $
 ==== Formulazione generale e approssimazione lineare
 Sostituendo $phi.alt$ con $phi.alt'$, le equazioni complete per il momento di serraggio e di svitamento diventano:
 
-$ M_T = frac(F_v, 2) [d_m dot.op tan(alpha_m + phi.alt') + d_t dot.op tan phi.alt_s] $
+$ M_T = frac(F_v, 2) [d_m dot tan(alpha_m + phi.alt') + d_t dot tan phi.alt_s] $
 
-$ M_("svit") = frac(F_v, 2) [d_m dot.op tan(alpha_m - phi.alt') - d_t dot.op tan phi.alt_s] $
+$ M_("svit") = frac(F_v, 2) [d_m dot tan(alpha_m - phi.alt') - d_t dot tan phi.alt_s] $
 
 dove:
 - $F_v$ = forza assiale agente sulla vite;
@@ -228,13 +221,12 @@ dove:
 - $tan phi.alt_s = f_s$ = coefficiente di attrito (sottotesta–pezzi);
 - $tan phi.alt = f$ = coefficiente di attrito (vite–madrevite);
 - $tan phi.alt' = frac(tan phi.alt, cos alpha)$ = coefficiente di attrito apparente ($alpha = 30degree$ per filettature metriche);
-- $alpha_m$ = angolo dell'elica, legato al passo $p$ e al diametro medio $d_m$ dalla relazione $tan alpha_m = frac(p, pi dot.op d_m)$.
+- $alpha_m$ = angolo dell'elica, legato al passo $p$ e al diametro medio $d_m$ dalla relazione $tan alpha_m = frac(p, pi dot d_m)$.
 
 Infine, assumendo in prima approssimazione per piccoli angoli che $tan(alpha_m + phi.alt') tilde.eq tan alpha_m + tan phi.alt'$ e sostituendo l'espressione di $tan alpha_m$ e $tan phi.alt'$, il momento di serraggio viene espresso nella forma a tre addendi comunemente adottata nella letteratura tecnica e nelle normative (che separa il contributo geometrico del passo, quello dell'attrito sui filetti inclinati e quello dell'attrito al sottotesta):
 
-$ M_T = frac(F_v, 2) (d_m dot.op tan alpha_m + d_m dot.op tan phi.alt' + d_t dot.op tan phi.alt_s) = frac(F_v, 2) (frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) + d_t dot.op tan phi.alt_s) $
+$ M_T = frac(F_v, 2) (d_m dot tan alpha_m + d_m dot tan phi.alt' + d_t dot tan phi.alt_s) = frac(F_v, 2) (frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) + d_t dot tan phi.alt_s) $
 
-// NOTA: \div convertito con div (modulo sym)
 #pagebreak()
 == Resistenza
 
@@ -242,7 +234,7 @@ $ M_T = frac(F_v, 2) (d_m dot.op tan alpha_m + d_m dot.op tan phi.alt' + d_t dot
 
 Nell'analisi delle sollecitazioni agenti sul fusto della vite durante il serraggio (nel tratto compreso fra il sottotesta e la madrevite), occorre considerare la sola quota parte del momento di serraggio che fotografa l'interazione tra i filetti della vite e quelli della madrevite. Scompare pertanto il contributo opposto dall'attrito tra il sottotesta e la superficie del pezzo serrato, in quanto tale dissipazione non si scarica sul fusto della vite. La vite sopporta quindi simultaneamente un carico assiale $F_v$ e un momento torcente $M_T^"*"$ dovuto all'attrito sui filetti, espresso dai primi due addendi della formulazione del momento di serraggio:
 
-$ M_T^"*" = frac(F_v, 2) (d_m dot.op tan alpha_m + d_m dot.op tan phi.alt') = frac(F_v, 2) ( frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) ) $
+$ M_T^"*" = frac(F_v, 2) (d_m dot tan alpha_m + d_m dot tan phi.alt') = frac(F_v, 2) ( frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) ) $
 
 Il primo termine rappresenta l'azione legata all'inclinazione dell'elica (angolo $alpha_m$, passo $p$), mentre il secondo tiene conto dell'attrito mediante l'angolo $phi.alt'$, che incorpora il fatto che le superfici di contatto sono doppiamente inclinate sia nella direzione dell'elica sia per l'inclinazione $alpha$ del fianco del filetto rispetto alla sezione trasversale del fusto.
 
@@ -250,45 +242,45 @@ Dal punto di vista del calcolo delle sollecitazioni, occorre stabilire quale sia
 
 $ A_n = frac(pi d_n^2, 4), quad quad W_t = frac(pi d_n^3, 16) $
 
-Altre normative (ad esempio la normativa tedesca) ritengono invece che una piccola porzione alla radice del filetto partecipi alla resistenza della sezione trasversale, definendo un diametro leggermente superiore al diametro di nocciolo, indicato come diametro della sezione resistente ($d_(r e s)$). In ogni applicazione progettuale ci si attiene alla sezione resistente prescritta dalla normativa tecnica adottata.
+Altre normative (ad esempio la normativa tedesca) ritengono invece che una piccola porzione alla radice del filetto partecipi alla resistenza della sezione trasversale, definendo un diametro leggermente superiore al diametro di nocciolo, indicato come diametro della sezione resistente ($d_"res"$). In ogni applicazione progettuale ci si attiene alla sezione resistente prescritta dalla normativa tecnica adottata.
 
 Durante la fase di serraggio, analogamente a quanto avviene in un albero di trasmissione soggetto a una coppia motrice contrastata da una coppia resistente, la coppia di serraggio viene contrastata dalle resistenze d'attrito e torce elasticamente il fusto della vite. Sul fusto agiscono dunque simultaneamente una tensione normale assiale $sigma_a$ (dove il pedice $a$ indica esclusivamente la direzione assiale della vite, anche in condizioni statiche, e non una tensione alternata) e una tensione tangenziale torsionale $tau$ (calcolabile con la teoria della trave per sezione circolare utilizzando $M_t^"*"$, equivalente a $M_T^"*"$):
 
-$ sigma_a = frac(4 dot.op F_v, pi dot.op d_n^2), quad quad tau = frac(16 dot.op M_t^"*", pi dot.op d_n^3) $
+$ sigma_a = frac(4 dot F_v, pi dot d_n^2), quad quad tau = frac(16 dot M_t^"*", pi dot d_n^3) $
 
 Applicando il criterio di resistenza di Von Mises, la tensione ideale equivalente $sigma_(i d)$ si scrive come:
 
-$ sigma_(i d) = sqrt(sigma_a^2 + 3 dot.op tau^2) = sigma_a dot.op sqrt(1 + 3 dot.op (frac(tau, sigma_a))^2) $
+$ sigma_(i d) = sqrt(sigma_a^2 + 3 dot tau^2) = sigma_a dot sqrt(1 + 3 dot (frac(tau, sigma_a))^2) $
 
 Esplicitando il rapporto $tau / sigma_a$ tramite l'espressione di $M_T^"*"$, si ottiene:
 
-$ frac(tau, sigma_a) = frac(16 dot.op M_T^"*", pi dot.op d_n^3) dot.op frac(pi dot.op d_n^2, 4 dot.op F_v) = frac(4, d_n dot.op F_v) dot.op frac(F_v, 2) ( frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) ) = frac(2, d_n) ( frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) ) $
+$ frac(tau, sigma_a) = frac(16 dot M_T^"*", pi dot d_n^3) dot frac(pi dot d_n^2, 4 dot F_v) = frac(4, d_n dot F_v) dot frac(F_v, 2) ( frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) ) = frac(2, d_n) ( frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) ) $
 
 Definendo il fattore adimensionale $k$, che dipende esclusivamente dai parametri geometrici della filettatura e dal coefficiente d'attrito:
 
-$ k = [ frac(2, d_n) ( frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) ) ] $
+$ k = [ frac(2, d_n) ( frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) ) ] $
 
 la tensione ideale equivalente assume la forma compatta:
 
-$ sigma_(i d) = sigma_a dot.op sqrt(1 + 3 dot.op k^2) arrow.r.double sigma_a = frac(sigma_(i d), sqrt(1 + 3 dot.op k^2)) tilde.eq frac(sigma_(i d), 1.3) $
+$ sigma_(i d) = sigma_a dot sqrt(1 + 3 dot k^2) arrow.r.double sigma_a = frac(sigma_(i d), sqrt(1 + 3 dot k^2)) tilde.eq frac(sigma_(i d), 1.3) $
 
-Per i valori geometrici e d'attrito tipici della bulloneria, infatti, il termine $sqrt(1 + 3 dot.op k^2)$ si attesta intorno a $1.3$; nella manualistica industriale si utilizza spesso questo fattore correttivo del $30\%$ per correlare rapidamente la tensione assiale sul fusto alla tensione equivalente comprensiva della torsione.
+Per i valori geometrici e d'attrito tipici della bulloneria, infatti, il termine $sqrt(1 + 3 dot k^2)$ si attesta intorno a $1.3$; nella manualistica industriale si utilizza spesso questo fattore correttivo del $30\%$ per correlare rapidamente la tensione assiale sul fusto alla tensione equivalente comprensiva della torsione.
 
 === Forza assiale limite, momento di serraggio e coefficienti d'attrito
 
 Il collegamento filettato deve lavorare in campo lineare elastico, poiché un eventuale snervamento (plasticizzazione) impedirebbe di garantire nel tempo l'interferenza, la pressione di contatto e l'attrito attesi tra le parti. La tensione limite di riferimento è pertanto il limite elastico allo $0.2\%$, $R_(p 0.2)$, ridotto tramite un fattore di scala $X$:
 
-$ sigma_(i d, l i m) = X dot.op R_(p 0.2) arrow.r.double sigma_(a, l i m) = frac(X dot.op R_(p 0.2), sqrt(1 + 3 dot.op k^2)) $
+$ sigma_("id,lim") = X dot R_(p 0.2) arrow.r.double sigma_(a, "lim") = frac(X dot R_(p 0.2), sqrt(1 + 3 dot k^2)) $
 
 Il fattore $X$ serve a sfruttare il più possibile il materiale in fase di precarico mantenendo al contempo un margine per assorbire l'incremento di forza che insorgerà durante l'esercizio. Tipicamente si assume $X = 0.9$ (pari al $90\%$ di $R_(p 0.2)$), sebbene in specifiche applicazioni o normative possa scendere a $0.80 div 0.85$.
 
-Moltiplicando $sigma_(a, l i m)$ per l'area resistente $A_n$ si ottiene la forza assiale limite $F_(v, l i m)$ applicabile alla vite al montaggio, che rappresenta anche il punto di equilibrio nominale nel diagramma di interferenza, e il corrispondente momento di serraggio totale $M_T$ da prescrivere (comprensivo dell'attrito sotto testa):
+Moltiplicando $sigma_(a, "lim")$ per l'area resistente $A_n$ si ottiene la forza assiale limite $F_(v, "lim")$ applicabile alla vite al montaggio, che rappresenta anche il punto di equilibrio nominale nel diagramma di interferenza, e il corrispondente momento di serraggio totale $M_T$ da prescrivere (comprensivo dell'attrito sotto testa):
 
-$ F_(v, l i m) = sigma_(a, l i m) dot.op A_n = frac(X dot.op R_(p 0.2), sqrt(1 + 3 dot.op k^2)) dot.op frac(pi dot.op d_n^2, 4) $
+$ F_(v, "lim") = sigma_(a, "lim") dot A_n = frac(X dot R_(p 0.2), sqrt(1 + 3 dot k^2)) dot frac(pi dot d_n^2, 4) $
 
-$ M_T = frac(F_(v, l i m), 2) ( frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) + d_t dot.op tan phi.alt_s ) $
+$ M_T = frac(F_(v, "lim"), 2) ( frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) + d_t dot tan phi.alt_s ) $
 
-Per i calcoli sulla bulloneria normale si assume un diametro medio di strisciamento sotto testa pari a $d_t tilde.eq 1.3 dot.op d$ (dove $d$ è il diametro nominale della vite), mentre in altri casi $d_t$ va valutato dal disegno costruttivo della vite.
+Per i calcoli sulla bulloneria normale si assume un diametro medio di strisciamento sotto testa pari a $d_t tilde.eq 1.3 dot d$ (dove $d$ è il diametro nominale della vite), mentre in altri casi $d_t$ va valutato dal disegno costruttivo della vite.
 
 Per quanto riguarda il coefficiente d'attrito $f = tan phi.alt$ nell'accoppiamento acciaio-acciaio, si riscontrano i seguenti intervalli sperimentali in funzione del trattamento superficiale e della lubrificazione:
 - Viti brunite o fosfatate lubrificate con olio: $0.12 div 0.18$.
@@ -302,9 +294,9 @@ Nella valutazione della resistenza del fusto conviene assumere il coefficiente d
 
 Nella normativa delle viti e dei bulloni i materiali sono identificati mediante classi di resistenza espresse da due numeri separati da un punto, nella forma $x.y$, dove:
 
-$ x = frac(R_m, 100), quad quad y = 10 dot.op frac(R_(p 0.2), R_m) $
+$ x = frac(R_m, 100), quad quad y = 10 dot frac(R_(p 0.2), R_m) $
 
-Moltiplicando $x$ per $100$ si ottiene il carico unitario di rottura $R_m$ in $"MPa"$, mentre moltiplicando $R_m$ per $0.y$ (ovvero $y/10$) si ricava il limite di snervamento $R_(p 0.2)$ in $"MPa"$. Ad esempio, la classe $8.8$ indica $R_m = 800 "MPa"$ e $R_(p 0.2) = 0.8 dot.op 800 = 640 "MPa"$.
+Moltiplicando $x$ per $100$ si ottiene il carico unitario di rottura $R_m$ in $"MPa"$, mentre moltiplicando $R_m$ per $0.y$ (ovvero $y/10$) si ricava il limite di snervamento $R_(p 0.2)$ in $"MPa"$. Ad esempio, la classe $8.8$ indica $R_m = 800 "MPa"$ e $R_(p 0.2) = 0.8 dot 800 = 640 "MPa"$.
 
 Le classi normalizzate previste sono: $3.6 - 4.6 - 4.8 - 5.6 - 5.8 - 6.6 - 8.8 - 10.9 - 12.9$, con un incremento progressivo sia della resistenza a rottura (da circa $300 "MPa"$ fino a $1200 "MPa"$) sia del rapporto tra snervamento e rottura. Per lavori di carpenteria nelle costruzioni sono prescritti una classe minima $8.8$ e un diametro minimo $"M 12"$.
 
@@ -344,9 +336,9 @@ $ F'_v = |F_v| + Delta C_v, \ F'_p = |F_p| - Delta C_p, \  C = Delta C_v + Delta
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Esprimendo gli spostamenti in funzione delle forze tramite le deformabilità (cedevolezze) $delta_v$ della vite e $delta_p$ delle parti serrate, si ricavano i fattori di ripartizione del carico esterno:
 
-$ C = Delta C_p + Delta C_v = frac(Delta u, delta_p) + frac(Delta u, delta_v) = Delta u frac(delta_v + delta_p, delta_p dot.op delta_v) $
+$ C = Delta C_p + Delta C_v = frac(Delta u, delta_p) + frac(Delta u, delta_v) = Delta u frac(delta_v + delta_p, delta_p dot delta_v) $
 
-$ frac(Delta C_v, C) = frac(Delta u, delta_v) dot.op frac(delta_p dot.op delta_v, Delta u dot.op (delta_v + delta_p)) = frac(delta_p, delta_v + delta_p) $
+$ frac(Delta C_v, C) = frac(Delta u, delta_v) dot frac(delta_p dot delta_v, Delta u dot (delta_v + delta_p)) = frac(delta_p, delta_v + delta_p) $
 
 Da cui seguono le formule di ripartizione (analoghe a una regola della leva):
 
@@ -360,13 +352,13 @@ $ Delta C_v = C frac(delta_p, delta_v + delta_p), quad quad Delta C_p = C frac(d
   align: (left + horizon, center + horizon),[Per determinare analiticamente i fattori di ripartizione occorre calcolare le deformabilità $delta_v$ e $delta_p$. Applicando la teoria della trave caricata a sforzo normale $F_v$, la tensione assiale $sigma = F_v / A$ genera per la legge di Hooke una deformazione $epsilon.alt = sigma / E = F_v / (E A)$. \ Integrando la relazione $epsilon.alt = d u / d x$ lungo la lunghezza $L$ a sezione costante si ottiene lo spostamento $u = F_v L / (E A)$, da cui la deformabilità (reciproco della rigidezza per unità di lunghezza):
 ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig17.typ"])
 
-$ delta = frac(u, F) = frac(L, E dot.op A) $
+$ delta = frac(u, F) = frac(L, E dot A) $
 
 Poiché il fusto della vite presenta generalmente tratti a sezione diversa all'interno della lunghezza serrata $L_p$ (tratto non filettato $l_1, A_1$, eventuale tratto centrale alleggerito $l_2, A_2$, tratto filettato $l_3, A_3$ fino alla madrevite), la deformabilità complessiva $delta_v$ della vite (di diametro nominale $d$ e modulo elastico $E_v$) si calcola come somma dei contributi in serie:
 
-$ delta_v = frac(u_v, F_v) = frac(L_v, E_v dot.op A_v) = sum frac(l_(i, e f f i c a c e), E_v dot.op A_i) = frac(1, E_v) ( frac(l_1 + 0.4 dot.op d, A_1) + frac(l_2, A_2) + frac(l_3 + 0.4 dot.op d, A_3) ) $
+$ delta_v = frac(u_v, F_v) = frac(L_v, E_v dot A_v) = sum frac(l_(i, "efficace"), E_v dot A_i) = frac(1, E_v) ( frac(l_1 + 0.4 dot d, A_1) + frac(l_2, A_2) + frac(l_3 + 0.4 dot d, A_3) ) $
 
-I termini aggiuntivi $0.4 dot.op d$ tengono conto della cedevolezza elastica localizzata nella testa della vite e nella zona impegnata del dado (poiché la deformazione non termina bruscamente in corrispondenza dei piani di sottotesta e sottodado): si estende pertanto idealmente la lunghezza efficace del primo e dell'ultimo tratto di una quantità pari al $40\%$ del diametro, mantenendo le rispettive aree $A_1$ e $A_3$. L'area $A_3$ del tratto filettato è valutata utilizzando il diametro medio $d_m$ ("area media"). La formula va adattata alla specifica geometria della vite impiegata.
+I termini aggiuntivi $0.4 dot d$ tengono conto della cedevolezza elastica localizzata nella testa della vite e nella zona impegnata del dado (poiché la deformazione non termina bruscamente in corrispondenza dei piani di sottotesta e sottodado): si estende pertanto idealmente la lunghezza efficace del primo e dell'ultimo tratto di una quantità pari al $40\%$ del diametro, mantenendo le rispettive aree $A_1$ e $A_3$. L'area $A_3$ del tratto filettato è valutata utilizzando il diametro medio $d_m$ ("area media"). La formula va adattata alla specifica geometria della vite impiegata.
 Per quanto riguarda i pezzi serrati, il calcolo esatto richiederebbe la conoscenza della distribuzione reale delle tensioni e deformazioni da schiacciamento. In prima approssimazione ci si riconduce a un cilindro cavo equivalente di area $A_p$ tale da produrre la stessa contrazione assiale del caso reale a parità di carico:
 
 $ delta_p = frac(u_p, F_p) = frac(L_p, E_p A_p) quad "(materiali dei pezzi serrati uguali)" $
@@ -388,13 +380,13 @@ $ A_p = frac(pi, 4) (D_p^2 - d_f^2) $],[#include "figs/collegamenti-filettati/co
   align: (left + horizon, center + horizon),[#strong[Caso b) $D_p / d_(e t) = 1 div 3$:] la zona interessata dalla compressione si allarga a tronco di cono (cono di pressione), ma le dimensioni trasversali del pezzo non sono sufficienti a contenerlo interamente e il cono risulta troncato dal bordo esterno $D_p$. Definita la lunghezza efficace $L_p^"*" = min(L_p; 8D)$:
 
 ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig19.typ"])
-$ A_p = frac(pi, 4)(d_(e t)^2 - d_f^2) + frac(pi, 8)(frac(D_p, d_(e t)) - 1)(0.2 dot.op d_(e t) dot.op L_p^"*" + frac(L_p^("*2"), 100)) $
+$ A_p = frac(pi, 4)(d_(e t)^2 - d_f^2) + frac(pi, 8)(frac(D_p, d_(e t)) - 1)(0.2 dot d_(e t) dot L_p^"*" + frac(L_p^("*2"), 100)) $
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[#strong[Caso c) $D_p / d_(e t) gt.eq 3$:] i pezzi serrati sono molto estesi trasversalmente, per cui il cono di pressione è completamente contenuto all'interno del volume del solido senza raggiungere i bordi laterali. Con $L_p^"*" = min(L_p; 8D)$:
 
-$ A_p = frac(pi, 4)[(d_(e t) + 0.1 dot.op L_p^"*")^2 - d_f^2] $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig20.typ"])
+$ A_p = frac(pi, 4)[(d_(e t) + 0.1 dot L_p^"*")^2 - d_f^2] $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig20.typ"])
 
 === Accorgimenti costruttivi per diminuire il carico sulle viti
 
@@ -404,7 +396,7 @@ Dall'espressione $Delta C_v = C frac(delta_p, delta_v + delta_p)$ risulta che, a
   columns: (1fr, 1fr),
   rows: 2,
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[#strong[Aumento della lunghezza della vite:] si interpone ad esempio un distanziale cilindrico impiegando una vite con gambo completamente filettato. Sebbene l'allungamento incrementi anche la deformabilità $delta_p$ delle parti serrate, dimensionando opportunamente il distanziale è possibile far crescere $delta_v$ in misura maggiore rispetto a $delta_p$. ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig21.typ"],[Nel diagramma di forzamento, $F_(v, l i m)$ rimane invariata (dipendendo dal diametro di nocciolo $d_n$), mentre la retta della vite risulta più inclinata verso l'asse delle ascisse; di conseguenza, a parità di $C$, $Delta C_v$ diminuisce e $Delta C_p$ aumenta.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig22.typ"])
+  align: (left + horizon, center + horizon),[#strong[Aumento della lunghezza della vite:] si interpone ad esempio un distanziale cilindrico impiegando una vite con gambo completamente filettato. Sebbene l'allungamento incrementi anche la deformabilità $delta_p$ delle parti serrate, dimensionando opportunamente il distanziale è possibile far crescere $delta_v$ in misura maggiore rispetto a $delta_p$. ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig21.typ"],[Nel diagramma di forzamento, $F_(v, "lim")$ rimane invariata (dipendendo dal diametro di nocciolo $d_n$), mentre la retta della vite risulta più inclinata verso l'asse delle ascisse; di conseguenza, a parità di $C$, $Delta C_v$ diminuisce e $Delta C_p$ aumenta.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig22.typ"])
 
 
 
@@ -412,15 +404,15 @@ Dall'espressione $Delta C_v = C frac(delta_p, delta_v + delta_p)$ risulta che, a
   columns: (1fr, 1fr),
   rows:2,
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[#strong[Impiego di viti con fusto alleggerito:] si riduce il diametro del gambo non filettato a un valore $d_g < d_n$ (area $A_g = pi d_g^2 / 4$). In questo caso la sezione critica non è più quella di nocciolo, bensì la sezione calibrata alleggerita $A_g$, in base alla quale devono essere ricalcolati $k$, la forza assiale limite $F_(v, l i m)$ e il momento di serraggio $M_T$:
+  align: (left + horizon, center + horizon),[#strong[Impiego di viti con fusto alleggerito:] si riduce il diametro del gambo non filettato a un valore $d_g < d_n$ (area $A_g = pi d_g^2 / 4$). In questo caso la sezione critica non è più quella di nocciolo, bensì la sezione calibrata alleggerita $A_g$, in base alla quale devono essere ricalcolati $k$, la forza assiale limite $F_(v, "lim")$ e il momento di serraggio $M_T$:
 
-$ k = [frac(2, d_g)(frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha))] $
+$ k = [frac(2, d_g)(frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha))] $
 
-$ F_(v, l i m) = sigma_(a, l i m) dot.op A_g = frac(X dot.op R_(p 0.2), sqrt(1 + 3 dot.op k^2)) dot.op frac(pi dot.op d_g^2, 4) $
+$ F_(v, "lim") = sigma_(a, "lim") dot A_g = frac(X dot R_(p 0.2), sqrt(1 + 3 dot k^2)) dot frac(pi dot d_g^2, 4) $
 
-$ M_T = frac(F_(v, l i m), 2)(frac(p, pi) + d_m dot.op frac(tan phi.alt, cos alpha) + d_t dot.op tan phi.alt) $
+$ M_T = frac(F_(v, "lim"), 2)(frac(p, pi) + d_m dot frac(tan phi.alt, cos alpha) + d_t dot tan phi.alt) $
 
-],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig23.typ"],[Nel diagramma di forzamento, a parità di deformabilità del pezzo $delta_p$, la retta della vite si inclina maggiormente verso l'asse $u$ e il punto di intersezione iniziale scende a un valore inferiore $F_(v, l i m) " (alleggerita)"$: la modifica agisce dunque sia abbassando la forza assiale limite di serraggio sia riducendo la quota parte $Delta C_v$ che si scarica sulla vite in esercizio.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig24.typ"])
+],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig23.typ"],[Nel diagramma di forzamento, a parità di deformabilità del pezzo $delta_p$, la retta della vite si inclina maggiormente verso l'asse $u$ e il punto di intersezione iniziale scende a un valore inferiore $F_(v, "lim") " (alleggerita)"$: la modifica agisce dunque sia abbassando la forza assiale limite di serraggio sia riducendo la quota parte $Delta C_v$ che si scarica sulla vite in esercizio.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig24.typ"])
 
 
 
@@ -439,7 +431,7 @@ Le incertezze al serraggio derivano da due fattori principali:
 
 Si definisce l'indice di incertezza al serraggio $I$ come il rapporto tra la forza massima nominale (desiderata) e la forza minima effettivamente trasmissibile sullo strumento:
 
-$ I = frac(F_(v, m a x), F_(v, m i n)) = frac(F_(v, l i m), F_(v, m i n)) $
+$ I = frac(F_(v, "max"), F_(v, "min")) = frac(F_(v, "lim"), F_(v, "min")) $
 
 I valori tipici di $I$ dipendono dalla tecnica e dallo strumento di serraggio adottati:
 - Serraggio con chiave dinamometrica: $I = 1.6$.
@@ -461,52 +453,52 @@ Occorre prestare particolare attenzione al conteggio del numero di superfici ($"
   columns: (1fr, 1fr),
   column-gutter: 2em,
   align: (left + horizon, center + horizon),[Combinando l'incertezza al montaggio e la perdita di interferenza per assestamento, sul diagramma di forzamento compaiono tre triangoli di interferenza concentrici:
-1. Il triangolo esterno (nominale), con vertice a $F_(v, l i m) = |F_p| = |F_v|$ e interferenza nominale $i$.
-2. Il triangolo intermedio, con vertice abbassato a $F_(v, m i n) = frac(F_(v, l i m), I)$ per effetto dell'incertezza di serraggio.
+1. Il triangolo esterno (nominale), con vertice a $F_(v, "lim") = |F_p| = |F_v|$ e interferenza nominale $i$.
+2. Il triangolo intermedio, con vertice abbassato a $F_(v, "min") = frac(F_(v, "lim"), I)$ per effetto dell'incertezza di serraggio.
 3. Il triangolo interno, ottenuto traslando verso sinistra di $Delta i$ la caratteristica del pezzo parallelamente a se stessa, il cui vertice corrisponde a una perdita aggiuntiva di forza $Delta F_v$:
 
 $ frac(Delta F_v, Delta i) = frac(F_v, i) = frac(F_v, F_v (delta_v + delta_p)) arrow.r.double Delta F_v = frac(Delta i, delta_v + delta_p) $
  
  ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig25.typ"])
-Il precarico minimo residuo prima dell'applicazione del carico esterno diventa pertanto $frac(F_(v, l i m), I) - Delta F_v$. Il triangolo esterno più grande viene impiegato per la verifica di resistenza statica della vite (condizione più gravosa per il materiale), mentre il triangolo interno più piccolo viene impiegato per la verifica di funzionalità / carico minimo di serraggio (condizione più sfavorevole per la tenuta e l'aderenza tra le parti).
+Il precarico minimo residuo prima dell'applicazione del carico esterno diventa pertanto $frac(F_(v, "lim"), I) - Delta F_v$. Il triangolo esterno più grande viene impiegato per la verifica di resistenza statica della vite (condizione più gravosa per il materiale), mentre il triangolo interno più piccolo viene impiegato per la verifica di funzionalità / carico minimo di serraggio (condizione più sfavorevole per la tenuta e l'aderenza tra le parti).
 === Procedura iterativa di progetto dei collegamenti filettati
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Nel calcolo progettuale di un collegamento filettato (che può comprendere più viti o bulloni, per cui il carico agente sul singolo elemento è $C = F_(t o t) / ("n° viti")$), si segue una procedura iterativa articolata nelle seguenti fasi:
+  align: (left + horizon, center + horizon),[Nel calcolo progettuale di un collegamento filettato (che può comprendere più viti o bulloni, per cui il carico agente sul singolo elemento è $C = F_"tot" / ("n° viti")$), si segue una procedura iterativa articolata nelle seguenti fasi:
 1. #strong[Scelte iniziali:] definizione del numero di viti, della classe e tipologia del materiale e della dimensione della vite. In prima approssimazione, per dimensionare l'area resistente minima in modo da evitare troppe iterazioni successive anche in vista della verifica a fatica, si utilizza la stima:
 
-$ A_(m i n) = (3 div 4) frac(C_(m a x), R_(p 0.2)) $
+$ A_"min" = (3 div 4) frac(C_"max", R_(p 0.2)) $
 
 ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig26.typ"])
-2. #strong[Calcolo dei parametri caratteristici:] determinazione di $k$, $F_(v, l i m)$, $M_T$, $delta_v$, $delta_p$, $Delta F_v$, $Delta C_v$ e $Delta C_p$.
+2. #strong[Calcolo dei parametri caratteristici:] determinazione di $k$, $F_(v, "lim")$, $M_T$, $delta_v$, $delta_p$, $Delta F_v$, $Delta C_v$ e $Delta C_p$.
 3. #strong[Verifiche:] esecuzione della verifica statica della vite, della verifica del carico minimo di serraggio e della verifica a fatica della vite.
 4. #strong[Iterazione:] qualora anche una sola delle verifiche non risulti soddisfatta, si apportano modifiche costruttive o dimensionali (sulle deformabilità, sul numero di viti, sul diametro o sulla classe del materiale) e si ripete il calcolo fino al soddisfacimento di tutte le condizioni.
 === Verifica statica della vite
 
 La verifica statica viene condotta nelle condizioni peggiori per la sollecitazione del fusto, ovvero:
-- supponendo applicata la forza limite $F_(v, l i m)$ calcolata al montaggio;
+- supponendo applicata la forza limite $F_(v, "lim")$ calcolata al montaggio;
 - senza considerare allentamenti né incertezze di montaggio (che ridurrebbero la forza agente);
-- con il carico esterno massimo applicato $C_(m a x)$.
+- con il carico esterno massimo applicato $C_"max"$.
 
 In teoria occorre verificare che la tensione equivalente di Von Mises non superi il limite di snervamento $R_(p 0.2)$:
 
-$ sigma_(i d) = sqrt(sigma_v^2 + 3 dot.op tau_v^2) lt.eq R_(p 0.2) $
+$ sigma_(i d) = sqrt(sigma_v^2 + 3 dot tau_v^2) lt.eq R_(p 0.2) $
 
-dove la tensione normale totale somma il contributo di precarico al serraggio $sigma_(a, l i m)$ e l'incremento di tensione assiale dovuto alla quota parte di carico esterno $Delta C_(m a x, v)$, mentre la tensione tangenziale resta quella immagazzinata al serraggio tramite $M_t^"*"$:
+dove la tensione normale totale somma il contributo di precarico al serraggio $sigma_(a, "lim")$ e l'incremento di tensione assiale dovuto alla quota parte di carico esterno $Delta C_("max", v)$, mentre la tensione tangenziale resta quella immagazzinata al serraggio tramite $M_t^"*"$:
 
-$ sigma_v = sigma_(a, l i m) + Delta sigma_(m a x, v) = frac(4 dot.op F_(v, l i m), pi dot.op d_n^2) + frac(4 dot.op Delta C_(m a x, v), pi dot.op d_n^2), quad quad tau_v = frac(16 dot.op M_t^"*", pi dot.op d_n^3) $
+$ sigma_v = sigma_(a, "lim") + Delta sigma_("max", v) = frac(4 dot F_(v, "lim"), pi dot d_n^2) + frac(4 dot Delta C_("max", v), pi dot d_n^2), quad quad tau_v = frac(16 dot M_t^"*", pi dot d_n^3) $
 
-In pratica, tenendo conto del fatto che $sigma_(i d, l i m) = X dot.op R_(p 0.2)$ è stata scelta appositamente al montaggio, nella manualistica si ritiene sufficiente verificare la disuguaglianza semplificata:
+In pratica, tenendo conto del fatto che $sigma_("id,lim") = X dot R_(p 0.2)$ è stata scelta appositamente al montaggio, nella manualistica si ritiene sufficiente verificare la disuguaglianza semplificata:
 
-$ sigma_(i d, l i m) + Delta sigma_(m a x, v) lt.eq R_(p 0.2) quad "cioè" quad X dot.op R_(p 0.2) + Delta sigma_(m a x, v) lt.eq R_(p 0.2) $
+$ sigma_("id,lim") + Delta sigma_("max", v) lt.eq R_(p 0.2) quad "cioè" quad X dot R_(p 0.2) + Delta sigma_("max", v) lt.eq R_(p 0.2) $
 
 Da cui derivano le espressioni immediate di controllo in termini di tensione o di carico:
 
-$ Delta sigma_(m a x, v) lt.eq (1 - X) R_(p 0.2), quad quad Delta C_(m a x, v) lt.eq (1 - X) F_(p 0.2) $
+$ Delta sigma_("max", v) lt.eq (1 - X) R_(p 0.2), quad quad Delta C_("max", v) lt.eq (1 - X) F_(p 0.2) $
 
-dove $F_(p 0.2) = R_(p 0.2) dot.op A_n$ indica il carico assiale corrispondente al raggiungimento della tensione di snervamento $R_(p 0.2)$. Ad esempio, con un precarico al $90\%$ dello snervamento ($X = 0.9$), l'incremento di carico in esercizio sulla vite deve restare entro il residuo $10\%$.
+dove $F_(p 0.2) = R_(p 0.2) dot A_n$ indica il carico assiale corrispondente al raggiungimento della tensione di snervamento $R_(p 0.2)$. Ad esempio, con un precarico al $90\%$ dello snervamento ($X = 0.9$), l'incremento di carico in esercizio sulla vite deve restare entro il residuo $10\%$.
 
 Qualora la verifica statica non sia soddisfatta, i possibili interventi correttivi sono:
 - cambiare la classe del materiale aumentandone la resistenza;
@@ -520,9 +512,9 @@ Si osserva inoltre che aumentare il diametro della vite non è sempre efficace: 
 
 L'impiego di viti alleggerite diminuisce la quota parte di carico assorbita dalla vite, ma riduce la sezione resistente di riferimento a quella alleggerita ($d_g$, $A_g$), dove le tensioni restano comunque elevate. Nelle sezioni alleggerite la verifica statica va quindi eseguita calcolando la tensione ideale rispetto al diametro $d_g$:
 
-$ sigma_(i d) = sqrt(sigma_g^2 + 3 dot.op tau_g^2) lt.eq R_(p 0.2) $
+$ sigma_(i d) = sqrt(sigma_g^2 + 3 dot tau_g^2) lt.eq R_(p 0.2) $
 
-$ sigma_g = frac(4 dot.op (F_(v, l i m) + Delta C_(m a x, v)), pi dot.op d_g^2), quad quad tau_g = frac(16 dot.op M_t^"*", pi dot.op d_g^3) $
+$ sigma_g = frac(4 dot (F_(v, "lim") + Delta C_("max", v)), pi dot d_g^2), quad quad tau_g = frac(16 dot M_t^"*", pi dot d_g^3) $
 
 In pratica, le viti alleggerite non presentano una resistenza statica molto diversa da quella delle viti non alleggerite.
 
@@ -536,26 +528,26 @@ In pratica, le viti alleggerite non presentano una resistenza statica molto dive
 ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig27.typ"])
 Dall'equazione della linea elastica per una trave di lunghezza $L$ e diametro $D$ le cui sezioni terminali subiscono una rotazione relativa $alpha$, la curvatura è $frac(1, R) = frac(M, E J) = frac(alpha, L)$, da cui la tensione massima di flessione vale:
 
-$ sigma_(m a x) = frac(M, J) dot.op frac(D, 2) = E dot.op frac(alpha, L) dot.op frac(D, 2) $
+$ sigma_"max" = frac(M, J) dot frac(D, 2) = E dot frac(alpha, L) dot frac(D, 2) $
 
-Considerando ad esempio una vite in acciaio con $E = 2 dot.op 10^5 "MPa"$, un errore di parallelismo di appena $alpha = 0.5 degree = frac(1, 114.6) "rad"$ e un rapporto $frac(D, L) = frac(1, 10)$, si sviluppa una tensione di flessione parassita pari a $sigma tilde.eq 87 "MPa"$, che si somma alle tensioni dovute al serraggio e ai carichi di esercizio. Per contenere questo effetto conviene impiegare viti snelle (rapporto $D/L$ ridotto) e prescrivere tolleranze di planarità sulle superfici di appoggio. 
+Considerando ad esempio una vite in acciaio con $E = 2 dot 10^5 "MPa"$, un errore di parallelismo di appena $alpha = 0.5 degree = frac(1, 114.6) "rad"$ e un rapporto $frac(D, L) = frac(1, 10)$, si sviluppa una tensione di flessione parassita pari a $sigma tilde.eq 87 "MPa"$, che si somma alle tensioni dovute al serraggio e ai carichi di esercizio. Per contenere questo effetto conviene impiegare viti snelle (rapporto $D/L$ ridotto) e prescrivere tolleranze di planarità sulle superfici di appoggio. 
 === Verifica del carico minimo di serraggio
 
-La verifica di funzionalità assicura che, anche nelle condizioni più sfavorevoli, la forza residua di compressione tra le parti serrate $F_(p, m i n)$ non scenda mai al di sotto di un valore minimo prescritto $F_(p, l i m)$, necessario ad esempio per garantire la tenuta delle guarnizioni o per assicurare per attrito l'assenza di scorrimenti relativi tra i componenti.
+La verifica di funzionalità assicura che, anche nelle condizioni più sfavorevoli, la forza residua di compressione tra le parti serrate $F_(p, "min")$ non scenda mai al di sotto di un valore minimo prescritto $F_(p, "lim")$, necessario ad esempio per garantire la tenuta delle guarnizioni o per assicurare per attrito l'assenza di scorrimenti relativi tra i componenti.
 
-Per tale verifica si opera sul triangolo più interno (il più piccolo) del diagramma di forzamento, che cumula sia la peggiore incertezza di serraggio (forza iniziale ridotta a $F_(v, l i m)/I$) sia la perdita completa per assestamento ($Delta F_v$). Applicando il carico esterno $C$ su tale triangolo, il punto di lavoro della parte serrata scende di $Delta C_p$ fino a $F_(p, m i n)$, che deve soddisfare la condizione:
+Per tale verifica si opera sul triangolo più interno (il più piccolo) del diagramma di forzamento, che cumula sia la peggiore incertezza di serraggio (forza iniziale ridotta a $F_(v, "lim")/I$) sia la perdita completa per assestamento ($Delta F_v$). Applicando il carico esterno $C$ su tale triangolo, il punto di lavoro della parte serrata scende di $Delta C_p$ fino a $F_(p, "min")$, che deve soddisfare la condizione:
 
-$ F_(p, l i m) lt.eq F_(p, m i n) = frac(F_(v, l i m), I) - Delta F_v - Delta C_p $
+$ F_(p, "lim") lt.eq F_(p, "min") = frac(F_(v, "lim"), I) - Delta F_v - Delta C_p $
 
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (left + horizon, center + horizon),[Se si giunge a $F_(p, m i n) = 0$, si verifica il distacco completo fra le parti serrate: in tale situazione viene meno la tenuta del collegamento e l'intero carico esterno $C$ viene sopportato esclusivamente dalla vite, condizione da evitare assolutamente sia per la funzionalità sia per l'integrità strutturale della vite stessa. Condizioni comprese tra $F_(p, l i m)$ e $0$ mantengono ancora il contatto fisico tra le superfici, ma con una pressione insufficiente a garantire la tenuta o l'aderenza richieste.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig28.typ"])
+  align: (left + horizon, center + horizon),[Se si giunge a $F_(p, "min") = 0$, si verifica il distacco completo fra le parti serrate: in tale situazione viene meno la tenuta del collegamento e l'intero carico esterno $C$ viene sopportato esclusivamente dalla vite, condizione da evitare assolutamente sia per la funzionalità sia per l'integrità strutturale della vite stessa. Condizioni comprese tra $F_(p, "lim")$ e $0$ mantengono ancora il contatto fisico tra le superfici, ma con una pressione insufficiente a garantire la tenuta o l'aderenza richieste.],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig28.typ"])
 
 Se la verifica del carico minimo di serraggio non è soddisfatta, i possibili interventi correttivi consistono nel:
 - diminuire le incertezze di montaggio utilizzando chiavi dinamometriche;
 - lavorare più accuratamente le superfici dei pezzi serrati (riducendo la rugosità $R_a$ e quindi $Delta i$ e $Delta F_v$);
-- cambiare la classe del materiale passando a una classe superiore (innalzando $F_(v, l i m)$);
+- cambiare la classe del materiale passando a una classe superiore (innalzando $F_(v, "lim")$);
 - utilizzare viti meno deformabili (con cautela, poiché ciò aumenta $Delta C_v$ avvicinando il punto di lavoro alla verifica di resistenza);
 - aumentare il numero di viti (diminuendo $C$);
 - aumentare la deformabilità del pezzo (con attenzione, cercando un compromesso tra le esigenze di resistenza della vite e di funzionalità del giunto, valutabile graficamente sul diagramma di interferenza).
@@ -581,45 +573,45 @@ $ sigma_a lt.eq 0.9 sigma_D $
 
 Ad esempio, considerando una vite $M 30$ non rullata soggetta a una tensione media pari al $40\%$ dello snervamento ($sigma_m \/ R_(p 0.2) = 0.4$), si legge sulla curva inferiore un valore di $sigma_D tilde.eq 52.5 div 53 " MPa"$, rispetto al quale la tensione alternata $sigma_a$ deve mantenersi al di sotto del $90\%$.
 === Determinazione dei cicli di carico sul diagramma di interferenza
-Per caratterizzare il ciclo di fatica agente sulla vite (elemento più critico rispetto alle parti serrate poiché presenta la sezione resistente più piccola e lavora a trazione anziché a compressione), si individuano le forze massima ($F_(v, m a x)$), minima ($F_(v, m i n)$), media ($F_(v, m)$) e alternata ($F_(v, a)$) direttamente dal diagramma di interferenza, in funzione dell'andamento nel tempo del carico esterno $C(t)$. Le tensioni alternata e media si calcolano quindi dividendo le rispettive forze per l'area resistente della filettatura $A_n$ (area di nocciolo o alla radice del filetto, a seconda della normativa tecnica adottata):
+Per caratterizzare il ciclo di fatica agente sulla vite (elemento più critico rispetto alle parti serrate poiché presenta la sezione resistente più piccola e lavora a trazione anziché a compressione), si individuano le forze massima ($F_(v, "max")$), minima ($F_(v, "min")$), media ($F_(v, m)$) e alternata ($F_(v, a)$) direttamente dal diagramma di interferenza, in funzione dell'andamento nel tempo del carico esterno $C(t)$. Le tensioni alternata e media si calcolano quindi dividendo le rispettive forze per l'area resistente della filettatura $A_n$ (area di nocciolo o alla radice del filetto, a seconda della normativa tecnica adottata):
 
 $ sigma_a = frac(F_(v, a), A_n), quad sigma_m = frac(F_(v, m), A_n) $
 
 Si distinguono tre casi operativi principali:
 #pagebreak()
-#strong[Caso a) – Ciclo all'origine \ ($0 lt.eq C(t) lt.eq C_(m a x)$):]
+#strong[Caso a) – Ciclo all'origine \ ($0 lt.eq C(t) lt.eq C_"max"$):]
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 2em,
-    align: (left + horizon, center + horizon),[Il carico esterno oscilla tra $0$ e un massimo $C_(m a x)$. Sul diagramma di interferenza la forza minima sulla vite coincide con il precarico iniziale nella condizione di equilibrio $F_(v, "lim")$, mentre la forza massima si ottiene sommando la quota parte di carico massimo spettante alla vite ($Delta C_(m a x, v)$):
+    align: (left + horizon, center + horizon),[Il carico esterno oscilla tra $0$ e un massimo $C_"max"$. Sul diagramma di interferenza la forza minima sulla vite coincide con il precarico iniziale nella condizione di equilibrio $F_(v, "lim")$, mentre la forza massima si ottiene sommando la quota parte di carico massimo spettante alla vite ($Delta C_("max", v)$):
 
-$ F_(v, m a x) = F_(v, "lim") + Delta C_(m a x, v), quad F_(v, m i n) = F_(v, "lim") $
+$ F_(v, "max") = F_(v, "lim") + Delta C_("max", v), quad F_(v, "min") = F_(v, "lim") $
 
-$ F_(v, m) = F_(v, "lim") + frac(Delta C_(m a x, v), 2), quad F_(v, a) = frac(Delta C_(m a x, v), 2) $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig30.typ"])
+$ F_(v, m) = F_(v, "lim") + frac(Delta C_("max", v), 2), quad F_(v, a) = frac(Delta C_("max", v), 2) $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig30.typ"])
 
-#strong[Caso b) – Ciclo pulsante positivo \ ($C_(m i n) lt.eq C(t) lt.eq C_(m a x)$ con $C_(m a x) > 0$ e $C_(m i n) > 0$):]
+#strong[Caso b) – Ciclo pulsante positivo \ ($C_"min" lt.eq C(t) lt.eq C_"max"$ con $C_"max" > 0$ e $C_"min" > 0$):]
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 2em,
-    align: (left + horizon, center + horizon),[La fluttuazione avviene tra due valori entrambi positivi, senza annullarsi. La condizione minima non coincide più con il punto di equilibrio ma include la quota parte di carico minimo $Delta C_(m i n, v)$:
+    align: (left + horizon, center + horizon),[La fluttuazione avviene tra due valori entrambi positivi, senza annullarsi. La condizione minima non coincide più con il punto di equilibrio ma include la quota parte di carico minimo $Delta C_("min", v)$:
 
-$ F_(v, m a x) = F_(v, "lim") + Delta C_(m a x, v), quad F_(v, m i n) = F_(v, "lim") + Delta C_(m i n, v) $
+$ F_(v, "max") = F_(v, "lim") + Delta C_("max", v), quad F_(v, "min") = F_(v, "lim") + Delta C_("min", v) $
 
-$ F_(v, m) = frac(F_(v, m a x) + F_(v, m i n), 2), quad F_(v, a) = frac(F_(v, m a x) - F_(v, m i n), 2) $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig31.typ"])
+$ F_(v, m) = frac(F_(v, "max") + F_(v, "min"), 2), quad F_(v, a) = frac(F_(v, "max") - F_(v, "min"), 2) $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig31.typ"])
 
-#strong[Caso c) – Ciclo con inversione di carico \ ($C_(m i n) lt.eq C(t) lt.eq C_(m a x)$ con $C_(m a x) > 0$ e $C_(m i n) < 0$, ossia $C_(m i n) lt.eq 0 lt.eq C_(m a x)$):]
+#strong[Caso c) – Ciclo con inversione di carico \ ($C_"min" lt.eq C(t) lt.eq C_"max"$ con $C_"max" > 0$ e $C_"min" < 0$, ossia $C_"min" lt.eq 0 lt.eq C_"max"$):]
   #grid(
     columns: (1fr, 1fr),
     column-gutter: 2em,
-    align: (left + horizon, center + horizon),[Il carico esterno inverte il proprio segno durante il ciclo. In corrispondenza di $C_(m a x) > 0$ la vite subisce un sovraccarico al di sopra del livello $F_(v, "lim")$; in corrispondenza di $C_(m i n) < 0$ il segmento di carico si colloca a sinistra del punto di equilibrio, per cui la vite si scarica al di sotto di $F_(v, "lim")$ mentre le parti risultano ulteriormente compresse. La variazione $Delta C_(m i n, v)$ assume quindi segno negativo:
+    align: (left + horizon, center + horizon),[Il carico esterno inverte il proprio segno durante il ciclo. In corrispondenza di $C_"max" > 0$ la vite subisce un sovraccarico al di sopra del livello $F_(v, "lim")$; in corrispondenza di $C_"min" < 0$ il segmento di carico si colloca a sinistra del punto di equilibrio, per cui la vite si scarica al di sotto di $F_(v, "lim")$ mentre le parti risultano ulteriormente compresse. La variazione $Delta C_("min", v)$ assume quindi segno negativo:
 
-$ Delta C_(m i n, v) = C_(m i n) frac(delta_p, delta_v + delta_p) < 0 $
+$ Delta C_("min", v) = C_"min" frac(delta_p, delta_v + delta_p) < 0 $
 
-Le forze del ciclo mantengono le espressioni generali, tenendo conto del segno negativo di $Delta C_(m i n, v)$:
+Le forze del ciclo mantengono le espressioni generali, tenendo conto del segno negativo di $Delta C_("min", v)$:
 
-$ F_(v, m a x) = F_(v, "lim") + Delta C_(m a x, v), quad F_(v, m i n) = F_(v, "lim") + Delta C_(m i n, v) $
+$ F_(v, "max") = F_(v, "lim") + Delta C_("max", v), quad F_(v, "min") = F_(v, "lim") + Delta C_("min", v) $
 
-$ F_(v, m) = frac(F_(v, m a x) + F_(v, m i n), 2), quad F_(v, a) = frac(F_(v, m a x) - F_(v, m i n), 2) $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig32.typ"])
+$ F_(v, m) = frac(F_(v, "max") + F_(v, "min"), 2), quad F_(v, a) = frac(F_(v, "max") - F_(v, "min"), 2) $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig32.typ"])
 #pagebreak()
 === Interventi per migliorare la resistenza a fatica
 Per ridurre l'incidenza del carico affaticante sul collegamento filettato è possibile intervenire attraverso le seguenti soluzioni progettuali:
@@ -670,7 +662,7 @@ $ n = frac(L_b, L_p) < 1, quad (1 - n) = frac(L_a + L_c, L_p) $
   column-gutter: 1em,
   align: (left + horizon, center + horizon),[Nella configurazione nominale al sottotesta (A) le deformabilità valgono:
 
-$ delta_v = frac(L_v, E_v dot.op A_v), quad delta_p = frac(L_p, E_p dot.op A_p) $
+$ delta_v = frac(L_v, E_v dot A_v), quad delta_p = frac(L_p, E_p dot A_p) $
 
 ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig36.typ"])
 #grid(
@@ -678,9 +670,9 @@ $ delta_v = frac(L_v, E_v dot.op A_v), quad delta_p = frac(L_p, E_p dot.op A_p) 
   gutter: 8em,
   [Nel caso di carico non al sottotesta (B), l'applicazione del carico esterno $C$ comprime la sola zona centrale $L_b$, mentre le due porzioni esterne $L_a$ e $L_c$ vengono scaricate e si comportano in serie con la vite. Di conseguenza la deformabilità equivalente del pezzo diminuisce, mentre quella equivalente della vite aumenta:
 
-$ delta_p^* equiv delta_p^b = frac(L_b, E_p dot.op A_p) = frac(n dot.op L_p, E_p dot.op A_p) < delta_p $
+$ delta_p^* equiv delta_p^b = frac(L_b, E_p dot A_p) = frac(n dot L_p, E_p dot A_p) < delta_p $
 
-$ delta_v^* = frac(L_v, E_v dot.op A_v) + frac(L_a, E_p dot.op A_p) + frac(L_c, E_p dot.op A_p) = delta_v + (1 - n) delta_p > delta_v $],
+$ delta_v^* = frac(L_v, E_v dot A_v) + frac(L_a, E_p dot A_p) + frac(L_c, E_p dot A_p) = delta_v + (1 - n) delta_p > delta_v $],
   [#include "figs/collegamenti-filettati/collegamenti-filettati-fig37.typ"],
 )
 
@@ -691,7 +683,7 @@ $ delta_v^* = frac(L_v, E_v dot.op A_v) + frac(L_a, E_p dot.op A_p) + frac(L_c, 
 
 - per la vite, la quota parte di carico assorbita si riduce rispetto al caso (A); pertanto, ai fini della resistenza della vite è sempre cautelativo assumere il carico come applicato al sottotesta (A);
 ],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig38.typ"])
-- per le parti serrate, invece, il carico minimo residuo $F_(p, m i n)$ scende drasticamente, aumentando in modo critico la possibilità di distacco tra le superfici ($F_(p, m i n) = 0$). In tale eventualità viene meno la tenuta o la forza di attrito tra le parti e l'intero carico esterno grava sulla vite, condizione assolutamente da evitare dal punto di vista funzionale.
+- per le parti serrate, invece, il carico minimo residuo $F_(p, "min")$ scende drasticamente, aumentando in modo critico la possibilità di distacco tra le superfici ($F_(p, "min") = 0$). In tale eventualità viene meno la tenuta o la forza di attrito tra le parti e l'intero carico esterno grava sulla vite, condizione assolutamente da evitare dal punto di vista funzionale.
 === Casi particolari: elemento elastico tra i pezzi (flange con guarnizione)
 #grid(
   columns: (1fr, 1fr),
@@ -713,9 +705,9 @@ Le viti non devono lavorare direttamente a taglio poiché, qualora si verifichi 
   #grid(
     columns: (1.3fr, 1fr),
     column-gutter: 1em,
-    align: (left + horizon, center + horizon),[Si sfrutta il precarico assiale per generare tra le superfici a contatto delle parti una forza d'attrito $f dot.op F_(p, m i n)$ sufficiente a impedire lo scorrimento relativo. Il carico minimo sul pezzo da garantire sul diagramma di interferenza risulta:
+    align: (left + horizon, center + horizon),[Si sfrutta il precarico assiale per generare tra le superfici a contatto delle parti una forza d'attrito $f dot F_(p, "min")$ sufficiente a impedire lo scorrimento relativo. Il carico minimo sul pezzo da garantire sul diagramma di interferenza risulta:
 
-$ F_(p, m i n) = frac(F_T dot.op C S, f dot.op n dot.op m) $
+$ F_(p, "min") = frac(F_T dot C S, f dot n dot m) $
 
 dove $F_T$ è la forza trasversale totale, $C S$ è il coefficiente di sicurezza ($1.25 div 1.6$), $f$ è il coefficiente di attrito tra le superfici, $n$ è il numero di bulloni e $m$ è il numero di superfici di contatto fra i pezzi (ad esempio $m = 1$).],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig41.typ"])
 
@@ -725,9 +717,9 @@ dove $F_T$ è la forza trasversale totale, $C S$ è il coefficiente di sicurezza
     column-gutter: 1em,
     align: (left + horizon, center + horizon),[È una soluzione molto costosa nella quale il gambo della vite viene calibrato nello spessore per estendersi attraverso le superfici interne dei blocchi e fungere da ostacolo meccanico diretto allo scorrimento. Le viti calibrate vengono calcolate come i chiodi, verificando il taglio e la pressione specifica di contatto riferiti al materiale della vite:
 
-$ tau = frac(F_T, m dot.op n dot.op A) = frac(F_T dot.op 4, m dot.op n dot.op pi dot.op d^2) lt.eq tau_("amm"), quad tau_("amm") = 0.4 div 0.6 R_(p 0.2) $
+$ tau = frac(F_T, m dot n dot A) = frac(F_T dot 4, m dot n dot pi dot d^2) lt.eq tau_("amm"), quad tau_("amm") = 0.4 div 0.6 R_(p 0.2) $
 
-$ sigma = frac(F_T, n dot.op d dot.op s) lt.eq sigma_("amm"), quad sigma_("amm") = 0.75 div 0.6 R_m $
+$ sigma = frac(F_T, n dot d dot s) lt.eq sigma_("amm"), quad sigma_("amm") = 0.75 div 0.6 R_m $
 
 dove $d$ è il diametro del gambo calibrato e $s$ è la lunghezza della superficie d'appoggio (spessore del pezzo sollecitato).],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig42.typ"])
 
@@ -737,6 +729,6 @@ dove $d$ è il diametro del gambo calibrato e $s$ è la lunghezza della superfic
     column-gutter: 1em,
     align: (left + top, center + horizon),[Per proteggere la sezione della vite dall'azione di taglio si interpone una bussola cilindrica cava che sopporta lo sforzo trasversale al posto del gambo della vite. Anche la bussola viene calcolata come un chiodo cavo (con riferimento al materiale della bussola), verificando il taglio sulla sezione resistente anulare di diametro esterno $d_e$ e diametro interno $d_i$ e la pressione specifica sulla lunghezza di appoggio $L_p$:
 
-$ tau = frac(F_T, m dot.op n dot.op A) = frac(F_T dot.op 4, m dot.op n dot.op pi dot.op (d_e - d_i)^2 ) lt.eq tau_("amm"),  quad tau_("amm") = 0.4 div 0.6 R_(p 0.2) $
+$ tau = frac(F_T, m dot n dot A) = frac(F_T dot 4, m dot n dot pi dot (d_e - d_i)^2 ) lt.eq tau_("amm"),  quad tau_("amm") = 0.4 div 0.6 R_(p 0.2) $
 
-$ sigma = frac(F_T, d_e dot.op L_p dot.op n) lt.eq sigma_("amm"), quad sigma_("amm") = 0.75 div 0.6 R_m $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig43.typ"])
+$ sigma = frac(F_T, d_e dot L_p dot n) lt.eq sigma_("amm"), quad sigma_("amm") = 0.75 div 0.6 R_m $],[#include "figs/collegamenti-filettati/collegamenti-filettati-fig43.typ"])

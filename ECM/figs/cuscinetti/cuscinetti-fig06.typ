@@ -1,7 +1,7 @@
 // Figura estratta da cuscinetti.typ (riga 667) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 0.8cm, {
+#canvas(length: 0.7cm, {
   import draw: *
 
   // Assi cartesiani

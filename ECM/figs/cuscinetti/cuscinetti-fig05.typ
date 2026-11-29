@@ -1,7 +1,7 @@
 // Figura estratta da cuscinetti.typ (riga 440) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
 
-#canvas(length: 1cm, {
+#canvas(length: 0.8cm, {
   import draw: *
 
   // =========================================================================

@@ -1,84 +1,69 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#set page(paper: "a4", margin: 2cm)
+#set page(margin: 1.5cm)
 #set text(lang: "it", size: 11pt)
 #set par(justify: true)
-#set heading(numbering: none)
-#set page(margin: 1.5cm)
 #let nota(body) = block(
-  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, body,)
+  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, breakable: false, body,)
 #let circ = sym.degree
 #let varphi = $phi$
-#set page(
-  numbering: "1",
-  number-align: bottom + right,
-)
-
 
 #set heading(numbering: "1.")
 = *Meccanica del Contatto (Teoria di Hertz)*
 
 == Ipotesi del contatto hertziano
-// [DA AUDIO]
-Si esamina il contatto tra due corpi premuti l'uno contro l'altro in contatto tra di loro attraverso superfici curve, a causa dell'elasticità dei materiali questo contatto avviene fra aree finite e non in un singolo punto o lungo una linea. Nel nostro studio verranno analizzati solo i casi di contatto sfera-sfera e cilindro-cilindro.
-L'obiettivo dello studio del contatto hertziano è determinare l'andamento della pressione e l'estensione dell'area di impronta a seguito dell'accostamento sotto carico. Noti questi parametri, è possibile calcolare la distribuzione di tensione all'interno dei corpi solidi per verificare la resistenza strutturale nei punti critici, confrontandola con i limiti di rottura, di snervamento o con le condizioni di innesco per fatica superficiale e usura (come ad esempio il fenomeno del _pitting_ nei fianchi delle ruote dentate).
+Si esamina il contatto tra due corpi premuti l'uno contro l'altro attraverso *superfici curve*. In linea puramente teorica (corpi rigidi) il contatto avverrebbe in un singolo punto o lungo una linea; nella realtà, a causa della *deformabilità elastica* dei materiali, esso si sviluppa su *aree finite*, benché di dimensioni molto piccole. Questo fenomeno, formulato per la prima volta da *Hertz (1881)*, è fondamentale nella progettazione di *cuscinetti volventi*, *ruote dentate*, sistemi *camma–punteria* e nel contatto *ruota–rotaia*.
+
+Nel presente studio si considerano i risultati principali della teoria nei due casi notevoli di contatto *sfera–sfera* e *cilindro–cilindro* (lungo una generatrice). L'obiettivo è determinare l'estensione dell'*area di impronta* e l'andamento della *pressione di contatto* sotto carico, così da valutare lo stato tensionale interno nei punti critici e verificare la resistenza strutturale rispetto a snervamento, rottura o innesco di fatica superficiale e usura (come il fenomeno del _pitting_ sui fianchi dei denti degli ingranaggi).
 
 === Ipotesi della Teoria di Hertz
 <ipotesi-della-teoria-di-hertz>
-La formulazione del contatto hertziano si basa su una serie di precise assunzioni geometriche e relative al materiale: 
+La formulazione del contatto hertziano si fonda su tre gruppi di assunzioni riguardanti geometria, materiale ed estensione dell'impronta:
 
-- *Geometria:* Si analizzano due corpi a contatto modellati analiticamente come superfici tridimensionali (identificate come $Z_1$ e $Z_2$). Si ipotizza che il contatto iniziale avvenga in un punto $O$ non singolare e che esista un piano tangente comune ad entrambe le superfici, nel quale si svilupperà e dilaterà l'impronta al crescere del carico. 
-
-- *Materiale:* Il materiale dei corpi è considerato elastico (si escludono effetti di plasticizzazione nella fase iniziale di accostamento), omogeneo (proprietà chimico-fisiche stabili e costanti in ogni macro-punto del volume, quindi sostanzialmente non poroso) e isotropo (il modulo di Young $E$ e il coefficiente di Poisson $nu$ sono indipendenti dalla direzione di sollecitazione). È inoltre assunta la totale assenza di attrito, ipotizzando che la pressione si scambi unicamente in direzione normale al piano tangente, senza scorrimenti. 
-
-- *Dimensionalità dell'Area:* Si verifica, a posteriori, che la superficie di contatto formatasi sia sufficientemente piccola rispetto ai raggi di curvatura dei corpi affinché lo stato tensionale locale non interferisca con quello globale dell'intera struttura, ma non così infinitesima da generare singolarità tensionali, cioè in modo che non si possa definire una misura di tensione locale nel punto di contatto.
-
-// [DA AUDIO]
-
+- *Geometria:* i due corpi (modellati come superfici tridimensionali $Z_1$ e $Z_2$) vengono a contatto inizialmente in un *punto $O$ non singolare* delle rispettive superfici ed esiste un *piano tangente comune* ad entrambe, sul quale si sviluppa e si dilata l'area di impronta al crescere del carico.
+- *Materiale:* i due corpi sono assunti *elastici* (si escludono deformazioni plastiche nella determinazione dell'impronta), *omogenei* (proprietà chimico-fisiche uniformi in tutto il volume, privi di porosità macroscopiche) e *isotropi* (modulo di Young $E$ e coefficiente di Poisson $nu$ indipendenti dalla direzione). Si assume inoltre la *totale assenza di attrito*: le superfici scambiano esclusivamente pressioni normali al piano tangente comune, senza azioni tangenziali né strisciamenti.
+- *Dimensionalità dell'area (assunzione verificata a posteriori):* la superficie di contatto formatasi sotto carico deve risultare *sufficientemente piccola rispetto ai raggi di curvatura* dei corpi affinché lo stato tensionale locale non interferisca con lo stato di tensione globale della struttura, ma non infinitesima al punto da generare una singolarità tensionale priva di significato fisico.
 
 #grid(
   columns: (0.7fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),
   [*Superfici $Z_1$ e $Z_2$ a contatto* \
-   A livello locale, la geometria delle due superfici può essere modellata tramite due apparenti ellissoidi, identificando per ciascuno due curvature sui rispettivi piani principali. Si definisce un sistema di riferimento locale in cui il punto di primo contatto $O$ è l'origine; l'asse $z$ rappresenta la direzione normale alle superfici (lungo la quale si sviluppa la pressione), mentre il piano $x y$ è il piano di tangenza su cui andrà a formarsi l'impronta di contatto.
+   Nell'intorno del punto iniziale di contatto $O$, la geometria locale delle due superfici $Z_1$ e $Z_2$ può essere approssimata tramite due *paraboloidi/ellissoidi osculatori*, ciascuno caratterizzato da due curvature principali giacenti su piani ortogonali.
+
+   Si adotta un *sistema di riferimento locale* $(O, x, y, z)$ con origine nel punto di primo contatto $O$: l'*asse $z$* coincide con la direzione *normale* alle superfici (lungo cui agisce la forza di compressione $F$), mentre il *piano $x y$* rappresenta il *piano tangente comune* sul quale si genera l'impronta di contatto.
   ],
   [
     #include "figs/hertz/hertz-fig01.typ"
   ]
 )
 
-#v(1em)
-
-
+#pagebreak()
 === Geometria del Contatto e Curvature
 <geometria-del-contatto-e-curvature>
-Per descrivere la forma dell'area di contatto e l'intensità della pressione, è necessario definire la curvatura locale delle superfici. Ogni superficie solida, nell'intorno del punto di contatto, presenta curvature principali nei due piani ortogonali. La curvatura principale, che in letteratura corrisponde al reciproco del diametro (ovvero la metà del reciproco del raggio di curvatura), si definisce separatamente per il Corpo 1 e per il Corpo 2.
+Per descrivere la forma dell'area di contatto e l'intensità della pressione è necessario caratterizzare la *curvatura locale* delle due superfici nell'intorno infinitesimo del punto $O$. Al variare del piano di sezione passante per l'asse $z$, ciascuna superficie presenta due direzioni ortogonali di curvatura estrema (*curvatura massima* e *curvatura minima*), dette *curvature principali*.
 
-// [DA AUDIO]
-Da qui l'introduzione del termine $1/2$ nelle formule. Inoltre, nei pedici delle curvature la coordinata $z$ è volutamente omessa in quanto è la direzione normale comune a tutti i piani di sezione.
-#pagebreak()
+Nella formulazione hertziana adottata nel corso, la curvatura principale è definita come la *metà del reciproco del raggio di curvatura* (ossia il reciproco del diametro locale, $1 \/ (2 R) = 1 \/ D$), da cui deriva il fattore *$1/2$* nelle relazioni seguenti; nei pedici la coordinata $z$ è omessa poiché rappresenta la normale comune a tutti i piani di sezione.
+
 *Superficie $Z_1$* \
 #grid(
   columns: (0.7fr, 1fr,),
   column-gutter: 1em,
   align: (center + horizon, center + horizon),
   [
-    #box((include "figs/hertz/hertz-fig02.typ")) 
+    #box((include "figs/hertz/hertz-fig02.typ"))
   ],
   move(dy: -8pt)[
   #include "figs/hertz/hertz-fig03.typ"
   ]
 )
-Per la superficie 1, indichiamo con $alpha_x$ e $alpha_y$ rispettivamente la curvatura massima e minima, definite perciò curvature principali per un intorno infinitesimo del punto O:
-$ alpha_x = 1 / 2 1 / R_(1 x) quad quad ==> quad quad "curvatura massima" $  
-$ alpha_y = 1 / 2 1 / R_(1 y) quad quad ==> quad quad "curvatura minima" $ 
+Per la *superficie 1*, sezionando con i due piani principali $x z$ e $y z$ si ottengono i raggi di curvatura principali $R_(1 x)$ e $R_(1 y)$, dai quali si definiscono le curvature principali *$alpha_x$* e *$alpha_y$* in un intorno infinitesimo del punto $O$:
+$ alpha_x = frac(1, 2) frac(1, R_(1 x)) quad arrow.r.double.long quad "curvatura massima" $
+$ alpha_y = frac(1, 2) frac(1, R_(1 y)) quad arrow.r.double.long quad "curvatura minima" $
 
-#v(1em)
+#v(0.8em)
 
 *Superficie $Z_2$* \
-
-
-#v(3em)
+#v(0.6em)
 
 #grid(
   columns: (0.7fr, 1fr),
@@ -91,121 +76,145 @@ $ alpha_y = 1 / 2 1 / R_(1 y) quad quad ==> quad quad "curvatura minima" $
     #include "figs/hertz/hertz-fig05.typ"
   ]
 )
-Analogamente, per la superficie 2 definiamo le curvature $beta_x$ e $beta_y$:
-$ beta_x = 1 / 2 1 / R_(2 x) quad quad ==> quad quad "curvatura massima" $  
-$ beta_y = 1 / 2 1 / R_(2 y) quad quad ==> quad quad "curvatura minima" $ 
+Analogamente, per la *superficie 2* i raggi di curvatura nei piani principali $x z$ e $y z$ sono $R_(2 x)$ e $R_(2 y)$, che definiscono le curvature principali *$beta_x$* e *$beta_y$*:
+$ beta_x = frac(1, 2) frac(1, R_(2 x)) quad arrow.r.double.long quad "curvatura massima" $
+$ beta_y = frac(1, 2) frac(1, R_(2 y)) quad arrow.r.double.long quad "curvatura minima" $
 
-#v(1em)
 #pagebreak()
 === Convenzione di segno
-Nel valutare la geometria relativa dei due corpi, la teoria adotta una specifica convenzione di segno per calcolare gli spostamenti necessari all'accostamento.
-
+Nel valutare la geometria relativa dei due corpi a contatto (ad esempio nel piano $x z$), la teoria di Hertz adotta una precisa *convenzione di segno* sulle curvature per tenere conto dell'accostamento tra superfici convesse o concave:
 
 #grid(
   columns: (1.6fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + top),
-  [- *Corpo 1 convesso, corpo 2 convesso*: Entrambi i raggi di curvatura sono considerati positivi, poiché i centri di curvatura si trovano all'interno dei rispettivi corpi. Se il corpo è convesso (si sviluppa dal lato opposto rispetto al piano tangente), la sua curvatura è positiva. Geometricamente, ciò implica che le superfici convesse si trovino da lati opposti rispetto al piano di tangenza condiviso nel punto di contatto.
-    $ alpha_x &= + 1/2 1/R_(1 x) \ 
-      beta_x &= + 1/2 1/R_(2 x) $
+  [- *Corpo 1 convesso, corpo 2 convesso:* entrambi i raggi di curvatura sono considerati *positivi*, poiché i rispettivi centri di curvatura giacciono all'interno dei corpi stessi e le due superfici si trovano da lati opposti rispetto al piano tangente comune in $O$. Le curvature si sommano aumentando la concentrazione locale del contatto:
+    $ alpha_x &= + frac(1, 2) frac(1, R_(1 x)) \
+      beta_x &= + frac(1, 2) frac(1, R_(2 x)) $
   ],
   [
     #include "figs/hertz/hertz-fig06.typ"
   ]
 )
 
-#v(1em)
-
-
+#v(0.8em)
 
 #grid(
   columns: (1.6fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + top),
   [
-   - *Corpo 1 convesso, corpo 2 concavo*: Il raggio di curvatura del corpo concavo viene considerato negativo. Al contrario, se uno dei due corpi presenta una superficie avvolgente e concava che si avvicina alla superficie del primo corpo agevolando il contatto con una minore deformazione, la sua curvatura viene inserita nelle equazioni con segno negativo. In questa configurazione, la superficie concava si sviluppa avvolgendo il piano di tangenza comune, "abbracciando" così la superficie convessa del primo corpo. Il segno negativo per il corpo concavo riflette il fatto che le superfici sono già ravvicinate: l'accostamento richiede quindi una forza minore rispetto al caso di due corpi convessi.
-    $ alpha_x &= + 1/2 1/R_(1 x) $
-    $ beta_x = - 1/2 1/R_(2 x) $
+   - *Corpo 1 convesso, corpo 2 concavo:* il raggio di curvatura del corpo concavo viene assunto con *segno negativo*. In questa configurazione la superficie concava "avvolge" la superficie convessa del primo corpo (come una sfera o un rullo all'interno di una pista di cuscinetto), trovandosi dallo stesso lato del piano tangente. Il segno negativo riduce la curvatura relativa complessiva e riflette il fatto che le superfici sono già parzialmente conformi: a parità di carico l'impronta risulta più ampia e la pressione massima diminuisce sensibilmente.
+    $ alpha_x &= + frac(1, 2) frac(1, R_(1 x)) \
+      beta_x &= - frac(1, 2) frac(1, R_(2 x)) $
   ],
   [ #include "figs/hertz/hertz-fig07.typ"
   ]
 )
-#v(1em)
+
+#v(0.8em)
+
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
   align: (left + horizon, center + horizon),
   [
     *Ellisse di contatto*\
- Nella realtà, quando i corpi sono premuti uno contro l’altro non c’è compenetrazione, ma si genera una superficie di contatto che la teoria di Hertz dimostra essere ancora un’ellisse chiamata ellisse di contatto.
+    Se i due corpi rigidi si avvicinassero di una quantità $h$ senza deformarsi, l'intersezione geometrica tra la superficie $Z_1$ e la superficie traslata $Z_2 + h$ individuerebbe un contorno ellittico nel piano tangente $x y$.
+
+    Nella realtà elastica, quando i corpi vengono premuti uno contro l'altro *non vi è compenetrazione*: le superfici si appiattiscono elasticamente attorno al punto $O$ generando una superficie di contatto finita che la teoria di Hertz dimostra essere ancora esattamente un'ellisse, denominata *ellisse di contatto* (di semiassi $a$ e $b$).
   ],
    move(dx: 13pt)[
     #include "figs/hertz/hertz-fig08.typ"
   ]
 )
-#v(1em)
 
+#v(0.6em)
+
+#nota[
+  *Importante per l'esame (segno delle curvature):* un corpo *convesso* entra sempre con segno *$+$*, mentre un corpo *concavo* (superficie avvolgente) entra sempre con segno *$-$*. In un accoppiamento conforme (es. sfera in sede concava con $D/d$ vicino a $1$), il termine $alpha + beta$ diventa piccolo e la pressione massima si abbatte drasticamente rispetto al contatto tra due corpi convessi.
+]
+
+#pagebreak()
 === Parametri dell'ellisse di contatto
-Uno degli obbiettivi della teoria di Hertz è quella di individuare la dimensione effettiva dell'ellisse di contatto, per farlo introduce un parametro ausiliario di riferimento che tiene conto delle curvature nei due piani principali che chiama $cos(tau)$, questo coefficiente è un valore numerico che non può mai essere minore di 0 o maggiore di 1 e non ha niente a che fare con le tensioni tangenziali, il parametro condensa le informazioni delle curvature ed è definito come:
-$ cos(tau) =abs(gamma_x-gamma_y)/((gamma_x+gamma_y))= abs((alpha_x - alpha_y) + (beta_x - beta_y)) / (alpha_x + alpha_y + beta_x + beta_y) $ 
-Applicando un carico normale, il contatto evolve: parte inizialmente come un singolo punto (a carico nullo) e si estende progressivamente deformando in modo elastico le superfici. Sebbene la forma generale dell'impronta sia ellittica, in casi particolari legati alla geometria dei corpi, essa può degenerare in un cerchio o in un rettangolo. \ Le dimensioni dei semiassi $a$ e $b$ dell'ellisse di contatto sono funzione di $cos(tau)$ e si calcolano come:
+Uno degli obiettivi principali della teoria di Hertz è determinare le dimensioni effettive dell'*ellisse di contatto*. A tal fine si definiscono le curvature sommate nei due piani principali, *$gamma_x = alpha_x + beta_x$* e *$gamma_y = alpha_y + beta_y$*, e si introduce il *parametro geometrico ausiliario* *$cos(tau)$*:
+$ cos(tau) = frac(abs(gamma_x - gamma_y), gamma_x + gamma_y) = frac(abs((alpha_x - alpha_y) + (beta_x - beta_y)), alpha_x + alpha_y + beta_x + beta_y) $
 
+Tale parametro viene indicato formalmente come un coseno poiché, per qualunque coppia di superfici, soddisfa sempre la limitazione:
+$ 0 lt.eq frac(abs(gamma_x - gamma_y), gamma_x + gamma_y) lt.eq 1 $
+Va prestata attenzione al fatto che *$tau$ è un parametro puramente geometrico* e *non ha alcun legame con le tensioni tangenziali*.
+
+Applicando un carico normale $F$, l'impronta parte da un singolo punto (a carico nullo) e si estende elasticamente assumendo in generale forma ellittica (che degenera in un cerchio per $cos(tau) = 0$ o in un rettangolo per $cos(tau) = 1$).
+
+#block(breakable: false)[
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1em,
-  align: (center + horizon, center + horizon),
+  align: (left + horizon, center + horizon),
   [
+    I *semiassi $a$ e $b$* dell'ellisse di contatto (orientati lungo gli assi principali del piano $x y$, con profilo semi-ellissoidale di pressione di picco $p_"max"$ al centro, mostrato in figura) dipendono da $cos(tau)$ tramite due *coefficienti adimensionali* *$a^*$* e *$b^*$* moltiplicati per un fattore di scala dimensionale *$f$*:
     $ cases(
-      a = a^* dot f, 
+      a = a^* dot f,
       b = b^* dot f
     ) $
+    I valori di $a^*$ e $b^*$ si leggono direttamente dai diagrammi normalizzati in funzione di $cos(tau)$ riportati subito di seguito (per $0.9 lt.eq cos(tau) < 1$ i cataloghi forniscono un ingrandimento dedicato a causa della rapida variazione delle curve).
   ],
   [
     #include "figs/hertz/hertz-fig09.typ"
   ]
 )
-#v(1em)
+]
+#v(0.6em)
 
-Il parametro dimensionale $f$ agisce come termine di scala dell'intera impronta: esso tiene conto del carico normale applicato $F$, della geometria complessiva (espressa dalle curvature $alpha$ e $beta$) e della cedevolezza elastica dei materiali (modulo di Young $E$ e coefficiente di Poisson $nu$). La sua espressione è:
-$ f = root(3, (3 F) / (4 (alpha_x + alpha_y + beta_x + beta_y)) ( (1 - nu_alpha^2)/E_alpha + (1 - nu_beta^2)/E_beta )) $
-#v(2em)
+Il *parametro dimensionale di scala $f$* condensa l'effetto del *carico normale* $F$, della *geometria complessiva* (somma delle curvature $alpha_x + alpha_y + beta_x + beta_y$) e della *cedevolezza elastica* dei due materiali (moduli di Young $E_alpha, E_beta$ e coefficienti di Poisson $nu_alpha, nu_beta$):
+$ f = root(3, frac(3 F, 4 (alpha_x + alpha_y + beta_x + beta_y)) ( frac(1 - nu_alpha^2, E_alpha) + frac(1 - nu_beta^2, E_beta) )) $
+
+#v(0.6em)
 #align(center)[
 #include "figs/hertz/hertz-fig10.typ"]
-// TODO: inserire figura della slide 1 del PDF, 'Coefficienti a* e b* in funzione di cos(tau)'
-// didascalia suggerita: Grafici per la determinazione dei coefficienti a* e b* per l'ellisse di contatto in funzione del parametro ausiliario cos(tau).
-// #align(center, image("fig_slide_1_a.png", width: 70%))
 
+Nel diagramma precedente le linee rosse illustrano un esempio di lettura: entrando in ascissa con $cos(tau) approx 0.45$, si intercetta la curva inferiore leggendo sull'asse destro *$a^* approx 1.4$* e la curva superiore leggendo sull'asse sinistro *$b^* approx 0.75$*. Per $cos(tau) = 0$ le due curve convergono in $a^* = b^* = 1$; al tendere di $cos(tau) arrow.r 1$, invece, $a^* arrow.r infinity$ e $b^* arrow.r 0$.
 
-===== Distribuzione delle pressioni
-La distribuzione della pressione all'interno dell'area ellittica non è uniforme, ma ricalca la geometria di un semi-ellissoide: la pressione è massima al centro dell'impronta (punto di primo accostamento) e si annulla ai bordi. La pressione in un generico punto $(x, y)$ si calcola come:
-$ p(x,y) = p_"max" sqrt(1 - x^2/a^2 - y^2/b^2) $
+=== Distribuzione delle pressioni
+La distribuzione della pressione all'interno dell'area ellittica non è uniforme, ma segue un *profilo semi-ellissoidale*: la pressione raggiunge il proprio massimo *$p_"max"$* al centro dell'impronta (punto di primo contatto $O$) e si annulla lungo tutto il contorno ellittico. In un generico punto $(x, y)$ interno all'ellisse la pressione vale:
+$ p(x, y) = p_"max" sqrt(1 - frac(x^2, a^2) - frac(y^2, b^2)) = frac(3, 2) frac(F, pi a b) sqrt(1 - frac(x^2, a^2) - frac(y^2, b^2)) $
 
-La pressione media si ricava rapportando il carico all'area, ovvero $p_"media" = F / (pi a b)$. Poiché il volume di un emi-ellissoide è pari ai due terzi del cilindro circoscritto, l'integrazione del profilo di pressione mostra che il valore massimo al centro è pari a $1.5$ volte la pressione media:
-$ p_"max" = 3/2 F / (pi a b) = 1.5 p_"media" $
+La *pressione media* si ricava dividendo la forza applicata per l'area dell'ellisse ($A = pi a b$), ossia $p_"media" = frac(F, pi a b)$. Poiché il volume del semi-ellissoide è pari ai $2/3$ del cilindro ellittico circoscritto di altezza $p_"max"$, il picco di pressione al centro risulta esattamente pari a *$1.5$ volte la pressione media*:
+$ p_"max" = frac(3, 2) frac(F, pi a b) = 1.5 dot p_"media" , quad quad p_"media" = frac(F, pi a b) $
 
-Gran parte delle applicazioni pratiche ricade in due casi particolari notevoli: il contatto *sfera-sfera* e il contatto *cilindro-cilindro*. 
+Gran parte delle applicazioni meccaniche reali ricade in due casi particolari notevoli: il contatto *sfera–sfera* e il contatto *cilindro–cilindro*.
 
-=== Contatto sfera-sfera
-A causa della perfetta simmetria sferica, le curvature nei due piani principali per ciascun corpo coincidono:\ $alpha_x = alpha_y = 1/d$ e $beta_x = beta_y = 1/D$
-
+=== Contatto sfera–sfera
+#block(breakable: false)[
 #grid(
-  columns: (1fr, 1fr),
+  columns: (1.15fr, 0.85fr),
   column-gutter: 1em,
-  align: (center + horizon, center + horizon),
+  align: (left + top, center + horizon),
   [
-    Essendo le curvature identiche per asse, il numeratore del parametro di Hertz si annulla, imponendo $cos(tau) = 0$. Questo fa sì che i coefficienti $a^*$ e $b^*$ assumano entrambi valore unitario:
-    $ a^* = b^* = 1 quad arrow.r.long quad a = b = f $ 
+    Nel contatto tra due sfere di diametri *$d$* e *$D$*, per perfetta simmetria sferica le curvature principali nei due piani ortogonali coincidono per ciascun corpo:
+    $ alpha_x = alpha_y = frac(1, d) , quad quad beta_x = beta_y = frac(1, D) $
+    Sostituendo nella definizione del parametro di Hertz, il numeratore si annulla identicamente e si ottiene *$cos(tau) = 0$*. Dal diagramma dei coefficienti segue che *$a^* = b^* = 1$*, quindi l'ellisse degenera in un *cerchio perfetto* di raggio $a$:
+    $ cos(tau) = 0 quad arrow.r.long quad a^* = b^* = 1 quad arrow.r.long quad a = b = f $
   ],
   [#include "figs/hertz/hertz-fig11.typ"
   ]
 )
-#v(1em)
+]
 
-L'ellisse degenera in un cerchio perfetto di raggio $a = f$. L'area di contatto diventa pari a $pi a^2$, semplificando la pressione massima in:
-$ p_"max" = (3 F) / (2 pi a^2) quad p_"max" = F / pi a^2 $
-#pagebreak()
-=== Contatto cilindro-cilindro
-Nel contatto tra due cilindri appoggiati con assi paralleli, l'impronta si sviluppa per la loro intera lunghezza $L$.
+    Il parametro di scala $f$ si semplifica quindi in:
+    $ a = f = root(3, frac(3, 2) frac(F, 4 (alpha_x + beta_x)) ( frac(1 - nu_alpha^2, E_alpha) + frac(1 - nu_beta^2, E_beta) )) $
+#v(0.4em)
+
+Poiché l'area dell'impronta circolare è $A = pi a^2$, la distribuzione di pressione e i valori massimo e medio diventano:
+$ p(x, y) = frac(3, 2) frac(F, pi a^2) sqrt(1 - frac(x^2, a^2) - frac(y^2, a^2)) , quad quad p_"max" = frac(3 F, 2 pi a^2) , quad quad p_"media" = frac(F, pi a^2) $
+
+#nota[
+  *Indicazione d'esame (casi limite di $cos(tau)$):* ricordare che *$cos(tau) = 0$* identifica il contatto *sfera–sfera* (impronta circolare, $a^* = b^* = 1$, $a = f$ e $p_"max" = 1.5 dot p_"media"$), mentre *$cos(tau) = 1$* identifica il contatto *cilindro–cilindro* ad assi paralleli (impronta rettangolare di lunghezza $L$ e larghezza $2 b$, in cui non si usano i grafici di $a^*$ e $b^*$).
+]
+
+
+=== Contatto cilindro–cilindro
+Nel contatto tra due cilindri premuti lungo una generatrice (assi paralleli) di lunghezza assiale *$L$*, la curvatura lungo la direzione assiale $x$ è nulla (raggio infinito):
 
 #grid(
   columns: (1fr, 1fr),
@@ -218,55 +227,81 @@ Nel contatto tra due cilindri appoggiati con assi paralleli, l'impronta si svilu
    #include "figs/hertz/hertz-fig13.typ"
   ]
 )
-Poiché la curvatura assiale dei cilindri è nulla (raggio infinito), questa condizione impone $cos(tau) = 1$. Di conseguenza, $a^*$ diverge all'infinito e $b^*$ tende a zero. Fisicamente, l'ellisse degenera in un rettangolo di larghezza $2b$ e lunghezza assiale pari a $L$.
-    $ alpha_x &= beta_x = 0 \ 
-      cos(tau)=0 arrow.r
-      (a^* &arrow.r oo quad b^* arrow.r 0) $ 
-#v(1em)
+Imponendo *$alpha_x = beta_x = 0$* nella definizione del parametro ausiliario, si ottiene *$cos(tau) = 1$*: di conseguenza $a^* arrow.r infinity$ e $b^* arrow.r 0$, quindi non si impiegano i grafici di $a^*$ e $b^*$. Fisicamente l'ellisse degenera in una *striscia rettangolare* di lunghezza $L$ e larghezza totale *$2 b$*:
+$ alpha_x = beta_x = 0 quad arrow.r.long quad cos(tau) = 1 quad arrow.r.long quad (a^* arrow.r infinity , quad b^* arrow.r 0) $
 
+La *semi-larghezza $b$* della striscia di contatto è fornita dalla formulazione specifica per il contatto lineare (dove $alpha_y = 1/d$ e $beta_y = 1/D$, con segno negativo se uno dei due cilindri è concavo):
+$ b = sqrt( frac(4 F, pi dot L dot 2(alpha_y + beta_y)) ( frac(1 - nu_1^2, E_1) + frac(1 - nu_2^2, E_2) ) ) $
 
+In questa configurazione la pressione varia lungo la larghezza $y$ secondo un *profilo semi-ellittico* (costante lungo la generatrice $L$), con pressione media $p_"media" = frac(F, 2 L b)$ e picco massimo $p_"max" = frac(4, pi) p_"media" approx 1.27 dot p_"media"$:
+$ p(y) = frac(2 F, pi L b) sqrt(1 - frac(y^2, b^2)) , quad quad p_"max" = frac(2 F, pi L b) , quad quad p_"media" = frac(F, 2 L b) $
 
-
-Il valore della semi-larghezza $b$ è descritto da una formulazione specifica:
-$ b = root(2, (4 F) / (pi dot L dot 2(alpha_y + beta_y)) ( (1 - nu_1^2)/E_1 + (1 - nu_2^2)/E_2 ) ) $
-
-In questa configurazione, la distribuzione di pressione assume un profilo parabolico esteso lungo la semi-larghezza $b$. La pressione media si calcola come $p_"media" = F / (2 L b)$, e il picco massimo è:
-$ p_"max" = (2 F) / (pi L b) $
 === Analogia con le ruote dentate
-Le premesse teoriche di Hertz trovano applicazione progettuale fondamentale nella stima della resistenza al "pitting" dei denti degli ingranaggi. La geometria dei fianchi a evolvente di cerchio si assimila con grandissima coerenza al contatto tra due cilindri elastici. 
+Le relazioni del contatto hertziano trovano un'applicazione progettuale diretta nella verifica a *resistenza superficiale (_pitting_)* dei denti degli ingranaggi. Nel punto di contatto istantaneo, i fianchi a evolvente di cerchio dei due denti in presa sono infatti assimilabili con ottima approssimazione al contatto *cilindro–cilindro* lungo una generatrice.
 
-Utilizzando direttamente la formula per la geometria cilindro-cilindro ($p_"max" = (2 F) / (pi L b)$) e sostituendo il semiasse $b$, associando i termini alle rispettive grandezze ingranaggistiche (il carico alla forza tangenziale, le deviazioni ai fattori dinamici, e la cedevolezza ai fattori materiali), si ricava la formula normalizzata d'usura:
-$ sigma_"max,USURA" = Z_E sqrt( (F K_0 K_v K_s K_H Z_R) / (L dot d_1) ) $ 
-In questa elaborazione si apprezza come l'effetto elastico composito del materiale venga condensato nel fattore strutturale $Z_E$, le grandezze base geometriche distribuiscano la spinta, le deviazioni si racchiudano nelle costanti di correzione $K_i$.
-==== Tensioni sub-superficiali e cedimento
-Un aspetto fondamentale dell'azione di contatto, responsabile del danneggiamento per "butteratura" (o pitting), è l'andamento sub-superficiale delle tensioni. Sebbene le tensioni normali siano massime in superficie, la dilatazione trasversale del materiale compresso è ostacolata dalle zone circostanti, creando un forte vincolo tridimensionale. 
+Sostituendo l'espressione della semi-larghezza $b$ dentro $p_"max" = frac(2 F, pi L b)$ e riconducendo le grandezze geometriche ed elastiche ai parametri normalizzati delle ruote dentate, si ottiene la *formula di verifica a usura (pitting)* (espressa nel Sistema Internazionale, con lunghezze in $"mm"$):
+$ sigma_"max,USURA" = Z_E sqrt( F_t K_0 K_v K_s K_H Z_R dot frac(1, L dot d_1 dot Z_I) ) $
 
-Per questo motivo, il valore massimo della tensione ideale di von Mises ($sigma_id$) non si registra sulla superficie di contatto, ma ad una profondità $z$ misurata dal piano di carico:
-- *Cilindro*: la massima $sigma_id$ si verifica a $z approx 0.78b$ e vale circa il $60\%$ della $p_"max"$.
-- *Sfera*: la massima $sigma_id$ si verifica a $z approx 0.48a$ e vale circa il $62\%$ della $p_"max"$.
+Dove:
+- *$Z_E$* condensa l'*effetto elastico* dei materiali ($E_1, nu_1, E_2, nu_2$) e *$Z_R$* lo *stato superficiale* (rugosità);
+- *$F_t$* è la *forza tangenziale* trasmessa e *$K_0, K_v, K_s, K_H$* sono i *fattori correttivi* di carico;
+- *$L$* è la *lunghezza assiale* del dente, *$d_1$* il *diametro primitivo del pignone* e *$Z_I$* il *coefficiente geometrico di resistenza al pitting* (raggi di curvatura dei profili a evolvente).
 
-I materiali sembrano sopportare pressioni massime di contatto apparentemente superiori al loro limite di snervamento $R_(\eH)$. 
-Il cedimento per snervamento avviene sotto la superficie dove la
-$sigma_id$ è massima, quando:\
-$sigma_id = R_(\eH)$. Imponendo la condizione di snervamento nel punto critico sub-superficiale $sigma_{i d} = R_(\eH)$, si calcola che il cedimento inizia a $p_"max" =R_(\eH)/0.60=1.67 R_(\eH)$ per il cilindro e $p_"max" =R_(\eH)/0.62= 1.61 R_(\eH)$ per la sfera.
-//reminder fede mancano 11 minuti alla videolezione
-==== Pressione di riferimento e confronto applicativo
-A fini progettuali si utilizza una _pressione nominale di riferimento_ $p_"rif" = F / A$, calcolata supponendo l'indentazione totale del corpo, dividendo il carico per la macro-area proiettata (per la sfera $pi D^2 / 4$, per il cilindro $L D$). Confrontando le due geometrie a parità di carico:
-- *Cuscinetti a rulli (contatto cilindrico)*: Distribuiscono il carico su un'area rettangolare allungata, mantenendo il rapporto $p_"max" / p_"rif"$ basso. Questo garantisce di sopportare carichi elevati senza snervamento locale.
-- *Cuscinetti a sfere*: Concentrano il carico su un'area molto ristretta, generando picchi di pressione massimi elevati. Tuttavia, l'area di contatto limitata minimizza le forze di attrito, rendendoli insostituibili per rotolamenti ad altissima velocità.
+=== Tensioni sub-superficiali e cedimento
+Nelle zone poste lungo e in prossimità della linea di carico, lo stato di tensione $sigma$ — sia in superficie sia all'interno del solido — è *biassiale o triassiale di compressione*. Il materiale fortemente compresso sotto l'impronta tenderebbe a dilatarsi trasversalmente per effetto Poisson, ma tale dilatazione è ostacolata dal materiale circostante non sollecitato, che esercita un forte *effetto di confinamento (vincolo tridimensionale)*.
 
+Di conseguenza, il valore massimo della *tensione ideale di von Mises* ($sigma_"id"$, cui corrisponde la tensione tangenziale massima $tau_"max" = sigma_"id" / 2$) *non si verifica sulla superficie di contatto*, bensì *al di sotto della superficie*, a una profondità $z$ ben determinata lungo l'asse di carico (K.L. Johnson, _Contact Mechanics_, 1985):
 
+#align(center)[
+  #table(
+    columns: 4,
+    align: (left, center, center, center),
+    stroke: 0.6pt,
+    inset: 6pt,
+    [*Area di contatto*], [*Profondità critica*], [*$sigma_"id,max" / p_"max"$*], [*$p_"max"$ a snervamento ($sigma_"id" = R_("eH")$)*],
+    [*Circolare* (sfera–sfera)], [$z / a approx 0.48$], [$0.62$], [$p_"max" = R_("eH") / 0.62 approx 1.61 dot R_("eH")$],
+    [*Rettangolare* (cilindro–cilindro)], [$z / b approx 0.78$], [$0.60$], [$p_"max" = R_("eH") / 0.60 approx 1.67 dot R_("eH")$],
+  )
+]
 
- 
+Il *cedimento per snervamento* si innesca dunque *sotto la superficie* nel punto in cui $sigma_"id"$ raggiunge il limite di snervamento del materiale ($sigma_"id" = R_("eH")$):
+- per contatto *sfera–sfera*: $0.62 dot p_"max" = R_("eH") quad arrow.r.double quad p_"max" approx 1.61 dot R_("eH")$;
+- per contatto *cilindro–cilindro*: $0.60 dot p_"max" = R_("eH") quad arrow.r.double quad p_"max" approx 1.67 dot R_("eH")$.
 
+#nota[
+  *Importante per l'esame (perché $p_"max" > R_("eH")$):* grazie allo stato di compressione triassiale vincolata, un materiale riesce a sopportare pressioni massime di contatto hertziano *superiori al proprio limite di snervamento* (fino a circa *$1.61"–"1.67 dot R_("eH")$*), benché a prima vista ciò possa sembrare controintuitivo. Le prime cricche da fatica da contatto (*pitting* / *flaking*) nucleano proprio nella zona sub-superficiale critica ($z approx 0.48 a$ o $z approx 0.78 b$).
+]
 
-===== Fatica da rotolamento (Rolling Contact Fatigue)
-In condizioni di rotolamento reciproco, l'elemento di volume sub-superficiale non sperimenta solo una compressione. Spostandosi lateralmente lungo la retta d'azione del carico, il materiale subisce azioni tangenziali $tau_(\yz)$ provocate dalla spinta del corpo sovrastante. A causa della rotazione, queste tensioni tangenziali alternano continuamente la loro direzione (pulsazione), innescando complessi fenomeni di fatica locale.
+=== Pressione di riferimento e confronto applicativo
+Per confrontare rapidamente l'intensità della concentrazione tensionale tra geometrie diverse, si definisce una *pressione nominale di riferimento* *$p_"rif"$*, ottenuta dividendo la forza $F$ per la macro-area proiettata del corpo di diametro $d$:
+$ p_"rif" = frac(4 F, pi d^2) quad "(sfera–sfera)" , quad quad p_"rif" = frac(F, L dot d) quad "(cilindro–cilindro)" $
 
-
-*Limiti del modello:* La teoria di Hertz trascura totalmente l'impatto del moto relativo tangenziale o dello strisciamento. La cinematica reale aggiunge azioni di attrito che alterano profondamente lo stato tensionale locale descritto.
-
-#let aggiunta(body) = block(fill: rgb("#eef6ff"), stroke: (left: 2pt + rgb("#2f6fdb")), inset: 8pt, width: 100%, body)
-
-
+A parità di pressione di riferimento *$p_"rif" = 1 thin "MPa"$*, il confronto numerico tra contatto su piano (convesso–piano) e contatto in sede avvolgente concava con rapporto $D / d = 1.02$ mette in evidenza la drastica differenza tra sfere e cilindri:
 #pagebreak()
+
+#align(center)[
+  #table(
+    columns: 5,
+    align: (left, center, center, center, center),
+    stroke: 0.6pt,
+    inset: 6pt,
+    [*Grandezza ($p_"rif" = 1 thin "MPa"$)*], [*Sfera su piano*], [*Sfera in sede \ ($D \/ d = 1.02$)*], [*Cilindro su piano*], [*Cilindro in sede \ ($D \/ d = 1.02$)*],
+    [*$p_"max"$*], [$2000 thin "MPa"$], [$150 thin "MPa"$], [$300 thin "MPa"$], [$40 thin "MPa"$],
+    [*Rapporto $p_"max" \/ p_"rif"$*], [$2000$ volte], [$150$ volte], [$300$ volte], [$40$ volte],
+  )
+]
+
+Da questo confronto emergono le implicazioni progettuali (ad esempio nella scelta dei cuscinetti):
+- *Contatto cilindrico (cuscinetti a rulli):* distribuisce il carico lungo un'area rettangolare estesa, mantenendo il rapporto $p_"max" / p_"rif"$ molto più basso e consentendo di sostenere *carichi elevati* senza snervamento locale.
+- *Contatto sferico (cuscinetti a sfere):* concentra la forza su una regione ristretta generando pressioni massime molto più elevate (non adatto a carichi estremi), ma la ridotta area di contatto minimizza l'attrito rendendolo preferibile per *alte velocità di rotazione*. In entrambi i casi, la *conformità della pista concava* ($D/d = 1.02$) abbatte drasticamente $p_"max"$.
+
+=== Fatica da rotolamento (_Rolling Contact Fatigue_)
+Nelle zone *non giacenti sull'asse di carico*, lo stato di tensione è ancora più complesso perché, oltre alle compressioni normali $sigma_y, sigma_z$, insorgono rilevanti *tensioni tangenziali* *$tau_(y z)$*. In particolare, nel contatto cilindrico alla profondità $z = -0.5 b$, la tensione tangenziale $tau_(y z)$ passa da un picco positivo di circa *$+0.3 dot p_"max"$* (nel punto $A$ prima del piano di carico, attorno a $y approx -b$) a un picco negativo di circa *$-0.3 dot p_"max"$* (nel punto $B$ oltre il piano di carico, attorno a $y approx +b$), annullandosi esattamente sull'asse di carico ($y = 0$).
+
+Quando i due corpi sono in *moto relativo di rotolamento*, ogni volumetto di materiale sub-superficiale attraversa ciclicamente le zone $A$ e $B$: le tensioni tangenziali $tau_(y z)$ *invertono continuamente segno* (ciclo alterno simmetrico) innescando il fenomeno di *fatica da contatto da rotolamento* (_Rolling Contact Fatigue_), responsabile della nucleazione sub-superficiale delle cricche e del progressivo _pitting_ / _flaking_.
+
+#nota[
+  *Limiti del modello di Hertz:* la teoria classica di Hertz considera esclusivamente carichi *normali* e *trascura l'attrito* e ogni eventuale *strisciamento tangenziale* tra le superfici. Nei contatti reali (es. denti di ingranaggi al di fuori del punto primitivo o cuscinetti scarsamente lubrificati), le azioni tangenziali d'attrito alterano profondamente lo stato tensionale e spostano il punto di massima tensione ideale verso la superficie.
+]
+
+#pagebreak(weak: true)
