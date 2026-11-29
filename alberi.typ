@@ -15,7 +15,6 @@
 = *Alberi di Trasmissione*
 
 == Dimensionamento e verifica
-<alberi-dimensionamento-e-verifica>
 
 Lo studio degli elementi costruttivi delle macchine si apre con l'*albero di trasmissione* per una duplice motivazione metodologica:
 1. *Applicazione diretta del calcolo a fatica:* l'albero rotante costituisce il caso archetipico di implementazione dei criteri di resistenza a fatica e dei fattori di concentrazione delle tensioni studiati nella meccanica del danneggiamento.
