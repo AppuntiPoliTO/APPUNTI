@@ -108,6 +108,8 @@ Anche a $M_1$ e $Omega_1$ costanti, sia $Omega_2$ sia $M_2$ oscillano periodicam
 
 #v(0.4em)
 
+
+
 *Calcolo delle forze e verifiche strutturali.* Nella posizione di riferimento $theta_1 = 0$ (forcella $1$ orizzontale, forcella $2$ verticale), detta $h$ la distanza tra i centri dei vincoli della crociera, l'equilibrio alla rotazione della forcella $1$ fornisce $M_1 = F_1 dot h$ e l'equilibrio della crociera impone $P dot h = F_1 dot h$, da cui $P = F_1 = M_1 \/ h$.
 
 #grid(

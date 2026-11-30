@@ -170,7 +170,7 @@ I freni obbediscono alle stesse leggi di attrito, usura e bilancio termico degli
   align: (center + horizon, center + horizon),
   [
     #align(center)[
-      #image("../../images/innesti/fig__parts_innesti_p3_4753.png", width: 95%)
+      #include "../../figs/p3-fig01.typ"
     ]
   ],
   [
