@@ -766,7 +766,7 @@ $ sigma_n = frac(P, pi a^2) , quad tau_n = frac(2 M_t, pi a^3) $
     *Gola cilindrica.* Sotto trazione $P$ nasce uno stato triassiale ($sigma_z$, $sigma_r$, $sigma_t$). La tensione assiale $sigma_z$ resta dominante con picco sul bordo ($sigma_(z, "max") approx 5 sigma_n$ per $a slash rho = 24$) e scende lievemente sotto $sigma_n$ sull'asse ($r = 0$) per equilibrio alla traslazione; sulla superficie libera si annulla invece $sigma_r$.
 
     In torsione ($a slash rho = 8$) il picco superficiale tocca $tau_"max" = 1.71 tau_n$. A differenza delle travi curve (ganci), dove la non linearità investe l'intera sezione, l'intaglio confina il picco in un sottilissimo strato superficiale critico a fatica.
-    muori
+    
   ],
   [
     #figure(
