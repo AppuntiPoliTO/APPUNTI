@@ -29,7 +29,7 @@ In progettazione la pressione $p$ deve soddisfare simultaneamente due requisiti 
 
 Industrialmente il calettamento si esegue con *presse idrauliche* (a temperatura ambiente, vincendo l'attrito assiale) oppure sfruttando la *dilatazione termica* — raffreddando l'albero (es. in *azoto liquido*) e/o riscaldando il mozzo (es. riscaldamento a induzione) per creare un gioco temporaneo di inserimento. _(Riferimenti: Giovannozzi 1965, Decker 1982, UNI 6387, UNI 7218.)_
 
-=== Trasmissione di un Momento Torcente
+=== Trasmissione di un Momento Torcente 
 #block(breakable: false)[
   #grid(
     columns: (1.15fr, 0.85fr),
