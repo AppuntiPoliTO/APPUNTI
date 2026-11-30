@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.2cm, ```js
 // costanti geometriche
 const CX = [-3.27, -0.83, 1.53, 3.87];
 const RD0 = [1.08, 1.25], RD1 = [1.02, 1.19], RS = [0.95, 1.12], RI = [0.63, 0.76];
