@@ -18,8 +18,8 @@
       "name": "_ALDOMORO__ECM_2"
     },
     {
-      "at": 1796323996,
-      "deleted": true,
+      "at": 1796330102,
+      "deleted": false,
       "name": "Analisi_2"
     },
     {
@@ -44,6 +44,7 @@
     "_ALDOMORO_ Analisi 2",
     "Meccanica_dei_Fluidi",
     "ECM",
-    "ECM - QTR"
+    "ECM - QTR",
+    "Analisi_2"
   ]
 }
