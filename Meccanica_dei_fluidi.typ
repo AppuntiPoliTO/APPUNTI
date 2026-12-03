@@ -97,3 +97,4 @@
 #include "capitoli/06-energia-meccanica-nei-fluidi-viscosi.typ"
 #include "capitoli/cap7.typ"
 #include "capitoli/cap9.typ"
+#include "analisi dimensionale, regimi di moto e strato limite.typ"
