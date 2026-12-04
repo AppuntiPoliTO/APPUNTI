@@ -192,7 +192,7 @@ Uguagliando le espressioni per $p_A$, si ottiene l'affondamento misurato in colo
 $ h = gamma_m/gamma Delta $
 
 L'utilizzo di un liquido ad alto peso specifico (ad esempio mercurio, $gamma_m >> gamma$) permette così di leggere pressioni corrispondenti a valori di $h$ grandi tramite dislivelli $Delta$ piccoli e compatti.],
-  [#include "../figs/02-statica-dei-fluidi-idrostatica-fig18.typ"]
+  [#include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig06.typ"]
 )
 
 #block(breakable: false, width: 100%)[
@@ -405,7 +405,7 @@ $ y_C = (integral_A y p dif A) / (integral_A p dif A) $
       $ S = p_G A = (gamma h) dot h = gamma h^2 $
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig12.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig13.typ")
     ]
   )
 ]
@@ -441,7 +441,7 @@ dove $arrow(G) = integral rho arrow(g) dif V$ rappresenta la forza peso del volu
       Isoliamo un volume di fluido delimitato dalla superficie curva, di larghezza orizzontale $b$ e altezza verticale $a$, con pelo libero posto a quota $h$ sopra il fondo. Indichiamo con $arrow(S)_0$ la spinta cercata sulla superficie curva; la reazione esercitata dalla parete sul fluido vale pertanto $arrow(Pi)_0 = -arrow(S)_0$.
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig13.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig14.typ")
     ]
   )
 ]
@@ -476,7 +476,7 @@ dove $arrow(G) = integral rho arrow(g) dif V$ rappresenta la forza peso del volu
       $ Pi_1 + G = -Pi_(0,z) quad arrow.r.double quad Pi_(0,z) = + gamma (V_1 + V_2) $
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig15.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig16.typ")
     ]
   )
 ]
@@ -505,7 +505,7 @@ La spinta esercitata dal fluido sulla parete vale dunque $arrow(S) = -arrow(Pi)_
       dove $b_0$, $b_1$, $b_2$ sono i bracci delle rispettive forze rispetto al polo.
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig16.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig17.typ")
     ]
   )
 ]
@@ -532,7 +532,7 @@ La retta d'azione di $arrow(S)_0$ coincide con quella di $arrow(Pi)_0$ (stessa d
       $ S_"gall" = gamma V $ <eq:archimede>
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig17.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig18.typ")
     ]
   )
 ]

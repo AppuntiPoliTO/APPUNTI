@@ -65,7 +65,7 @@ Per un fluido ideale non vale l'aderenza a parete, ma vale la condizione di *imp
   [
     #block(breakable: false, width: 100%)[
       #align(center)[
-        #include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig01.typ"
+        #include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig01.typ"
       ]
     ]
   ],
@@ -177,7 +177,7 @@ $ Q_v (cal(H)_2 - cal(H)_1) = -D_v quad arrow.r.double quad Delta cal(H) equiv c
   ],
   [
     #block(breakable: false, width: 100%)[
-      #include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig02.typ"
+      #include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig02.typ"
     ]
   ]
 )
@@ -237,7 +237,7 @@ essendo $nu = mu \/ rho$ la viscosità cinematica del fluido ($["m"^2\/"s"]$). L
       Riportando i dati sperimentali sul piano $("Re", lambda)$ e visualizzando contemporaneamente il campo di moto mediante l'iniezione di un sottile filo di colorante all'interno della condotta (*esperimento di Reynolds*), si individuano *tre regioni distinte*:
     ],
     [
-      #include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig03.typ"
+      #include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig03.typ"
       
     ]
   )
@@ -263,7 +263,7 @@ L'obiettivo del capitolo è ricavare analiticamente il campo di velocità del mo
     - moto completamente sviluppato (lontano dall'imbocco) e assialsimmetrico, in una condotta di raggio $R$;
     - gravità trascurata, oppure inglobata nella pressione ridotta $p + rho g h$ ($h$ quota).
   ],
-  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig04.typ"),
+  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig04.typ"),
 )
 
 Con queste ipotesi le equazioni di partenza sono la continuità e le equazioni di Navier--Stokes in forma stazionaria:
@@ -328,7 +328,7 @@ Il profilo è parabolico: massimo ($u_0$) sull'asse, nullo a parete.
       u_d = 1/S underbrace(integral_S arrow(u) dot arrow(n) dif S, Q_v) = 1/(pi R^2) integral_0^R u(r) 2 pi r dif r
     $
   ],
-  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig05.typ"),
+  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig05.typ"),
 )
 
 #tappa[Portata.] Si sostituisce nell'integrale della portata il profilo , scritto come $u(r) = G \/ mu (r^2\/4 - R^2\/4)$, e si integra in $r$:
@@ -497,7 +497,7 @@ Con una portata 20 volte maggiore la caduta di pressione cresce di oltre 150 vol
 
 Un serbatoio (R) alimenta, tramite una condotta forzata (c) di lunghezza $L = 1 "km"$ e diametro $D = 2 "m"$, una turbina (T) seguita da un canale di scarico di sezione $S_E = 20 "m"^2$ e coefficiente di perdita singolare $k = 2$, che sbocca in atmosfera nella sezione E. Il dislivello tra il pelo libero del serbatoio e lo sbocco è $h = z_R - z_E = 300 "m"$; la portata nominale è $Q = 20 "m"^3"/s"$ di acqua ($rho = 10^3 "kg/m"^3$) e il rendimento della turbina è $eta = 0","9$. Si assume il coefficiente di perdita distribuita indipendente da $"Re"$: $lambda = 0","018$.
 
-#figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig07.typ")
+#figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig07.typ")
 
 #tappa[1. Perdite di carico nella condotta.] La velocità media nella condotta si ricava dalla portata e dall'area della sezione, $S_c = pi D^2 \/ 4$:
 
@@ -556,7 +556,7 @@ $
     $
     Nel coefficiente $B$ compare tutta la geometria dell'impianto. La curva $P = Q (A - B Q^2)$ si annulla per $Q = 0$ e per $Q = sqrt(A \/ B)$; tra i due zeri ha un massimo.
   ],
-  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig08.typ"),
+  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig08.typ"),
 )
 
 Il massimo si trova annullando la derivata della potenza rispetto alla portata:

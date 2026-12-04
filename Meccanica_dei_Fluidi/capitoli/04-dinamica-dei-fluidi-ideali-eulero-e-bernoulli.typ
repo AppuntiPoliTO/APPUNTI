@@ -273,7 +273,7 @@ Il teorema esprime la *conservazione dell'energia meccanica*. Nel modello di Eul
 
 Il teorema di Bernoulli spiega, in prima approssimazione, l'origine della *portanza* su un profilo alare investito da una corrente.
 
-#figure(align(center)[#include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig01.typ"
+#figure(align(center)[#include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig01.typ"
 ])
 
 ==== Velocità e pressione attorno al profilo
@@ -304,7 +304,7 @@ Sommando su tutta la superficie, la risultante delle pressioni è una forza vert
 
 === Applicazione: tubo di Pitot
 
-#figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig02.typ")
+#figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig02.typ")
 
 Il tubo di Pitot è un piccolo cilindro disposto lungo la direzione del flusso. Al suo interno corrono due canalini: uno assiale, aperto sulla punta (presa totale o di ristagno, punto $0$), e uno collegato a una presa laterale sulla parete del cilindro (presa statica). Nei canalini il fluido è fermo, ma trasmette praticamente all'istante le pressioni alle due facce di un trasduttore differenziale, che misura la differenza tra la pressione di ristagno $p_0$ e la pressione statica $p_1$.
 
@@ -347,7 +347,7 @@ Proprio sulle pareti l'assenza di viscosità cambia le cose.
     $ arrow(u) dot arrow(n) = 0 quad "sulla parete" $
   ],
   [
-    #figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig03.typ")
+    #figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig03.typ")
   ]
 )
 
@@ -388,7 +388,7 @@ dove $h = z_A - z_B$ è il battente sopra il foro.
 
 // [DA AUDIO]
 #figure(
-  align(center)[#include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig04.typ"]
+  align(center)[#include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig04.typ"]
 )
 
 // [DA AUDIO]
@@ -418,7 +418,7 @@ $ tau = (2 h_0^(1/2) S) / (A sqrt(2 g)) = S / A sqrt((2 h_0) / g) $
 
 == Esercizio: disco di carta sospeso sotto una bobina
 
-#figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig05.typ")
+#figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig05.typ")
 
 Si soffia aria in un condotto verticale (la bobina), sotto il quale si trova un disco di carta di superficie $S$. La carta resta sospesa in equilibrio se il suo peso è bilanciato da una forza aerodinamica verticale diretta verso l'alto.
 
@@ -478,7 +478,7 @@ $ p_A = p_C + 1/2 rho U_C^2 $ <eq:bernoulli_AC>
 
 === Calcolo della forza
 
-#figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig06.typ")
+#figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig06.typ")
 
 Sulla faccia inferiore della carta agisce uniformemente la pressione atmosferica $p_0$, che dà una spinta verso l'alto $p_0 S$. Sulla faccia superiore si distinguono due regioni:
 - $S_1$, il cerchio centrale di raggio $r_1$, colpito dal getto verticale, a pressione uniforme $p_A$;
@@ -561,7 +561,7 @@ $ F = (rho q^2) / (4 pi h^2) { ln Lambda - 1/2 } , quad Lambda = r_2 / r_1 $
     La corona in depressione deve cioè avere raggio esterno $r_2 > sqrt(e) thin r_1 approx 1.65 thin r_1$ per vincere la spinta verso il basso del getto sul cerchio centrale.
   ],
   [
-    #figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig07.typ")
+    #figure(include "../figs/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli/04-dinamica-dei-fluidi-ideali-eulero-e-bernoulli-fig07.typ")
   ]
 )
 
