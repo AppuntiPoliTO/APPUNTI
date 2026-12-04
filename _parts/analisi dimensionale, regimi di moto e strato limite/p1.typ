@@ -227,3 +227,7 @@ In questo regime il flusso radiale è descritto dalle equazioni di Prandtl anzic
 L'intersezione tra la curva viscosa di Prandtl e la retta orizzontale del peso $P$ lungo il ramo ascendente ($dif F \/ dif h > 0$, per piccoli valori di $h$) individua una nuova configurazione di equilibrio $h_"eq"$, che è *stabile* ed è proprio quella osservata nell'esperimento:
 - se un aumento momentaneo del soffio fa superare al sollevamento aerodinamico la forza peso ($F > P$), il disco sale riducendo l'altezza $h$; sul ramo ascendente la diminuzione di $h$ comporta una riduzione della forza aerodinamica $F$, riportando il disco alla posizione di equilibrio iniziale;
 - se al contrario un calo del soffio porta temporaneamente la forza al di sotto del peso ($F < P$), il disco scende aumentando $h$; sul ramo ascendente l'aumento di $h$ fa crescere la forza aerodinamica $F$ fino a riequilibrare il peso.
+
+
+
+
