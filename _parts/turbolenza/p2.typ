@@ -41,7 +41,7 @@ Per analizzare la struttura geometrica di questa dinamica si introduce lo *spazi
     Consideriamo due realizzazioni inizializzate in due punti vicinissimi dello spazio delle fasi: per un certo intervallo di tempo le due traiettorie procedono affiancate, compiendo le stesse evoluzioni, finché divergono bruscamente e finiscono in regioni opposte dello spazio (fenomeno reso celebre come *effetto farfalla*). Se tuttavia si conserva la traccia delle traiettorie su tempi lunghi, oppure si lascia evolvere simultaneamente un grande insieme di condizioni iniziali disperse, si osserva che il sistema non esplora l'intero spazio $(x, y, z)$, ma viene attratto verso una porzione limitata a forma di doppia ala di farfalla, detta *attrattore strano*.
   ],
   [
-    #fig-safe(include "../../figs/meccanica_dei_fluidi-c10-p2-02.typ") /* figura meccanica_dei_fluidi-c10-p2-02: 1. Scopo: rappresentare lo spazio delle fasi (x, y, z) del sistema di Lorenz con l'attratt */
+    #include "../../figs/p1-fig01.typ" 
   ],
 )
 

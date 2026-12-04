@@ -81,7 +81,7 @@ I quattro vettori che compongono il bilancio rappresentano:
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [Consideriamo un flusso interno attraverso un tronco di condotta. Il volume di controllo $V$ è delimitato dalla superficie di ingresso $S_1$, dalla superficie di uscita $S_2$ e dalla superficie solida laterale (parete) $S_w$, per cui \ $S = S_1 union S_2 union S_w$. La normale $arrow(n)$ è per convenzione sempre diretta verso l'esterno del volume di fluido.],
-  [#include "../figs/cap7-fig01.typ"],
+  [#include "../figs/capitoli-cap7/cap7-fig01.typ"],
 )
 
 === Analisi di $arrow(I)$
@@ -149,7 +149,7 @@ arrow(M) + arrow(Pi) = 0
 $
 
 Scomponiamo la superficie di controllo in \ $S = S_1 union S_2 union S_w$ (sezione d'ingresso $S_1$, sezione d'uscita $S_2$ e parete laterale $S_w$):],
-  [#include "../figs/cap7-fig02.typ"],
+  [#include "../figs/capitoli-cap7/cap7-fig02.typ"],
 )
 
 - per $arrow(M) = - integral_S rho u_i u_j n_j dif S$, il flusso attraverso la parete impermeabile $S_w$ è nullo sia per la condizione di impermeabilità sia perchè la normale è perpendicolare;\
@@ -218,7 +218,7 @@ Consideriamo ora una condotta orizzontale la cui sezione varia da $S_1$ a $S_2$ 
     $
     
   ],
-  [#include "../figs/cap7-fig03.typ"
+  [#include "../figs/capitoli-cap7/cap7-fig03.typ"
   ]
 )
 Indicando con $U_1 = U_(d, 1)$ e $U_2 = U_(d, 2)$ le velocità medie nelle due sezioni, riprendiamo l'equazione di bilancio lungo $x$:
@@ -249,7 +249,7 @@ Consideriamo una corrente a pelo libero su fondo orizzontale che incontra una pa
     - sulle sezioni di ingresso $S_1$ e di uscita $S_2$ la distribuzione delle pressioni relative è *idrostatica*: $p(z) = rho g (h - z) = gamma (h - z)$, con $gamma = rho g$ peso specifico del fluido e pressione relativa nulla al pelo libero ($p_"atm" = 0$).
   ],
   [
-    #move(dx: 15pt)[#include "../figs/cap7-fig04.typ"]
+    #move(dx: 15pt)[#include "../figs/capitoli-cap7/cap7-fig04.typ"]
   ]
 )
 
@@ -296,7 +296,7 @@ Passiamo ora al caso di un *getto libero* (d'acqua o d'aria) di sezione $S_1$ (o
     $
   ],
   [
-    #include "../figs/cap7-fig05.typ"
+    #include "../figs/capitoli-cap7/cap7-fig05.typ"
   ]
 )
 
@@ -329,7 +329,7 @@ Consideriamo un getto libero di sezione $S_1$, velocità $arrow(u)_1 = (U_1, 0, 
       $
   ],
   [ 
-  #include "../figs/cap7-fig06.typ"
+  #include "../figs/capitoli-cap7/cap7-fig06.typ"
   ]
 )
 
@@ -364,7 +364,7 @@ Consideriamo infine un getto libero piano (bidimensionale, di larghezza unitaria
 
   ],
   [
-    #include "../figs/cap7-fig07.typ"
+    #include "../figs/capitoli-cap7/cap7-fig07.typ"
 
   ]
 )

@@ -299,7 +299,7 @@ La componente tangenziale è lo *sforzo a parete* $tau_w = mu U_e / h$. Con la n
   column-gutter: 1em,
   align: (center + horizon, center + horizon),
   [
-    #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig03.typ"
+    #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig03.typ"
   ],
   [
     #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig04.typ"
@@ -357,7 +357,7 @@ $ (D arrow(u))/(D t) = (partial arrow(u))/(partial t) + (arrow(u) dot nabla) arr
   ],
   [
     #figure(
-      include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig05.typ",
+      include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig05.typ",
     )
   ]
 )
@@ -424,7 +424,7 @@ Il primo termine della portata è dovuto al trascinamento della parete inferiore
 $ u(y) = underbrace(1/2 G/mu (y^2 - e y), "parabolica") + underbrace(U/e (y - e), "lineare") $
 
 #figure(
-  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig06.typ",
+  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig06.typ",
 )
 
 Al variare del gradiente di pressione $G = dif p \/ dif x$ si distinguono i seguenti regimi caratteristici.
@@ -439,7 +439,7 @@ Il segno di $G = dif p \/ dif x$ va confrontato con il trascinamento della paret
 - *Caso $G = dif p \/ dif x < 0$*: la pressione diminuisce lungo $x$ ($p^+$ a sinistra, $p^-$ a destra) e spinge il fluido verso le $x$ positive; il gradiente di pressione *si oppone al moto* di trascinamento della parete inferiore. In questo regime il contributo parabolico incurva il profilo di velocità verso le $x$ positive: al crescere di $|G|$ il flusso verso sinistra viene progressivamente frenato fino a poter presentare un'inversione di moto ($u(y) > 0$) nella porzione superiore del canale.
 
 #figure(
-  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig07.typ",
+  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig07.typ",
 )
 
 ==== Calcolo degli sforzi tangenziali alle pareti
@@ -459,7 +459,7 @@ $ lr(tau_(x y)|)_(y = e) = mu lr((dif u)/(dif y)|)_(y = e) = mu U/e + 1/2 G e $
 La figura seguente riporta l'andamento delle famiglie di profili di velocità $u(y)$ al variare del segno e dell'intensità di $G$, separate dal profilo lineare $G = 0$.
 
 #figure(
-  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig08.typ",
+  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig08.typ",
 )
 
 === Estensione al caso di piastra di lunghezza finita e analisi degli ordini di grandezza
@@ -509,7 +509,7 @@ Il coefficiente di attrito idrodinamico è quindi tanto più piccolo quanto più
 ]
 
 #figure(numbering: "1", // numerazione locale: citata nella frase "come illustrato in @fig:forze-parete" (vedi SEGNALAZIONI.md)
-  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig09.typ",
+  include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig09.typ",
 ) <fig:forze-parete>
 
 #pagebreak()

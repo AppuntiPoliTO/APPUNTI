@@ -224,7 +224,7 @@ Consideriamo il campo di moto irrotazionale stazionario attorno a un cilindro ci
         - A valle ($theta in [pi slash 2, pi]$), per simmetria il fluido decelera senza separarsi dalla parete, realizzando un *recupero completo di pressione* fino a $p = p_"max"$ in $theta = pi$ (curva continua nel grafico a lato; la tratteggiata mostra invece la perdita di recupero $Delta p$ nei flussi reali con distacco)..
     ],
     [
-      #include "../figs/cap9-fig01.typ"
+      #include "../figs/cap9/cap9-fig01.typ"
     ],
   )
 
@@ -252,21 +252,21 @@ Nei fluidi viscosi reali, l'aderenza a parete genera vorticità nello strato lim
     dominano le forze viscose su quelle inerziali. Le linee di corrente seguono il corpo senza distacco e sono pressoché simmetriche tra monte e valle, ricordando visivamente il campo a potenziale; fisicamente però i due moti sono opposti, poiché qui la viscosità è primaria e il campo è fortemente rotazionale.
   ],
   [
-    #include "../figs/cap9-fig02.typ"
+    #include "../figs/cap9/cap9-fig02.typ"
   ],
   [
     *2. Regime $"Re" tilde.op 2 div 40$ (ricircolo stazionario):* \
     l'inerzia non è più trascurabile. A valle di $p_"min"$ il gradiente di pressione avverso provoca il distacco dalla parete, formando in scia due bolle di ricircolazione *controrotanti* (superiore *oraria*, inferiore *antioraria*). La simmetria monte-valle si rompe, ma fino a $"Re" approx 40$ il moto rimane *stazionario* e *laminare*; al crescere di $"Re"$ le bolle si allungano fino a raggiungere e superare dimensioni dell'ordine del diametro $D$.
   ],
   [
-    #include "../figs/cap9-fig03.typ"
+    #include "../figs/cap9/cap9-fig03.typ"
   ],
   [
     *3. Meccanismo di distacco dello strato limite:* \
     a monte di $p_"min"$ il gradiente favorevole ($partial p slash partial s < 0$) accelera il fluido; a valle diventa avverso ($partial p slash partial s > 0$), frena gli strati a parete fino all'inversione del profilo $u(n)$ e causa il distacco della vena fluida, impedendo il recupero di pressione e generando una forte *resistenza di forma*.
   ],
   [
-    #include "../figs/cap9-fig04.typ"
+    #include "../figs/cap9/cap9-fig04.typ"
   ],
   block(breakable: false)[
     *4. Regime $"Re" > 40$ ($"Re" tilde.op 40 div 50$, instabilità della scia):* \
