@@ -229,5 +229,6 @@ L'intersezione tra la curva viscosa di Prandtl e la retta orizzontale del peso $
 - se al contrario un calo del soffio porta temporaneamente la forza al di sotto del peso ($F < P$), il disco scende aumentando $h$; sul ramo ascendente l'aumento di $h$ fa crescere la forza aerodinamica $F$ fino a riequilibrare il peso.
 
 
+#image("../../images/p1/fig__parts_analisi_dimensionale_regimi_di_moto_e_strato_limite_p1_8912.png", width: 75%)
 
 
