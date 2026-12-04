@@ -98,3 +98,4 @@
 #include "capitoli/cap7.typ"
 #include "capitoli/cap9.typ"
 #include "analisi dimensionale, regimi di moto e strato limite.typ"
+#include "turbolenza.typ"
