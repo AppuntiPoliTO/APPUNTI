@@ -79,8 +79,7 @@ Il termine convettivo $u_j (partial u_i) / (partial x_j)$ costituisce il termine
   *Condizione necessaria per la turbolenza.* La non linearità del termine convettivo è un requisito strettamente necessario, ma non sufficiente, affinché un campo di moto diventi turbolento: non esiste turbolenza senza non linearità.
 ]
 
-La frequenza $f_0$ che si manifesta a $"Re" approx 40$ è quindi una *frequenza intrinseca* del sistema meccanico, selezionata autonomamente dalla dinamica del flusso. Un'analogia meccanica immediata è la corda di un violoncello eccitata da un archetto che scorre a velocità costante: pur essendo la sollecitazione stazionaria, la non linearità dell'attrito porta la corda a vibrare alla propria frequenza caratteristica.
-
+La frequenza $f_0$ che si manifesta a $"Re" approx 40$ è quindi una *frequenza intrinseca*.
 Come ogni grandezza caratteristica di un campo di moto, la frequenza dominante $f_0$ può essere resa adimensionale utilizzando la lunghezza caratteristica del corpo (il diametro $D$) e la velocità della corrente indisturbata $U_infinity$. Si definisce così il *numero di Strouhal*:
 
 $
