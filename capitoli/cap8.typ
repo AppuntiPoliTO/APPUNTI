@@ -1112,7 +1112,7 @@ $
 $
 All'aumentare della velocità asintotica $U_infinity$ (e quindi di $"Re"$), le variazioni di pressione lungo la superficie crescono come $U_infinity^2$: esso spinge più energicamente il fluido sul lato sopravento, ma lo contrasta con forza crescente sulla faccia sottovento, rendendo sempre più pronunciato il flusso di ritorno. 
 
-#include "../figs/cap8-fig05.typ"
+
 Quando il flusso di ritorno si instaura, nella regione a valle si incontrano fluido proveniente da monte e fluido risalente da valle. In un fluido incomprimibile ($rho = "cost."$, $nabla dot arrow(u) = 0$) un accumulo locale di massa è fisicamente impossibile: il fluido è costretto ad allontanarsi dalla parete. La linea di corrente che seguiva la superficie si stacca dal corpo — fenomeno noto come distacco (o separazione) dello strato limite — racchiudendo a valle una coppia di regioni di ricircolo.
 
 Le due bolle di ricircolo sono controrotanti e costituiscono veri e propri serbatoi della vorticità generata negli strati limite a monte e trasportata verso valle. Il loro senso di rotazione si deduce con il criterio qualitativo della crocetta (rilevatore di vorticità):
