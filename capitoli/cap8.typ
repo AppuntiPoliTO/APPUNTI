@@ -1122,7 +1122,7 @@ Quando il flusso di ritorno si instaura, nella regione a valle si incontrano flu
 
 Le due bolle di ricircolo sono controrotanti e costituiscono veri e propri serbatoi della vorticità generata negli strati limite a monte e trasportata verso valle:
 - nello strato limite superiore, la velocità cresce allontanandosi dalla parete; il gradiente di velocità imprime alle particelle fluide una *vorticità* in senso orario che, trasportata a valle, alimenta la rotazione oraria della bolla superiore;
-- nello strato limite inferiore, per simmetria, la crocetta e la bolla inferiore ruotano in senso antiorario.
+- nello strato limite inferiore, per simmetria, la vorticità ha verso opposto e alimenta la rotazione antioraria della bolla inferiore.
 
 Le due bolle condividono una *superficie di contatto* lungo l'asse di simmetria della scia: attraverso di essa entrano in contatto particelle fluide dotate di vorticità di uguale intensità ma segno opposto, consentendone l'*elisione* (dissipazione reciproca). Proprio questo equilibrio tra produzione di vorticità negli strati limite ed elisione lungo la superficie di contatto permette al campo di moto di rimanere *stazionario* finché $"Re"$ è sufficientemente basso.
 
