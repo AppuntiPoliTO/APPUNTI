@@ -157,17 +157,8 @@ Questo paradigma è entrato in crisi nel corso del Novecento per due ragioni dis
 
 Sebbene questa sensibilità estrema fosse già stata intuita da Poincaré all'inizio del Novecento, il suo studio sistematico si è affermato a partire dal 1963 grazie ai lavori del meteorologo statunitense Edward Lorenz. In tali sistemi una variazione arbitrariamente piccola nelle condizioni iniziali porta, dopo un certo intervallo di tempo, a un'evoluzione completamente diversa e imprevedibile rispetto a quella originaria.
 
-#grid(
-  columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
-  [
     Un esempio elementare è fornito da un tavolo da biliardo ideale privo di attrito, governato unicamente dal secondo principio di Newton ($arrow(F) = m arrow(a)$) e da leggi di urto elastiche esatte. Il sistema è integralmente deterministico: ripetendo la simulazione numerica a partire dalle stesse condizioni iniziali si ottiene sempre la medesima traiettoria della pallina bianca. Tuttavia, in un tavolo contenente circa un centinaio di palline, è sufficiente spostare di una frazione minima una singola pallina in un angolo (lasciando immutato il colpo iniziale) affinché, dopo una sequenza iniziale identica, una collisione mancata faccia divergere radicalmente le due traiettorie.
-  ],
-  [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p2-01.typ")
-  ],
-)
+
 
 Se la perturbazione iniziale viene resa ancora più piccola, la divergenza tra le due evoluzioni non scompare: si allunga soltanto il tempo di attesa prima che le due traiettorie si biforchino. Poiché in qualunque sistema reale è impossibile conoscere lo stato iniziale con precisione infinita, la caoticità e l'imprevedibilità del sistema possono essere indotte anche dalla sola inevitabile incertezza sulle condizioni iniziali.
 
