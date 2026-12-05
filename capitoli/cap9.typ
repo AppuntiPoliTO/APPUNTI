@@ -49,9 +49,53 @@ $
 
 Il modulo di $hat(u)(omega)$, che indichiamo sinteticamente con l'ampiezza spettrale $A(omega)$, misura l'ampiezza della componente armonica presente nel segnale alla frequenza $omega$.
 
-Un esempio immediato è fornito dal segnale acustico di un'orchestra: lo spettro di frequenze si estende dai toni bassi fino agli acuti, e un equalizzatore ne mostra istante per istante una versione discretizzata in bande di frequenza (bassi, medi, alti) che evidenzia come è ripartita l'energia sonora. In acustica questa rappresentazione riflette fedelmente la fisica del fenomeno, poiché la propagazione delle onde sonore è un *fenomeno lineare* governato dal principio di sovrapposizione degli effetti: le diverse tracce armoniche si sommano senza interagire non linearmente tra loro.
+== Segnale di velocità e analisi spettrale di Fourier
 
-La stessa tecnica viene applicata estensivamente anche ai flussi turbolenti, che sono però sistemi fortemente *non lineari*. In tal caso lo spettro di Fourier rimane uno strumento diagnostico potentissimo per descrivere la distribuzione dell'energia sulle diverse frequenze, ma occorre tenere presente che le componenti armoniche in cui il segnale viene scomposto *non* sono fisicamente indipendenti, bensì interagiscono tra loro attraverso la non linearità del moto.
+Per introdurre la dinamica dei flussi turbolenti riprendiamo il caso di un cilindro circolare di diametro $D$ investito da una corrente uniforme e stazionaria di velocità $U_infinity$. Quando il numero di Reynolds raggiunge valori attorno a $"Re" approx 40$, la scia a valle del cilindro diventa instabile e i vortici si distaccano in modo alternato dai due lati del corpo, con vorticità di segno opposto.
+
+#grid(
+  columns: (1.15fr, 0.85fr),
+  column-gutter: 1.2em,
+  align: (left + horizon, center + horizon),
+  [
+    Se posizioniamo un anemometro in un punto $P$ all'interno della scia e registriamo una componente della velocità $u(t)$ in funzione del tempo, osserviamo un segnale puramente sinusoidale. Tale andamento è caratterizzato da un periodo $T_0$, da una frequenza $f_0 = 1  slash  T_0$, da una frequenza angolare $omega_0 = 2 pi f_0$ e da un angolo di fase $phi$ che determina la traslazione del segnale rispetto all'origine dei tempi.
+  ],
+  [
+    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-01.typ")
+  ],
+)
+
+In termini analitici, la componente oscillatoria del segnale nel punto $P$ può essere scritta nella forma:
+
+$
+u(t) = A(omega_0) sin(omega_0 t + phi)
+$
+
+dove $A(omega_0)$ indica l'ampiezza dell'oscillazione associata alla frequenza angolare $omega_0 = 2 pi f_0 = 2 pi  slash  T_0$.
+
+Per caratterizzare segnali più complessi si ricorre alla *trasformata di Fourier*, che consente di effettuare l'*analisi spettrale* del segnale. Il principio concettuale è che qualsiasi segnale temporale $u(t)$ può essere rappresentato come somma (sovrapposizione) di componenti sinusoidali aventi frequenze e ampiezze diverse. La trasformata di Fourier nello spazio delle frequenze (un'operazione analoga si può eseguire nello spazio delle lunghezze d'onda) associa al segnale $u(t)$ una funzione continua della frequenza angolare $omega$:
+
+$
+hat(u)(omega) = 1 / (2 pi) integral_(-infinity)^(+infinity) u(t) e^(-i omega t) dif t
+$
+
+Il modulo di $hat(u)(omega)$, che indichiamo sinteticamente con l'ampiezza spettrale $A(omega)$, misura l'ampiezza della componente armonica presente nel segnale alla frequenza $omega$.
+
+#grid(
+  columns: (1.15fr, 0.85fr),
+  column-gutter: 1.2em,
+  align: (left + horizon, center + horizon),
+  [
+    Applicando l'analisi di Fourier al segnale puramente sinusoidale misurato nella scia del cilindro a $"Re" approx 40$, una sola sinusoide è sufficiente a rappresentare l'intero segnale. Lo spettro di Fourier si riduce pertanto a una singola *riga spettrale* di ampiezza $A$ localizzata in corrispondenza della frequenza angolare fondamentale $omega_0 = 2 pi f_0$.
+  ],
+  [
+    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-02.typ")
+  ],
+)
+
+#nota[
+  Un esempio immediato è il segnale acustico di un'orchestra (di cui un equalizzatore mostra lo spettro discretizzato in bande): in acustica la scomposizione riflette direttamente la fisica del fenomeno, poiché la propagazione sonora è un *fenomeno lineare* in cui le componenti armoniche si sommano senza interagire. Nei flussi turbolenti, invece, il moto è fortemente *non lineare*: lo spettro di Fourier resta uno strumento diagnostico potente per descrivere la distribuzione dell'energia sulle diverse frequenze, ma le componenti armoniche *non* sono fisicamente indipendenti e interagiscono tra loro.
+]
 
 #grid(
   columns: (1.15fr, 0.85fr),
