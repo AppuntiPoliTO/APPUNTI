@@ -1,6 +1,6 @@
 {
   "environment_id": "021d19cf805e",
-  "environment_name": "Appunti",
+  "environment_name": "ALDOMORO_SI_SPERA",
   "folder_events": [
     {
       "at": 1794904627,
@@ -16,6 +16,11 @@
       "at": 1795709755,
       "deleted": true,
       "name": "_ALDOMORO__ECM_2"
+    },
+    {
+      "at": 1796330102,
+      "deleted": false,
+      "name": "Analisi_2"
     },
     {
       "at": 1795709750,
@@ -34,12 +39,12 @@
     }
   ],
   "folders": [
-    "ECM",
-    "ECM - QTR",
-    "Meccanica_dei_Fluidi",
-    "_ALDOMORO_ Analisi 2",
     "_ALDOMORO_ elettrotecnica",
     "_ALDOMORO_ fms",
+    "_ALDOMORO_ Analisi 2",
+    "Meccanica_dei_Fluidi",
+    "ECM",
+    "ECM - QTR",
     "Analisi_2"
   ]
 }

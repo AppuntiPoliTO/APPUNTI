@@ -17,7 +17,7 @@ Per studiare un fluido continuo trascurandone la natura corpuscolare, introducia
     Sotto questa ipotesi di separazione di scale ha senso definire le grandezze macroscopiche del fluido.
   ],
   [
-    #figure(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig01.typ")
+    #figure(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig01.typ")
   ]
 )
 
@@ -102,7 +102,7 @@ Per studiare i bilanci macroscopici consideriamo un dominio $cal(D)$ e la sua su
     Questo teorema generalizza la regola di Leibniz per volumi a confini variabili nello spazio tridimensionale.
   ],
   [
-    #figure(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig02.typ")
+    #figure(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig02.typ")
   ]
 )
 
@@ -115,7 +115,7 @@ Il teorema del trasporto di Reynolds, espresso dall'@eq:reynolds_generale, perme
 I campi di velocità in cui si verifica una forte variazione del moto in direzione ortogonale rispetto alla direzione principale del flusso sono definiti *moti di taglio* (in inglese, *shear flow*). Questa configurazione cinematica è caratterizzata da un elevato gradiente di velocità perpendicolare allo spostamento macroscopico.
 
 #figure(
-  include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig03.typ"
+  include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig03.typ"
 )
 
 Applichiamo il teorema di Reynolds alla conservazione della massa per un dominio materiale, ponendo $phi = rho$ (densità), la cui grandezza integrale è la massa $M$. Poiché il dominio materiale contiene sempre le stesse particelle fluide, vale $arrow(u)_S = arrow(u)$ e la derivata temporale della massa è nulla:
