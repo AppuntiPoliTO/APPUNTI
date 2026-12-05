@@ -94,6 +94,7 @@ $
 
 
 == Transizione, molteplicità di scale e cascata energetica
+== Transizione, molteplicità di scale e cascata energetica
 
 Aumentando il numero di Reynolds oltre la prima instabilità, i vortici principali nella scia cominciano a sfrangiarsi e, accanto alle strutture grandi, spuntano vortici via via più piccoli. Di conseguenza il segnale $u(t)$ misurato nel punto $P$ smette di essere una sinusoide pulita e si riempie rapidamente di nuove componenti a frequenze più alte di $f_0$: è sempre il termine convettivo non lineare che fa interagire tra loro le componenti già presenti e genera armoniche a frequenza superiore.
 
