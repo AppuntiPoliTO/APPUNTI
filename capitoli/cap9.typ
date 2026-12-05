@@ -153,9 +153,7 @@ Un sistema fisico o matematico si dice *deterministico* quando alle sue equazion
 
 Esistono tuttavia *sistemi deterministici caotici* che, pur essendo governati da equazioni perfettamente deterministiche, presentano una sensibilità estrema alle condizioni iniziali e al contorno: una variazione arbitrariamente piccola nello stato iniziale porta, dopo un certo intervallo di tempo, a un'evoluzione completamente diversa e imprevedibile.
 
-Un esempio elementare è un tavolo da biliardo ideale privo di attrito, governato unicamente da $arrow(F) = m arrow(a)$ e da urti elastici esatti. A parità di condizioni iniziali la traiettoria è sempre identica; tuttavia, con molte palline in gioco, è sufficiente spostarne una di una frazione minima affinché, dopo una sequenza iniziale uguale, una collisione mancata faccia divergere radicalmente il moto.
-
-Riducendo ulteriormente la perturbazione iniziale la divergenza non scompare, ma si allunga soltanto il tempo necessario prima che le due traiettorie si separino. Poiché in nessun sistema reale è possibile conoscere lo stato iniziale con precisione infinita, l'inevitabile incertezza sulle condizioni iniziali è di per sé sufficiente a rendere il sistema caotico e imprevedibile.
+Poiché in nessun sistema reale è possibile conoscere lo stato iniziale con precisione infinita, l'inevitabile incertezza sulle condizioni iniziali è di per sé sufficiente a rendere il sistema caotico e imprevedibile.
 
 == Il sistema di Lorenz, lo spazio delle fasi e l'attrattore strano
 
