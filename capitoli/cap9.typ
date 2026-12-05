@@ -149,18 +149,13 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
 
 == Determinismo e sensibilità alle condizioni iniziali
 
-Un sistema fisico o matematico si dice *deterministico* quando alle sue equazioni di governo, corredate dalle condizioni iniziali e al contorno, corrisponde una e una sola soluzione. Le equazioni di Navier-Stokes appartengono a questa categoria: fissati i dati di ingresso e il dominio, l'evoluzione del campo di moto è univocamente determinata dalle leggi della meccanica. Per circa due secoli il determinismo ha rappresentato il paradigma dominante della fisica classica, espresso nella celebre formulazione di Laplace: note esattamente le condizioni iniziali di un sistema e le leggi che ne governano la dinamica, sarebbe possibile calcolarne in modo esatto tanto l'evoluzione futura quanto lo stato passato.
+Un sistema fisico o matematico si dice *deterministico* quando alle sue equazioni di governo, corredate dalle condizioni iniziali e al contorno, corrisponde una e una sola soluzione. Le equazioni di Navier-Stokes appartengono a questa categoria: fissati il dominio e i dati di ingresso, l'evoluzione del campo di moto è univocamente determinata.
 
-Questo paradigma è entrato in crisi nel corso del Novecento per due ragioni distinte:
-- la meccanica quantistica, che ha rivelato come alla scala microscopica il comportamento della materia sia intrinsecamente statistico e non deterministico;
-- la scoperta dei *sistemi deterministici caotici*, sistemi governati da equazioni perfettamente deterministiche ma patologicamente sensibili alle condizioni iniziali e al contorno.
+Esistono tuttavia *sistemi deterministici caotici* che, pur essendo governati da equazioni perfettamente deterministiche, presentano una sensibilità estrema alle condizioni iniziali e al contorno: una variazione arbitrariamente piccola nello stato iniziale porta, dopo un certo intervallo di tempo, a un'evoluzione completamente diversa e imprevedibile.
 
-Sebbene questa sensibilità estrema fosse già stata intuita da Poincaré all'inizio del Novecento, il suo studio sistematico si è affermato a partire dal 1963 grazie ai lavori del meteorologo statunitense Edward Lorenz. In tali sistemi una variazione arbitrariamente piccola nelle condizioni iniziali porta, dopo un certo intervallo di tempo, a un'evoluzione completamente diversa e imprevedibile rispetto a quella originaria.
+Un esempio elementare è un tavolo da biliardo ideale privo di attrito, governato unicamente da $arrow(F) = m arrow(a)$ e da urti elastici esatti. A parità di condizioni iniziali la traiettoria è sempre identica; tuttavia, con molte palline in gioco, è sufficiente spostarne una di una frazione minima affinché, dopo una sequenza iniziale uguale, una collisione mancata faccia divergere radicalmente il moto.
 
-    Un esempio elementare è fornito da un tavolo da biliardo ideale privo di attrito, governato unicamente dal secondo principio di Newton ($arrow(F) = m arrow(a)$) e da leggi di urto elastiche esatte. Il sistema è integralmente deterministico: ripetendo la simulazione numerica a partire dalle stesse condizioni iniziali si ottiene sempre la medesima traiettoria della pallina bianca. Tuttavia, in un tavolo contenente circa un centinaio di palline, è sufficiente spostare di una frazione minima una singola pallina in un angolo (lasciando immutato il colpo iniziale) affinché, dopo una sequenza iniziale identica, una collisione mancata faccia divergere radicalmente le due traiettorie.
-
-
-Se la perturbazione iniziale viene resa ancora più piccola, la divergenza tra le due evoluzioni non scompare: si allunga soltanto il tempo di attesa prima che le due traiettorie si biforchino. Poiché in qualunque sistema reale è impossibile conoscere lo stato iniziale con precisione infinita, la caoticità e l'imprevedibilità del sistema possono essere indotte anche dalla sola inevitabile incertezza sulle condizioni iniziali.
+Riducendo ulteriormente la perturbazione iniziale la divergenza non scompare, ma si allunga soltanto il tempo necessario prima che le due traiettorie si separino. Poiché in nessun sistema reale è possibile conoscere lo stato iniziale con precisione infinita, l'inevitabile incertezza sulle condizioni iniziali è di per sé sufficiente a rendere il sistema caotico e imprevedibile.
 
 == Il sistema di Lorenz, lo spazio delle fasi e l'attrattore strano
 
