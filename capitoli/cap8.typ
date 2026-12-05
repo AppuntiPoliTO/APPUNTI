@@ -1083,8 +1083,10 @@ Questa deviazione produce una nuova intersezione con la retta del peso $P$ sul r
 Per numeri di Reynolds molto piccoli ($"Re" << 1$, regime di Stokes), gli effetti viscosi dominano l'intero campo di moto e non si forma alcuno strato limite. Al crescere di $"Re"$ il trasporto convettivo prevale in una porzione sempre più ampia del dominio e, per $"Re" >> 1$, gli effetti diffusivi viscosi restano confinati in una regione sottile adiacente alla parete: lo strato limite, il cui spessore relativo scala come $delta slash L tilde.op "Re"^(-1/2)$. Per comprendere come l'insorgenza dello strato limite conduca alla nascita delle regioni di ricircolo e al distacco, occorre partire dalla distribuzione di pressione imposta dal campo di moto esterno.
 
 === Distribuzione di pressione nel moto a potenziale e gradiente favorevole/avverso
-
-#figrid(
+#v(1em)
+#grid(
+  columns: (1fr,1fr),
+  gutter: 1em,
   [Consideriamo come riferimento la soluzione del moto a potenziale attorno a un corpo tozzo (un cilindro o una sfera), parametrizzandone la superficie tramite l'angolo $theta in [0, pi]$ (con $theta = 0$ al punto di ristagno anteriore, $theta = pi slash 2$ alla sommità e $theta = pi$ al punto di ristagno posteriore) e la coordinata curvilinea $s$ lungo la parete. Nel flusso esterno ideale e stazionario vale il teorema di Bernoulli:],
   [#figure(include "../fig_cilindro_bernulli_cap8.typ")],
 )
