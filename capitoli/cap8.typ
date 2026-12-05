@@ -1215,12 +1215,4 @@ Poiché spostare il più possibile a valle il punto di distacco riduce drasticam
 - *Generatori di vortici* (*vortex generators*): piccole appendici disposte sui profili alari degli aeromobili con la medesima funzione della rugosità: favoriscono la transizione alla turbolenza dello strato limite a numeri di Reynolds più bassi, ritardando il distacco e riducendo resistenza e consumi.
 - *Aspirazione a parete* (*suction*): consiste nell'aspirare una piccola portata di fluido attraverso la superficie solida per rimuovere gli strati a bassa quantità di moto e mantenere lo strato limite aderente alla parete. Una piccola spesa energetica locale necessaria all'aspirazione evita il distacco e consente un risparmio energetico complessivo molto maggiore.
 
-=== Indipendenza da $"Re"$ delle grandi strutture di scia e scala atmosferica
 
-Osservando il passaggio da una scia laminare ordinata a una scia turbolenta disordinata ad alti numeri di Reynolds, si nota che la dimensione caratteristica dei grandi vortici alternati di von Kármán e la loro dinamica macroscopica diventano sostanzialmente *indipendenti dal numero di Reynolds*: gli effetti della viscosità restano infatti confinati in prossimità della parete, mentre non governano la dinamica delle grandi strutture lontane dal corpo, la cui struttura è controllata unicamente dalla scala geometrica del corpo stesso.
-
-Di conseguenza, fenomeni osservati in laboratorio si riproducono con morfologia del tutto analoga anche su *scala atmosferica* (mesoscala, da decine a centinaia di chilometri).
-
-Un esempio emblematico è costituito dalle isole vulcaniche isolate nell'oceano — come l'*isola di Guadalupe* nell'oceano Pacifico — che si comportano come cilindri immersi nelle correnti atmosferiche. Quando la quota di condensazione delle nubi (costituite da goccioline d'acqua liquida formatesi al punto di rugiada, non da vapore acqueo, che è trasparente) coincide all'incirca con l'altezza del rilievo vulcanico, le nubi fungono da tracciante naturale e rendono visibile dalle immagini satellitari una scia di von Kármán ad altissimo $"Re"$ del tutto analoga a quella di laboratorio.
-
-In tali regimi la frequenza caratteristica $f_0$ di distacco alternato dei vortici è descritta dal numero di Strouhal $"St" = f_0 D slash U_infinity approx 0.2$, che varia molto poco al variare di $"Re"$ e che verrà discusso nel capitolo sulla turbolenza.
