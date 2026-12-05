@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.1cm, ```js
 const BLACK = "#000000";
 const FLOW = "#8c3824";
 const FORCE = "#2e6b3e";
