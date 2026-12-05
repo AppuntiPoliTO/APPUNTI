@@ -152,10 +152,10 @@ line(xOf(5.28), y05, xDrop + 0.08, y05, { stroke: "#888888", width: 0.5, dash: "
 line(xOf(5.58), y01, xDrop + 0.08, y01, { stroke: "#888888", width: 0.5, dash: "densely-dotted" });
 line(xDrop, y05, xDrop, y01 + 0.14, { stroke: "#444444", width: 0.8 });
 arrowHead(xDrop, y01, -90, 0.17, 0.06, "#444444");
-label("$0.5 -> 0.1$", xDrop + 0.12, yOf(Math.log10(0.165)), {
+label("$0.5 -> 0.1$", xDrop + 0.12, yOf(Math.log10(0.165))+1, {
   anchor: "west",
   size: 8.2,
-  color: "#444444"
+  color: "#444449"
 });
 
 // Annotazioni regimi
