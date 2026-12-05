@@ -436,7 +436,7 @@ label("Equilibrio \\ instabile", xInst + 0.68, yP + 0.6, {
 
 // Riquadro esplicativo del verso delle frecce (in alto a destra)
 const bx0 = ox + pw - 2.5;
-const bx1 = ox + pw + 0.05;
+const bx1 = ox + pw + 0.35;
 const by0 = py(0.82);
 const by1 = py(1.01);
 
