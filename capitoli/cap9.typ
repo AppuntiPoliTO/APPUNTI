@@ -181,15 +181,12 @@ Nonostante la sua estrema semplicità rispetto alle equazioni di Navier-Stokes c
 
 Per analizzare la struttura geometrica di questa dinamica si introduce lo *spazio delle fasi*: uno spazio astratto avente per assi le variabili fisiche di stato $(x, y, z)$ del sistema. A ogni istante la soluzione definisce un punto in tale spazio, e l'evoluzione temporale del sistema è rappresentata da una traiettoria continua.
 
-#grid(
-  columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+#figrid(
   [
     Consideriamo due realizzazioni inizializzate in due punti vicinissimi dello spazio delle fasi: per un certo intervallo di tempo le due traiettorie procedono affiancate, compiendo le stesse evoluzioni, finché divergono bruscamente e finiscono in regioni opposte dello spazio (fenomeno reso celebre come *effetto farfalla*). Se tuttavia si conserva la traccia delle traiettorie su tempi lunghi, oppure si lascia evolvere simultaneamente un grande insieme di condizioni iniziali disperse, si osserva che il sistema non esplora l'intero spazio $(x, y, z)$, ma viene attratto verso una porzione limitata a forma di doppia ala di farfalla, detta *attrattore strano*.
   ],
   [
-    #fig-safe(include "../figs/p1-fig01.typ")
+    #include "../figs/p1-fig01.typ"
   ],
 )
 
