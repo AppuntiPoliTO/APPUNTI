@@ -1120,7 +1120,7 @@ All'aumentare della velocità asintotica $U_infinity$ (e quindi di $"Re"$), le v
 
 Quando il flusso di ritorno si instaura, nella regione a valle si incontrano fluido proveniente da monte e fluido risalente da valle. In un fluido incomprimibile ($rho = "cost."$, $nabla dot arrow(u) = 0$) un accumulo locale di massa è fisicamente impossibile: il fluido è costretto ad allontanarsi dalla parete. La linea di corrente che seguiva la superficie si stacca dal corpo — fenomeno noto come distacco (o separazione) dello strato limite — racchiudendo a valle una coppia di regioni di ricircolo.
 
-Le due bolle di ricircolo sono controrotanti e costituiscono veri e propri serbatoi della vorticità generata negli strati limite a monte e trasportata verso valle. Il loro senso di rotazione si deduce con il criterio qualitativo della crocetta (rilevatore di vorticità):
+Le due bolle di ricircolo sono controrotanti e costituiscono veri e propri serbatoi della vorticità generata negli strati limite a monte e trasportata verso valle:
 - nello strato limite superiore, la velocità cresce allontanandosi dalla parete; la spinta differenziale fa ruotare la crocetta in senso orario, e tale vorticità trasportata a valle imprime alla bolla superiore una rotazione oraria;
 - nello strato limite inferiore, per simmetria, la crocetta e la bolla inferiore ruotano in senso antiorario.
 
