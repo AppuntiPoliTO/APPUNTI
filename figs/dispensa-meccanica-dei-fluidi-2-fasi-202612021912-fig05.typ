@@ -456,7 +456,7 @@ label("$F_L > P arrow.r.double$ sale ($h arrow.b$, $arrow.l$)", bx0 + 0.12, by1 
 });
 label("$F_L < P arrow.r.double$ scende ($h arrow.t$, $arrow.r$)", bx0 + 0.12, by0 + 0.2, {
   anchor: "west",
-  size: 7.2,
+  size: 6.8,
   color: C_DIM,
 });
 ```)
