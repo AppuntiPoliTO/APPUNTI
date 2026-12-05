@@ -92,7 +92,6 @@ $
 "St" approx 0.2
 $
 
-con lievi scostamenti (tipicamente nell'intervallo $0.16 div 0.2$) dipendenti dalla geometria del corpo. Questa sostanziale invarianza rispetto alla scala ha un'immediata ricaduta pratica: noto il diametro $D$ del corpo, misurando la frequenza dominante $f_0$ nella scia è possibile risalire alla velocità della corrente $U_infinity$, e viceversa (per esempio per stimare la frequenza di distacco dei vortici nella scia atmosferica a valle di un vulcano di diametro noto).
 
 == Transizione, molteplicità di scale e cascata energetica
 
