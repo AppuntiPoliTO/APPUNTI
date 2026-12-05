@@ -67,33 +67,33 @@ Il modulo di $hat(u)(omega)$, che indichiamo sinteticamente con l'ampiezza spett
 
 == Non linearità, frequenza intrinseca e numero di Strouhal
 
-L'origine dell'instazionarietà a valle del cilindro va ricercata nella struttura dell'equazione di Navier-Stokes per un fluido incomprimibile:
+Per capire da dove nasce il comportamento instazionario a valle del cilindro bisogna guardare le equazioni di Navier-Stokes per un fluido incomprimibile:
 
 $
 (partial u_i) / (partial t) + u_j (partial u_i) / (partial x_j) = - 1 / rho (partial p) / (partial x_i) + nu (partial^2 u_i) / (partial x_j^2)
 $
 
-Il termine convettivo $u_j (partial u_i) / (partial x_j)$ costituisce il termine non lineare dell'equazione. Un sistema fisico lineare sottoposto a condizioni al contorno stazionarie non può generare autonomamente un comportamento instazionario: tutte le frequenze presenti nella risposta di un sistema lineare devono essere imposte al bordo e vengono riprodotte fedelmente dal campo. La presenza del termine convettivo non lineare è dunque ciò che rende possibile l'insorgere di un'oscillazione periodica a frequenza $f_0$ nonostante la corrente incidente $U_infinity$ sia perfettamente stazionaria.
+Il termine convettivo $u_j (partial u_i) / (partial x_j)$ è l'unico termine non lineare dell'equazione, ed è proprio lui il responsabile. Un sistema lineare sottoposto a condizioni al contorno stazionarie, infatti, non può inventarsi dal nulla un moto instazionario: nella sua risposta possono comparire solo le frequenze imposte dall'esterno. È quindi la non linearità convettiva a permettere l'insorgere di un'oscillazione periodica a frequenza $f_0$, anche se la corrente incidente $U_infinity$ è perfettamente stazionaria.
 
 #nota[
-  *Condizione necessaria per la turbolenza.* La non linearità del termine convettivo è un requisito strettamente necessario, ma non sufficiente, affinché un campo di moto diventi turbolento: non esiste turbolenza senza non linearità.
+  *Condizione necessaria per la turbolenza.* La non linearità del termine convettivo è un requisito necessario, anche se non sufficiente, per avere turbolenza: in breve, non esiste turbolenza senza non linearità.
 ]
 
-La frequenza $f_0$ che si manifesta a $"Re" approx 40$ è quindi una *frequenza intrinseca* del sistema meccanico, selezionata autonomamente dalla dinamica del flusso. Un'analogia meccanica immediata è la corda di un violoncello eccitata da un archetto che scorre a velocità costante: pur essendo la sollecitazione stazionaria, la non linearità dell'attrito porta la corda a vibrare alla propria frequenza caratteristica.
+La frequenza $f_0$ che compare attorno a $"Re" approx 40$ è dunque una *frequenza intrinseca* del sistema, selezionata autonomamente dal flusso. Un'analogia classica è la corda di un violoncello sfregata da un archetto che scorre a velocità costante: la sollecitazione è stazionaria, ma l'attrito (che è non lineare) fa comunque vibrare la corda alla sua frequenza propria.
 
-Come ogni grandezza caratteristica di un campo di moto, la frequenza dominante $f_0$ può essere resa adimensionale utilizzando la lunghezza caratteristica del corpo (il diametro $D$) e la velocità della corrente indisturbata $U_infinity$. Si definisce così il *numero di Strouhal*:
+Come sempre in fluidodinamica, conviene adimensionalizzare la frequenza dominante $f_0$ usando le scale caratteristiche del problema, cioè il diametro $D$ del corpo e la velocità della corrente indisturbata $U_infinity$. Si definisce così il *numero di Strouhal* (che, controllando le unità di misura, è a tutti gli effetti una frequenza adimensionale):
 
 $
 "St" = (f_0 D) / U_infinity
 $
 
-Verificando le dimensioni fisiche, $[f_0] = "s"^(-1)$, $[D] = "m"$ e $[U_infinity] = "m" slash "s"$, si conferma che $"St"$ è una frequenza adimensionale. Per la scia a valle di un cilindro (e più in generale di un corpo tozzo), il numero di Strouhal varia pochissimo al variare del numero di Reynolds e si mantiene attorno a:
+Un fatto molto comodo è che, per un cilindro — e più in generale per qualsiasi corpo tozzo —, il numero di Strouhal cambia pochissimo al variare del numero di Reynolds e resta quasi costante attorno a:
 
 $
 "St" approx 0.2
 $
 
-con lievi scostamenti (tipicamente nell'intervallo $0.16 div 0.2$) dipendenti dalla geometria del corpo. Questa sostanziale invarianza rispetto alla scala ha un'immediata ricaduta pratica: noto il diametro $D$ del corpo, misurando la frequenza dominante $f_0$ nella scia è possibile risalire alla velocità della corrente $U_infinity$, e viceversa (per esempio per stimare la frequenza di distacco dei vortici nella scia atmosferica a valle di un vulcano di diametro noto).
+con piccoli scostamenti (tipicamente nell'intervallo $0.16 div 0.2$) a seconda della geometria del corpo. Questa invarianza rispetto alla scala è utilissima anche all'atto pratico: noto il diametro $D$, basta misurare la frequenza dominante $f_0$ nella scia per risalire alla velocità della corrente $U_infinity$, oppure fare il contrario — ad esempio per ottenere una stima spannometrica della frequenza di distacco dei vortici nella scia atmosferica a valle di un vulcano.
 
 == Transizione, molteplicità di scale e cascata energetica
 
