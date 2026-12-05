@@ -1200,11 +1200,11 @@ Il confronto tra regime subcritico ($"Re" < "Re"_c$, strato limite laminare) e r
   *Concetto chiave:* la dinamica di una pellicola fluida di spessore dell'ordine di decine di micrometri fino al millimetro (ad esempio a $"Re" tilde.op 10^5$) controlla interamente il comportamento aerodinamico macroscopico del corpo tozzo. *Agire sulla piccola scala consente di modificare la grande scala*: una piccola spesa energetica o modifica locale nello strato limite produce un grande risparmio in termini di forza di resistenza.
 ]
 
-=== Strategie di controllo del distacco
+#block(breakable: false)[=== Strategie di controllo del distacco
 
 Poiché spostare il più possibile a valle il punto di distacco riduce drasticamente la resistenza di forma e i consumi energetici, in aerodinamica si adottano diverse strategie di controllo dello strato limite:
 
-- *Profilatura aerodinamica (profilo alare):* la strategia più diretta consiste nel modificare la geometria macroscopica del corpo. Un profilo alare, oltre a generare portanza, è disegnato con una parte posteriore affusolata affinché il gradiente avverso sia dolce e il distacco avvenga quasi al bordo di uscita, minimizzando la scia e i consumi di carburante.
+- *Profilatura aerodinamica (profilo alare):* la strategia più diretta consiste nel modificare la geometria macroscopica del corpo. Un profilo alare, oltre a generare portanza, è disegnato con una parte posteriore affusolata affinché il gradiente avverso sia dolce e il distacco avvenga quasi al bordo di uscita, minimizzando la scia e i consumi di carburante.]
 - *Rugosità superficiale (geometria di piccola scala):* rendere la superficie rugosa anziché aerodinamicamente liscia introduce perturbazioni locali che destabilizzano lo strato limite laminare, anticipandone la transizione alla turbolenza a numeri di Reynolds molto inferiori (anche di un ordine di grandezza). Poiché le irregolarità modificano la geometria di piccola scala, anche il valore di $C_D$ dopo la crisi differisce da quello del corpo liscio.
   - *Esempio — Pallina da golf:* le fossette superficiali anticipano la crisi della resistenza al tipico regime di volo della pallina. Per una pallina di diametro $D approx 4.3 "cm" = 4.3 times 10^(-2) "m"$ in aria ($nu approx 1.5 times 10^(-5) "m"^2 slash "s"$) lanciata a $U_infinity approx 30 div 75 "m" slash "s"$, il numero di Reynolds vale:
     $
