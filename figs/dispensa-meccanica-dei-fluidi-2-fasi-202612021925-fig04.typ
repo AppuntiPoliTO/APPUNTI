@@ -689,7 +689,7 @@ drawCylinderCase({
   color: COL_TURB,
   palette: PALETTE_TURB,
   title: 'Supercritico, $"Re" > "Re"_c$, strato limite turbolento',
-  titleY: 3.74,
+  titleY: 3.54,
   angleLabel: "$theta approx 120degree$–$130degree$",
   angleLabelPos: [10.35, 3.3],
   recirc: [
