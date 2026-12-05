@@ -1104,7 +1104,12 @@ dove $U_e (s)$ è, come già visto, la velocità al bordo esterno dello strato l
 
 === Meccanismo di distacco, flusso di ritorno e bolle di ricircolo
 
-Finché lo strato limite evolve sul lato sopravento, il gradiente favorevole accelera il fluido compensando l'azione frenante della parete e mantiene lo strato limite aderente. Superato il punto di pressione minima ($theta = pi slash 2$), lo strato limite incontra il gradiente avverso ($partial p slash partial s > 0$). Sulla parete vige la condizione di aderenza ($u = 0$), per cui gli strati fluidi immediatamente adiacenti alla superficie dispongono di pochissima quantità di moto e sono i primi a cedere: l'azione frenante del gradiente avverso li rallenta progressivamente, il profilo di velocità si deforma fino ad annullare la propria derivata a parete e, oltre tale punto, si inverte (*inversione del profilo di velocità* $u(n)$ in prossimità della parete), generando un *flusso di ritorno* diretto verso monte.
+Finché lo strato limite evolve sul lato sopravento, il gradiente favorevole accelera il fluido compensando l'azione frenante della parete e mantiene lo strato limite aderente. #grid(
+  columns: 2,
+  gutter: 1em,
+  [Superato il punto di pressione minima ($theta = pi slash 2$), lo strato limite incontra il gradiente avverso ($partial p slash partial s > 0$). Sulla parete vige la condizione di aderenza ($u = 0$), per cui gli strati fluidi immediatamente adiacenti alla superficie dispongono di pochissima quantità di moto e sono i primi a cedere: l'azione frenante del gradiente avverso li rallenta progressivamente, il profilo di velocità si deforma fino ad annullare la propria derivata a parete e, oltre tale punto, si inverte (*inversione del profilo di velocità* $u(n)$ in prossimità della parete), generando un *flusso di ritorno* diretto verso monte.],
+  [#include "../figs/cap8-fig05.typ"],
+)
 
 Dall'analisi di scala della pressione dinamica del moto esterno, la variazione caratteristica di pressione lungo il corpo scala come:
 $
