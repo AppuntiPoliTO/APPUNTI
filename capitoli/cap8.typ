@@ -1084,8 +1084,11 @@ Per numeri di Reynolds molto piccoli ($"Re" << 1$, regime di Stokes), gli effett
 
 === Distribuzione di pressione nel moto a potenziale e gradiente favorevole/avverso
 
-Consideriamo come riferimento la soluzione del moto a potenziale attorno a un corpo tozzo (un cilindro o una sfera), parametrizzandone la superficie tramite l'angolo $theta in [0, pi]$ (con $theta = 0$ al punto di ristagno anteriore, $theta = pi slash 2$ alla sommità e $theta = pi$ al punto di ristagno posteriore) e la coordinata curvilinea $s$ lungo la parete. Nel flusso esterno ideale e stazionario vale il teorema di Bernoulli:
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig01.typ")
+#figrid(
+  [Consideriamo come riferimento la soluzione del moto a potenziale attorno a un corpo tozzo (un cilindro o una sfera), parametrizzandone la superficie tramite l'angolo $theta in [0, pi]$ (con $theta = 0$ al punto di ristagno anteriore, $theta = pi slash 2$ alla sommità e $theta = pi$ al punto di ristagno posteriore) e la coordinata curvilinea $s$ lungo la parete. Nel flusso esterno ideale e stazionario vale il teorema di Bernoulli:],
+  [#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig01.typ")],
+)
+
 $
   p(s) + 1 / 2 rho U_e (s)^2 = "cost."
 $
