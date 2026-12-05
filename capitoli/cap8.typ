@@ -1100,7 +1100,7 @@ dove $U_e (s)$ è, come già visto, la velocità al bordo esterno dello strato l
   $
   ed è detto *avverso* (o sfavorevole), poiché il fluido deve avanzare contro pressioni crescenti.
 
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig01.typ")
+
 
 === Meccanismo di distacco, flusso di ritorno e bolle di ricircolo
 
