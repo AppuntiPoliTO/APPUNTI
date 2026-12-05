@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 0.8cm, ```js
 // Colori e parametri generali
 const COL_BLACK = "#000000";
 const COL_CYL_FILL = "#e6e6e6";
@@ -318,22 +318,22 @@ for (const [px, py] of [
 label("$partial p slash partial s < 0$", gxMid - 0.85, 1.44, {
   anchor: "center",
   color: COL_GREEN,
-  size: 8.5,
+  size: 7,
 });
 label("(favorevole)", gxMid - 0.85, 1.10, {
   anchor: "center",
   color: COL_GREEN,
-  size: 8,
+  size: 7,
 });
 
 label("$partial p slash partial s > 0$", gxMid + 0.85, 1.44, {
   anchor: "center",
   color: COL_GREEN,
-  size: 8.5,
+  size: 7,
 });
 label("(avverso)", gxMid + 0.85, 1.10, {
   anchor: "center",
   color: COL_GREEN,
-  size: 8,
+  size: 7,
 });
 ```)
