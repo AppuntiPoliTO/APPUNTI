@@ -151,7 +151,7 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
 
 == Il sistema di Lorenz, lo spazio delle fasi
 
-Questo comportamento fu scoperto da Edward Lorenz studiando la convezione atmosferica. Semplificando le equazioni di Navier-Stokes, Lorenz ottenne un modello di sole tre equazioni differenziali ordinarie per altrettante variabili di stato — non coordinate fisiche, ma l'intensità della convezione $x(t)$ e le variazioni orizzontali e verticali di temperatura $y(t)$ e $z(t)$.
+Questo comportamento fu scoperto da Edward Lorenz studiando la convezione atmosferica. Semplificando le equazioni di Navier-Stokes, Lorenz ottenne un modello di sole tre equazioni differenziali ordinarie per altrettante variabili di stato intensità della convezione $x(t)$ e le variazioni orizzontali e verticali di temperatura $y(t)$ e $z(t)$.
 
 Nonostante sia così ridotto e puramente deterministico, il sistema conserva la *non linearità* delle Navier-Stokes, che amplifica drasticamente ogni minima perturbazione. Lorenz se ne accorse rilanciando una simulazione con dati leggermente arrotondati: pur partendo quasi dallo stesso stato, la nuova soluzione si discostava rapidamente da quella originale, rendendo impossibile prevedere il moto a lungo termine.
 
