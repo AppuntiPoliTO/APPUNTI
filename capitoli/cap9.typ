@@ -151,25 +151,26 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
 
 == Il sistema di Lorenz, lo spazio delle fasi
 
-Questo fenomeno fu messo in luce da Edward Lorenz studiando la convezione atmosferica. Semplificando le equazioni di Navier-Stokes, Lorenz ridusse il problema a tre sole equazioni differenziali ordinarie nel tempo per altrettante variabili di stato $x(t)$, $y(t)$ e $z(t)$ — non coordinate fisiche, ma grandezze che sintetizzano l'intensità della convezione ($x$) e le variazioni orizzontali e verticali di temperatura ($y$, $z$).
+Questo comportamento fu scoperto da Edward Lorenz studiando la convezione atmosferica. Semplificando le equazioni di Navier-Stokes, Lorenz ottenne un modello di sole tre equazioni differenziali ordinarie per altrettante variabili di stato — non coordinate fisiche, ma l'intensità della convezione $x(t)$ e le variazioni orizzontali e verticali di temperatura $y(t)$ e $z(t)$.
 
-Nonostante la semplicità del modello, l'integrazione numerica mostra soluzioni irregolari e non periodiche. Per analizzarne la dinamica si usa lo *spazio delle fasi*: uno spazio astratto di assi $(x, y, z)$ in cui lo stato del sistema a ogni istante è un punto e la sua evoluzione disegna una traiettoria continua.
+Nonostante sia così ridotto e puramente deterministico, il sistema conserva la *non linearità* delle Navier-Stokes, che amplifica drasticamente ogni minima perturbazione. Lorenz se ne accorse rilanciando una simulazione con dati leggermente arrotondati: pur partendo quasi dallo stesso stato, la nuova soluzione si discostava rapidamente da quella originale, rendendo impossibile prevedere il moto a lungo termine.
+
+Per visualizzare cosa accade, si usa lo *spazio delle fasi*: uno spazio astratto di assi $(x, y, z)$ in cui lo stato del sistema a ogni istante è un punto e la sua evoluzione disegna una traiettoria continua.
 
 #figrid(
   [
-    Inizializzando due realizzazioni da punti vicinissimi (come scoprì Lorenz arrotondando i dati di un calcolo), le traiettorie procedono inizialmente affiancate per poi divergere bruscamente verso regioni opposte (*effetto farfalla*). Su tempi lunghi, tuttavia, il sistema non esplora l'intero spazio, ma resta confinato in una regione limitata a forma di doppia ala detta *attrattore strano*.
+    In figura, due traiettorie ($T_1$ e $T_2$) partono da punti quasi coincidenti: inizialmente procedono affiancate, poi divergono bruscamente finendo su rami opposti (*effetto farfalla*). Tuttavia il caos non è disordine totale: su tempi lunghi il sistema non vaga in tutto lo spazio, ma resta confinato su una regione limitata a forma di doppia ala, chiamata *attrattore strano*.
   ],
   [
     #include "../figs/p1-fig01.typ"
   ],
 )
 
-Questo oggetto mostra geometricamente il legame tra medie temporali e medie d'insieme che verrà formalizzato con l'ipotesi di ergodicità: lo stesso attrattore emerge sia seguendo una singola realizzazione per un tempo molto lungo, sia osservando simultaneamente l'evoluzione di molte realizzazioni partite da condizioni iniziali disperse.
+L'attrattore strano anticipa il legame tra medie temporali e medie d'insieme (ipotesi di ergodicità): si ottiene la stessa figura geometrica sia seguendo una singola traiettoria per un tempo molto lungo, sia osservando insieme molte realizzazioni partite da condizioni iniziali diverse.
 
 #nota[
-  *Vincolo di causalità.* In un sistema puramente deterministico lo stato futuro è determinato univocamente da quello presente: le traiettorie nello spazio delle fasi *non possono mai incrociarsi*, altrimenti coinciderebbero da quel punto in poi. Poiché il sistema è dissipativo e contrae i volumi, gli infiniti stati confinati nell'attrattore formano una struttura *frattale* a volume nullo.
+  *Vincolo di causalità.* Poiché il sistema è deterministico, lo stato presente fissa univocamente quello futuro: due traiettorie *non possono mai incrociarsi*, altrimenti coinciderebbero da quel punto in poi. Essendo però il sistema dissipativo (i volumi nello spazio delle fasi si contraggono), queste infinite traiettorie si addensano in una regione limitata di volume nullo e struttura *frattale*.
 ]
-
 == Prevedibilità statistica e analogia meccanica
 
 Sebbene la singola traiettoria nello spazio delle fasi sia imprevedibile oltre un certo tempo, il sistema caotico conserva una piena *prevedibilità statistica*. Fissiamo nello spazio delle fasi un piccolo volume di controllo $Delta V$, che identifica una determinata configurazione di stato (nell'esempio di Lorenz, una specifica combinazione di intensità della convezione e distribuzione di temperatura), e misuriamo la frazione di tempo che il sistema trascorre all'interno di $Delta V$ al crescere del tempo totale di osservazione $T$.
