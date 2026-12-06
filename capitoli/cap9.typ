@@ -193,45 +193,43 @@ Convivono così due aspetti solo in apparenza contraddittori: l'*imprevedibilit�
 
 === Diffusione del caos e orizzonte di prevedibilità
 
-I sistemi dotati di dinamica caotica sono molto più diffusi di quelli non caotici: il caos compare nei sistemi meccanici, nei circuiti elettrici, nei flussi fluidi e persino nei sistemi socio-economici. In ognuno di questi casi è possibile effettuare previsioni deterministiche soltanto per un *orizzonte temporale limitato*. Oltre tale intervallo, l'inevitabile imprecisione delle condizioni iniziali — aggravata nelle simulazioni numeriche dagli errori di approssimazione introdotti dalla discretizzazione delle equazioni continue — viene amplificata fino a far divergere completamente la soluzione calcolata da quella reale.
+I sistemi caotici sono molto più diffusi di quelli regolari: compaiono nella meccanica, nei circuiti elettrici, nei flussi fluidi e persino nei sistemi socio-economici. Per tutti vale lo stesso limite: le previsioni deterministiche restano affidabili solo entro un *orizzonte temporale limitato*, oltre il quale le inevitabili incertezze sui dati iniziali — sommate agli errori di discretizzazione nei calcoli numerici — crescono fino a far divergere la soluzione calcolata da quella reale.
 
-L'esempio tipico è costituito dalle previsioni meteorologiche, la cui affidabilità deterministica si arresta intorno a un orizzonte di circa $7$ giorni. Oltre tale limite la previsione puntuale perde significato, ma resta pienamente valida la descrizione statistica del sistema.
+L'esempio più noto è la meteorologia, dove la previsione puntuale perde affidabilità oltre circa $7$ giorni, mentre la descrizione statistica resta pienamente valida.
 
 == Trattazione statistica, PDF e ipotesi di ergodicità
 
-La riproducibilità statistica offre la strada per studiare i flussi turbolenti: poiché il campo istantaneo $u(arrow(x), t)$ è imprevedibile, si rinuncia a determinarlo puntualmente e si tratta la velocità in un punto fissato $arrow(x)$ come una *variabile aleatoria*.
+La riproducibilità statistica permette di affrontare i flussi turbolenti: poiché il campo istantaneo $u(arrow(x), t)$ è imprevedibile, si rinuncia a calcolarlo puntualmente e si tratta la velocità in un punto fissato $arrow(x)$ come una *variabile aleatoria*.
 
-Anziché chiedere il valore istantaneo di $u$, si descrive il suo comportamento statistico attraverso la *funzione densità di probabilità* (*PDF*, da _Probability Density Function_), che indichiamo con $f(u)$. Occorre ricordare che tale funzione è definita localmente: cambiando il punto $arrow(x)$ nel dominio fluido, cambiano la PDF e tutti i suoi parametri statistici.
-
-#nota[In generale anche le grandezze medie possono dipendere lentamente dal tempo qualora il sistema evolva su scale temporali macroscopiche molto più lunghe del tempo di media $T$ (come accade in meteorologia, dove medie orarie evolvono alla scala sinottica). In questo senso l'operazione di media temporale agisce come un filtro che elimina le fluttuazioni con scala temporale inferiore a $T$.]
+Il suo comportamento viene descritto tramite la *funzione densità di probabilità* (*PDF*, _Probability Density Function_), indicata con $f(u)$. Tale funzione è definita localmente: cambiando punto $arrow(x)$ nel dominio fluido, cambiano la PDF e tutti i suoi parametri statistici.
 
 #grid(
   columns: (1.15fr, 0.85fr),
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [
-    Per definizione di funzione densità di probabilità, l'integrale di $f(u)$ su un intervallo $[u_0, u_0 + Delta u]$ fornisce la probabilità che la variabile aleatoria $u$ assuma un valore compreso in tale intervallo. Integrando sull'intero asse reale si ottiene la certezza, ovvero la condizione di normalizzazione unitaria.
+    Geometricamente, l'area sottesa da $f(u)$ sull'intervallo $[u_0, u_0 + Delta u]$ (regione evidenziata) rappresenta la probabilità che $u$ cada in quell'intervallo; l'area sull'intero asse reale vale $1$ (condizione di normalizzazione).
   ],
   [
     #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-05.typ")
   ],
 )
 
-In forma integrale, la probabilità sull'intervallo $[u_0, u_0 + Delta u]$ e la condizione di normalizzazione si scrivono rispettivamente:
-
 $
 P(u_0 lt.eq u lt.eq u_0 + Delta u) &= integral_(u_0)^(u_0 + Delta u) f(u) dif u \
 integral_(-infinity)^(+infinity) f(u) dif u &= 1
 $
 
-Dalla conoscenza di $f(u)$ si ricavano i *momenti* della distribuzione. In particolare, moltiplicando $f(u)$ per $u$ e integrando da $-infinity$ a $+infinity$ si ottiene la media statistica (primo momento), che indichiamo con $chevron.l u chevron.r$:
+Dalla PDF si ricavano i *momenti* della distribuzione; i primi due sono la media statistica $chevron.l u chevron.r$ (primo momento) e la varianza $sigma_u^2$ (secondo momento centrato):
 
 $
-chevron.l u chevron.r = integral_(-infinity)^(+infinity) u f(u) dif u
+chevron.l u chevron.r = integral_(-infinity)^(+infinity) u f(u) dif u, wide
+sigma_u^2 = integral_(-infinity)^(+infinity) (u - chevron.l u chevron.r)^2 f(u) dif u
 $
 
-Analogamente, il secondo momento centrato definisce la varianza $sigma_u^2 = integral_(-infinity)^(+infinity) (u - chevron.l u chevron.r)^2 f(u) dif u$. Se la distribuzione fosse una *gaussiana*, la conoscenza dei soli primi due momenti (media e varianza) la determinerebbe univocamente. Un segnale turbolento in generale *non* è gaussiano; tuttavia determinare l'intera PDF risulta estremamente arduo, per cui nella maggior parte dei problemi ci si limita a descrivere i primi due momenti della distribuzione.
+Una distribuzione *gaussiana* sarebbe determinata univocamente da questi soli due parametri. Un segnale turbolento in generale *non* è gaussiano; tuttavia ricavare l'intera PDF è molto oneroso, per cui nella maggior parte dei problemi ci si limita a descrivere media e varianza.
 
+#nota[In generale anche le grandezze medie possono variare lentamente nel tempo se il sistema evolve su scale molto più lunghe del tempo di media $T$ (come in meteorologia, dove le medie orarie seguono la scala sinottica). La media temporale agisce quindi come un filtro che rimuove le fluttuazioni con scala inferiore a $T$.]
 === Medie d'insieme, medie temporali e ipotesi di ergodicità
 
 Dal punto di vista teorico rigoroso, la funzione densità di probabilità e la media $chevron.l u chevron.r$ non sono definite mediante un'integrazione nel tempo, bensì come *medie d'insieme* su un numero infinito $N$ di realizzazioni indipendenti dello stesso sistema nelle medesime condizioni al contorno:
