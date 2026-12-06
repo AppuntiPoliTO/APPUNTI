@@ -82,7 +82,7 @@
   breakable: false,
   width: 100%,
   fill: luma(240),
-  stroke: (left: 2.5pt + rgb("#94880a")),
+  stroke: (left: 2.5pt + rgb("#c2b419")),
   inset: 10pt,
   radius: (right: 3pt),
   body,
