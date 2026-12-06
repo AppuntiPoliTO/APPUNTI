@@ -1,7 +1,7 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#jsdraw(unit: 1.3cm, ```js
+#jsdraw(unit: 1.5cm, ```js
 const BLACK = "#000000";
 const FLOW = "#8c3824";
 const SEC = "#1f4e8c";
@@ -181,13 +181,13 @@ for (const p of panels) {
   doubleArrow(xSigma, yMean, xSigma, yHi, BLACK, 0.55);
 
   // Etichette del pannello
-  label(p.name, ox - 0.14, yTop - 0.08, { anchor: "left", size: 9, color: p.color });
-  label("$overline(u)$", ox - 0.14, yMean, { anchor: "left", size: 8.5 });
-  label("$sigma_u$", xSigma + 0.10, (yMean + yHi) / 2, { anchor: "right", size: 8.5 });
+  label(p.name, ox - 0.16, yTop - 0.10, { anchor: "left", size: 13, color: p.color });
+  label("$overline(u)$", ox - 0.16, yMean, { anchor: "left", size: 12.5 });
+  label("$sigma_u$", xSigma + 0.13, (yMean + yHi) / 2, { anchor: "right", size: 12.5 });
 }
 
 // Tacca ed etichette sull'asse temporale inferiore
 line(x0, oyBottom - 0.05, x0, oyBottom + 0.05, { stroke: BLACK, width: 0.6 });
-label("$t_0$", x0, oyBottom - 0.15, { anchor: "below", size: 8.5 });
-label("$t$", xAxisEnd, oyBottom - 0.15, { anchor: "below", size: 9 });
+label("$t_0$", x0, oyBottom - 0.18, { anchor: "below", size: 12.5 });
+label("$t$", xAxisEnd, oyBottom - 0.18, { anchor: "below", size: 13 });
 ```)
