@@ -5,51 +5,47 @@
 
 == Fenomenologia e forze aerodinamiche
 
-=== Forze aerodinamiche, rumore e distacco
-Consideriamo l'interazione tra un fluido in movimento e un corpo solido immerso in esso. Ne nasce una forza aerodinamica risultante, che per convenzione si scompone in due componenti: la *portanza* (_lift_), perpendicolare alla direzione del moto indisturbato, e la *resistenza* (_drag_), parallela a essa.
+=== Forze aerodinamiche, distacco e rumore
+L'interazione tra un fluido in movimento e un corpo solido genera una forza aerodinamica risultante, scomposta per convenzione in *portanza* (_lift_), perpendicolare al moto indisturbato, e *resistenza* (_drag_), parallela a esso.
 
-A velocità elevate, e in particolare nell'ambito dell'aeroacustica, l'intensità del rumore irradiato cresce molto rapidamente con la velocità del flusso. Più precisamente, la potenza acustica irradiata $P_"acustica"$ scala con una potenza elevata della velocità caratteristica $U$: con l'ottava potenza per il rumore generato da un getto turbolento libero (legge di Lighthill) e con la sesta per il rumore generato dall'interazione del flusso con un corpo solido:
-$ P_"acustica" prop U^8 quad "(getto)", quad quad P_"acustica" prop U^6 quad "(corpo immerso)" $
+Attorno a corpi non aerodinamici (o *corpi tozzi*) si verifica il *distacco dello strato limite*: invece di seguire il profilo del corpo, il fluido si "scolla" prematuramente dalla superficie. A valle si forma così un'estesa scia turbolenta a pressione molto più bassa rispetto alla parte frontale; questa differenza di pressione crea un'azione di risucchio che rappresenta gran parte della resistenza complessiva.
 
-#nota[Anche piccoli incrementi di velocità possono quindi comportare un aumento drammatico del rumore aerodinamico.]
-
-Quando un fluido scorre attorno a corpi non aerodinamici (o *corpi tozzi*), si verifica inoltre il fenomeno del *distacco dello strato limite*: invece di seguire il profilo del corpo, il fluido si "scolla" prematuramente dalla superficie.
-
-La separazione genera un'estesa scia turbolenta a valle dell'ostacolo, all'interno della quale la pressione è drasticamente più bassa che sulla parte frontale del corpo. Questa differenza di pressione induce una forza frenante di risucchio, che costituisce gran parte della resistenza aerodinamica complessiva.
+A velocità elevate diventa rilevante anche il *rumore aeroacustico*, la cui potenza irradiata $P_"acustica"$ cresce drasticamente con la velocità caratteristica $U$: con l'ottava potenza per un getto turbolento libero (legge di Lighthill) e con la sesta per l'interazione del flusso con un corpo solido:
+$ P_"acustica" prop U^8 quad "(getto)", wide P_"acustica" prop U^6 quad "(corpo immerso)" $
+Basta quindi raddoppiare la velocità perché la potenza acustica aumenti di $64$ o $256$ volte.
 
 === Interazione fluido-struttura
-L'interazione tra strutture tozze e flussi non genera solo resistenza, ma può innescare complessi fenomeni dinamici. Nella scia si osserva spesso un rilascio alternato e periodico di vortici, noto come *vortex shedding* (o scia di von Kármán).
+La scia di un corpo tozzo non genera solo resistenza, ma può innescare fenomeni dinamici complessi. Spesso si osserva un rilascio alternato e periodico di vortici, detto *vortex shedding* (o scia di von Kármán).
 
-Il rilascio asimmetrico induce oscillazioni trasversali del campo di pressione attorno al corpo. Se la frequenza di queste oscillazioni si avvicina alla frequenza naturale di vibrazione della struttura, si può innescare un fenomeno di risonanza, capace di causare cedimenti strutturali catastrofici.
+Tale rilascio asimmetrico produce oscillazioni trasversali della pressione attorno al corpo: se la loro frequenza si avvicina a una frequenza naturale della struttura, si innesca una risonanza capace di provocare cedimenti strutturali catastrofici.
 
 === Cavitazione
-Un altro fenomeno critico, tipico dei liquidi ad alta velocità, è legato alle variazioni di pressione dinamica. Secondo l'equazione di Bernoulli, un aumento locale della velocità $U$ del fluido comporta una caduta della pressione statica locale $Delta p$, che cresce con il quadrato della velocità:
+Nei liquidi ad alta velocità compare un ulteriore fenomeno critico legato alla pressione dinamica. Dall'equazione di Bernoulli, un aumento locale della velocità $U$ comporta una caduta di pressione statica $Delta p$ proporzionale al quadrato della velocità:
 $ Delta p prop rho U^2 $
-dove $rho$ è la densità del liquido. Se in un punto del flusso la pressione statica scende al di sotto della tensione di vapore del liquido a quella temperatura, si ha un passaggio di stato locale e si formano bolle di vapore: è il fenomeno della *cavitazione*.
-
-Quando le bolle vengono trasportate in zone a pressione più elevata, implodono violentemente; le micro-onde d'urto generate dall'implosione causano instabilità nel flusso e una severa erosione meccanica delle superfici solide adiacenti.
+dove $rho$ è la densità del liquido. Se la pressione scende al di sotto della tensione di vapore a quella temperatura, il liquido vaporizza localmente formando bolle: è la *cavitazione*. Trascinate poi in zone a pressione più alta, le bolle implodono violentemente, generando micro-onde d'urto che destabilizzano il flusso ed erodono le superfici solide adiacenti.
 
 == Proprietà dei fluidi
-Nella modellazione fluidodinamica, un fluido può essere trattato come *incomprimibile* quando le variazioni relative della sua densità sono fisicamente trascurabili ai fini del moto. Per i liquidi questa è quasi sempre un'ottima approssimazione; per i gas, invece, la validità dell'ipotesi dipende dalla velocità, che deve essere sufficientemente bassa rispetto alla velocità del suono locale. La condizione si verifica valutando il *numero di Mach* $"Ma" = U slash c$, rapporto tra la velocità del flusso e la velocità del suono $c$: l'ipotesi di incomprimibilità si considera valida per $"Ma" < 0.3$.
+Un fluido può essere modellato come *incomprimibile* quando le variazioni relative di densità sono trascurabili ai fini del moto. Per i liquidi è quasi sempre un'ottima approssimazione; per i gas vale solo a velocità sufficientemente basse rispetto alla velocità del suono locale $c$. Il criterio si esprime tramite il *numero di Mach* $"Ma" = U slash c$: l'incomprimibilità si assume valida per $"Ma" < 0.3$.
 
-Per quanto riguarda il comportamento reologico, consideriamo i *fluidi newtoniani*. In questi fluidi lo sforzo di taglio $tau$ necessario per far scorrere strati di fluido adiacenti è direttamente proporzionale al gradiente spaziale della velocità nella direzione perpendicolare al moto; la costante di proporzionalità è la *viscosità dinamica* $mu$.
-
-Per semplificare le equazioni, e in particolare per quantificare la diffusione della quantità di moto rispetto all'inerzia del fluido, si introduce la *viscosità cinematica* $nu$, rapporto tra la viscosità dinamica e la densità:
-$ nu = mu/rho $
-#nota[Il confronto tra aria e acqua è istruttivo: sebbene l'aria sia circa mille volte meno densa dell'acqua (il che la rende "più leggera"), la sua viscosità cinematica è significativamente maggiore. In proporzione alla sua massa, quindi, l'aria diffonde la quantità di moto molto più rapidamente dell'acqua.]
+Dal punto di vista reologico consideriamo i *fluidi newtoniani*, nei quali lo sforzo di taglio $tau$ tra strati di fluido adiacenti è proporzionale al gradiente di velocità perpendicolare al moto secondo la *legge di Newton della viscosità*, dove la costante di proporzionalità $mu$ è la *viscosità dinamica*:
 
 #grid(
   columns: (1.1fr, 0.9fr),
   column-gutter: 1.3em,
   align: (left + horizon, center + horizon),
   [
-    Consideriamo un fluido confinato tra una parete fissa e una piastra mobile (flusso di Couette), trascinata a velocità costante $U$ da una forza $F$: il profilo di velocità $u(y)$ è lineare. Se $(partial u) / (partial y) = "cost"$, la *legge di Newton della viscosità* prevede uno sforzo di taglio $tau$ costante su tutta la sezione trasversale, pari a:
     $ tau = mu (partial u)/(partial y) $ <eq:newton_viscosita>
+    Nel *flusso di Couette* — un fluido tra una parete fissa e una piastra mobile trascinata a velocità costante $U$ da una forza $F$ — il profilo di velocità $u(y)$ è lineare: il gradiente $(partial u)/(partial y)$, e dunque lo sforzo di taglio $tau$, risulta costante su tutta la sezione.
   ],
   [
     #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig01.typ")
   ]
 )
+
+Per quantificare la diffusione della quantità di moto rispetto all'inerzia del fluido si introduce infine la *viscosità cinematica* $nu$, rapporto tra viscosità dinamica e densità:
+$ nu = mu / rho $
+
+#nota[Il confronto tra aria e acqua è istruttivo: sebbene l'aria sia molto meno viscosa dell'acqua ($mu$ è circa $50$ volte minore), è quasi mille volte meno densa. Di conseguenza la sua viscosità cinematica $nu = mu / rho$ è circa $15$ volte maggiore: a parità di massa, l'aria diffonde la quantità di moto molto più rapidamente dell'acqua.]
 
 == Notazione indiciale e operatori differenziali
 Per descrivere il moto del fluido è essenziale una notazione rigorosa. Si adotta la *notazione indiciale* con la convenzione di Einstein, per la quale la somma è sottintesa sugli indici ripetuti. Il vettore posizione $arrow(x)$ e il vettore velocità $arrow(u)$ si scrivono, per componenti cartesiane e in notazione indiciale:
