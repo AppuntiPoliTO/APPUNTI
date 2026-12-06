@@ -259,7 +259,7 @@ polyline([[legX + 0.12, legY + 0.17], [legX + 0.54, legY + 0.17]], {
 });
 label("$T_2$", legX + 0.62, legY + 0.17, {
   anchor: "right",
-  size: 8,
+  size: 7,
   color: "#1e293b",
 });
 ```)
