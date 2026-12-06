@@ -203,7 +203,7 @@ La riproducibilità statistica offre la strada per studiare i flussi turbolenti:
 
 Anziché chiedere il valore istantaneo di $u$, si descrive il suo comportamento statistico attraverso la *funzione densità di probabilità* (*PDF*, da _Probability Density Function_), che indichiamo con $f(u)$. Occorre ricordare che tale funzione è definita localmente: cambiando il punto $arrow(x)$ nel dominio fluido, cambiano la PDF e tutti i suoi parametri statistici.
 
-#nota[In generale anche le grandezze medie possono dipendere lentamente dal tempo qualora il sistema evolva su scale temporali macroscopiche molto più lunghe del tempo di media $T$ (come accade in meteorologia, dove medie orarie evolvono alla scala sinottica). In questo senso l'operazione di media temporale agisce come un filtro che elimina le fluttuazioni con scala temporale inferiore a $T$.]
+
 
 #grid(
   columns: (1.15fr, 0.85fr),
@@ -231,6 +231,8 @@ chevron.l u chevron.r = integral_(-infinity)^(+infinity) u f(u) dif u
 $
 
 Analogamente, il secondo momento centrato definisce la varianza $sigma_u^2 = integral_(-infinity)^(+infinity) (u - chevron.l u chevron.r)^2 f(u) dif u$. Se la distribuzione fosse una *gaussiana*, la conoscenza dei soli primi due momenti (media e varianza) la determinerebbe univocamente. Un segnale turbolento in generale *non* è gaussiano; tuttavia determinare l'intera PDF risulta estremamente arduo, per cui nella maggior parte dei problemi ci si limita a descrivere i primi due momenti della distribuzione.
+
+#nota[In generale anche le grandezze medie possono dipendere lentamente dal tempo qualora il sistema evolva su scale temporali macroscopiche molto più lunghe del tempo di media $T$ (come accade in meteorologia, dove medie orarie evolvono alla scala sinottica). In questo senso l'operazione di media temporale agisce come un filtro che elimina le fluttuazioni con scala temporale inferiore a $T$.]
 
 === Medie d'insieme, medie temporali e ipotesi di ergodicità
 
