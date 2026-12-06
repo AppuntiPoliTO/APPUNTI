@@ -255,13 +255,13 @@ L'assunzione che le medie d'insieme e le medie temporali coincidano, ossia $chev
 
 Nel quadro statistico basato sui primi due momenti, il campo di velocità mediato $overline(arrow(u))$ ha un'interpretazione immediata: rappresenta il trasporto medio, cioè la traslazione media dei volumi di fluido.
 
-Per interpretare fisicamente la varianza delle fluttuazioni, consideriamo le tre componenti della velocità fluttuante $u'_1$, $u'_2$, $u'_3$. La semisomma delle loro varianze definisce l'*energia cinetica turbolenta* per unità di massa (indicata con $k_t$ o con l'acronimo inglese TKE, _Turbulent Kinetic Energy_):
+Per interpretare fisicamente la varianza delle fluttuazioni, consideriamo le tre componenti della velocità fluttuante $u'_1$, $u'_2$, $u'_3$. La semisomma delle loro varianze definisce l'*energia cinetica turbolenta* per unità di massa (indicata con $K_t$ o con l'acronimo inglese TKE, _Turbulent Kinetic Energy_):
 
 $
-k_t = 1 / 2 (overline(u'_1^2) + overline(u'_2^2) + overline(u'_3^2)) = 1 / 2 overline(u'_i u'_i)
+K_t = 1 / 2 (overline(u'_1^2) + overline(u'_2^2) + overline(u'_3^2)) = 1 / 2 overline(u'_i u'_i)
 $
 
-Moltiplicando per la densità $rho$, la quantità $rho k_t = 1 / 2 rho overline(u'_i u'_i)$ rappresenta l'energia cinetica per unità di volume associata al moto fluttuante del campo turbolento.
+Moltiplicando per la densità $rho$, la quantità $rho K_t = 1 / 2 rho overline(u'_i u'_i)$ rappresenta l'energia cinetica per unità di volume associata al moto fluttuante del campo turbolento.
 
 == Scomposizione di Reynolds, operatore di media e correlazioni
 
@@ -628,10 +628,10 @@ $
 Ritroviamo così l'*energia cinetica turbolenta* per unità di massa già introdotta nella trattazione statistica:
 
 $
-k_t = 1 / 2 overline(u'_i u'_i) = 1 / 2 (sigma_(u_1)^2 + sigma_(u_2)^2 + sigma_(u_3)^2)
+K_t = 1 / 2 overline(u'_i u'_i) = 1 / 2 (sigma_(u_1)^2 + sigma_(u_2)^2 + sigma_(u_3)^2)
 $
 
-Sotto l'ipotesi semplificativa di *isotropia della turbolenza* ($sigma_(u_1)^2 = sigma_(u_2)^2 = sigma_(u_3)^2 = sigma_u^2$), l'energia cinetica turbolenta per unità di volume vale $rho k_t = 3 / 2 rho sigma_u^2$. Fisicamente, $k_t$ misura l'energia cinetica immagazzinata nel moto fluttuante caotico ed è la grandezza motrice dei processi di mescolamento e trasporto turbolento.
+Sotto l'ipotesi semplificativa di *isotropia della turbolenza* ($sigma_(u_1)^2 = sigma_(u_2)^2 = sigma_(u_3)^2 = sigma_u^2$), l'energia cinetica turbolenta per unità di volume vale $rho K_t = 3 / 2 rho sigma_u^2$. Fisicamente, $K_t$ misura l'energia cinetica immagazzinata nel moto fluttuante caotico ed è la grandezza motrice dei processi di mescolamento e trasporto turbolento.
 
 Verifichiamo ora cosa prevede il modello di Boussinesq semplice per la traccia ($i = j$):
 
@@ -645,39 +645,39 @@ $
 -rho overline(u'_i u'_i) = 2 mu_t ( (partial overline(u)_1) / (partial x_1) + (partial overline(u)_2) / (partial x_2) + (partial overline(u)_3) / (partial x_3) ) = 2 mu_t (partial overline(u)_i) / (partial x_i) = 0
 $
 
-per l'incomprimibilità del campo medio. Poiché $-rho overline(u'_i u'_i) = -2 rho k_t$, questa relazione impone $k_t = 0$, un risultato fisicamente assurdo che annullerebbe l'energia cinetica del moto turbolento.
+per l'incomprimibilità del campo medio. Poiché $-rho overline(u'_i u'_i) = -2 rho K_t$, questa relazione impone $K_t = 0$, un risultato fisicamente assurdo che annullerebbe l'energia cinetica del moto turbolento.
 
 Per rimuovere tale contraddizione si introduce nella chiusura di Boussinesq un termine correttivo isotropo proporzionale al delta di Kronecker $delta_(i j)$:
 
 $
--rho overline(u'_i u'_j) = 2 mu_t overline(D)_(i j) - 2 / 3 rho k_t delta_(i j) = mu_t ( (partial overline(u)_i) / (partial x_j) + (partial overline(u)_j) / (partial x_i) ) - 2 / 3 rho k_t delta_(i j)
+-rho overline(u'_i u'_j) = 2 mu_t overline(D)_(i j) - 2 / 3 rho K_t delta_(i j) = mu_t ( (partial overline(u)_i) / (partial x_j) + (partial overline(u)_j) / (partial x_i) ) - 2 / 3 rho K_t delta_(i j)
 $
 
 Verifichiamo la coerenza sulla traccia ($i = j$), ricordando che $delta_(i i) = delta_(1 1) + delta_(2 2) + delta_(3 3) = 3$:
 
 $
--rho overline(u'_i u'_i) = 2 mu_t underbrace(overline(D)_(i i), = 0) - 2 / 3 rho k_t underbrace(delta_(i i), = 3) = -2 rho k_t
+-rho overline(u'_i u'_i) = 2 mu_t underbrace(overline(D)_(i i), = 0) - 2 / 3 rho K_t underbrace(delta_(i i), = 3) = -2 rho K_t
 $
 
-che risulta ora identicamente soddisfatta per definizione di $k_t = 1 / 2 overline(u'_i u'_i)$.
+che risulta ora identicamente soddisfatta per definizione di $K_t = 1 / 2 overline(u'_i u'_i)$.
 
-#nota[Nell'equazione della quantità di moto mediata il termine aggiuntivo compare sotto il segno di divergenza come $-partial / (partial x_j) (2 / 3 rho k_t delta_(i j)) = -partial / (partial x_i) (2 / 3 rho k_t)$, agendo dunque formalmente come un contributo aggiuntivo al gradiente di pressione.]
+#nota[Nell'equazione della quantità di moto mediata il termine aggiuntivo compare sotto il segno di divergenza come $-partial / (partial x_j) (2 / 3 rho K_t delta_(i j)) = -partial / (partial x_i) (2 / 3 rho K_t)$, agendo dunque formalmente come un contributo aggiuntivo al gradiente di pressione.]
 
-== Modelli di turbolenza RANS e modello $k_t$-$epsilon$
+== Modelli di turbolenza RANS e modello $K_t$-$epsilon$
 
 Nei flussi reali la viscosità cinematica turbolenta non può essere considerata costante, ma varia punto per punto nello spazio: $nu_t = nu_t (arrow(x))$ (rimanendo indipendente dal tempo se il moto è statisticamente stazionario). Per determinare $nu_t (arrow(x))$ e chiudere le equazioni RANS sono stati sviluppati numerosi *modelli di turbolenza*.
 
-Uno dei modelli più diffusi nella fluidodinamica computazionale è il *modello $k_t$-$epsilon$*, che parametrizza la viscosità turbolenta tramite due grandezze scalari locali:
-- l'energia cinetica turbolenta per unità di massa $k_t$, con dimensioni $[k_t] = L^2  slash  T^2$;
+Uno dei modelli più diffusi nella fluidodinamica computazionale è il *modello $K_t$-$epsilon$*, che parametrizza la viscosità turbolenta tramite due grandezze scalari locali:
+- l'energia cinetica turbolenta per unità di massa $K_t$, con dimensioni $[K_t] = L^2  slash  T^2$;
 - il *tasso di dissipazione dell'energia cinetica turbolenta* $epsilon$, che rappresenta la velocità con cui l'energia delle fluttuazioni viene dissipata in calore per attrito viscoso alle piccole scale, con dimensioni $[epsilon] = L^2  slash  T^3$.
 
-A partire da $k_t$ ed $epsilon$ è possibile costruire dimensionalmente la scala di velocità delle fluttuazioni $u' tilde.op k_t^(1 slash 2)$ (dimensioni $L  slash  T$) e la scala di lunghezza dei grandi vortici $l_t tilde.op k_t^(3 slash 2)  slash  epsilon$ (dimensioni $L$). La viscosità cinematica turbolenta si esprime quindi, a meno di una costante empirica adimensionale, come:
+A partire da $K_t$ ed $epsilon$ è possibile costruire dimensionalmente la scala di velocità delle fluttuazioni $u' tilde.op K_t^(1 slash 2)$ (dimensioni $L  slash  T$) e la scala di lunghezza dei grandi vortici $l_t tilde.op K_t^(3 slash 2)  slash  epsilon$ (dimensioni $L$). La viscosità cinematica turbolenta si esprime quindi, a meno di una costante empirica adimensionale, come:
 
 $
-nu_t tilde.op k_t^(1 slash 2) dot k_t^(3 slash 2) / epsilon = k_t^2 / epsilon
+nu_t tilde.op K_t^(1 slash 2) dot K_t^(3 slash 2) / epsilon = K_t^2 / epsilon
 $
 
-Per calcolare i campi incogniti $k_t (arrow(x))$ ed $epsilon (arrow(x))$ occorre affiancare alle equazioni RANS due ulteriori equazioni differenziali di trasporto. Nel caso dell'equazione evolutiva per $k_t$, il procedimento consiste in tre passaggi:
+Per calcolare i campi incogniti $K_t (arrow(x))$ ed $epsilon (arrow(x))$ occorre affiancare alle equazioni RANS due ulteriori equazioni differenziali di trasporto. Nel caso dell'equazione evolutiva per $K_t$, il procedimento consiste in tre passaggi:
 - si parte dall'equazione di Navier-Stokes istantanea scritta con la scomposizione $u_i = overline(u)_i + u'_i$ e si sottrae l'equazione mediata alla Reynolds, ottenendo un'equazione evolutiva per la sola fluttuazione $u'_i$ (il cui termine temporale è $(partial u'_i)  slash  (partial t)$);
 - si moltiplicano tutti i termini per $u'_i$, portando la fluttuazione dentro la derivata temporale come nel bilancio di energia meccanica:
 
@@ -685,7 +685,7 @@ Per calcolare i campi incogniti $k_t (arrow(x))$ ed $epsilon (arrow(x))$ occorre
   u'_i (partial u'_i) / (partial t) = partial / (partial t) ( 1 / 2 u'_i u'_i )
   $
 
-- si applica infine l'operatore di media all'intera equazione, ottenendo l'equazione di bilancio per $k_t = 1 / 2 overline(u'_i u'_i)$, in cui compaiono il termine evolutivo $(partial k_t)  slash  (partial t)$, i termini di trasporto, i termini di produzione e il termine di dissipazione $epsilon$.
+- si applica infine l'operatore di media all'intera equazione, ottenendo l'equazione di bilancio per $K_t = 1 / 2 overline(u'_i u'_i)$, in cui compaiono il termine evolutivo $(partial K_t)  slash  (partial t)$, i termini di trasporto, i termini di produzione e il termine di dissipazione $epsilon$.
 
 Anche questa equazione per le correlazioni doppie non è però chiusa: a causa della non linearità del termine convettivo, al suo interno compaiono *correlazioni triple* tra le fluttuazioni di velocità, che a loro volta devono essere modellate con ulteriori ipotesi empiriche. Analoghe chiusure empiriche sono necessarie per l'equazione di trasporto di $epsilon$. Nonostante questo impianto fortemente empirico, i modelli RANS implementati nei moderni codici di calcolo fluidodinamico (come Fluent) costituiscono lo strumento standard dell'ingegneria per la simulazione di flussi turbolenti complessi.
 
@@ -708,7 +708,7 @@ $
 
 Seguendo i tre passaggi descritti sopra (equazione delle fluttuazioni, moltiplicazione per $u'_i$, media) si ottiene invece l'equazione di bilancio dell'*energia cinetica turbolenta*:
 $
-  partial / (partial t) (rho k_t) + partial / (partial x_j) (rho k_t overline(u)_j) &= - rho overline(u'_i u'_j) (partial overline(u)_i) / (partial x_j) - rho epsilon \
+  partial / (partial t) (rho K_t) + partial / (partial x_j) (rho K_t overline(u)_j) &= - rho overline(u'_i u'_j) (partial overline(u)_i) / (partial x_j) - rho epsilon \
   &quad + partial / (partial x_k) (- 1 / 2 rho overline(u'_i u'_i u'_k) - overline(p' u'_k) + overline(u'_i tau'_(i k)))
 $
 in cui compaiono la produzione $P$, la dissipazione $rho epsilon$ e, sotto il segno di divergenza, i termini di trasporto che contengono le correlazioni triple.
