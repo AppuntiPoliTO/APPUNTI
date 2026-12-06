@@ -1,7 +1,7 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#jsdraw(unit: 1.5cm, ```js
+#jsdraw(unit: 1.3cm, ```js
 const BLACK = "#000000";
 const FLOW = "#8c3824";
 const SEC = "#1f4e8c";
@@ -81,17 +81,17 @@ function makeSignal(ox, xEnd, yMean, sigH, comps, s0, nPts) {
 
 // Geometria comune ai tre pannelli sovrapposti
 const ox = 1.05;
-const xSigEnd = 5.60;
-const xGuideEnd = 5.88;
-const xSigma = 5.82;
-const xAxisEnd = 6.02;
+const xSigEnd = 8.85;
+const xGuideEnd = 9.15;
+const xSigma = 9.08;
+const xAxisEnd = 9.32;
 
 const panelH = 1.70;
 const panelStep = 2.02;
-const meanOffset = 0.82;
-const sigH = 0.34;
+const meanOffset = 0.86;
+const sigH = 0.33;
 
-const nPts = 240;
+const nPts = 360;
 const idx0 = Math.round(0.44 * nPts);
 const s0 = idx0 / nPts;
 const x0 = lerp(ox, xSigEnd, s0);
