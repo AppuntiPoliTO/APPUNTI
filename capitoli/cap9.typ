@@ -2,6 +2,7 @@
 #import "@preview/cetz:0.3.4"
 #import "../figs/_helpers.typ": fig-safe
 #show: conf
+#set page(margin:1.5cm)
 
 = Turbolenza
 
