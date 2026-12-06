@@ -149,27 +149,25 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
   *Determinismo e sensibilità alle condizioni iniziali.* Un sistema è *deterministico* quando equazioni, condizioni iniziali e al contorno fissano un'unica soluzione (è il caso di Navier-Stokes). Nei *sistemi deterministici caotici*, però, perturbazioni anche minuscole portano a evoluzioni del tutto diverse: poiché nella realtà non si conosce mai lo stato iniziale con precisione infinita, questa incertezza basta a rendere il sistema imprevedibile.
 ]
 
-== Il sistema di Lorenz, lo spazio delle fasi 
+== Il sistema di Lorenz, lo spazio delle fasi
 
-Questo fenomeno fu messo in luce da Edward Lorenz studiando la convezione atmosferica. Partendo dalle equazioni di Navier-Stokes (includendo le variazioni di densità) e applicando opportune medie spaziali, Lorenz ridusse il problema a tre sole equazioni differenziali ordinarie nel tempo per tre variabili di stato $x(t)$, $y(t)$ e $z(t)$ — non coordinate fisiche, ma grandezze che sintetizzano lo stato del moto: $x$ misura l'intensità della convezione, mentre $y$ e $z$ descrivono le variazioni di temperatura (orizzontali e verticali) rispetto alla pura conduzione. Nel sistema compaiono anche tre parametri $a$, $b$ e $c$, legati a viscosità, diffusività termica, geometria e riscaldamento.
+Questo fenomeno fu messo in luce da Edward Lorenz studiando la convezione atmosferica. Semplificando le equazioni di Navier-Stokes, Lorenz ridusse il problema a tre sole equazioni differenziali ordinarie nel tempo per altrettante variabili di stato $x(t)$, $y(t)$ e $z(t)$ — non coordinate fisiche, ma grandezze che sintetizzano l'intensità della convezione ($x$) e le variazioni orizzontali e verticali di temperatura ($y$, $z$).
 
-Nonostante la sua semplicità rispetto alle Navier-Stokes complete, l'integrazione numerica mostra soluzioni irregolari e non periodiche. Rilanciando un calcolo da un istante intermedio con valori arrotondati a meno cifre decimali, Lorenz osservò che la nuova soluzione restava inizialmente vicina a quella originale per poi divergere del tutto.
-
-Per studiare questa dinamica dal punto di vista geometrico si usa lo *spazio delle fasi*: uno spazio astratto con assi $(x, y, z)$, in cui lo stato del sistema a ogni istante è un punto e la sua evoluzione nel tempo disegna una traiettoria continua.
+Nonostante la semplicità del modello, l'integrazione numerica mostra soluzioni irregolari e non periodiche. Per analizzarne la dinamica si usa lo *spazio delle fasi*: uno spazio astratto di assi $(x, y, z)$ in cui lo stato del sistema a ogni istante è un punto e la sua evoluzione disegna una traiettoria continua.
 
 #figrid(
   [
-    Consideriamo due realizzazioni inizializzate in due punti vicinissimi dello spazio delle fasi: per un certo intervallo di tempo le due traiettorie procedono affiancate, compiendo le stesse evoluzioni, finché divergono bruscamente e finiscono in regioni opposte dello spazio (fenomeno reso celebre come *effetto farfalla*). Se tuttavia si conserva la traccia delle traiettorie su tempi lunghi, oppure si lascia evolvere simultaneamente un grande insieme di condizioni iniziali disperse, si osserva che il sistema non esplora l'intero spazio $(x, y, z)$, ma viene attratto verso una porzione limitata a forma di doppia ala di farfalla.
+    Inizializzando due realizzazioni da punti vicinissimi (come scoprì Lorenz arrotondando i dati di un calcolo), le traiettorie procedono inizialmente affiancate per poi divergere bruscamente verso regioni opposte (*effetto farfalla*). Su tempi lunghi, tuttavia, il sistema non esplora l'intero spazio, ma resta confinato in una regione limitata a forma di doppia ala detta *attrattore strano*.
   ],
   [
     #include "../figs/p1-fig01.typ"
   ],
 )
 
-L'attrattore strano mostra in forma geometrica il legame tra medie temporali e medie d'insieme che verrà formalizzato più avanti con l'ipotesi di ergodicità: lo stesso oggetto nello spazio delle fasi può essere costruito sia seguendo una singola realizzazione per un tempo molto lungo (media temporale), sia osservando simultaneamente l'evoluzione di migliaia di realizzazioni indipendenti (media d'insieme).
+Questo oggetto mostra geometricamente il legame tra medie temporali e medie d'insieme che verrà formalizzato con l'ipotesi di ergodicità: lo stesso attrattore emerge sia seguendo una singola realizzazione per un tempo molto lungo, sia osservando simultaneamente l'evoluzione di molte realizzazioni partite da condizioni iniziali disperse.
 
 #nota[
-  *Vincolo di causalità.* Poiché il sistema è puramente deterministico, lo stato all'istante successivo è univocamente determinato dallo stato presente. Di conseguenza le traiettorie nello spazio delle fasi *non possono mai incrociarsi*: se due traiettorie occupassero esattamente lo stesso punto, coinciderebbero per ogni istante successivo. Gli stati possibili sull'attrattore sono quindi infiniti ma confinati in una regione limitata dello spazio delle fasi: poiché il sistema è dissipativo e contrae i volumi, l'attrattore ha volume nullo e struttura frattale.
+  *Vincolo di causalità.* In un sistema puramente deterministico lo stato futuro è determinato univocamente da quello presente: le traiettorie nello spazio delle fasi *non possono mai incrociarsi*, altrimenti coinciderebbero da quel punto in poi. Poiché il sistema è dissipativo e contrae i volumi, gli infiniti stati confinati nell'attrattore formano una struttura *frattale* a volume nullo.
 ]
 
 == Prevedibilità statistica e analogia meccanica
