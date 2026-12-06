@@ -453,6 +453,7 @@ Poiché un flusso di quantità di moto agisce dinamicamente come uno sforzo all'
     per cui lo sforzo di Reynolds tangenziale $-rho overline(u'_1 u'_2)$ è positivo, concorde con lo sforzo viscoso medio $mu (partial overline(u)_1) slash (partial x_2)$: le fluttuazioni trasportano quantità di moto dalle regioni veloci verso quelle lente.
   ],
   [
+  
     #canvas(length: 1cm, {
       import draw: *
       line((0, 0), (4.2, 0), mark: (end: ">"), stroke: 0.8pt)
