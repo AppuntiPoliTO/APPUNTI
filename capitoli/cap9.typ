@@ -442,7 +442,7 @@ Poiché un flusso di quantità di moto agisce dinamicamente come uno sforzo all'
 #grid(
   columns: (1.15fr, 0.85fr),
   column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  align: (left + horizon, center + top),
   [
     - una particella fluida che risale dalla parete ($u'_2 > 0$) proviene da una zona in cui la velocità media è più bassa e porta con sé un difetto di quantità di moto longitudinale ($u'_1 < 0$);
     - una particella che scende verso la parete ($u'_2 < 0$) proviene da una zona più veloce e porta con sé un eccesso di quantità di moto longitudinale ($u'_1 > 0$).
@@ -454,22 +454,8 @@ Poiché un flusso di quantità di moto agisce dinamicamente come uno sforzo all'
   ],
   [
   
-    #canvas(length: 1cm, {
-      import draw: *
-      line((0, 0), (4.2, 0), mark: (end: ">"), stroke: 0.8pt)
-      line((0, 0), (0, 3.4), mark: (end: ">"), stroke: 0.8pt)
-      content((4.4, -0.05), $x_1$, anchor: "west")
-      content((0, 3.6), $x_2$, anchor: "south")
-      bezier((0.05, 0.05), (3.2, 3.2), (1.6, 0.4), (2.9, 1.6), stroke: 1pt + c-vel)
-      for (y, l) in ((0.8, 1.35), (1.6, 2.25), (2.4, 2.85)) {
-        line((0, y), (l, y), mark: (end: ">"), stroke: 0.7pt + c-vel)
-      }
-      content((3.25, 3.3), text(fill: c-vel)[$overline(u)_1 (x_2)$], anchor: "south-west")
-      line((0.7, 0.6), (1.5, 1.4), mark: (end: ">"), stroke: 1pt + rgb("#c0392b"))
-      circle((0.7, 0.6), radius: 0.06, fill: rgb("#c0392b"), stroke: none)
-      line((0.5, 2.8), (1.0, 1.9), mark: (end: ">"), stroke: 1pt + c-norm)
-      circle((0.5, 2.8), radius: 0.06, fill: c-norm, stroke: none)
-    })
+#include "../figs/cap9-fig06.typ"
+    
   ],
 )
 
