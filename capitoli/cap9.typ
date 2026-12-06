@@ -439,68 +439,35 @@ Poiché un flusso di quantità di moto agisce dinamicamente come uno sforzo all'
 
 #v(0.4em)
 #block(sticky: true)[*Interpretazione fisica di $overline(u'_1 u'_2)$.* Consideriamo un campo di moto medio di taglio $overline(u)_1 (x_2)$ crescente con la distanza $x_2$ dalla parete ($(partial overline(u)_1) / (partial x_2) > 0$):]
-#let c-up = rgb("#c0392b")
-
-#v(0.4em)
-#block(sticky: true)[*Interpretazione fisica di $overline(u'_1 u'_2)$.* Consideriamo un campo di moto medio di taglio $overline(u)_1 (x_2)$ crescente con la distanza $x_2$ dalla parete ($(partial overline(u)_1) / (partial x_2) > 0$) e osserviamo lo scambio di fluido attraverso un piano orizzontale $x_2 = "cost"$:]
 #grid(
   columns: (1.15fr, 0.85fr),
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [
-    - una particella che #text(fill: c-up)[*risale*] da strati più vicini alla parete ($u'_2 > 0$) proviene da una zona a velocità media minore e porta con sé un difetto di quantità di moto longitudinale ($u'_1 < 0$);
-    - una particella che #text(fill: c-norm)[*scende*] verso la parete ($u'_2 < 0$) proviene da una zona più veloce e porta con sé un eccesso di quantità di moto longitudinale ($u'_1 > 0$).
-
+    - una particella fluida che risale dalla parete ($u'_2 > 0$) proviene da una zona in cui la velocità media è più bassa e porta con sé un difetto di quantità di moto longitudinale ($u'_1 < 0$);
+    - una particella che scende verso la parete ($u'_2 < 0$) proviene da una zona più veloce e porta con sé un eccesso di quantità di moto longitudinale ($u'_1 > 0$).
     In entrambi i casi il prodotto delle fluttuazioni è negativo:
     $
-      #text(fill: c-up)[$cases(u'_2 > 0, u'_1 < 0)$] quad "o" quad #text(fill: c-norm)[$cases(u'_2 < 0, u'_1 > 0)$] quad ==> quad overline(u'_1 u'_2) < 0
+      cases(u'_2 > 0, u'_1 < 0) quad cases(u'_2 < 0, u'_1 > 0) quad ==> quad overline(u'_1 u'_2) < 0
     $
-    Lo sforzo di Reynolds tangenziale $-rho overline(u'_1 u'_2)$ risulta quindi positivo, concorde con lo sforzo viscoso medio $mu (partial overline(u)_1) slash (partial x_2)$: in media, le fluttuazioni trasportano quantità di moto dalle regioni veloci verso quelle lente.
+    per cui lo sforzo di Reynolds tangenziale $-rho overline(u'_1 u'_2)$ è positivo, concorde con lo sforzo viscoso medio $mu (partial overline(u)_1) slash (partial x_2)$: le fluttuazioni trasportano quantità di moto dalle regioni veloci verso quelle lente.
   ],
   [
     #canvas(length: 1cm, {
       import draw: *
-
-      // Profilo analitico così le frecce toccano esattamente la curva
-      let u(y) = if y == 0 { 0 } else { 1.9 * calc.pow(y / 3.1, 0.45) }
-      let pts = range(0, 32).map(k => {
-        let y = k * 0.1
-        (u(y), y)
-      })
-
-      // Assi e parete
-      line((0, 0), (4.6, 0), mark: (end: ">"), stroke: 0.8pt)
+      line((0, 0), (4.2, 0), mark: (end: ">"), stroke: 0.8pt)
       line((0, 0), (0, 3.4), mark: (end: ">"), stroke: 0.8pt)
-      content((4.75, 0), $x_1$, anchor: "west")
-      content((0, 3.55), $x_2$, anchor: "south")
-
-      // Profilo di velocità media
-      line(..pts, stroke: 1.1pt + c-vel)
-      for y in (0.7, 1.3, 2.0, 2.7) {
-        line((0, y), (u(y), y), mark: (end: ">"), stroke: 0.7pt + c-vel)
+      content((4.4, -0.05), $x_1$, anchor: "west")
+      content((0, 3.6), $x_2$, anchor: "south")
+      bezier((0.05, 0.05), (3.2, 3.2), (1.6, 0.4), (2.9, 1.6), stroke: 1pt + c-vel)
+      for (y, l) in ((0.8, 1.35), (1.6, 2.25), (2.4, 2.85)) {
+        line((0, y), (l, y), mark: (end: ">"), stroke: 0.7pt + c-vel)
       }
-      content((1.6, 3.18), text(fill: c-vel)[$overline(u)_1 (x_2)$], anchor: "south")
-
-      // Piano di riferimento x_2 = cost
-      line((0, 1.6), (4.5, 1.6), stroke: (paint: gray, thickness: 0.6pt, dash: "dashed"))
-
-      // Particella che risale (u'_2 > 0, u'_1 < 0)
-      circle((2.75, 0.85), radius: 0.06, fill: c-up, stroke: none)
-      line((2.75, 0.85), (2.75, 2.3), mark: (end: ">"), stroke: 1.1pt + c-up)
-      content(
-        (2.75, 2.4),
-        align(center, text(size: 0.82em, fill: c-up)[$u'_2 > 0$ \ $u'_1 < 0$]),
-        anchor: "south",
-      )
-
-      // Particella che scende (u'_2 < 0, u'_1 > 0)
-      circle((4.0, 2.35), radius: 0.06, fill: c-norm, stroke: none)
-      line((4.0, 2.35), (4.0, 0.9), mark: (end: ">"), stroke: 1.1pt + c-norm)
-      content(
-        (4.0, 0.8),
-        align(center, text(size: 0.82em, fill: c-norm)[$u'_2 < 0$ \ $u'_1 > 0$]),
-        anchor: "north",
-      )
+      content((3.25, 3.3), text(fill: c-vel)[$overline(u)_1 (x_2)$], anchor: "south-west")
+      line((0.7, 0.6), (1.5, 1.4), mark: (end: ">"), stroke: 1pt + rgb("#c0392b"))
+      circle((0.7, 0.6), radius: 0.06, fill: rgb("#c0392b"), stroke: none)
+      line((0.5, 2.8), (1.0, 1.9), mark: (end: ">"), stroke: 1pt + c-norm)
+      circle((0.5, 2.8), radius: 0.06, fill: c-norm, stroke: none)
     })
   ],
 )
