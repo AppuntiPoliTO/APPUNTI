@@ -107,17 +107,17 @@ Nei flussi esterni attorno a corpi tozzi non esiste un singolo numero di Reynold
 Lo spettro però non si estende all'infinito verso le alte frequenze: a un certo punto ci pensa la viscosità a troncare le scale più piccole. Quando i vortici diventano abbastanza minuti, infatti, generano gradienti di velocità molto intensi su distanze ridottissime, permettendo agli sforzi viscosi di dissiparne l'energia cinetica in calore. Nel complesso, l'energia delle fluttuazioni entra nei vortici grandi (imposti dalla geometria), viene passata a vortici via via più piccoli e viene infine smaltita dalla viscosità alle scale più fini. Questo trasferimento a senso unico dalle grandi alle piccole scale prende il nome di *cascata energetica*.
 == Imprevedibilità delle configurazioni istantanee e caos deterministico
 
-Un primo elemento di imprevedibilità è presente già nel regime periodico e ordinato a $"Re" approx 40$. Sebbene la frequenza di oscillazione $f_0$ sia del tutto prevedibile tramite il numero di Strouhal, l'angolo di fase $phi$ è intrinsecamente imprevedibile: ripetendo l'avvio dell'esperimento in galleria del vento a partire da un'origine dei tempi fissata, l'istante esatto in cui l'instabilità si innesca non è controllabile, perché dipende da perturbazioni microscopiche imponderabili.
+Un primo assaggio di imprevedibilità compare già nel regime ordinato e periodico a $"Re" approx 40$. La frequenza $f_0$ la sappiamo prevedere benissimo tramite il numero di Strouhal, ma l'angolo di fase $phi$ no: se accendiamo più volte la galleria del vento a partire dallo stesso istante iniziale, non possiamo controllare il momento esatto in cui parte l'instabilità, perché dipende da disturbi microscopici impossibili da tenere sotto controllo.
 
-In regime pienamente turbolento questa imprevedibilità si amplifica enormemente. Se si ripete lo stesso esperimento nelle medesime condizioni al contorno, misurando la velocità $u(t)$ esattamente nello stesso punto $P$ e allo stesso istante dall'avvio, i segnali ottenuti risultano completamente diversi e irriconducibili l'uno all'altro. Si rompe così il legame univoco tra le condizioni al contorno (anche perfettamente stazionarie) e la configurazione istantanea del campo di moto all'interno del dominio.
+In regime pienamente turbolento questa imprevedibilità esplode. Ripetendo lo stesso esperimento nelle identiche condizioni al contorno e misurando la velocità $u(t)$ nello stesso punto $P$, i segnali registrati ogni volta sono completamente diversi e non si riesce in alcun modo a ricondurre l'uno all'altro. Si rompe cioè il legame diretto tra condizioni al contorno (anche perfettamente stazionarie) e configurazione istantanea del campo di moto.
 
-Le equazioni che governano la dinamica del fluido rimangono nondimeno le equazioni di continuità e di Navier-Stokes, che sono equazioni *deterministiche*. Tuttavia, in regime turbolento (e in generale appena il termine convettivo non lineare non è più trascurabile, quindi già al di fuori del regime di Stokes $"Re" << 1$) non è nota, in generale, una soluzione analitica.
+Eppure le leggi che governano il fluido restano sempre quelle: continuità e Navier-Stokes, che sono equazioni *deterministiche*. Il problema è che in regime turbolento — e in realtà già appena si esce dal regime di Stokes ($"Re" << 1$) e il termine convettivo non lineare smette di essere trascurabile — non esiste, in generale, una soluzione analitica nota.
 
-Riassumendo, un campo di moto turbolento presenta due proprietà fenomenologiche distintive:
-- la totale *irriproducibilità* (e quindi imprevedibilità) delle configurazioni istantanee del campo di moto;
-- una *molteplicità di scale* spaziali e temporali, connesse dalla cascata energetica fino alla dissipazione viscosa.
+Tirando le somme, un moto turbolento si riconosce da due proprietà di fondo:
+- la totale *irriproducibilità* (e quindi imprevedibilità) delle configurazioni istantanee;
+- una *molteplicità di scale* spaziali e temporali, legate tra loro dalla cascata energetica fino alla dissipazione viscosa.
 
-Nonostante l'imprevedibilità del segnale istantaneo, i flussi turbolenti manifestano una proprietà notevole: il loro *comportamento statistico* è perfettamente riproducibile e prevedibile. Consideriamo infatti la *media temporale* di una componente di velocità $u(t)$ calcolata su un intervallo di integrazione $T$ molto più lungo dei tempi caratteristici delle fluttuazioni:
+La buona notizia è che, anche se il segnale istantaneo è del tutto imprevedibile, il *comportamento statistico* della turbolenza è perfettamente riproducibile e prevedibile. Prendiamo ad esempio la *media temporale* di una componente di velocità $u(t)$ calcolata su un intervallo $T$ molto più lungo dei tempi caratteristici delle fluttuazioni:
 
 $
 overline(u) = lim_(T arrow.r infinity) 1 / T integral_0^T u(t) dif t
@@ -128,22 +128,20 @@ $
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [
-    Se confrontiamo diverse realizzazioni indipendenti dello stesso esperimento nello stesso punto $P$, i singoli segnali istantanei $u^((1)) (t)$, $u^((2)) (t)$ e $u^((3)) (t)$ appaiono del tutto scorrelati tra loro, ma la loro media temporale $overline(u)$ assume sempre lo stesso valore (a meno di trascurabili errori sperimentali). Lo stesso accade per la varianza, per la deviazione standard e per qualsiasi altra grandezza statistica del segnale.
+    Confrontando più prove indipendenti dello stesso esperimento nel punto $P$, i singoli segnali istantanei $u^((1)) (t)$, $u^((2)) (t)$ e $u^((3)) (t)$ sembrano non avere nulla in comune tra loro, ma la loro media temporale $overline(u)$ viene sempre uguale (al netto dei normali errori di misura). Lo stesso vale per la varianza, la deviazione standard e qualsiasi altra grandezza statistica del segnale.
   ],
   [
     #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-04.typ")
   ],
 )
 
-In particolare, anche la *varianza* $sigma_u^2$ (e quindi la *deviazione standard* $sigma_u$), definita come media temporale dello scarto quadratico dalla media:
+In particolare, risulta riproducibile da una prova all'altra anche la *varianza* $sigma_u^2$ (e quindi la *deviazione standard* $sigma_u$), cioè la media temporale dello scarto quadratico dalla media:
 
 $
 sigma_u^2 = lim_(T arrow.r infinity) 1 / T integral_0^T (u(t) - overline(u))^2 dif t
 $
 
-risulta riproducibile da una realizzazione all'altra.
-
-Questa coesistenza apparentemente paradossale tra un sistema governato da equazioni deterministiche, un comportamento istantaneo totalmente caotico (dovuto all'estrema sensibilità alle perturbazioni più piccole, amplificate dal termine non lineare) e una piena riproducibilità statistica definisce il cosiddetto *caos deterministico*. Il concetto si è affermato tra gli anni Sessanta e Settanta a partire dagli studi di Edward Lorenz, che mostrò come anche sistemi dinamici molto più semplici di un flusso turbolento possano esibire simultaneamente determinismo nelle equazioni e caos nelle traiettorie.
+Questa convivenza, solo all'apparenza paradossale, tra equazioni deterministiche, comportamento istantaneo caotico (dovuto all'estrema sensibilità alle piccole perturbazioni amplificate dalla non linearità) e piena riproducibilità statistica è ciò che definisce il *caos deterministico* — un fenomeno che, peraltro, non è esclusivo della turbolenza ma compare anche in sistemi dinamici molto più semplici.
 
 == Determinismo e sensibilità alle condizioni iniziali
 
