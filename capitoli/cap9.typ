@@ -196,15 +196,6 @@ Sebbene la singola traiettoria nello spazio delle fasi sia imprevedibile oltre u
 
 Questo risultato concilia due aspetti solo apparentemente contraddittori: l'*imprevedibilità delle condizioni istantanee* (il meteo a una data precisa) e la *prevedibilità delle statistiche di lungo periodo* (il clima, finché i parametri complessivi del sistema restano stazionari). Non è possibile predire in quale stato si troverà il sistema a un dato istante futuro, ma è possibile stabilire con precisione quale percentuale di tempo esso trascorrerà in ciascuna regione dello spazio delle fasi.
 
-=== La ruota ad acqua di Lorenz
-
-Per verificare come un comportamento caotico identico a quello del sistema di Lorenz possa emergere anche da un dispositivo meccanico elementare, consideriamo una *ruota ad acqua*. La ruota è dotata lungo la circonferenza di una serie di imbuti forati sul fondo, alimentati dall'alto da un getto d'acqua continuo. Mentre gli imbuti che transitano sotto la fontana si riempiono, tutti gli imbuti si svuotano attraverso il foro inferiore con una velocità di efflusso dipendente dal battente idrico $h$ secondo la legge torricelliana $v prop sqrt(2 g h)$.
-
-Anche se il getto alimenta la ruota simmetricamente sulla verticale del perno, il sistema perde ben presto equilibrio e inizia a ruotare in senso orario o antiorario; con l'evolvere del riempimento e dello svuotamento degli imbuti, la velocità di rotazione varia e il verso si inverte in modo del tutto imprevedibile. Lo stato meccanico del sistema può essere descritto da sole tre variabili: le due coordinate $(x_G, y_G)$ del centro di massa della ruota nel piano verticale (che può spostarsi all'interno del cerchio in base alla distribuzione dell'acqua negli imbuti) e la velocità angolare $omega$.
-
-Rappresentando l'evoluzione del sistema nello spazio delle fasi $(x_G, y_G, omega)$, la traiettoria disegna esattamente lo stesso attrattore a farfalla del sistema di Lorenz. Anche in questo caso, due ruote inizializzate con una minima differenza evolvono inizialmente in modo identico e poi divergono completamente, ruotando in versi opposti. Tuttavia, raccogliendo i valori assunti dalla velocità angolare $omega$ (positivi e negativi) in un istogramma di frequenza, dopo una fase transitoria dipendente dallo stato iniziale la distribuzione statistica raggiunge una forma stazionaria perfettamente identica per qualunque scelta delle condizioni iniziali.
-
-#fig-safe(include "../figs/meccanica_dei_fluidi-c10-p2-04.typ")
 
 === Diffusione del caos e orizzonte di prevedibilità
 
