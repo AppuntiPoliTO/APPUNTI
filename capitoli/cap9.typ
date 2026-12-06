@@ -124,7 +124,7 @@ overline(u) = lim_(T arrow.r infinity) 1 / T integral_0^T u(t) dif t
 $
 
 #grid(
-  columns: (1.15fr, 0.85fr),
+  columns: (1fr, 0.85fr),
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [
