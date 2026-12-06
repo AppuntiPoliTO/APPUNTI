@@ -325,7 +325,7 @@ Il coefficiente di correlazione assume valori compresi tra $-1$ e $1$, con i seg
   *Decorrelazione e indipendenza statistica.* Due variabili statisticamente indipendenti hanno necessariamente coefficiente di correlazione nullo ($R_(a b) = 0$). Tuttavia l'implicazione inversa non è valida in generale: un coefficiente di correlazione pari a zero non implica necessariamente che le due variabili siano statisticamente indipendenti.
 ]
 
-== Equazioni di Navier-Stokes mediate alla Reynolds
+#block(breakable: false)[== Equazioni di Navier-Stokes mediate alla Reynolds
 
 Torniamo ora al problema fluidodinamico. Poiché i flussi turbolenti sono sistemi caotici retti dalle equazioni di Navier-Stokes, rinunciamo a calcolare il campo istantaneo imprevedibile e ricaviamo le equazioni che governano l'evoluzione del *campo medio*, applicando la scomposizione di Reynolds e l'operatore di media introdotti nella sezione precedente.
 
@@ -342,7 +342,7 @@ $
 tau_(i j) = 2 mu D_(i j) = mu ( (partial u_i) / (partial x_j) + (partial u_j) / (partial x_i) )
 $
 
-Prima di mediare l'equazione della quantità di moto, riscriviamo il termine convettivo in *forma conservativa* sfruttando la regola di derivazione del prodotto e l'equazione di continuità:
+Prima di mediare l'equazione della quantità di moto, riscriviamo il termine convettivo in *forma conservativa* sfruttando la regola di derivazione del prodotto e l'equazione di continuità:]
 
 $
 u_j (partial u_i) / (partial x_j) = partial / (partial x_j) (u_i u_j) - u_i underbrace((partial u_j) / (partial x_j), = 0) = partial / (partial x_j) (u_i u_j)
