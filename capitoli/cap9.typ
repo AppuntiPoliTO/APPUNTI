@@ -483,7 +483,7 @@ Come visto, il sistema formato dalle $3$ equazioni della quantità di moto e dal
     Dal punto di vista fisico, gli sforzi di Reynolds rappresentano flussi turbolenti di quantità di moto dovuti al moto erratico delle particelle fluide. Questo comportamento richiama per analogia il moto disordinato delle molecole responsabile degli sforzi viscosi: in entrambi i casi elementi in moto caotico scambiano quantità di moto tra regioni adiacenti del fluido. Tuttavia, mentre la diffusione molecolare avviene alla scala microscopica, il trasporto turbolento si manifesta su scala macroscopica ed è di natura puramente _convettiva_, non diffusiva.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p3-01.typ")
+    #include "../figs/meccanica_dei_fluidi-c10-p3-01.typ"
   ],
 )
 
