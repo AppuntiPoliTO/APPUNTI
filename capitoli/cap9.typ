@@ -111,9 +111,9 @@ Un primo elemento di imprevedibilità è presente già nel regime periodico e or
 
 In regime pienamente turbolento questa imprevedibilità si amplifica enormemente. Se si ripete lo stesso esperimento nelle medesime condizioni al contorno, misurando la velocità $u(t)$ esattamente nello stesso punto $P$ e allo stesso istante dall'avvio, i segnali ottenuti risultano completamente diversi e irriconducibili l'uno all'altro.
 
-Le equazioni che governano la dinamica del fluido rimangono nondimeno le equazioni di continuità e di Navier-Stokes, che sono equazioni *deterministiche*. Tuttavia, in regime turbolento (e in generale appena il termine convettivo non lineare non è più trascurabile, quindi già al di fuori del regime di Stokes $"Re" << 1$) non è nota, in generale, una soluzione analitica.
+Le equazioni che governano la dinamica del fluido rimangono le equazioni di continuità e di Navier-Stokes, che sono equazioni *deterministiche*. Tuttavia, in regime turbolento (e in generale appena il termine convettivo non lineare non è più trascurabile, quindi già al di fuori del regime di Stokes $"Re" << 1$) non è nota, in generale, una soluzione analitica.
 
-Riassumendo, un campo di moto turbolento presenta due proprietà fenomenologiche distintive:
+un campo di moto turbolento presenta due proprietà fenomenologiche distintive:
 - la totale *irriproducibilità* (e quindi imprevedibilità) delle configurazioni istantanee del campo di moto;
 - una *molteplicità di scale* spaziali e temporali, connesse dalla cascata energetica fino alla dissipazione viscosa.
 
