@@ -3,6 +3,16 @@
   "environment_name": "ALDOMORO_SI_SPERA",
   "folder_events": [
     {
+      "at": 1796491383,
+      "deleted": true,
+      "name": "_ALDOMORO_ Analisi 2"
+    },
+    {
+      "at": 1796491377,
+      "deleted": true,
+      "name": "_ALDOMORO_ fms"
+    },
+    {
       "at": 1794904627,
       "deleted": true,
       "name": "_ALDOMORO_ Meccanica dei Fluidi"
@@ -33,6 +43,11 @@
       "name": "cacaaaaa"
     },
     {
+      "at": 1796491366,
+      "deleted": true,
+      "name": "Meccanica_dei_Fluidi"
+    },
+    {
       "at": 1794904627,
       "deleted": true,
       "name": "succhiamicazzi"
@@ -40,12 +55,10 @@
   ],
   "folders": [
     "_ALDOMORO_ elettrotecnica",
-    "_ALDOMORO_ fms",
-    "_ALDOMORO_ Analisi 2",
-    "Meccanica_dei_Fluidi",
     "ECM",
     "ECM - QTR",
     "Analisi_2",
-    "FMS"
+    "FMS",
+    "Meccanica dei fluidi finale"
   ]
 }
