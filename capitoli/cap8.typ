@@ -1,7 +1,7 @@
 #import "../template.typ": *
 #import "@preview/cetz:0.3.4"
 #show: conf
-
+#set page(margin:1.5cm)
 
 #let col-vel = rgb("#991b1b")
 #let col-forza = rgb("#1d4ed8")
