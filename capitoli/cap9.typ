@@ -193,9 +193,9 @@ Convivono così due aspetti solo in apparenza contraddittori: l'*imprevedibilit�
 
 === Diffusione del caos e orizzonte di prevedibilità
 
-I sistemi dotati di dinamica caotica sono molto più diffusi di quelli non caotici: il caos compare nei sistemi meccanici, nei circuiti elettrici, nei flussi fluidi e persino nei sistemi socio-economici. In ognuno di questi casi è possibile effettuare previsioni deterministiche soltanto per un *orizzonte temporale limitato*. Oltre tale intervallo, l'inevitabile imprecisione delle condizioni iniziali — aggravata nelle simulazioni numeriche dagli errori di approssimazione introdotti dalla discretizzazione delle equazioni continue — viene amplificata fino a far divergere completamente la soluzione calcolata da quella reale.
+I sistemi caotici sono molto più diffusi di quelli regolari: compaiono nella meccanica, nei circuiti elettrici, nei flussi fluidi e persino nei sistemi socio-economici. Per tutti vale lo stesso limite: le previsioni deterministiche restano affidabili solo entro un *orizzonte temporale limitato*, oltre il quale le inevitabili incertezze sui dati iniziali — sommate agli errori di discretizzazione nei calcoli numerici — crescono fino a far divergere la soluzione calcolata da quella reale.
 
-L'esempio tipico è costituito dalle previsioni meteorologiche, la cui affidabilità deterministica si arresta intorno a un orizzonte di circa $7$ giorni. Oltre tale limite la previsione puntuale perde significato, ma resta pienamente valida la descrizione statistica del sistema.
+L'esempio più noto è la meteorologia, dove la previsione puntuale perde affidabilità oltre circa $7$ giorni, mentre la descrizione statistica resta pienamente valida.
 
 == Trattazione statistica, PDF e ipotesi di ergodicità
 
