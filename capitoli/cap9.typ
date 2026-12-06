@@ -171,23 +171,24 @@ L'attrattore strano anticipa il legame tra medie temporali e medie d'insieme (ip
 #nota[
   *Vincolo di causalità.* Poiché il sistema è deterministico, lo stato presente fissa univocamente quello futuro: due traiettorie *non possono mai incrociarsi*, altrimenti coinciderebbero da quel punto in poi. Essendo però il sistema dissipativo (i volumi nello spazio delle fasi si contraggono), queste infinite traiettorie si addensano in una regione limitata di volume nullo e struttura *frattale*.
 ]]
+
 == Prevedibilità statistica e analogia meccanica
 
-Sebbene la singola traiettoria nello spazio delle fasi sia imprevedibile oltre un certo tempo, il sistema caotico conserva una piena *prevedibilità statistica*. Fissiamo nello spazio delle fasi un piccolo volume di controllo $Delta V$, che identifica una determinata configurazione di stato (nell'esempio di Lorenz, una specifica combinazione di intensità della convezione e distribuzione di temperatura), e misuriamo la frazione di tempo che il sistema trascorre all'interno di $Delta V$ al crescere del tempo totale di osservazione $T$.
+Anche se la singola traiettoria diventa presto imprevedibile, il sistema caotico conserva una piena *prevedibilità statistica*. Fissiamo nello spazio delle fasi un piccolo volume $Delta V$ — corrispondente a una certa configurazione del sistema (in Lorenz, una specifica combinazione di convezione e temperatura) — e misuriamo la frazione di tempo $P(Delta V)$ che il moto vi trascorre al crescere del tempo di osservazione $T$.
 
 #grid(
   columns: (1.15fr, 0.85fr),
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [
-    Osservando l'evoluzione su tempi sufficientemente lunghi, la percentuale di tempo trascorsa in $Delta V$ si stabilizza verso un valore limite costante. Ripetendo l'integrazione a partire da condizioni iniziali completamente diverse, le singole storie temporali non mostrano alcuna somiglianza, ma la frazione di tempo accumulata all'interno di $Delta V$ converge esattamente allo stesso valore asintotico. Lo stesso comportamento si osserva scegliendo qualunque altro sottovolume dello spazio delle fasi.
+    Come mostra il grafico, dopo un transitorio iniziale $P(Delta V)$ si stabilizza su un valore asintotico costante. Partendo da condizioni iniziali del tutto diverse (le tre curve), le singole storie temporali non si somigliano affatto, ma convergono tutte esattamente allo stesso limite — e ciò vale per qualunque $Delta V$ si scelga.
   ],
   [
     #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p2-03.typ")
   ],
 )
 
-Questo risultato concilia due aspetti solo apparentemente contraddittori: l'*imprevedibilità delle condizioni istantanee* (il meteo a una data precisa) e la *prevedibilità delle statistiche di lungo periodo* (il clima, finché i parametri complessivi del sistema restano stazionari). Non è possibile predire in quale stato si troverà il sistema a un dato istante futuro, ma è possibile stabilire con precisione quale percentuale di tempo esso trascorrerà in ciascuna regione dello spazio delle fasi.
+Convivono così due aspetti solo in apparenza contraddittori: l'*imprevedibilità istantanea* (il meteo a una data precisa) e la *prevedibilità statistica di lungo periodo* (il clima, a parametri del sistema stazionari). Non possiamo dire dove sarà il sistema in un dato istante futuro, ma conosciamo con precisione quale frazione di tempo trascorrerà in ogni regione dello spazio delle fasi.
 
 
 === Diffusione del caos e orizzonte di prevedibilità
