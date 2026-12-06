@@ -143,7 +143,7 @@ $
 
 risulta riproducibile da una realizzazione all'altra.
 
-Questa coesistenza apparentemente paradossale tra un sistema governato da equazioni deterministiche, un comportamento istantaneo totalmente caotico (dovuto all'estrema sensibilità alle perturbazioni più piccole, amplificate dal termine non lineare) e una piena riproducibilità statistica definisce il cosiddetto *caos deterministico*. Il concetto si è affermato tra gli anni Sessanta e Settanta a partire dagli studi di Edward Lorenz, che mostrò come anche sistemi dinamici molto più semplici di un flusso turbolento possano esibire simultaneamente determinismo nelle equazioni e caos nelle traiettorie.
+Questa coesistenza apparentemente paradossale tra un sistema governato da equazioni deterministiche, un comportamento istantaneo totalmente caotico (dovuto all'estrema sensibilità alle perturbazioni più piccole, amplificate dal termine non lineare) e una piena riproducibilità statistica definisce il cosiddetto *caos deterministico*.
 
 == Determinismo e sensibilità alle condizioni iniziali
 
