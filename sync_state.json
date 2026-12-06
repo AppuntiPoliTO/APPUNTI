@@ -1,75 +1,27 @@
 {
   "branches": {
-    "doc/appunti-ecm-locale-e937698b": {
-      "folder_name": "Appunti_ECM_Locale",
-      "branch": "doc/appunti-ecm-locale-e937698b",
-      "last_commit_oid": "d165050196383029f4e3515026345bf1297ac0fc",
+    "doc/fms-08c944dd": {
+      "folder_name": "FMS",
+      "branch": "doc/fms-08c944dd",
+      "last_commit_oid": "0c94b2ba92fc67c50ebb6be25aa8fa1b3c7aaf1f",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-11-26 17:13:07",
+      "last_attempt_timestamp": "2026-12-06 17:34:52",
       "last_error": null
     },
-    "doc/succhiamicazzi": {
-      "folder_name": "succhiamicazzi",
-      "branch": "doc/succhiamicazzi",
-      "last_commit_oid": "54931d7579444c64c690afe65b82e7b44ec29b09",
+    "doc/ecm-colori-06782116": {
+      "folder_name": "ECM Colori",
+      "branch": "doc/ecm-colori-06782116",
+      "last_commit_oid": "60492dc0c98925b1c0cbdc5e44d7087ab0f26e70",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-11-15 21:05:58",
+      "last_attempt_timestamp": "2026-12-06 17:35:01",
       "last_error": null
     },
-    "doc/analisi-2-8dc7241f": {
-      "folder_name": "Analisi_2",
-      "branch": "doc/analisi-2-8dc7241f",
-      "last_commit_oid": "e267b1ceaa2cf7762fa3e37fec57030abd0f54dc",
+    "doc/ecm-0428415c": {
+      "folder_name": "ECM",
+      "branch": "doc/ecm-0428415c",
+      "last_commit_oid": "2b7b5168072d445edcb81a5b02e5bd3b61a3093a",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 17:14:51",
-      "last_error": null
-    },
-    "doc/aldomoro-ecm": {
-      "folder_name": "_ALDOMORO__ECM",
-      "branch": "doc/aldomoro-ecm",
-      "last_commit_oid": "ffa6b8f9fab2ec016f34abc09e152ffdabd7b484",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-11-18 12:59:27",
-      "last_error": null
-    },
-    "doc/meccanica-dei-fluidi-finale-18e2b675": {
-      "folder_name": "Meccanica dei fluidi finale",
-      "branch": "doc/meccanica-dei-fluidi-finale-18e2b675",
-      "last_commit_oid": "3df2d4bf58bfcb3e61c4d8574270dc2c5852740a",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 17:02:24",
-      "last_error": null
-    },
-    "doc/aldomoro-analisi-2": {
-      "folder_name": "_ALDOMORO_ Analisi 2",
-      "branch": "doc/aldomoro-analisi-2",
-      "last_commit_oid": "86fd2640b60eab3d21643bb44a77b6d0c51cd0ce",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-05 15:40:04",
-      "last_error": null
-    },
-    "doc/meccanica-dei-fluidi-ffb61bca": {
-      "folder_name": "Meccanica_dei_Fluidi",
-      "branch": "doc/meccanica-dei-fluidi-ffb61bca",
-      "last_commit_oid": "cae935f6ab465ccabcd4fddbf6a320dea0d122d9",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-05 15:40:06",
-      "last_error": null
-    },
-    "doc/cacaaaaa-f00836a1": {
-      "folder_name": "cacaaaaa",
-      "branch": "doc/cacaaaaa-f00836a1",
-      "last_commit_oid": "20cd82d125f81eb15c3923b81f2ff4c6bac66c3c",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-11-15 21:03:38",
-      "last_error": null
-    },
-    "doc/aldomoro-fms": {
-      "folder_name": "_ALDOMORO_ fms",
-      "branch": "doc/aldomoro-fms",
-      "last_commit_oid": "2ad468d35bc2573982dc795fc274d5c874524e97",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-05 15:40:02",
+      "last_attempt_timestamp": "2026-12-06 17:34:40",
       "last_error": null
     },
     "doc/aldomoro-ecm-2-e1329def": {
@@ -88,12 +40,28 @@
       "last_attempt_timestamp": "2026-11-15 12:56:37",
       "last_error": null
     },
-    "doc/ecm-qtr-34da5aba": {
-      "folder_name": "ECM - QTR",
-      "branch": "doc/ecm-qtr-34da5aba",
-      "last_commit_oid": "1918eefdae2ae2374a2d49c7816dcda31334ec9b",
+    "doc/aldomoro-ecm": {
+      "folder_name": "_ALDOMORO__ECM",
+      "branch": "doc/aldomoro-ecm",
+      "last_commit_oid": "ffa6b8f9fab2ec016f34abc09e152ffdabd7b484",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 14:23:09",
+      "last_attempt_timestamp": "2026-11-18 12:59:27",
+      "last_error": null
+    },
+    "doc/analisi-2-8dc7241f": {
+      "folder_name": "Analisi_2",
+      "branch": "doc/analisi-2-8dc7241f",
+      "last_commit_oid": "e267b1ceaa2cf7762fa3e37fec57030abd0f54dc",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-06 17:34:50",
+      "last_error": null
+    },
+    "doc/cacaaaaa-f00836a1": {
+      "folder_name": "cacaaaaa",
+      "branch": "doc/cacaaaaa-f00836a1",
+      "last_commit_oid": "20cd82d125f81eb15c3923b81f2ff4c6bac66c3c",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-11-15 21:03:38",
       "last_error": null
     },
     "doc/aldomoro-elettrotecnica": {
@@ -101,23 +69,71 @@
       "branch": "doc/aldomoro-elettrotecnica",
       "last_commit_oid": "1e0b4fb67303ee0f18f4cd8a718530674c356446",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 14:16:14",
+      "last_attempt_timestamp": "2026-12-06 17:34:35",
       "last_error": null
     },
-    "doc/fms-08c944dd": {
-      "folder_name": "FMS",
-      "branch": "doc/fms-08c944dd",
-      "last_commit_oid": "0c94b2ba92fc67c50ebb6be25aa8fa1b3c7aaf1f",
+    "doc/ecm-qtr-34da5aba": {
+      "folder_name": "ECM - QTR",
+      "branch": "doc/ecm-qtr-34da5aba",
+      "last_commit_oid": "1918eefdae2ae2374a2d49c7816dcda31334ec9b",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 14:16:33",
+      "last_attempt_timestamp": "2026-12-06 17:34:47",
       "last_error": null
     },
-    "doc/ecm-0428415c": {
-      "folder_name": "ECM",
-      "branch": "doc/ecm-0428415c",
-      "last_commit_oid": "2b7b5168072d445edcb81a5b02e5bd3b61a3093a",
+    "doc/succhiamicazzi": {
+      "folder_name": "succhiamicazzi",
+      "branch": "doc/succhiamicazzi",
+      "last_commit_oid": "54931d7579444c64c690afe65b82e7b44ec29b09",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 14:16:21",
+      "last_attempt_timestamp": "2026-11-15 21:05:58",
+      "last_error": null
+    },
+    "doc/meccanica-dei-fluidi-ffb61bca": {
+      "folder_name": "Meccanica_dei_Fluidi",
+      "branch": "doc/meccanica-dei-fluidi-ffb61bca",
+      "last_commit_oid": "cae935f6ab465ccabcd4fddbf6a320dea0d122d9",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-05 15:40:06",
+      "last_error": null
+    },
+    "doc/meccanica-dei-fluidi-finale-18e2b675": {
+      "folder_name": "Meccanica dei fluidi finale",
+      "branch": "doc/meccanica-dei-fluidi-finale-18e2b675",
+      "last_commit_oid": "3df2d4bf58bfcb3e61c4d8574270dc2c5852740a",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-06 17:34:54",
+      "last_error": null
+    },
+    "doc/an2-colori-b611c976": {
+      "folder_name": "AN2 Colori",
+      "branch": "doc/an2-colori-b611c976",
+      "last_commit_oid": "2602567486481d41f5ceb00bfdd4849c5f76d1c1",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-06 17:34:56",
+      "last_error": null
+    },
+    "doc/aldomoro-fms": {
+      "folder_name": "_ALDOMORO_ fms",
+      "branch": "doc/aldomoro-fms",
+      "last_commit_oid": "2ad468d35bc2573982dc795fc274d5c874524e97",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-05 15:40:02",
+      "last_error": null
+    },
+    "doc/aldomoro-analisi-2": {
+      "folder_name": "_ALDOMORO_ Analisi 2",
+      "branch": "doc/aldomoro-analisi-2",
+      "last_commit_oid": "86fd2640b60eab3d21643bb44a77b6d0c51cd0ce",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-05 15:40:04",
+      "last_error": null
+    },
+    "doc/appunti-ecm-locale-e937698b": {
+      "folder_name": "Appunti_ECM_Locale",
+      "branch": "doc/appunti-ecm-locale-e937698b",
+      "last_commit_oid": "d165050196383029f4e3515026345bf1297ac0fc",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-11-26 17:13:07",
       "last_error": null
     }
   }
