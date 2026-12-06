@@ -149,7 +149,7 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
   *Determinismo e sensibilità alle condizioni iniziali.* Un sistema è *deterministico* quando equazioni, condizioni iniziali e al contorno fissano un'unica soluzione (è il caso di Navier-Stokes). Nei *sistemi deterministici caotici*, però, perturbazioni anche minuscole portano a evoluzioni del tutto diverse: poiché nella realtà non si conosce mai lo stato iniziale con precisione infinita, questa incertezza basta a rendere il sistema imprevedibile.
 ]
 
-== Il sistema di Lorenz, lo spazio delle fasi e l'attrattore strano
+== Il sistema di Lorenz, lo spazio delle fasi 
 
 Questo fenomeno fu messo in luce da Edward Lorenz studiando la convezione atmosferica. Partendo dalle equazioni di Navier-Stokes (includendo le variazioni di densità) e applicando opportune medie spaziali, Lorenz ridusse il problema a tre sole equazioni differenziali ordinarie nel tempo per tre variabili di stato $x(t)$, $y(t)$ e $z(t)$ — non coordinate fisiche, ma grandezze che sintetizzano lo stato del moto: $x$ misura l'intensità della convezione, mentre $y$ e $z$ descrivono le variazioni di temperatura (orizzontali e verticali) rispetto alla pura conduzione. Nel sistema compaiono anche tre parametri $a$, $b$ e $c$, legati a viscosità, diffusività termica, geometria e riscaldamento.
 
@@ -159,7 +159,7 @@ Per studiare questa dinamica dal punto di vista geometrico si usa lo *spazio del
 
 #figrid(
   [
-    Consideriamo due realizzazioni inizializzate in due punti vicinissimi dello spazio delle fasi: per un certo intervallo di tempo le due traiettorie procedono affiancate, compiendo le stesse evoluzioni, finché divergono bruscamente e finiscono in regioni opposte dello spazio (fenomeno reso celebre come *effetto farfalla*). Se tuttavia si conserva la traccia delle traiettorie su tempi lunghi, oppure si lascia evolvere simultaneamente un grande insieme di condizioni iniziali disperse, si osserva che il sistema non esplora l'intero spazio $(x, y, z)$, ma viene attratto verso una porzione limitata a forma di doppia ala di farfalla, detta *attrattore strano*.
+    Consideriamo due realizzazioni inizializzate in due punti vicinissimi dello spazio delle fasi: per un certo intervallo di tempo le due traiettorie procedono affiancate, compiendo le stesse evoluzioni, finché divergono bruscamente e finiscono in regioni opposte dello spazio (fenomeno reso celebre come *effetto farfalla*). Se tuttavia si conserva la traccia delle traiettorie su tempi lunghi, oppure si lascia evolvere simultaneamente un grande insieme di condizioni iniziali disperse, si osserva che il sistema non esplora l'intero spazio $(x, y, z)$, ma viene attratto verso una porzione limitata a forma di doppia ala di farfalla.
   ],
   [
     #include "../figs/p1-fig01.typ"
@@ -169,7 +169,7 @@ Per studiare questa dinamica dal punto di vista geometrico si usa lo *spazio del
 L'attrattore strano mostra in forma geometrica il legame tra medie temporali e medie d'insieme che verrà formalizzato più avanti con l'ipotesi di ergodicità: lo stesso oggetto nello spazio delle fasi può essere costruito sia seguendo una singola realizzazione per un tempo molto lungo (media temporale), sia osservando simultaneamente l'evoluzione di migliaia di realizzazioni indipendenti (media d'insieme).
 
 #nota[
-  *Vincolo di causalità nell'attrattore strano.* Poiché il sistema è puramente deterministico, lo stato all'istante successivo è univocamente determinato dallo stato presente. Di conseguenza le traiettorie nello spazio delle fasi *non possono mai incrociarsi*: se due traiettorie occupassero esattamente lo stesso punto, coinciderebbero per ogni istante successivo. Gli stati possibili sull'attrattore sono quindi infiniti ma confinati in una regione limitata dello spazio delle fasi: poiché il sistema è dissipativo e contrae i volumi, l'attrattore ha volume nullo e struttura frattale.
+  *Vincolo di causalità.* Poiché il sistema è puramente deterministico, lo stato all'istante successivo è univocamente determinato dallo stato presente. Di conseguenza le traiettorie nello spazio delle fasi *non possono mai incrociarsi*: se due traiettorie occupassero esattamente lo stesso punto, coinciderebbero per ogni istante successivo. Gli stati possibili sull'attrattore sono quindi infiniti ma confinati in una regione limitata dello spazio delle fasi: poiché il sistema è dissipativo e contrae i volumi, l'attrattore ha volume nullo e struttura frattale.
 ]
 
 == Prevedibilità statistica e analogia meccanica
