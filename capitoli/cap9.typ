@@ -151,13 +151,11 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
 
 == Il sistema di Lorenz, lo spazio delle fasi e l'attrattore strano
 
-Questo fenomeno fu messo in luce da Edward Lorenz nello studio dei moti convettivi in atmosfera. A partire dalle equazioni di Navier-Stokes (includendo le variazioni di densità che guidano la convezione), Lorenz operò opportune medie spaziali riducendo il problema a un sistema semplificato di tre equazioni differenziali ordinarie nel solo tempo per tre variabili di stato $x(t)$, $y(t)$ e $z(t)$, che non rappresentano le coordinate dello spazio fisico ma descrivono sinteticamente lo stato meteorologico del sistema idealizzato (in particolare $x$ misura l'intensità del moto convettivo, mentre $y$ e $z$ descrivono le variazioni di temperatura, rispettivamente orizzontali e verticali, rispetto al profilo di pura conduzione).
+Questo fenomeno fu messo in luce da Edward Lorenz studiando la convezione atmosferica. Partendo dalle equazioni di Navier-Stokes (includendo le variazioni di densità) e applicando opportune medie spaziali, Lorenz ridusse il problema a tre sole equazioni differenziali ordinarie nel tempo per tre variabili di stato $x(t)$, $y(t)$ e $z(t)$ — non coordinate fisiche, ma grandezze che sintetizzano lo stato del moto: $x$ misura l'intensità della convezione, mentre $y$ e $z$ descrivono le variazioni di temperatura (orizzontali e verticali) rispetto alla pura conduzione. Nel sistema compaiono anche tre parametri $a$, $b$ e $c$, legati a viscosità, diffusività termica, geometria e riscaldamento.
 
-Nel sistema compaiono inoltre tre parametri caratteristici $a$, $b$ e $c$, legati alle proprietà fisiche del fluido (come viscosità e diffusività termica), alla geometria e all'intensità del riscaldamento.
+Nonostante la sua semplicità rispetto alle Navier-Stokes complete, l'integrazione numerica mostra soluzioni irregolari e non periodiche. Rilanciando un calcolo da un istante intermedio con valori arrotondati a meno cifre decimali, Lorenz osservò che la nuova soluzione restava inizialmente vicina a quella originale per poi divergere del tutto.
 
-Nonostante la sua estrema semplicità rispetto alle equazioni di Navier-Stokes complete, integrando numericamente il sistema Lorenz osservò soluzioni temporali $x(t)$, $y(t)$ e $z(t)$ dall'andamento irregolare e non periodico. Nel corso di una simulazione lunga, re-inizializzando il calcolo a un istante intermedio con valori troncati a un minor numero di cifre decimali, Lorenz constatò che la nuova soluzione rimaneva inizialmente vicina a quella originaria ma ben presto se ne discostava completamente, evolvendo in modo del tutto distinto.
-
-Per analizzare la struttura geometrica di questa dinamica si introduce lo *spazio delle fasi*: uno spazio astratto avente per assi le variabili fisiche di stato $(x, y, z)$ del sistema. A ogni istante la soluzione definisce un punto in tale spazio, e l'evoluzione temporale del sistema è rappresentata da una traiettoria continua.
+Per studiare questa dinamica dal punto di vista geometrico si usa lo *spazio delle fasi*: uno spazio astratto con assi $(x, y, z)$, in cui lo stato del sistema a ogni istante è un punto e la sua evoluzione nel tempo disegna una traiettoria continua.
 
 #figrid(
   [
