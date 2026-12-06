@@ -1,9 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1.4cm, ```js
-// sfondo bianco
-rect(-5, -3.35, 10, 6.63, { fill: "#ffffff", stroke: null });
-
+#jsdraw(unit: 1cm, ```js
 // parametri della scatola 3D (x, y, z) e proiezione ortografica
 const X_MIN = -22, X_MAX = 22;
 const Y_MIN = -28, Y_MAX = 28;
@@ -30,7 +27,7 @@ function proj(x, y, z) {
   const py = ny * sy;
   const pz = nz * sz;
   const u = px * cp + py * sp;
-  const d = px * sp - py * cp; // positivo = piu vicino all'osservatore
+  const d = px * sp - py * cp;
   const v = pz * ct - d * st;
   return { x: cx + u, y: cy + v, d };
 }
@@ -39,82 +36,6 @@ function line3D(p1, p2, opts) {
   const a = proj(p1[0], p1[1], p1[2]);
   const b = proj(p2[0], p2[1], p2[2]);
   polyline([[a.x, a.y], [b.x, b.y]], opts);
-}
-
-// font vettoriale minimale a tratti (compatibile con le sole primitive di jsdraw)
-const oval0 = [];
-for (let i = 0; i <= 12; i++) {
-  const a = (i / 12) * Math.PI * 2;
-  oval0.push([0.5 + 0.38 * Math.cos(a), 0.7 + 0.66 * Math.sin(a)]);
-}
-
-const GLYPHS = {
-  "0": [oval0],
-  "1": [
-    [[0.26, 1.12], [0.54, 1.36], [0.54, 0.0]],
-    [[0.24, 0.0], [0.84, 0.0]],
-  ],
-  "2": [
-    [[0.14, 1.08], [0.30, 1.32], [0.58, 1.36], [0.82, 1.22], [0.86, 0.96], [0.70, 0.66], [0.14, 0.0], [0.88, 0.0]],
-  ],
-  "3": [
-    [[0.16, 1.16], [0.36, 1.36], [0.68, 1.36], [0.86, 1.16], [0.82, 0.88], [0.56, 0.72], [0.38, 0.72]],
-    [[0.56, 0.72], [0.84, 0.56], [0.88, 0.26], [0.68, 0.04], [0.36, 0.0], [0.14, 0.18]],
-  ],
-  "4": [
-    [[0.72, 0.0], [0.72, 1.36], [0.10, 0.42], [0.92, 0.42]],
-  ],
-  "5": [
-    [[0.82, 1.36], [0.22, 1.36], [0.18, 0.78], [0.46, 0.88], [0.74, 0.82], [0.88, 0.56], [0.84, 0.24], [0.64, 0.04], [0.34, 0.0], [0.14, 0.18]],
-  ],
-  "-": [
-    [[0.16, 0.68], [0.84, 0.68]],
-  ],
-  "x": [
-    [[0.12, 0.96], [0.88, 0.0]],
-    [[0.88, 0.96], [0.12, 0.0]],
-  ],
-  "y": [
-    [[0.12, 0.96], [0.50, 0.10]],
-    [[0.88, 0.96], [0.32, -0.34], [0.16, -0.40]],
-  ],
-  "z": [
-    [[0.14, 0.96], [0.86, 0.96], [0.14, 0.0], [0.86, 0.0]],
-  ],
-  "T": [
-    [[0.08, 1.36], [0.92, 1.36]],
-    [[0.50, 1.36], [0.50, 0.0]],
-  ],
-};
-
-function drawLabel(x, y, str, opts) {
-  const h = opts.size || 0.16;
-  const scale = h / 1.36;
-  const adv = 1.18 * scale;
-  const totalW = str.length * adv - 0.18 * scale;
-  let ox = x;
-  if (opts.align === "center") ox = x - totalW * 0.5;
-  else if (opts.align === "right") ox = x - totalW;
-  const oy = y - h * 0.48;
-
-  const strokeOpts = {
-    stroke: opts.color || "#334155",
-    width: opts.width || 0.7,
-    cap: "round",
-    join: "round",
-  };
-
-  for (let i = 0; i < str.length; i++) {
-    const ch = str[i];
-    const strokes = GLYPHS[ch];
-    if (strokes) {
-      for (const stPts of strokes) {
-        const mapped = stPts.map(([gx, gy]) => [ox + gx * scale, oy + gy * scale]);
-        polyline(mapped, strokeOpts);
-      }
-    }
-    ox += adv;
-  }
 }
 
 // griglia sui tre piani posteriori del box 3D (z = 0, x = X_MIN, y = Y_MAX)
@@ -146,70 +67,69 @@ line3D([X_MIN, Y_MAX, Z_MIN], [X_MAX, Y_MAX, Z_MIN], backEdgeStyle);
 line3D([X_MAX, Y_MAX, Z_MIN], [X_MAX, Y_MAX, Z_MAX], backEdgeStyle);
 
 // assi principali (x, y, z)
-const axisStyle = { stroke: "#334155", width: 0.95, cap: "round" };
-line3D([X_MIN, Y_MIN, Z_MIN], [X_MAX, Y_MIN, Z_MIN], axisStyle); // asse x
-line3D([X_MAX, Y_MIN, Z_MIN], [X_MAX, Y_MAX, Z_MIN], axisStyle); // asse y
-line3D([X_MIN, Y_MIN, Z_MIN], [X_MIN, Y_MIN, Z_MAX], axisStyle); // asse z
+const axisStyle = { stroke: "#334155", width: 0.9, cap: "round" };
+line3D([X_MIN, Y_MIN, Z_MIN], [X_MAX, Y_MIN, Z_MIN], axisStyle);
+line3D([X_MAX, Y_MIN, Z_MIN], [X_MAX, Y_MAX, Z_MIN], axisStyle);
+line3D([X_MIN, Y_MIN, Z_MIN], [X_MIN, Y_MIN, Z_MAX], axisStyle);
 
 // tacche e quote asse x
-const tickStyle = { stroke: "#475569", width: 0.7 };
+const tickStyle = { stroke: "#475569", width: 0.65 };
 for (const xv of xTicks) {
   line3D([xv, Y_MIN, Z_MIN], [xv, Y_MIN - 1.6, Z_MIN], tickStyle);
-  const tp = proj(xv, Y_MIN - 4.8, Z_MIN);
-  drawLabel(tp.x, tp.y, String(xv), {
-    size: 0.15,
+  const tp = proj(xv, Y_MIN - 2.2, Z_MIN);
+  label(`$${xv}$`, tp.x, tp.y, {
+    anchor: "below-left",
+    dx: -0.03,
+    dy: -0.02,
+    size: 7,
     color: "#475569",
-    align: "center",
-    width: 0.65,
   });
 }
-const xLbl = proj(0, Y_MIN - 10.2, Z_MIN);
-drawLabel(xLbl.x, xLbl.y, "x", {
-  size: 0.24,
+const xLbl = proj(0, Y_MIN - 9.0, Z_MIN);
+label("$x$", xLbl.x, xLbl.y, {
+  anchor: "below-left",
+  size: 8.5,
   color: "#0f172a",
-  align: "center",
-  width: 0.95,
 });
 
 // tacche e quote asse y
 for (const yv of yTicks) {
-  line3D([X_MAX, yv, Z_MIN], [X_MAX + 1.3, yv, Z_MIN], tickStyle);
-  const tp = proj(X_MAX + 4.2, yv, Z_MIN);
-  drawLabel(tp.x, tp.y, String(yv), {
-    size: 0.15,
+  line3D([X_MAX, yv, Z_MIN], [X_MAX + 1.4, yv, Z_MIN], tickStyle);
+  const tp = proj(X_MAX + 2.0, yv, Z_MIN);
+  label(`$${yv}$`, tp.x, tp.y, {
+    anchor: "below-right",
+    dx: 0.03,
+    dy: -0.02,
+    size: 7,
     color: "#475569",
-    align: "center",
-    width: 0.65,
   });
 }
-const yLbl = proj(X_MAX + 8.8, 0, Z_MIN);
-drawLabel(yLbl.x, yLbl.y, "y", {
-  size: 0.24,
+const yLbl = proj(X_MAX + 7.5, 0, Z_MIN);
+label("$y$", yLbl.x, yLbl.y, {
+  anchor: "below-right",
+  size: 8.5,
   color: "#0f172a",
-  align: "center",
-  width: 0.95,
 });
 
 // tacche e quote asse z
 for (const zv of zTicks) {
   const p0 = proj(X_MIN, Y_MIN, zv);
-  polyline([[p0.x, p0.y], [p0.x - 0.11, p0.y]], tickStyle);
-  drawLabel(p0.x - 0.22, p0.y, String(zv), {
-    size: 0.15,
+  polyline([[p0.x, p0.y], [p0.x - 0.10, p0.y]], tickStyle);
+  label(`$${zv}$`, p0.x - 0.10, p0.y, {
+    anchor: "left",
+    dx: -0.06,
+    size: 7,
     color: "#475569",
-    align: "right",
-    width: 0.65,
   });
 }
 const zMid = proj(X_MIN, Y_MIN, 26);
-drawLabel(zMid.x - 0.78, zMid.y, "z", {
-  size: 0.24,
+label("$z$", zMid.x - 0.56, zMid.y, {
+  anchor: "left",
+  size: 8.5,
   color: "#0f172a",
-  align: "center",
-  width: 0.95,
 });
 
-// integrazione RK4 dell'attrattore di Lorenz per due condizioni iniziali quasi identiche
+// integrazione RK4 dell'attrattore di Lorenz
 const sigma = 10;
 const rho = 28;
 const beta = 8 / 3;
@@ -231,8 +151,6 @@ function rk4Step(x, y, z, dt) {
 }
 
 const dt = 0.005;
-
-// transitorio per portare il punto iniziale sull'attrattore
 let bx = 1.0, by = 1.0, bz = 1.0;
 for (let i = 0; i < 1500; i++) {
   [bx, by, bz] = rk4Step(bx, by, bz, dt);
@@ -242,9 +160,7 @@ function integrateTrajectory(x0, y0, z0, steps, sampleEvery) {
   let x = x0, y = y0, z = z0;
   const out = [];
   for (let i = 0; i <= steps; i++) {
-    if (i % sampleEvery === 0) {
-      out.push(proj(x, y, z));
-    }
+    if (i % sampleEvery === 0) out.push(proj(x, y, z));
     [x, y, z] = rk4Step(x, y, z, dt);
   }
   return out;
@@ -254,7 +170,6 @@ const steps = 7600;
 const traj1 = integrateTrajectory(bx, by, bz, steps, 2);
 const traj2 = integrateTrajectory(bx + 1e-4, by, bz, steps, 2);
 
-// normalizzazione della profondita per il depth-sorting congiunto
 let dMin = Infinity, dMax = -Infinity;
 for (const p of traj1) {
   if (p.d < dMin) dMin = p.d;
@@ -281,7 +196,6 @@ const blueStops = [
   [37, 99, 235],
   [23, 58, 168],
 ];
-
 const redStops = [
   [251, 164, 114],
   [225, 76, 36],
@@ -299,11 +213,7 @@ function collectSegments(pts, id, segLen) {
       coords.push([pts[j].x, pts[j].y]);
       dSum += (pts[j].d - dMin) / (dMax - dMin);
     }
-    allSegs.push({
-      id,
-      coords,
-      tDepth: dSum / (end - i),
-    });
+    allSegs.push({ id, coords, tDepth: dSum / (end - i) });
   }
 }
 
@@ -315,42 +225,41 @@ for (const seg of allSegs) {
   const stops = seg.id === 1 ? blueStops : redStops;
   polyline(seg.coords, {
     stroke: colorFromStops(stops, seg.tDepth),
-    width: 0.48 + 0.42 * seg.tDepth,
+    width: 0.45 + 0.40 * seg.tDepth,
     opacity: 0.50 + 0.42 * seg.tDepth,
     cap: "round",
     join: "round",
   });
 }
 
-// punto iniziale comune delle due traiettorie
+// punto iniziale comune
 const pStart = proj(bx, by, bz);
-circle(pStart.x, pStart.y, 0.085, { fill: "#ffffff", stroke: "#0f172a", width: 0.9 });
-circle(pStart.x, pStart.y, 0.04, { fill: "#0f172a", stroke: null });
+circle(pStart.x, pStart.y, 0.08, { fill: "#ffffff", stroke: "#0f172a", width: 0.85 });
+circle(pStart.x, pStart.y, 0.038, { fill: "#0f172a", stroke: null });
 
-// legenda compatta in alto a destra
-rect(3.05, 2.34, 1.38, 0.72, { fill: "#ffffff", stroke: "#cbd5e1", width: 0.6 });
+// legenda compatta dentro l'ingombro superiore destro del box 3D
+const legX = 2.24, legY = 2.28, legW = 1.12, legH = 0.60;
+rect(legX, legY, legW, legH, { fill: "#ffffff", stroke: "#cbd5e1", width: 0.55 });
 
-polyline([[3.22, 2.84], [3.70, 2.84]], {
+polyline([[legX + 0.12, legY + 0.43], [legX + 0.54, legY + 0.43]], {
   stroke: "#1d4ed8",
-  width: 1.5,
+  width: 1.4,
   cap: "round",
 });
-drawLabel(3.86, 2.84, "T1", {
-  size: 0.18,
+label("$T_1$", legX + 0.62, legY + 0.43, {
+  anchor: "right",
+  size: 7,
   color: "#1e293b",
-  align: "left",
-  width: 0.8,
 });
 
-polyline([[3.22, 2.55], [3.70, 2.55]], {
+polyline([[legX + 0.12, legY + 0.17], [legX + 0.54, legY + 0.17]], {
   stroke: "#dc2626",
-  width: 1.5,
+  width: 1.4,
   cap: "round",
 });
-drawLabel(3.86, 2.55, "T2", {
-  size: 0.18,
+label("$T_2$", legX + 0.62, legY + 0.17, {
+  anchor: "right",
+  size: 8,
   color: "#1e293b",
-  align: "left",
-  width: 0.8,
 });
 ```)
