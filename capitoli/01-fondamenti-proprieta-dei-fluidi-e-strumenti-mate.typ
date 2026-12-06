@@ -1,5 +1,6 @@
 #import "../template.typ": *
 #show: conf
+#set page(margin:1.5cm)
 = Fondamenti, proprietà dei fluidi e strumenti matematici
 
 == Fenomenologia e forze aerodinamiche

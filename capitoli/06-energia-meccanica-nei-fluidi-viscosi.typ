@@ -1,6 +1,7 @@
 #import "../template.typ": *
 #show: conf
 #show figure: set text(size: 9pt)
+#set page(margin:1.5cm)
 = Energia meccanica nei fluidi viscosi
 
 == Equazione di bilancio dell'energia meccanica (da Cauchy)

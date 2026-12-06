@@ -1,5 +1,6 @@
 #import "../template.typ": *
 #show: conf
+#set page(margin:1.5cm)
 = Dinamica dei fluidi viscosi (Navier-Stokes)
 
 == Fluidi viscosi newtoniani

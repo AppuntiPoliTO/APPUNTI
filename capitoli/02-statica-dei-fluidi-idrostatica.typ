@@ -1,6 +1,7 @@
 #import "../template.typ": *
 #show: conf
-#show figure: set text(size: 9pt)   // etichette delle figure a 9pt, come nel modello
+#show figure: set text(size: 9pt)  
+#set page(margin:1.5cm)// etichette delle figure a 9pt, come nel modello
 = Statica dei fluidi (idrostatica)
 
 == Equazioni indefinite della statica dei fluidi

@@ -1,6 +1,7 @@
 #import "../template.typ": *
 #import "@preview/cetz:0.3.4"
 #show: conf
+#set page(margin:1.5cm)
 
 = Equazione globale della meccanica dei fluidi
 

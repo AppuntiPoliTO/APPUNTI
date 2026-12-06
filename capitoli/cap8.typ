@@ -2,6 +2,7 @@
 #import "@preview/cetz:0.3.4"
 #show: conf
 
+
 #let col-vel = rgb("#991b1b")
 #let col-forza = rgb("#1d4ed8")
 #let col-quota = luma(85)
