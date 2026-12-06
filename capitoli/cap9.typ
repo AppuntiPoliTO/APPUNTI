@@ -145,13 +145,9 @@ risulta riproducibile da una realizzazione all'altra.
 
 Questa coesistenza apparentemente paradossale tra un sistema governato da equazioni deterministiche, un comportamento istantaneo totalmente caotico (dovuto all'estrema sensibilità alle perturbazioni più piccole, amplificate dal termine non lineare) e una piena riproducibilità statistica definisce il cosiddetto *caos deterministico*.
 
-== Determinismo e sensibilità alle condizioni iniziali
-
-Un sistema fisico o matematico si dice *deterministico* quando alle sue equazioni di governo, corredate dalle condizioni iniziali e al contorno, corrisponde una e una sola soluzione. Le equazioni di Navier-Stokes appartengono a questa categoria: fissati il dominio e i dati di ingresso, l'evoluzione del campo di moto è univocamente determinata.
-
-Esistono tuttavia *sistemi deterministici caotici* che, pur essendo governati da equazioni perfettamente deterministiche, presentano una sensibilità estrema alle condizioni iniziali e al contorno: una variazione arbitrariamente piccola nello stato iniziale porta, dopo un certo intervallo di tempo, a un'evoluzione completamente diversa e imprevedibile.
-
-Poiché in nessun sistema reale è possibile conoscere lo stato iniziale con precisione infinita, l'inevitabile incertezza sulle condizioni iniziali è di per sé sufficiente a rendere il sistema caotico e imprevedibile.
+#nota[
+  *Determinismo e sensibilità alle condizioni iniziali.* Un sistema è *deterministico* quando equazioni, condizioni iniziali e al contorno fissano un'unica soluzione (è il caso di Navier-Stokes). Nei *sistemi deterministici caotici*, però, perturbazioni anche minuscole portano a evoluzioni del tutto diverse: poiché nella realtà non si conosce mai lo stato iniziale con precisione infinita, questa incertezza basta a rendere il sistema imprevedibile.
+]
 
 == Il sistema di Lorenz, lo spazio delle fasi e l'attrattore strano
 
