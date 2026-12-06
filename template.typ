@@ -81,8 +81,8 @@
 #let nota(body) = block(
   breakable: false,
   width: 100%,
-  fill: luma(240),
-  stroke: (left: 2.5pt + rgb("#c2b419")),
+  fill: rgb("fbf1d9"),
+  stroke: (left: 2.5pt + rgb("fbf1d9")),
   inset: 10pt,
   radius: (right: 3pt),
   body,
