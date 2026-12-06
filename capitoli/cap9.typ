@@ -149,7 +149,7 @@ Questa coesistenza apparentemente paradossale tra un sistema governato da equazi
   *Determinismo e sensibilità alle condizioni iniziali.* Un sistema è *deterministico* quando equazioni, condizioni iniziali e al contorno fissano un'unica soluzione (è il caso di Navier-Stokes). Nei *sistemi deterministici caotici*, però, perturbazioni anche minuscole portano a evoluzioni del tutto diverse: poiché nella realtà non si conosce mai lo stato iniziale con precisione infinita, questa incertezza basta a rendere il sistema imprevedibile.
 ]
 
-== Il sistema di Lorenz, lo spazio delle fasi
+#block(breakable: false)[ == Il sistema di Lorenz, lo spazio delle fasi
 
 Questo comportamento fu scoperto da Edward Lorenz studiando la convezione atmosferica. Semplificando le equazioni di Navier-Stokes, Lorenz ottenne un modello di sole tre equazioni differenziali ordinarie per altrettante variabili di stato intensità della convezione $x(t)$ e le variazioni orizzontali e verticali di temperatura $y(t)$ e $z(t)$.
 
@@ -170,7 +170,7 @@ L'attrattore strano anticipa il legame tra medie temporali e medie d'insieme (ip
 
 #nota[
   *Vincolo di causalità.* Poiché il sistema è deterministico, lo stato presente fissa univocamente quello futuro: due traiettorie *non possono mai incrociarsi*, altrimenti coinciderebbero da quel punto in poi. Essendo però il sistema dissipativo (i volumi nello spazio delle fasi si contraggono), queste infinite traiettorie si addensano in una regione limitata di volume nullo e struttura *frattale*.
-]
+]]
 == Prevedibilità statistica e analogia meccanica
 
 Sebbene la singola traiettoria nello spazio delle fasi sia imprevedibile oltre un certo tempo, il sistema caotico conserva una piena *prevedibilità statistica*. Fissiamo nello spazio delle fasi un piccolo volume di controllo $Delta V$, che identifica una determinata configurazione di stato (nell'esempio di Lorenz, una specifica combinazione di intensità della convezione e distribuzione di temperatura), e misuriamo la frazione di tempo che il sistema trascorre all'interno di $Delta V$ al crescere del tempo totale di osservazione $T$.
