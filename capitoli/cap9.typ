@@ -23,14 +23,14 @@ $ (D arrow(omega)) / (D t) = (partial arrow(omega)) / (partial t) + (arrow(u) do
 Per introdurre la dinamica dei flussi turbolenti riprendiamo il caso di un cilindro circolare di diametro $D$ investito da una corrente uniforme e stazionaria di velocità $U_infinity$. Quando il numero di Reynolds raggiunge valori attorno a $"Re" approx 40$, la scia a valle del cilindro diventa instabile e i vortici si distaccano in modo alternato dai due lati del corpo, con vorticità di segno opposto.
 
 #grid(
-  columns: (1.15fr, 0.85fr),
+  columns: (1fr, 1fr),
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [
     Se posizioniamo un anemometro in un punto $P$ all'interno della scia e registriamo una componente della velocità $u(t)$ in funzione del tempo, osserviamo un segnale puramente sinusoidale. Tale andamento è caratterizzato da un periodo $T_0$, da una frequenza $f_0 = 1  slash  T_0$, da una frequenza angolare $omega_0 = 2 pi f_0$ e da un angolo di fase $phi$ che determina la traslazione del segnale rispetto all'origine dei tempi.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-01.typ")
+    #include "../figs/meccanica_dei_fluidi-c10-p1-01.typ"
   ],
 )
 

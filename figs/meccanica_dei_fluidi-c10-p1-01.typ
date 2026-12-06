@@ -1,7 +1,7 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.2cm, ```js
 const BLACK = "#1e2430";
 const BORDER = "#64748b";
 const AUX = "#7c8ba1";
