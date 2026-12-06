@@ -177,13 +177,14 @@ In questo mezzo continuo agiscono due classi principali di forze:
 
 Per quantificare queste interazioni si considera una generica giacitura di superficie $dif Omega$, caratterizzata da una normale orientata $arrow(n)$. Il *vettore sforzo* $arrow(sigma)_n$ (forza per unità di superficie) è definito dal limite:
 $ arrow(sigma)_n = lim_(dif Omega -> 0) (dif arrow(F))/(dif Omega) $ <eq:vettore_sforzo>
+#nota[Il vettore sforzo $arrow(sigma)_n$ _dipende fortemente_ dalla giacitura $dif Omega$ scelta per analizzarlo. In generale, inoltre, $arrow(sigma)_n$ _non è_ parallelo ad $arrow(n)$: possiede sia componenti normali (pressioni o trazioni) sia componenti tangenziali (sforzi di taglio).]
 
 #grid(
   columns: (1.1fr, 0.9fr),
   column-gutter: 1.3em,
   align: (left + horizon, center + horizon),
   [
-    #nota[Il vettore sforzo $arrow(sigma)_n$ _dipende fortemente_ dalla giacitura $dif Omega$ scelta per analizzarlo. In generale, inoltre, $arrow(sigma)_n$ _non è_ parallelo ad $arrow(n)$: possiede sia componenti normali (pressioni o trazioni) sia componenti tangenziali (sforzi di taglio).]
+    
 
     La forza risultante su una superficie macroscopica si ottiene sommando i contributi elementari $dif arrow(F)$, cioè integrando il vettore sforzo su tutta l'area:
     $ dif arrow(F) = arrow(sigma)_n dif Omega ==> arrow(F) = integral.double_Omega arrow(sigma)_n dif Omega $
