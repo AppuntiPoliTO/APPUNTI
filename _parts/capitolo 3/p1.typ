@@ -33,7 +33,7 @@ Altre configurazioni industriali comprendono l'accoppiamento *rocchetto-dentiera
   ))
 
 
-== Azione coniugata e profilo ad evolvente di cerchio
+=== Azione coniugata e profilo ad evolvente di cerchio
 
 === Azione coniugata tra profili generici
 
