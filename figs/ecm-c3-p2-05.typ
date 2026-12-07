@@ -398,7 +398,7 @@ label("$W^z$", -3.5, -1.16, { anchor: "above-left", size: 9.5 });
 label("$W^x$", 0.36, -0.12, { anchor: "below", size: 9.5 });
 label("$W$", -1.98, 0.28, { anchor: "below", size: 9.5 });
 
-label("$n_W$", cFrontEnd[0] - 0.56, cFrontEnd[1] + 0.44, { anchor: "above-left", size: 9.5 });
+label("$n_W$", cFrontEnd[0] - 0.5, cFrontEnd[1] + 0.44, { anchor: "above-left", size: 9.5 });
 
 label("Elica primitiva", 0.52, -1.80, { anchor: "right", size: 9 });
 label("Cilindro primitivo", 0.08, -2.36, { anchor: "right", size: 9 });
