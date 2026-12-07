@@ -77,7 +77,7 @@ $ v = omega frac(D, 2), quad M = F_t frac(D, 2) = frac(P, omega), quad P = M ome
   *Corrispondenza con la notazione anglosassone (AGMA / Shigley).* Nei testi e nelle norme statunitensi la forza risultante è spesso indicata con $W$ (*working action*), le componenti con $W_t, W_r, W_a$, gli angoli di pressione ed elica con $phi$ e $psi$, i diametri primitivi con $d$, la coppia (*torque*) con $T = W_t d / 2$ e la potenza con $H = T omega$.
 ]
 
-#block(breakable:false)[== Tipici danneggiamenti e rotture negli ingranaggi
+#block(breakable:false)[=== Tipici danneggiamenti e rotture negli ingranaggi
 
 L'analisi strutturale degli ingranaggi deve prevenire due meccanismi principali di cedimento, che colpiscono regioni distinte del dente e richiedono modelli di calcolo differenti:
 

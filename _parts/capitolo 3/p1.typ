@@ -258,7 +258,7 @@ Per standardizzare utensili e produzioni, i moduli non si scelgono arbitrariamen
 
 Anche la larghezza di fascia $b$ è proporzionata al modulo tramite il *rapporto di fascia* $psi_b = b / m$, collocato per prassi nell'intervallo *$psi_b in [9, 14]$* (valore tipico di primo tentativo $psi_b approx 10$). La scelta definitiva della terna $(m, z, b)$ viene validata dalle verifiche strutturali a flessione al piede e a fatica da contatto (§3.7–3.10).
 
-== Estensione ad altre geometrie di ruote dentate
+=== Estensione ad altre geometrie di ruote dentate
 
 La ruota cilindrica a denti diritti funge da paradigma progettuale anche per ruote coniche ed elicoidali: si individua una sezione equivalente in cui i denti appaiono come denti diritti, si esegue il dimensionamento in quel piano e si proiettano i parametri sulla geometria reale di costruzione.
 
