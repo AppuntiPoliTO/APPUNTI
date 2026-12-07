@@ -97,7 +97,7 @@ L'analisi strutturale degli ingranaggi deve prevenire due meccanismi principali 
 
 Le normative tecniche internazionali (ANSI/AGMA 2001-D04, ISO 6336) strutturano il progetto su due verifiche parallele — *flessione a fatica* e *usura da contatto* — confrontando per ciascuna la tensione massima di esercizio corretta con la resistenza ammissibile del materiale mediante i rispettivi coefficienti di sicurezza ($S_F$ a flessione, $S_H$ a usura).
 
-== Calcolo a flessione: modello approssimato di Lewis
+=== Calcolo a flessione: modello approssimato di Lewis
 
 === Complessità dello stato tensionale nel dente
 
