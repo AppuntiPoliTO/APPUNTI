@@ -342,7 +342,7 @@ label("$lambda$", pO[0] + (rLam1 + 0.16) * Math.cos(midLam1), pO[1] + (rLam1 + 0
 
 // 10. Vettori principali delle forze convergenti in O
 drawVector(pY, pO, { width: 1.5, headLen: 0.25, headW: 0.08 });
-drawVector(pZ, pO, { width: 1.5, headLen: 0.25, headW: 0.08, color: "rgba(255, 255, 255, 0.4)" });
+drawVector(pZ, pO, { width: 1.5, headLen: 0.25, headW: 0.08, opacity: 0.4 });
 drawVector(pX, pO, { width: 1.5, headLen: 0.24, headW: 0.075 });
 drawVector(pXYZ, pO, { width: 1.5, headLen: 0.25, headW: 0.08 });
 
