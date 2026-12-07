@@ -191,19 +191,19 @@ Si definisce *piano dei carichi idrostatici (PCI)* il luogo geometrico dei punti
 #grid(
   columns: 2,
   gutter: 1em,
-  [*Manometro semplice (a U).* Per determinare la pressione, si uguagliano le pressioni sul piano orizzontale passante per il menisco più basso (punto $M$); il ramo aperto $B'$ è a pressione atmosferica, per cui il menisco $N'$, posto a un'altezza $Delta$ sopra $M$, ha pressione relativa nulla. Indicando con $h$ l'affondamento di $M$ sotto il PCI del fluido di lavoro $gamma$:
+  [*Manometro semplice (a U).* Per determinare la pressione, si uguagliano le pressioni sul piano orizzontale passante per il menisco più basso (punto $A$); il ramo aperto è a pressione atmosferica, per cui il menisco $B$, posto a un'altezza $Delta$ sopra $A$, ha pressione relativa nulla. Indicando con $a$ l'affondamento di $A$ sotto il p.c.i. del fluido di lavoro $gamma$ ($gamma != gamma_m$):
 
 $ cases(
-  p_(N') = 0 quad "(pressione relativa)",
-  p_M = p_(N') + gamma_m Delta = gamma_m Delta,
-  p_M = gamma h
+  p_B = 0 quad "(pressione relativa)",
+  p_A = p_B + gamma_m Delta = gamma_m Delta,
+  p_A = gamma a
 ) $
 
-Uguagliando le due espressioni per $p_M$, si ottiene l'affondamento misurato in colonna di fluido di lavoro, dal quale la pressione nel punto $A$ si ricava con la legge di Stevino:
+Uguagliando le due espressioni per $p_A$, si ottiene l'affondamento misurato in colonna di fluido di lavoro, dal quale la pressione nel punto $A$ si ricava con la legge di Stevino ($p_A = gamma a$):
 
-$ h = gamma_m/gamma Delta $
+$ a = gamma_m/gamma Delta $
 
-L'utilizzo di un liquido ad alto peso specifico (ad esempio mercurio, $gamma_m >> gamma$) permette così di leggere pressioni corrispondenti a valori di $h$ grandi tramite dislivelli $Delta$ piccoli e compatti.],
+L'utilizzo di un liquido ad alto peso specifico (ad esempio mercurio, $gamma_m >> gamma$) permette così di leggere pressioni corrispondenti a valori di $a$ grandi tramite dislivelli $Delta$ piccoli e compatti.],
   [#include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig06.typ"]
 )
 
