@@ -341,10 +341,10 @@ label("$lambda$", pO[0] + (rLam1 + 0.16) * Math.cos(midLam1), pO[1] + (rLam1 + 0
 });
 
 // 10. Vettori principali delle forze convergenti in O
-drawVector(pY, pO, { width: 1.85, headLen: 0.25, headW: 0.08 });
-drawVector(pZ, pO, { width: 1.85, headLen: 0.25, headW: 0.08 });
-drawVector(pX, pO, { width: 1.85, headLen: 0.24, headW: 0.075 });
-drawVector(pXYZ, pO, { width: 1.85, headLen: 0.25, headW: 0.08 });
+drawVector(pY, pO, { width: 1.5, headLen: 0.25, headW: 0.08 });
+drawVector(pZ, pO, { width: 1.5, headLen: 0.25, headW: 0.08 });
+drawVector(pX, pO, { width: 1.5, headLen: 0.24, headW: 0.075 });
+drawVector(pXYZ, pO, { width: 1.5, headLen: 0.25, headW: 0.08 });
 
 // 11. Diagramma della forza d'attrito W_f = f W a destra
 const dirWf = norm(sub(pF, pO));
@@ -378,8 +378,8 @@ label("$lambda$", pF[0] + (rLam2 + 0.14) * Math.cos(midLam2), pF[1] + (rLam2 + 0
 
 // Tre vettori della forza d'attrito convergenti in pF
 drawVector(pFsinTail, pF, { width: 1.5, headLen: 0.22, headW: 0.068 });
-drawVector(pFcosTail, pF, { width: 1.65, headLen: 0.22, headW: 0.068 });
-drawVector(pWfTail, pF, { width: 1.75, headLen: 0.23, headW: 0.072 });
+drawVector(pFcosTail, pF, { width: 1.5, headLen: 0.22, headW: 0.068 });
+drawVector(pWfTail, pF, { width: 1.5, headLen: 0.23, headW: 0.072 });
 
 // 12. Frecce di richiamo e annotazioni
 const helixRefPt = helixPts[33];
@@ -394,7 +394,7 @@ label("$x$", axisXEnd[0] + 0.06, axisXEnd[1] - 0.02, { anchor: "right", size: 9.
 label("$z$", axisZEnd[0] - 0.06, axisZEnd[1] - 0.02, { anchor: "left", size: 9.5 });
 
 label("$W^y$", pO[0] + 0.10, 1.66, { anchor: "right", size: 9.5 });
-label("$W^z$", -3.66, -1.16, { anchor: "above-left", size: 9.5 });
+label("$W^z$", -3.5, -1.16, { anchor: "above-left", size: 9.5 });
 label("$W^x$", 0.36, -0.12, { anchor: "below", size: 9.5 });
 label("$W$", -1.98, 0.28, { anchor: "below", size: 9.5 });
 
