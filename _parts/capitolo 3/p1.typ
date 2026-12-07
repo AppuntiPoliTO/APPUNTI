@@ -103,7 +103,7 @@ $ V = r_1 omega_1 = r_2 omega_2 arrow.double frac(omega_1, omega_2) = frac(r_2, 
   [#fig-safe(include "../../figs/ecm-c3-p1-08.typ", max-h: 4.5cm)],
 )
 ]
-== Geometria e proporzionamento modulare
+=== Geometria e proporzionamento modulare
 
 === Circonferenze caratteristiche, passo e modulo
 
@@ -152,7 +152,7 @@ Definire il modulo $m$ fissa simultaneamente la scala della ruota ($D = m z$) e 
 
 #figure(include "../../figs/ecm-c3-p1-12.typ")
 
-== Requisiti cinematici, interasse e numero minimo di denti
+=== Requisiti cinematici, interasse e numero minimo di denti
 
 === Rapporto di trasmissione, interasse e gioco
 
