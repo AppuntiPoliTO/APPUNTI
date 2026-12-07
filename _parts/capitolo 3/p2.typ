@@ -181,7 +181,7 @@ $ m_n >= frac(F_t, b sigma_"amm" Y) quad ("oppure, fissato " b = psi_b m_n): qua
     Le mappe numeriche FEM e fotoelastiche evidenziano infatti i picchi locali sia nel punto di contatto sia alla radice del dente. Per questo motivo le normative adottano la formula di Lewis come struttura di partenza, introducendo coefficienti correttivi sperimentali.
 
 
-== Approccio normativo (AGMA / ISO)
+=== Approccio normativo (AGMA / ISO)
 
 Le normative tecniche (AGMA, ISO, UNI) esprimono le verifiche nel Sistema Internazionale con lunghezze in $"mm"$. Entrambe le formulazioni partono da un modello analitico di base (Lewis per la flessione, Hertz per il contatto) moltiplicato per fattori correttivi sperimentali.
 
@@ -229,7 +229,7 @@ I coefficienti di carico ($K$) sono comuni a entrambe le verifiche; i termini $Y
 - *$Z_I$ (fattore geometrico di pitting).* Esprime le curvature locali dei profili necessarie a definire l'impronta di contatto hertziana.
 - *$Z_W$ (rapporto di durezza).* Il pignone ha meno denti e accumula più cicli della ruota; viene quindi temprato a durezza maggiore, richiedendo una correzione sull'accoppiamento elastico-superficiale.
 
-== Schema iterativo di progettazione di una coppia di ingranaggi
+=== Schema iterativo di progettazione di una coppia di ingranaggi
 
 Note da specifica la potenza $P$, la velocità angolare del pignone $omega_1$, il rapporto di trasmissione $tau$, l'interasse $I$ e una scelta preliminare dei materiali, il dimensionamento procede per iterazioni successive:
 
