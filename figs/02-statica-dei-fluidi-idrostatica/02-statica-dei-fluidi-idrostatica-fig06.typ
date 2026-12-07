@@ -46,7 +46,6 @@
   // Menischi e punti notevoli
   line((-0.16, 0.0), (0.16, 0.0), stroke: 0.95pt)
   line((1.44, 0.85), (1.76, 0.85), stroke: 0.95pt)
-  circle((-2.0, 0.0), radius: 0.045, fill: black, stroke: none)
   circle((0.0, 0.0), radius: 0.045, fill: black, stroke: none)
   circle((1.6, 0.85), radius: 0.045, fill: black, stroke: none)
 
@@ -57,14 +56,12 @@
   line((0.80, -1.58), (0.80, -1.98), mark: (end: ">"), stroke: 0.55pt)
 
   // Etichette
-  content((-1.90, 0.10), text(size: 8.5pt)[$A$], anchor: "south-west")
-  content((-2.0, -0.32), text(size: 8.5pt)[$gamma$], anchor: "center")
-  content((-0.24, 0.12), text(size: 8.5pt)[$M$], anchor: "south-east")
-  content((1.35, 0.85), text(size: 8.5pt)[$N'$], anchor: "east")
-  content((1.88, 1.98), text(size: 8.5pt)[$B'$], anchor: "west")
+  content((-2.0, -0.2), text(size: 8.5pt)[$gamma$], anchor: "center")
+  content((-0.24, 0.12), text(size: 8.5pt)[$A$], anchor: "south-east")
+  content((1.35, 0.85), text(size: 8.5pt)[$B$], anchor: "east")
   content((1.60, 2.45), text(size: 7pt)[$p_("atm")$], anchor: "south")
   content((0.80, -1.42), text(size: 8.5pt)[$gamma_m$], anchor: "center")
   content((2.26, 0.425), text(size: 8.5pt)[$Delta$], anchor: "west")
-  content((-3.08, 1.30), text(size: 8.5pt)[$h$], anchor: "east")
+  content((-3.08, 1.30), text(size: 8.5pt)[$a$], anchor: "east")
   content((-0.78, 2.78), text(size: 6.5pt)[p.c.i.], anchor: "south-east")
 })
