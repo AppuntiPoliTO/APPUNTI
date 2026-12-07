@@ -4,7 +4,7 @@
 // --- CAPITOLI (ORDINE DEL CORSO 01 -> 13) ---
 #include "fatica.typ"
 #include "alberi.typ"
-#include "ruote dentate.typ"
+#include "ruote_dentate.typ"
 #include "hertz.typ"
 #include "solidi.typ"
 #include "calettamenti.typ"
