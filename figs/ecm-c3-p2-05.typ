@@ -377,7 +377,7 @@ label("$lambda$", pF[0] + (rLam2 + 0.14) * Math.cos(midLam2), pF[1] + (rLam2 + 0
 });
 
 // Tre vettori della forza d'attrito convergenti in pF
-drawVector(pFsinTail, pF, { width: 1.65, headLen: 0.22, headW: 0.068 });
+drawVector(pFsinTail, pF, { width: 1.5, headLen: 0.22, headW: 0.068 });
 drawVector(pFcosTail, pF, { width: 1.65, headLen: 0.22, headW: 0.068 });
 drawVector(pWfTail, pF, { width: 1.75, headLen: 0.23, headW: 0.072 });
 
