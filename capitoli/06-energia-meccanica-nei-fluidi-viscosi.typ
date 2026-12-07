@@ -385,7 +385,7 @@ $
     $ tau_w = -(G R)/2 = (4 mu U_d)/R $
     Il risultato si verifica con il bilancio delle forze su un cilindro di fluido di lunghezza $L$, in cui la spinta di pressione equilibra l'attrito a parete: $-G pi R^2 L = tau_w 2 pi R L$.
   ],
-  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi-fig06.typ"),
+  figure(include "../figs/06-energia-meccanica-nei-fluidi-viscosi/06-energia-meccanica-nei-fluidi-viscosi-fig06.typ"),
 )
 
 === Dissipazione e perdite di carico

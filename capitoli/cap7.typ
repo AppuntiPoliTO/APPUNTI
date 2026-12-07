@@ -84,7 +84,7 @@ Come mostrato nella sezione seguente per una condotta (e negli esempi applicativ
   column-gutter: 1.2em,
   align: (left + horizon, center + horizon),
   [Consideriamo un flusso interno attraverso un tronco di condotta. Il volume di controllo $V$ è delimitato dalla superficie di ingresso $S_1$, dalla superficie di uscita $S_2$ e dalla superficie solida laterale (parete) $S_w$, per cui $S = S_1 union S_2 union S_w$. La normale $arrow(n)$ è per convenzione sempre diretta verso l'esterno del volume di fluido.],
-  [#include "../figs/capitoli-cap7/cap7-fig01.typ"],
+  [#include "../figs/cap7/cap7-fig01.typ"],
 )
 
 === Analisi di $arrow(I)$
@@ -152,7 +152,7 @@ arrow(M) + arrow(Pi) = arrow(0)
 $
 
 Scomponiamo la superficie di controllo in $S = S_1 union S_2 union S_w$ (sezione d'ingresso $S_1$, sezione d'uscita $S_2$ e parete laterale $S_w$):],
-  [#include "../figs/capitoli-cap7/cap7-fig02.typ"],
+  [#include "../figs/cap7/cap7-fig02.typ"],
 )
 
 - per $M_i = - integral_S rho u_i u_j n_j dif S$, il flusso attraverso la parete impermeabile $S_w$ è nullo, perché sulla parete la velocità è perpendicolare alla normale;
@@ -221,7 +221,7 @@ Consideriamo ora una condotta orizzontale la cui sezione varia da $S_1$ a $S_2$ 
     $
     
   ],
-  [#include "../figs/capitoli-cap7/cap7-fig03.typ"
+  [#include "../figs/cap7/cap7-fig03.typ"
   ]
 )
 Indicando con $U_1 = U_(d, 1)$ e $U_2 = U_(d, 2)$ le velocità medie nelle due sezioni, riprendiamo l'equazione di bilancio lungo $x$:
@@ -252,7 +252,7 @@ Consideriamo una corrente a pelo libero su fondo orizzontale che incontra una pa
     - sulle sezioni di ingresso $S_1$ e di uscita $S_2$ la distribuzione delle pressioni relative è *idrostatica*: $p(z) = rho g (h - z) = gamma (h - z)$, con $gamma = rho g$ peso specifico del fluido e pressione relativa nulla al pelo libero ($p_"atm" = 0$).
   ],
   [
-    #fit-box[#include "../figs/capitoli-cap7/cap7-fig04.typ"]
+    #fit-box[#include "../figs/cap7/cap7-fig04.typ"]
   ]
 )
 
@@ -299,7 +299,7 @@ Passiamo ora al caso di un *getto libero* (d'acqua o d'aria) di sezione $S_1$ (o
     $
   ],
   [
-    #include "../figs/capitoli-cap7/cap7-fig05.typ"
+    #include "../figs/cap7/cap7-fig05.typ"
   ]
 )
 
@@ -328,7 +328,7 @@ Consideriamo un getto libero di sezione $S_1$, velocità $arrow(u)_1 = (U_1, 0, 
       $ M_(2, x) = -2 integral_(S_2) rho (-U_2) (+U_2) dif S_2 = +2 rho U_2^2 S_2 = +rho Q U_2 $
   ],
   [ 
-  #include "../figs/capitoli-cap7/cap7-fig06.typ"
+  #include "../figs/cap7/cap7-fig06.typ"
   ]
 )
 
@@ -363,7 +363,7 @@ Consideriamo infine un getto libero piano (bidimensionale, di larghezza unitaria
 
   ],
   [
-    #include "../figs/capitoli-cap7/cap7-fig07.typ"
+    #include "../figs/cap7/cap7-fig07.typ"
 
   ]
 )
@@ -422,7 +422,7 @@ Questo stesso approccio integrale può essere impiegato per valutare la forza ae
     $
   ],
   [
-    #fit-box[#include "../figs/cap7-fig08.typ"]
+    #fit-box[#include "../figs/cap7/cap7-fig08.typ"]
   ]
 )
 

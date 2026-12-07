@@ -29,7 +29,7 @@ Per introdurre la dinamica dei flussi turbolenti riprendiamo il caso di un cilin
     Se posizioniamo un anemometro in un punto $P$ all'interno della scia e registriamo una componente della velocità $u(t)$ in funzione del tempo, osserviamo un *segnale puramente sinusoidale*. Tale andamento è caratterizzato da un periodo $T_0$, da una frequenza $f_0 = 1  slash  T_0$, da una frequenza angolare $omega_0 = 2 pi f_0$ e da un angolo di fase $phi$ che determina la traslazione del segnale rispetto all'origine dei tempi.
   ],
   [
-    #include "../figs/meccanica_dei_fluidi-c10-p1-01.typ"
+    #include "../figs/cap9/meccanica_dei_fluidi-c10-p1-01.typ"
   ],
 )
 
@@ -57,7 +57,7 @@ Il modulo di $hat(u)(omega)$, che indichiamo sinteticamente con l'ampiezza spett
     Applicando l'analisi di Fourier al segnale puramente sinusoidale misurato nella scia del cilindro a $"Re" approx 40$, una sola sinusoide è sufficiente a rappresentare l'intero segnale. Lo spettro di Fourier si riduce pertanto a una singola *riga spettrale* di ampiezza $A$ localizzata in corrispondenza della frequenza angolare fondamentale $omega_0 = 2 pi f_0$.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-02.typ")
+    #fig-safe(include "../figs/cap9/meccanica_dei_fluidi-c10-p1-02.typ")
   ],
 )
 
@@ -103,7 +103,7 @@ Aumentando il numero di Reynolds oltre la prima instabilità, i vortici principa
 
 Salendo ancora con $"Re"$, le frequenze attive diventano così tante che non si distinguono più le singole righe: si passa da uno *spettro discreto* a uno *spettro continuo*. La frequenza fondamentale $omega_0$, fissata dalla grande scala $D$ del corpo, rimane, ma sopra di essa compare un continuo di frequenze legato a vortici sempre più minuti. Il motivo è intuitivo: più un vortice è piccolo, più in fretta passa davanti al sensore, e quindi più alta è la frequenza che lascia nel segnale.
 
-#fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-03.typ")
+#fig-safe(include "../figs/cap9/meccanica_dei_fluidi-c10-p1-03.typ")
 
 Nei flussi esterni attorno a corpi tozzi non esiste un singolo numero di Reynolds critico che separi di netto il regime laminare da quello turbolento: la transizione è graduale e le prime instabilità si vedono già a $"Re" approx 40$. È il contrario di quello che succede nei tubi, dove il moto di Poiseuille è linearmente stabile per qualunque $"Re"$ e passa al turbolento solo a causa di perturbazioni di ampiezza finita (transizione _subcritica_) attorno a $"Re" approx 2000 div 2300$, dopodiché la turbolenza finisce per riempire l'intera sezione.
 
@@ -134,7 +134,7 @@ $
     Se confrontiamo diverse realizzazioni indipendenti dello stesso esperimento nello stesso punto $P$, i singoli segnali istantanei $u^((1)) (t)$, $u^((2)) (t)$ e $u^((3)) (t)$ appaiono del tutto scorrelati tra loro, ma la loro media temporale $overline(u)$ assume sempre lo stesso valore (a meno di trascurabili errori sperimentali). Lo stesso accade per la varianza, per la deviazione standard e per qualsiasi altra grandezza statistica del segnale.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-04.typ")
+    #fig-safe(include "../figs/cap9/meccanica_dei_fluidi-c10-p1-04.typ")
   ],
 )
 
@@ -163,7 +163,7 @@ Per visualizzare cosa accade, si usa lo *spazio delle fasi*: uno spazio astratto
     In figura, due traiettorie ($T_1$ e $T_2$) partono da punti quasi coincidenti: inizialmente procedono affiancate, poi divergono bruscamente finendo su rami opposti (*effetto farfalla*). Tuttavia il caos non è disordine totale: su tempi lunghi il sistema non vaga in tutto lo spazio, ma resta confinato su una regione limitata a forma di doppia ala, chiamata *attrattore strano*.
   ],
   [
-    #include "../figs/p1-fig01.typ"
+    #include "../figs/cap9/cap9-fig01.typ"
   ],
 )
 
@@ -185,7 +185,7 @@ Anche se la singola traiettoria diventa presto imprevedibile, il sistema caotico
     Come mostra il grafico, dopo un transitorio iniziale $P(Delta V)$ si stabilizza su un valore asintotico costante. Partendo da condizioni iniziali del tutto diverse (le tre curve), le singole storie temporali non si somigliano affatto, ma convergono tutte esattamente allo stesso limite — e ciò vale per qualunque $Delta V$ si scelga.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p2-03.typ")
+    #fig-safe(include "../figs/cap9/meccanica_dei_fluidi-c10-p2-03.typ")
   ],
 )
 
@@ -214,7 +214,7 @@ Anziché chiedere il valore istantaneo di $u$, si descrive il suo comportamento 
     Per definizione di funzione densità di probabilità, l'integrale di $f(u)$ su un intervallo $[u_0, u_0 + Delta u]$ fornisce la probabilità che la variabile aleatoria $u$ assuma un valore compreso in tale intervallo. Integrando sull'intero asse reale si ottiene la certezza, ovvero la condizione di normalizzazione unitaria.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p1-05.typ")
+    #fig-safe(include "../figs/cap9/meccanica_dei_fluidi-c10-p1-05.typ")
   ],
 )
 
@@ -456,7 +456,7 @@ Poiché un flusso di quantità di moto agisce dinamicamente come uno sforzo all'
   ],
   [
   
-#include "../figs/cap9-fig06.typ"
+#include "../figs/cap9/cap9-fig02.typ"
     
   ],
 )
@@ -487,7 +487,7 @@ Come visto, il sistema formato dalle $3$ equazioni della quantità di moto e dal
     Dal punto di vista fisico, gli sforzi di Reynolds rappresentano flussi turbolenti di quantità di moto dovuti al moto erratico delle particelle fluide. Questo comportamento richiama per analogia il moto disordinato delle molecole responsabile degli sforzi viscosi: in entrambi i casi elementi in moto caotico scambiano quantità di moto tra regioni adiacenti del fluido. Tuttavia, mentre la diffusione molecolare avviene alla scala microscopica, il trasporto turbolento si manifesta su scala macroscopica ed è di natura puramente _convettiva_, non diffusiva.
   ],
   [
-    #include "../figs/meccanica_dei_fluidi-c10-p3-01.typ"
+    #include "../figs/cap9/meccanica_dei_fluidi-c10-p3-01.typ"
   ],
 )
 
@@ -533,7 +533,7 @@ $
     Per valutare l'ordine di grandezza di $nu_t$, consideriamo il caso di riferimento di un flusso in laboratorio attorno a un cilindro di diametro $D = 0.1 "m"$ investito da una corrente uniforme con velocità media $U_infinity = 1 "m" slash "s"$ in aria ($nu tilde.op 10^(-5) "m"^2  slash  "s"$). Il numero di Reynolds del flusso è $"Re" = (U_infinity D)  slash  nu tilde.op 10^4$, un valore moderato rispetto ai regimi applicativi tipici ($10^5 div 10^6$). Nella scia a valle del cilindro i vortici di grande scala hanno dimensione imposta dal diametro del corpo ($l_t tilde.op D$) e spostano trasversalmente le particelle fluide con velocità fluttuante $u'$.
   ],
   [
-    #fig-safe(include "../figs/meccanica_dei_fluidi-c10-p3-02.typ")
+    #fig-safe(include "../figs/cap9/meccanica_dei_fluidi-c10-p3-02.typ")
   ],
 )
 

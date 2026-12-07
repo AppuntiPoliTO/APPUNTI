@@ -115,7 +115,7 @@ La pressione $p$ contribuisce quindi esclusivamente agli sforzi normali (sulla d
     $ dif/(dif t) integral_(cal(D)(t)) rho u_i dif V = integral_(cal(D)(t)) rho (D u_i)/(D t) dif V $
   ],
   [
-    #figure(include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig01.typ")
+    #figure(include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig01.typ")
   ]
 )
 
@@ -259,7 +259,7 @@ Dalla riformulazione dell'equazione di Navier-Stokes in termini di $p^*$ emergon
     Si considera un fluido viscoso compreso tra due piastre piane parallele indefinite, poste a distanza $h$ (unica dimensione geometrica caratteristica del problema). La piastra inferiore ($x_2 = 0$) è ferma, mentre la piastra superiore ($x_2 = h$) trasla nel proprio piano con velocità costante $U_e$ lungo la direzione $x_1$.
   ],
   [
-    #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig02.typ"
+    #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig02.typ"
   ]
 )
 
@@ -360,7 +360,7 @@ La componente tangenziale è lo *sforzo a parete* $tau_w = mu U_e / h$. Con la n
     #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig03.typ"
   ],
   [
-    #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig04.typ"
+    #include "../figs/05-dinamica-dei-fluidi-viscosi-navier-stokes/05-dinamica-dei-fluidi-viscosi-navier-stokes-fig04.typ"
   ]
 )
 

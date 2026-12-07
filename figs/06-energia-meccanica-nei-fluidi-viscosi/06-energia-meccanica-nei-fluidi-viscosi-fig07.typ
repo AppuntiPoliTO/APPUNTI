@@ -1,6 +1,6 @@
 // 4. Impianto idroelettrico: serbatoio R, condotta forzata, turbina T, scarico E
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #canvas(length: 1cm, {
   import draw: *

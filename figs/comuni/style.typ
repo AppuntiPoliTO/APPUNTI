@@ -3,7 +3,7 @@
 // 3 spessori, una sola freccia, etichette 9pt, helper riutilizzabili.
 // ---------------------------------------------------------------
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../template.typ": c-geo, c-vel, c-norm, c-forza, c-aux, c-fluido, c-riemp
+#import "../../template.typ": c-geo, c-vel, c-norm, c-forza, c-aux, c-fluido, c-riemp
 
 // Spessori (solo questi tre)
 #let sp-geo = 1pt     // pareti, corpi, assi

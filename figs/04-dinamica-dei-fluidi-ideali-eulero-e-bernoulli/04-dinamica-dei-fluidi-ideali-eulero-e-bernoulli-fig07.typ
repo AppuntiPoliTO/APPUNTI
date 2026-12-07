@@ -1,6 +1,6 @@
 // 6. Forza aerodinamica in funzione dello spessore: F = k / h^2
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #canvas(length: 0.78cm, {
   import draw: *

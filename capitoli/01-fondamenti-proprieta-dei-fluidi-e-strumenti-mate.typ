@@ -37,7 +37,7 @@ Dal punto di vista reologico consideriamo i *fluidi newtoniani*, nei quali lo sf
     Nel *flusso di Couette* — un fluido tra una parete fissa e una piastra mobile trascinata a velocità costante $U$ da una forza $F$ — il profilo di velocità $u(y)$ è lineare: il gradiente $(partial u)/(partial y)$, e dunque lo sforzo di taglio $tau$, risulta costante su tutta la sezione.
   ],
   [
-    #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig01.typ")
+    #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig01.typ")
   ]
 )
 
@@ -169,7 +169,7 @@ In questo mezzo continuo agiscono due classi principali di forze:
   [
     Le forze di superficie si studiano isolando un elemento di fluido di volume $V$, delimitato da una superficie chiusa attraverso la quale il fluido circostante esercita le azioni di contatto.
   ],
-  [#figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig02.typ")]
+  [#figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig02.typ")]
 )
 
 Per quantificare queste interazioni si considera una generica giacitura di superficie $dif Omega$, caratterizzata da una normale orientata $arrow(n)$. Il *vettore sforzo* $arrow(sigma)_n$ (forza per unità di superficie) è definito dal limite:
@@ -187,7 +187,7 @@ $ arrow(sigma)_n = lim_(dif Omega -> 0) (dif arrow(F))/(dif Omega) $ <eq:vettore
     $ dif arrow(F) = arrow(sigma)_n dif Omega ==> arrow(F) = integral.double_Omega arrow(sigma)_n dif Omega $
   ],
   [
-    #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig03.typ")
+    #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig03.typ")
   ]
 )
 
@@ -204,7 +204,7 @@ Poiché modulo e direzione di $arrow(sigma)_n$ cambiano al variare della giacitu
     $ (dif Omega_x)/(dif Omega) = n_x ; quad (dif Omega_y)/(dif Omega) = n_y ; quad (dif Omega_z)/(dif Omega) = n_z $ <eq:coseni_direttori>
   ],
   [
-    #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig04.typ")
+    #figure(include "../figs/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate-fig04.typ")
   ]
 )
 

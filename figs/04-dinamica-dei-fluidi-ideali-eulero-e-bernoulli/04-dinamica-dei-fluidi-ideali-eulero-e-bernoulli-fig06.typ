@@ -1,5 +1,5 @@
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #canvas(length: 1.65cm, {
   import draw: *

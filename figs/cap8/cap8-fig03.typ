@@ -1,6 +1,6 @@
 // Figura estratta da capitoli/cap9.typ
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../template.typ": *
+#import "../../template.typ": *
 
 #canvas(length: 1.2cm, {
   import draw: *

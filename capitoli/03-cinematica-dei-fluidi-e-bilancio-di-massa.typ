@@ -99,7 +99,7 @@ Il primo termine $(partial phi) / (partial t)$ è il *tasso locale* di variazion
 I campi di velocità in cui si verifica una forte variazione del moto in direzione ortogonale rispetto alla direzione principale del flusso sono definiti *moti di taglio* (in inglese, _shear flow_). Questa configurazione cinematica è caratterizzata da un elevato gradiente di velocità perpendicolare allo spostamento macroscopico.
 
 #figure(
-  include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig03.typ"
+  include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig02.typ"
 )
 
 == Bilancio di massa
@@ -120,7 +120,7 @@ Per studiare i bilanci macroscopici consideriamo un dominio $cal(D)$ delimitato 
     Imponendo $arrow(u)_S = arrow(u)$, il teorema (che generalizza la regola di Leibniz ai volumi tridimensionali mobili) consente di applicare al continuo le leggi lagrangiane di conservazione della massa e della quantità di moto.
   ],
   [
-    #figure(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig02.typ")
+    #figure(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig03.typ")
   ]
 )
 
@@ -186,7 +186,7 @@ L'approssimazione di incomprimibilità è fisicamente accettabile quando il nume
       $ integral_cal(D) nabla dot arrow(u) dif cal(V) = 0 quad arrow.r.double quad integral_cal(S) arrow(u) dot arrow(n) dif cal(S) = 0 $
     ],
     [
-      #figure(fit-box(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig01.typ"))
+      #figure(fit-box(include "../figs/03-cinematica-dei-fluidi-e-bilancio-di-massa/03-cinematica-dei-fluidi-e-bilancio-di-massa-fig04.typ"))
     ]
   )
 

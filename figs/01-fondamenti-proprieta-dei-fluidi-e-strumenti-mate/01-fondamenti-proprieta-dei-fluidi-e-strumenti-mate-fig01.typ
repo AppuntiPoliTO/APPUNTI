@@ -1,6 +1,6 @@
 // Figura estratta da capitoli/01-fondamenti-proprieta-dei-fluidi-e-strumenti-mate.typ (riga 41) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../template.typ": *
+#import "../../template.typ": *
 
 #canvas(length: 0.95cm, {
   import draw: *

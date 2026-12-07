@@ -1,6 +1,6 @@
 // 2. Profilo parabolico u(r) = u0 (1 - r^2/R^2), velocità media u_d = u0/2
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #let tratt = (paint: c-aux, thickness: sp-aux, dash: "dashed")
 

@@ -1,6 +1,6 @@
 // Figura estratta da capitoli/05-dinamica-dei-fluidi-viscosi-navier-stokes.typ (riga 166) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../template.typ": *
+#import "../../template.typ": *
 
 #canvas(length: 0.8cm, {
   import draw: *

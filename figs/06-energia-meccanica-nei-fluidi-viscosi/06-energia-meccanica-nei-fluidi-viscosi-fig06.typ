@@ -1,6 +1,6 @@
 // 3. Sforzo viscoso tau_rz = G r / 2: nullo sull'asse, lineare fino a parete
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "style.typ": *
+#import "../comuni/style.typ": *
 
 #canvas(length: 1.3cm, {
   import draw: *

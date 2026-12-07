@@ -1,6 +1,6 @@
 // 5. Potenza della turbina P = A Q - B Q^3 (in scala: x = Q / sqrt(A/B))
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #let tratt = (paint: c-aux, thickness: sp-aux, dash: "dashed")
 

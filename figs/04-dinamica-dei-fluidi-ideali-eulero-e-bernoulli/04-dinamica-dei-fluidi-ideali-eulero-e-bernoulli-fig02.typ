@@ -1,6 +1,6 @@
 // 3. Tubo di Pitot-statico (semicorpo di Rankine, linee di corrente esatte)
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #canvas(length: 0.85cm, {
   import draw: *

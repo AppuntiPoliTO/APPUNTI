@@ -25,7 +25,7 @@ $ arrow(F)_"vol" = rho arrow(g) dif x dif y dif z = arrow(g) dif m $
     Le forze di superficie agiscono sulle sei facce del volumetto. Lungo la direzione $x$, la forza netta è data dalla differenza tra la spinta $p dif y dif z$ sulla faccia posteriore e quella sulla faccia anteriore, posta a distanza $dif x$. Su quest'ultima, la pressione risulta incrementata secondo lo sviluppo di Taylor al primo ordine.
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig01.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig01.typ")
   ]
 )
 
@@ -65,7 +65,7 @@ $ cases(
     In modo più generale, l'equazione di equilibrio può essere dedotta considerando un volume macroscopico arbitrario di fluido $cal(V)$ racchiuso da una superficie $S$ di normale uscente $arrow(n)$. Essendo nulle le tensioni tangenziali, il tensore degli sforzi $bold(sigma)$ ha forma diagonale e isotropa ed è rappresentato dal solo sforzo normale $-p$.
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig02.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig02.typ")
   ]
 )
 
@@ -148,7 +148,7 @@ Si definisce *piano dei carichi idrostatici (PCI)* il luogo geometrico dei punti
     $ p(z) = gamma Delta h $
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig03.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig03.typ")
   ]
 )
 
@@ -168,7 +168,7 @@ Si definisce *piano dei carichi idrostatici (PCI)* il luogo geometrico dei punti
     - il loro impiego è limitato a pressioni modeste, per evitare colonne liquide di altezza impraticabile.
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig04.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig04.typ")
   ]
 )
 
@@ -184,7 +184,7 @@ Si definisce *piano dei carichi idrostatici (PCI)* il luogo geometrico dei punti
     I *manometri* superano i limiti costruttivi dei piezometri e permettono la misurazione di pressioni molto elevate, oppure la misurazione di pressioni nei gas (in cui una colonna aperta disperderebbe). Essi sfruttano il bilancio idrostatico di fluidi manometrici dotati di un peso specifico $gamma_m$ notevolmente superiore a quello del fluido in esame $gamma$.
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig05.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig05.typ")
   ]
 )
 
@@ -217,7 +217,7 @@ L'utilizzo di un liquido ad alto peso specifico (ad esempio mercurio, $gamma_m >
       $ p_A = -gamma_m Delta $
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig06.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig07.typ")
     ]
   )
 ]
@@ -236,7 +236,7 @@ L'utilizzo di un liquido ad alto peso specifico (ad esempio mercurio, $gamma_m >
     - si indica con $b$ l'affondamento del menisco $B$ sotto il PCI del rispettivo serbatoio.
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig07.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig08.typ")
   ]
 )
 
@@ -300,7 +300,7 @@ $ arrow(S) = -arrow(n) gamma underbrace(sin alpha thin x_G, h_G) A = - underbrac
     *Centro di spinta.* Il punto di applicazione della risultante $arrow(S)$ è detto *centro di spinta* $C$, il quale in generale _non_ coincide con il baricentro $G$. Per determinarne la coordinata $x_C$, si uguaglia il momento della risultante rispetto all'asse $y$ all'integrale dei momenti delle spinte elementari. Vettorialmente, il modulo del momento della spinta è $|arrow(S)| |arrow(x)_C| sin phi$, con $phi = pi/2$ (angolo tra $arrow(S)$ e l'asse $x$).
   ],
   [
-    #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig08.typ")
+    #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig09.typ")
   ]
 )
 
@@ -356,7 +356,7 @@ Poiché il momento d'inerzia baricentrico $I_G$, l'area $A$ e la coordinata bari
     ],
     [
       #align(center)[
-        #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig09.typ")
+        #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig10.typ")
       ]
     ]
   )
@@ -373,7 +373,7 @@ Poiché il momento d'inerzia baricentrico $I_G$, l'area $A$ e la coordinata bari
     ],
     [
       #align(center)[
-        #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig10.typ")
+        #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig11.typ")
       ]
     ]
   )
@@ -391,7 +391,7 @@ Poiché il momento d'inerzia baricentrico $I_G$, l'area $A$ e la coordinata bari
       $ S = p_G A = (gamma h/2) h = gamma h^2/2 $
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig11.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig12.typ")
     ]
   )
 ]
@@ -477,7 +477,7 @@ dove $arrow(G) = integral rho arrow(g) dif V$ rappresenta la forza peso del volu
       Questo risultato equivale a calcolare la spinta su una parete piana rettangolare verticale equivalente (proiezione verticale della superficie curva), avente la medesima altezza $a$.
     ],
     [
-      #figure(include "../figs/02-statica-dei-fluidi-idrostatica-fig14.typ")
+      #figure(include "../figs/02-statica-dei-fluidi-idrostatica/02-statica-dei-fluidi-idrostatica-fig15.typ")
     ]
   )
 ]

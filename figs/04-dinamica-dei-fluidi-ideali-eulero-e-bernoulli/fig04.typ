@@ -1,7 +1,7 @@
 // Figure del cap. 4 (rifatte). Ogni figura è una funzione che restituisce un canvas;
 // la geometria è ricavata da parametri dichiarati in testa, niente coordinate a mano.
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 // =====================================================================
 // 1. Condotto convergente: condizione di impermeabilità u · n = 0

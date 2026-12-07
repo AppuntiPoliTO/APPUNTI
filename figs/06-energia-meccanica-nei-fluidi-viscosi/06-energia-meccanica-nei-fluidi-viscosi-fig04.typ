@@ -1,6 +1,6 @@
 // 1. Condotta circolare: coordinate, raggio R, lunghezza L, portata Q_v
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #let tratt = (paint: c-aux, thickness: sp-aux, dash: "dashed")
 

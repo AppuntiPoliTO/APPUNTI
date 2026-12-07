@@ -216,27 +216,7 @@ Applichiamo il teorema $Pi$ al flusso esterno stazionario attorno a un corpo cir
         [U_infinity] = L / T, quad [rho] = M / L^3, quad [mu] = M / (L T), quad [D] = L
       $
     ],
-    [#canvas(length: 1cm, {
-      import draw: *
-      circle((3.8, 0.0), radius: 0.9, fill: luma(235), stroke: none)
-      circle((3.8, 0.0), radius: 0.9, stroke: 1pt)
-      line((0.0, 0.8), (2.0, 0.8), mark: (end: ">"), stroke: (paint: rgb("#991b1b"), thickness: 0.85pt))
-      line((0.0, 0.0), (2.0, 0.0), mark: (end: ">"), stroke: (paint: rgb("#991b1b"), thickness: 0.85pt))
-      line((0.0, -0.8), (2.0, -0.8), mark: (end: ">"), stroke: (paint: rgb("#991b1b"), thickness: 0.85pt))
-      line((2.9, -1.35), (4.7, -1.35), stroke: (paint: luma(80), thickness: 0.65pt))
-      line((2.9, -1.48), (2.9, -1.22), stroke: (paint: luma(80), thickness: 0.65pt))
-      line((4.7, -1.48), (4.7, -1.22), stroke: (paint: luma(80), thickness: 0.65pt))
-      line((7.0, 1.45), (7.0, 0.0), stroke: (paint: luma(120), thickness: 0.7pt, dash: "dashed"))
-      line((3.8, 0.0), (7.0, 1.45), mark: (end: ">"), stroke: (paint: black, thickness: 1.1pt))
-      line((3.8, 0.0), (7.0, 0.0), mark: (end: ">"), stroke: (paint: rgb("#1d4ed8"), thickness: 1.2pt))
-      line((5.9, -1.35), (7.0, -1.35), mark: (end: ">"), stroke: (paint: luma(50), thickness: 0.85pt))
-      content((0.0, 1.05), text(size: 10pt)[$U_infinity$], anchor: "south-west")
-      content((0.0, -1.05), text(size: 10pt)[$rho, mu$], anchor: "north-west")
-      content((3.8, -1.5), text(size: 10pt)[$D$], anchor: "north")
-      content((6.85, 1.55), text(size: 10pt)[$arrow(F)$], anchor: "south")
-      content((5.4, -0.15), text(size: 10pt)[$F_D$], anchor: "north")
-      content((6.45, -1.5), text(size: 10pt)[$hat(i)$], anchor: "north")
-    })],
+    [#include "../figs/cap8/cap8-fig01.typ"],
   )
 ]
 
@@ -339,59 +319,7 @@ Il numero di Reynolds sintetizza quindi il peso relativo tra effetti inerziali (
   columns: 2,
   gutter: 1em,
   [Nel moto stazionario in condotta cilindrica di diametro $D$ (soluzione analitica esatta di Poiseuille dell'equazione di Navier-Stokes), il campo di velocità possiede un'unica componente assiale $u_z (r)$ (con $u_r = u_theta = 0$), pressione lineare lungo $z$ e sforzo tangenziale $tau_(r z)(r)$. Il carattere *laminare* della soluzione si riconosce matematicamente dalla stazionarietà e dall'annullamento identico delle componenti trasversali.],
-  [#canvas(length: 1cm, {
-    import draw: *
-
-    line((-0.3, 0), (8.3, 0), stroke: (dash: "dash-dotted", thickness: 0.7pt, paint: gray.darken(25%)))
-
-    line((4.6, -1.58), (4.6, 1.58), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-    line((6.0, -1.58), (6.0, 1.58), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
-
-    line((3.2, 0.9), (4.425, 0.9), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-    line((3.2, 0.6), (5.3, 0.6), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-    line((3.2, 0.3), (5.825, 0.3), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-    line((3.2, 0), (6.0, 0), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-    line((3.2, -0.3), (5.825, -0.3), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-    line((3.2, -0.6), (5.3, -0.6), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-    line((3.2, -0.9), (4.425, -0.9), mark: (end: "stealth"), stroke: (thickness: 0.8pt, paint: c-vel))
-
-    bezier((3.2, -1.2), (3.2, 1.2), (6.9333, -0.4), (6.9333, 0.4), stroke: (thickness: 1.1pt, paint: rgb("#8a2b16")))
-
-    line((3.2, 0.9), (1.55, 0.9), mark: (end: "stealth"), stroke: (thickness: 0.75pt, paint: rgb("#2d6a36")))
-    line((3.2, 0.6), (2.1, 0.6), mark: (end: "stealth"), stroke: (thickness: 0.75pt, paint: rgb("#2d6a36")))
-    line((3.2, 0.3), (2.65, 0.3), mark: (end: "stealth"), stroke: (thickness: 0.75pt, paint: rgb("#2d6a36")))
-    line((3.2, -0.3), (2.65, -0.3), mark: (end: "stealth"), stroke: (thickness: 0.75pt, paint: rgb("#2d6a36")))
-    line((3.2, -0.6), (2.1, -0.6), mark: (end: "stealth"), stroke: (thickness: 0.75pt, paint: rgb("#2d6a36")))
-    line((3.2, -0.9), (1.55, -0.9), mark: (end: "stealth"), stroke: (thickness: 0.75pt, paint: rgb("#2d6a36")))
-    line((3.2, 1.2), (1.0, 1.2), mark: (end: "stealth"), stroke: (thickness: 0.85pt, paint: rgb("#2d6a36")))
-    line((3.2, -1.2), (1.0, -1.2), mark: (end: "stealth"), stroke: (thickness: 0.85pt, paint: rgb("#2d6a36")))
-
-    line((3.2, 0), (1.0, 1.2), stroke: (thickness: 1.05pt, paint: rgb("#2d6a36")))
-    line((3.2, 0), (1.0, -1.2), stroke: (thickness: 1.05pt, paint: rgb("#2d6a36")))
-
-    for i in range(0, 23) {
-      let x = 0.25 + i * 0.35
-      line((x, 1.2), (x - 0.22, 1.42), stroke: (thickness: 0.55pt, paint: gray.darken(30%)))
-      line((x, -1.2), (x - 0.22, -1.42), stroke: (thickness: 0.55pt, paint: gray.darken(30%)))
-    }
-
-    line((0.0, 1.2), (8.0, 1.2), stroke: 1.1pt)
-    line((0.0, -1.2), (8.0, -1.2), stroke: 1.1pt)
-
-    line((3.2, -1.6), (3.2, 1.9), mark: (end: "stealth"), stroke: 0.9pt)
-    line((6.6, 0.5), (7.6, 0.5), mark: (end: "stealth"), stroke: (thickness: 0.9pt, paint: rgb("#8a2b16")))
-    line((2.28, -0.20), (3.16, -0.03), mark: (end: "stealth"), stroke: (thickness: 0.5pt, paint: rgb("#2d6a36")))
-
-    content((3.2, 1.98), text(size: 8.5pt)[$r$], anchor: "south")
-    content((8.4, 0), text(size: 8.5pt)[$z$], anchor: "west")
-
-    content((4.6, -1.68), text(size: 8pt, fill: rgb("#8a2b16"))[$u_d = u_0 / 2$], anchor: "north")
-    content((6.0, -1.68), text(size: 8pt, fill: rgb("#8a2b16"))[$u_0$], anchor: "north")
-
-    content((1.0, 1.62), text(size: 8pt, fill: rgb("#2d6a36"))[$tau_("rz")(R) = (G R)/2$], anchor: "south")
-    content((2.25, -0.22), text(size: 8pt, fill: rgb("#2d6a36"))[$tau_("rz") = 0$], anchor: "east")
-    content((7.1, 0.6), text(size: 8pt, fill: rgb("#8a2b16"))[moto], anchor: "south")
-  })],
+  [#include "../figs/cap8/cap8-fig02.typ"],
 )
 
 Al variare del numero di Reynolds $"Re" = U D slash nu$ (con $U$ velocità media e $nu$ viscosità cinematica), per valori moderati ($"Re" approx 500 div 1500$) il profilo parabolico mantiene la propria forma e il moto assorbe le perturbazioni. Superata una soglia critica, il flusso diventa instabile: compaiono in modo intermittente volumi turbolenti localizzati (*patch*), trasportati a valle, in cui il profilo laminare è distrutto da fluttuazioni temporali e trasversali. Al crescere di $"Re"$, tali regioni si estendono rapidamente fino a rendere turbolento l'intero flusso in condotta.
@@ -414,7 +342,7 @@ Consideriamo il campo di moto irrotazionale stazionario attorno a un cilindro ci
     - A valle ($theta in [pi slash 2, pi]$), per simmetria il fluido decelera senza separarsi dalla parete, realizzando un *recupero completo di pressione* fino a $p = p_"max"$ in $theta = pi$. Nei flussi reali, a causa del distacco, il recupero è invece incompleto e resta una perdita $Delta p$.
   ],
   [
-    #include "../figs/cap9-fig01.typ"
+    #include "../figs/cap8/cap8-fig03.typ"
   ],
 )
 
@@ -442,21 +370,21 @@ Nei fluidi viscosi reali, l'aderenza a parete genera vorticità nello strato lim
     dominano le forze viscose su quelle inerziali. Le linee di corrente seguono il corpo senza distacco e sono pressoché simmetriche tra monte e valle, ricordando visivamente il campo a potenziale; fisicamente però i due moti sono opposti, poiché qui la viscosità è primaria e il campo è fortemente rotazionale.
   ],
   [
-    #include "../figs/cap8-fig01.typ"
+    #include "../figs/cap8/cap8-fig04.typ"
   ],
   [
     *2. Regime $"Re" approx 5 div 40$ (ricircolo stazionario):* \
     l'inerzia non è più trascurabile. A valle di $p_"min"$ il gradiente di pressione avverso provoca il *distacco* dalla parete, formando in scia due *bolle di ricircolazione* controrotanti (superiore oraria, inferiore antioraria). La simmetria monte-valle si rompe, ma fino a $"Re" approx 40$ il moto rimane *stazionario* e *laminare*; al crescere di $"Re"$ le bolle si allungano fino a raggiungere, attorno a $"Re" approx 40$, una lunghezza di circa $2 D$.
   ],
   [
-    #include "../figs/cap8-fig03.typ"
+    #include "../figs/cap8/cap8-fig05.typ"
   ],
   block(breakable: false)[
     *3. Regime $"Re" gt.tilde 40$ (instabilità della scia):* \
     oltre $"Re" approx 40$, le bolle di ricircolo allungate diventano instabili e si staccano alternatamente a valle (*scia di von Kármán*). Pur con condizioni al contorno stazionarie, il campo di moto sviluppa autonomamente un'oscillazione periodica con una propria *frequenza caratteristica* (corrispondente al numero di Strouhal $"St" approx 0.2$): effetto diretto della *non linearità* del sistema (come una corda di violoncello che, sollecitata dall'archetto mosso a velocità costante, vibra alla propria frequenza caratteristica).
   ],
   [
-    #include "../figs/fig_von_karman.typ"
+    #include "../figs/cap8/fig_von_karman.typ"
   ],
 )
 
@@ -486,34 +414,7 @@ Per far emergere direttamente dalle equazioni del moto la dipendenza dal numero 
 ]
 
 #figure(
-  canvas(length: 1cm, {
-    import draw: *
-    for y in (0.75, 0.0, -0.75) {
-      freccia-cap8((0.0, y), (1.85, y), col: col-vel, spessore: 0.9pt)
-    }
-    content((0.92, 0.95), text(size: 9.5pt)[$U_infinity hat(i), thin p_infinity$], anchor: "south")
-
-    corpo-circolare((3.6, 0.0), raggio: 0.9)
-    freccia-cap8((3.6, 0.0), (4.18, 0.0), col: col-quota, spessore: 0.65pt)
-    freccia-cap8((3.6, 0.0), (3.6, 0.58), col: col-quota, spessore: 0.65pt)
-    content((4.2, -0.06), text(size: 9pt)[$x$], anchor: "north")
-    content((3.52, 0.56), text(size: 9pt)[$y$], anchor: "east")
-
-    line((3.6, 0.0), (4.24, -0.64), stroke: (paint: col-quota, thickness: 0.7pt, dash: "dashed"))
-    content((3.86, -0.38), text(size: 9.5pt)[$a$], anchor: "north-east")
-
-    freccia-cap8((4.24, 0.64), (4.82, 1.22), col: col-quota, spessore: 0.85pt)
-    content((4.88, 1.25), text(size: 9.5pt)[$hat(n)$], anchor: "south-west")
-    content((2.82, 0.72), text(size: 9.5pt)[$arrow(u) = arrow(0)$], anchor: "south-east")
-
-    line((2.7, -1.3), (4.5, -1.3), stroke: (paint: col-quota, thickness: 0.7pt))
-    line((2.7, -1.42), (2.7, -1.18), stroke: (paint: col-quota, thickness: 0.7pt))
-    line((4.5, -1.42), (4.5, -1.18), stroke: (paint: col-quota, thickness: 0.7pt))
-    content((3.6, -1.47), text(size: 9.5pt)[$D = 2 a$], anchor: "north")
-
-    freccia-cap8((4.5, 0.0), (6.35, 0.0), col: col-forza, spessore: 1.15pt)
-    content((5.45, -0.18), text(size: 9.5pt)[$F_D = arrow(F) dot hat(i)$], anchor: "north")
-  })
+  include "../figs/cap8/cap8-fig06.typ"
 )
 
 
@@ -739,29 +640,7 @@ Ruotando idealmente il problema della sfera lungo la verticale, consideriamo una
 Raggiunto il regime stazionario alla velocità di caduta costante $U_t$, un osservatore solidale con la sfera vede un campo di moto relativo con corrente uniforme che sale dal basso verso l'alto a velocità indisturbata $U_infinity = U_t$.
 
 #figure(
-  canvas(length: 1cm, {
-    import draw: *
-    for x in (-1.85, -1.45) {
-      freccia-cap8((x, -0.85), (x, 0.55), col: col-vel, spessore: 0.85pt)
-    }
-    content((-1.65, -1.02), text(size: 9.5pt)[$U_infinity = U_t$], anchor: "north")
-
-    corpo-circolare((0.0, 0.0), raggio: 0.9)
-    content((0.0, 0.15), text(size: 9.5pt)[$rho_s, thin a$], anchor: "south")
-
-    freccia-cap8((0.0, -0.15), (0.0, -2.25), col: black, spessore: 1.1pt)
-    content((0.18, -2.15), text(size: 9.5pt)[$P$], anchor: "west")
-
-    freccia-cap8((-0.32, 0.70), (-0.32, 1.55), col: col-forza, spessore: 1.1pt)
-    content((-0.48, 1.48), text(size: 9.5pt)[$F_A$], anchor: "east")
-
-    freccia-cap8((0.32, 0.70), (0.32, 1.95), col: col-forza, spessore: 1.1pt)
-    content((0.48, 1.88), text(size: 9.5pt)[$F_D$], anchor: "west")
-
-    content((2.0, 0.65), text(size: 9.5pt)[$F_D + F_A = P$], anchor: "west")
-    content((2.0, 0.0), text(size: 9.5pt)[$F_D = 6 pi mu a U_t$], anchor: "west")
-    content((2.0, -0.65), text(size: 9.5pt)[$"Re"_D lt.eq 0.1$], anchor: "west")
-  }),
+  include "../figs/cap8/cap8-fig07.typ",
 ) <fig:sedimentazione-stokes>
 
 #block(sticky: true)[
@@ -876,7 +755,7 @@ La relazione $C_"D" = 24 / "Re"_D$ descrive un campo di moto completamente domin
 - per $"Re"_D lt.tilde 1$, il campo di moto appare quasi simmetrico tra monte e valle (pur non essendolo esattamente, altrimenti la resistenza si annullerebbe);
 - al crescere di $"Re"_D$ oltre l'unità i termini inerziali (convettivi) delle equazioni di Navier-Stokes iniziano a prevalere sulla diffusione viscosa e, superata una soglia (circa $5$ per il cilindro, circa $20$ per la sfera), a valle del corpo si formano bolle di ricircolazione stazionarie.],[
 
-#include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021912-fig04.typ"])
+#include "../figs/cap8/cap8-fig08.typ"])
 ]
 === Raccordo con il regime di Stokes e curva di resistenza della sfera
 
@@ -981,8 +860,8 @@ Spostandosi dal bordo d'attacco ($x = 0$) verso il bordo d'uscita ($x = L$), la 
 #grid(
   columns: (1.1fr, 0.9fr),
   gutter: 1em,
-  [#figure(fit-box(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021912-fig02.typ"))],
-  [#figure(fit-box(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021912-fig03.typ"))],
+  [#figure(fit-box(include "../figs/cap8/cap8-fig09.typ"))],
+  [#figure(fit-box(include "../figs/cap8/cap8-fig10.typ"))],
 )
 ]
 Dato che $u(x, y)$ tende a $U_infinity$ solo asintoticamente, per definire lo spessore in modo operativo si prende la quota alla quale la velocità longitudinale raggiunge il $95\%$ o il $99\%$ di quella esterna:
@@ -1119,7 +998,7 @@ Tale modello non spiega dunque l'equilibrio *stabile* osservato sperimentalmente
 
 Applicando le equazioni di Prandtl a questo moto confinato si ottiene la reale distribuzione radiale di pressione e la conseguente curva di portanza viscosa $F_"L" (h)$. Quando $h$ è sufficientemente grande, la soluzione viscosa si raccorda a quella di Bernoulli; al ridursi di $h$, invece, gli effetti viscosi diventano dominanti e la dissipazione viscosa frena il deflusso nel meato: la curva di Prandtl si discosta nettamente da Bernoulli, presentando un ramo crescente ($(dif F_"L") / (dif h) > 0$) per piccoli valori di $h$ e, dopo aver raggiunto un massimo, decresce fino ad annullarsi per $h arrow.r 0$.
 
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021912-fig05.typ")
+#figure(include "../figs/cap8/cap8-fig11.typ")
 
 Questa deviazione produce una nuova intersezione con la retta del peso $P$ sul ramo crescente della curva $F_"L" (h)$, in corrispondenza di un'altezza $h_"eq"$ che costituisce una condizione di *equilibrio stabile*, proprio quella osservata nell'esperimento:
 - se un'oscillazione della portata aumenta temporaneamente $F_"L" > P$, il cartoncino sale, $h$ diminuisce e, muovendosi lungo il ramo crescente della curva viscosa, $F_"L"$ si riduce fino a riportare il sistema all'equilibrio;
@@ -1134,7 +1013,7 @@ Per numeri di Reynolds molto piccoli ($"Re" << 1$, regime di Stokes), gli effett
 === Distribuzione di pressione nel moto a potenziale e gradiente favorevole/avverso
 Consideriamo come riferimento la soluzione del moto a potenziale attorno a un corpo tozzo (un cilindro o una sfera), parametrizzandone la superficie tramite l'angolo $theta in [0, pi]$ (con $theta = 0$ al punto di ristagno anteriore, $theta = pi slash 2$ alla sommità e $theta = pi$ al punto di ristagno posteriore) e la coordinata curvilinea $s$ lungo la parete. Nel flusso esterno ideale e stazionario vale il teorema di Bernoulli:
 
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig01.typ")
+#figure(include "../figs/cap8/cap8-fig12.typ")
 $
   p(s) + 1 / 2 rho U_e (s)^2 = "cost"
 $
@@ -1158,7 +1037,7 @@ Finché lo strato limite evolve sul lato sopravento, il gradiente favorevole acc
   columns: (1.05fr, 0.95fr),
   gutter: 1em,
   [Superato il punto di pressione minima ($theta = pi slash 2$), lo strato limite incontra il gradiente avverso ($partial p slash partial s > 0$). Sulla parete vige la condizione di aderenza ($u = 0$), per cui gli strati fluidi immediatamente adiacenti alla superficie dispongono di pochissima quantità di moto e sono i primi a cedere: l'azione frenante del gradiente avverso li rallenta progressivamente, il profilo di velocità si deforma fino ad annullare la propria derivata a parete e, oltre tale punto, si inverte (*inversione del profilo di velocità* $u(n)$ in prossimità della parete), generando un *flusso di ritorno* diretto verso monte.],
-  [#fit-box[#include "../figs/cap8-fig05.typ"]],
+  [#fit-box[#include "../figs/cap8/cap8-fig13.typ"]],
 )
 
 Dall'analisi di scala della pressione dinamica del moto esterno, la variazione caratteristica di pressione lungo il corpo scala come:
@@ -1184,7 +1063,7 @@ La presenza della zona di ricircolo modifica profondamente l'andamento della pre
   *Chiarimento fisico:* la pressione pressoché costante nella regione di scia *non* è una conseguenza della relazione dello strato limite $(partial p) / (partial n) = 0$ (che riguarda la direzione normale alla parete entro uno strato sottile), bensì del fatto che il campo di moto ricircolante a valle del distacco non riesce a sostenere un gradiente di pressione longitudinale.
 ]
 
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig03.typ")
+#figure(include "../figs/cap8/cap8-fig14.typ")
 
 Il mancato recupero di pressione genera una differenza di pressione netta $Delta p$ tra faccia sopravento e faccia sottovento, tanto più elevata quanto più a monte avviene il distacco: questa asimmetria produce la *resistenza di forma*. Richiamando la definizione del coefficiente di resistenza $C_"D"$ tramite la forza totale di resistenza $F_"D"$,
 $
@@ -1222,7 +1101,7 @@ La curva sperimentale del coefficiente di resistenza $C_"D" ("Re"_D)$ di una sfe
 - *Regime intermedio e plateau subcritico:* oltre $"Re"_D approx 2 div 3$ la curva sperimentale risale progressivamente sopra la retta di Stokes con la comparsa delle bolle di ricircolo (attorno a $"Re"_D approx 20$) e della scia instabile, assestandosi poi su un ampio plateau quasi costante ($C_"D" approx 0.5$ come media temporale nell'intervallo $10^3 lt.eq "Re"_D lt.eq 2 times 10^5$).
 - *Crisi della resistenza:* attorno a un numero di Reynolds critico $"Re"_c approx 3 times 10^5$ per la sfera liscia (e $"Re"_c approx 2 times 10^5$ per il cilindro), il coefficiente di resistenza subisce un crollo improvviso e marcato — noto come *crisi della resistenza* (_drag crisis_) — passando bruscamente da circa $0.5$ a circa $0.1$ (riducendosi di un fattore $approx 5$), per poi risalire leggermente a $"Re"_D$ ancora più elevati.
 
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig02.typ")
+#figure(include "../figs/cap8/cap8-fig15.typ")
 
 === Transizione dello strato limite alla turbolenza e meccanismo della crisi
 
@@ -1241,7 +1120,7 @@ Disporre di una maggiore quantità di moto in prossimità della parete consente 
 + netta riduzione dell'ampiezza della scia turbolenta e maggiore recupero di pressione sulla faccia posteriore;
 + drastica diminuzione di $Delta p$, abbattimento della resistenza di forma e crollo di $C_"D"$.
 
-#figure(include "../figs/dispensa-meccanica-dei-fluidi-2-fasi-202612021925-fig04.typ")
+#figure(include "../figs/cap8/cap8-fig16.typ")
 
 Il confronto tra regime subcritico ($"Re" < "Re"_c$, strato limite laminare) e regime supercritico ($"Re" > "Re"_c$, strato limite turbolento) mostra con evidenza come lo spostamento del punto di distacco verso valle restringa drasticamente la scia. Sulla curva $p(theta)$ ciò corrisponde a un prolungamento del tratto di recupero di pressione lungo la faccia posteriore, che avvicina la pressione a valle al valore del moto a potenziale e riduce l'integrale di pressione che determina la resistenza di forma. Così la dinamica di una pellicola fluida sottilissima (decine di micrometri–millimetro a $"Re" tilde.op 10^5$) controlla l'intero comportamento aerodinamico macroscopico del corpo: *agire sulla piccola scala consente di modificare la grande scala*.
 

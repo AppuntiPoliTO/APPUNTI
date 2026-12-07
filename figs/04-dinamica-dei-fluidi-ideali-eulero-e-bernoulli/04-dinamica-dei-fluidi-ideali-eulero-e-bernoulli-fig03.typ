@@ -1,6 +1,6 @@
 // 1. Condotto convergente: condizione di impermeabilità u · n = 0
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../style.typ": *
+#import "../comuni/style.typ": *
 
 #canvas(length: 0.6cm, {
   import draw: *

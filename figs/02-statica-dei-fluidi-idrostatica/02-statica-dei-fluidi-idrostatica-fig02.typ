@@ -1,6 +1,6 @@
 // Figura estratta da capitoli/02-statica-dei-fluidi-idrostatica.typ (riga 95) con LocalTypst
 #import "@preview/cetz:0.3.4": canvas, draw
-#import "../template.typ": *
+#import "../../template.typ": *
 
 #canvas(length: 1.3cm,{
   import draw: *
