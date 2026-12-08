@@ -254,9 +254,9 @@
     #v(0.1cm)
     #line(length: 100%, stroke: 1.4pt + black)
     #v(0.25cm, weak: true)
-    #text(size: 20pt, weight: "bold", fill: black)[Appunti di Analisi Matematica] \
+    #text(size: 20pt, weight: "bold", fill: black)[Appunti di Fondamenti di Meccanica Strutturale] \
     #v(0.2cm, weak: true)
-    #text(size: 11.5pt, style: "italic", fill: c-neutro)[Corso della Prof.ssa Luisa Mazzi] \
+    #text(size: 11.5pt, style: "italic", fill: c-neutro)[Corso della Prof. Firrone] \
     #v(0.18cm, weak: true)
     #line(length: 100%, stroke: 0.6pt + black)
     #v(0.25cm, weak: true)
