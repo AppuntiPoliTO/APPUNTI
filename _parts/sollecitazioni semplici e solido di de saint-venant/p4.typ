@@ -43,7 +43,7 @@ $ sigma_(x x) = N / A $
     Poiché $sigma_(x x) != 0$, le due uguaglianze sono soddisfatte solo se i momenti statici $S_z = integral_A y dif A$ e $S_y = integral_A z dif A$ si annullano, ossia se gli assi $y$ e $z$ sono baricentrici.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p4-01.jpg")) /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
+    #fig-safe(include "../../figs/p4-fig01.typ") /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
   ],
 )
 

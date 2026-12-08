@@ -17,7 +17,7 @@ Per descrivere lo stato di sollecitazione all'interno di un corpo deformabile me
     Consideriamo un corpo in equilibrio statico sotto un sistema generico di forze esterne e sezioniamolo idealmente con un piano. Ciascuna delle due parti separate resta in equilibrio sotto l'azione dei carichi e delle reazioni vincolari esterni applicati su di essa e delle *forze generalizzate interne* (le caratteristiche di sollecitazione) che l'altra parte esercita in modo continuo sulla sezione trasversale.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p3-01.jpg")) /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
+    #fig-safe(include "../../figs/p3-fig02.typ") /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
   ],
 )
 
@@ -48,7 +48,7 @@ La teoria tecnica delle travi deriva dagli studi sull'elasticità sviluppati da 
     - #ipotesi[forze di volume nulle e forze di superficie applicate esclusivamente sulle basi], con superficie laterale scarica.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p3-02.jpg")) /* figura materiale-c6-p3-02, pagina 12: Tenere solo il cilindro inferiore del ritaglio (scartare il cilindro superiore duplicato); */
+    #fig-safe(include "../../figs/p3-fig01.typ") /* figura materiale-c6-p3-02, pagina 12: Tenere solo il cilindro inferiore del ritaglio (scartare il cilindro superiore duplicato); */
   ],
 )
 
