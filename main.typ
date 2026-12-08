@@ -10,3 +10,6 @@ Inizia a scrivere qui...
 #include "sollecitazioni semplici e solido di de saint-venant.typ"
 #include "sistemi iperstatici.typ"
 #include "linea elastica.typ"
+#include "instabilita elastica.typ"
+#include "meccanica del continuo.typ"
+#include "criteri di cedimento statico.typ"

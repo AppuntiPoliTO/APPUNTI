@@ -1,0 +1,6 @@
+#include "_parts/meccanica del continuo/p1.typ"
+#include "_parts/meccanica del continuo/p2.typ"
+#include "_parts/meccanica del continuo/p3.typ"
+#include "_parts/meccanica del continuo/p4.typ"
+#include "_parts/meccanica del continuo/p5.typ"
+#include "_parts/meccanica del continuo/p6.typ"
