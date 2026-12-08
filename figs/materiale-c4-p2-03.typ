@@ -95,12 +95,9 @@ label("$A$", [0, 0], { anchor: "left", dx: -0.18, size: 9, color: COL_INK });
 label("$F$", [0, H], { anchor: "above-left", dx: -0.14, dy: 0.14, size: 9, color: COL_INK });
 label("$B$", [L, H], { anchor: "below-right", dx: 0.10, dy: -0.18, size: 9, color: COL_INK });
 label("$C$", [2 * L, H], { anchor: "below-left", dx: -0.12, dy: -0.18, size: 9, color: COL_INK });
-label("$D$", [4 * L, H], { anchor: "above-right", dx: 0.16, dy: 0.14, size: 9, color: COL_INK });
-label("$E$", [4 * L, 0], { anchor: "right", dx: 0.18, size: 9, color: COL_INK });
-
 // --- Livello 6: valori notevoli (posizionati sui rispettivi vertici senza sovrapposizioni) ---
 label('$4000 "N m"$', [0, H - 4000 * k], { anchor: "left", dx: -0.18, size: 8.5, color: COL_DIAG });
-label('$4000 "N m"$', [4000 * k, H - 0.34], { anchor: "right", dx: 0.04, size: 8.5, color: COL_DIAG });
+label('$4000 "N m"$', [4000 * k - 0.14, H - 0.62], { anchor: "right", dx: 0.10, size: 8.5, color: COL_DIAG });
 label('$-7000 "N m"$', [L, H + 7000 * k], { anchor: "above", dy: 0.16, size: 8.5, color: COL_DIAG });
 label('$0$', [2 * L + 0.12, H], { anchor: "above-right", dx: 0.08, dy: 0.14, size: 8.5, color: COL_DIAG });
 label('$3125 "N m"$', [xMaxCD, yMaxCD], { anchor: "below", dy: -0.18, size: 8.5, color: COL_DIAG });
