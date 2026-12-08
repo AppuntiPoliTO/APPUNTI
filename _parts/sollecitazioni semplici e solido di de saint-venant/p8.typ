@@ -19,7 +19,7 @@ A titolo di confronto, consideriamo un profilo HEB 200 ($h = 200 "mm"$, larghezz
 
 $ tau_(x z) = (100000 dot 138750) / (55134750 dot 15) = 16.8 "MPa" $
 
-#fig-safe(image("../../figs/materiale-c6-p8-01.jpg"), caption: [Distribuzione delle tensioni tangenziali nel modello a sezione sottile per una HEB 200 con $T_y = 100 "kN"$.]) /* figura materiale-c6-p8-01, pagina 9: Sezione a doppio T HEB 200 quotata ($200$, $200$, $15$, $9$) con assi $y, z$ e distribuzio */
+#fig-safe(include "../../figs/p8-fig02.typ", caption: [Distribuzione delle tensioni tangenziali nel modello a sezione sottile per una HEB 200 con $T_y = 100 "kN"$.]) /* figura materiale-c6-p8-01, pagina 9: Sezione a doppio T HEB 200 quotata ($200$, $200$, $15$, $9$) con assi $y, z$ e distribuzio */
 
 #nota[I due modelli differiscono solo nelle ali: poiché $tau_(x z) = 16.8 "MPa"$ supera nettamente $tau_(x y, a) = 2.5 "MPa"$, il modello a sezione sottile è più cautelativo per l'ala. Entrambi restano approssimazioni di primo ordine, superabili solo con metodi numerici (FEM).]
 
@@ -41,7 +41,7 @@ La posizione del CTT si individua immediatamente nei seguenti casi:
     Quando il CTT non è noto per simmetria, come nella sezione aperta a C, lo si determina imponendo l'equivalenza statica tra il taglio $T_y$ applicato nel CTT e le risultanti delle tensioni tangenziali nei tratti della sezione: $T_z = integral_A tau_(x z) dif A$ nelle due ali (coppia di braccio $h$) e $T_y = integral_A tau_(x y) dif A$ nell'anima.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p8-02.jpg")) /* figura materiale-c6-p8-02, pagina 17: Sezione aperta sottile a C con assi $y, z$, baricentro $G$, centro di taglio CTT sull'asse */
+    #fig-safe(include "../../figs/p8-fig01.typ") /* figura materiale-c6-p8-02, pagina 17: Sezione aperta sottile a C con assi $y, z$, baricentro $G$, centro di taglio CTT sull'asse */
   ],
 )
 

@@ -82,7 +82,7 @@ La sezione rettangolare rappresenta il caso più diretto, poiché la larghezza d
     In una sezione rettangolare di base $b$ e altezza $h$, la corda $b (y) = b$ è costante e il momento d'inerzia vale $I_z = b h^3 \/ 12$. La porzione superiore delimitata dalla coordinata $y$ ha area $b (h \/ 2 - y)$ e baricentro $G_0$ a distanza $y_0 = h \/ 4 + y \/ 2$ dall'asse $z$, per cui il suo momento statico è $S_z (y) = (b \/ 2) (h^2 \/ 4 - y^2)$.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p7-02.jpg")) /* figura materiale-c6-p7-02, pagina 17: Sezione rettangolare $b times h$ con assi $y, z$, porzione tratteggiata $S_z (y)$ con bari */
+    #fig-safe(include "../../figs/p7-fig02.typ") /* figura materiale-c6-p7-02, pagina 17: Sezione rettangolare $b times h$ con assi $y, z$, porzione tratteggiata $S_z (y)$ con bari */
   ],
 )
 

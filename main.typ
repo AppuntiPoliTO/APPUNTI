@@ -9,3 +9,4 @@ Inizia a scrivere qui...
 #include "geometria delle aree.typ"
 #include "sollecitazioni semplici e solido di de saint-venant.typ"
 #include "sistemi iperstatici.typ"
+#include "linea elastica.typ"
