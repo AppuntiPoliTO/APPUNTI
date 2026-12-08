@@ -32,7 +32,7 @@ Nella pratica ingegneristica assumono particolare rilievo due casi bidimensional
     La direzione $z$, normale al piano delle tensioni, risulta quindi una direzione principale a tensione nulla.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c9-p6-01.jpg")) /* figura materiale-c9-p6-01, pagina 7: Ridimensiona e ridisegna il cubetto elementare in stato di tensione piano con la terna car */
+    #fig-safe(include "../../figs/materiale-c9-p6-01.typ") /* figura materiale-c9-p6-01: Cubetto elementare in stato di tensione piano */
   ],
 )
 

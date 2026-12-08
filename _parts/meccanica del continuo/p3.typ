@@ -31,7 +31,7 @@ $ (sigma - (sigma_1 + sigma_2) / 2)^2 + tau^2 = ((sigma_1 - sigma_2) / 2)^2 $
     La circonferenza ha centro $C = ((sigma_1 + sigma_2) \/ 2, 0)$ e raggio $r = (sigma_1 - sigma_2) \/ 2$, e interseca l'asse $sigma$ nelle tensioni principali $sigma_1$ e $sigma_2$. Alla rotazione fisica $alpha$ della giacitura attorno a $p_3$ corrisponde sul cerchio un angolo al centro doppio pari a $2 alpha$.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c9-p3-01.jpg")) /* figura materiale-c9-p3-01, pagina 10: Cerchio di Mohr nel piano $sigma tau$ per il fascio attorno a $p_3$, con centro $C$ di asc */
+    #fig-safe(include "../../figs/materiale-c9-p3-01.typ") /* figura materiale-c9-p3-01: Cerchio di Mohr nel piano $sigma tau$ per il fascio attorno a $p_3$ */
   ],
 )
 
@@ -39,7 +39,7 @@ $ (sigma - (sigma_1 + sigma_2) / 2)^2 + tau^2 = ((sigma_1 - sigma_2) / 2)^2 $
 
 Ripetendo la costruzione per i fasci incardinati su $p_1$ e $p_2$, si ottengono tre circonferenze tangenti a coppie nei punti $sigma_1, sigma_2, sigma_3$ dell'asse $sigma$.
 
-#fig-safe(image("../../figs/materiale-c9-p3-02.jpg"), caption: [I tre cerchi di Mohr nello stato triassiale: l'area tratteggiata racchiude tutte le coppie $(sigma, tau)$ possibili al variare della giacitura in $P$.]) /* figura materiale-c9-p3-02, pagina 13: Tre semicerchi di Mohr $a$, $b$, $c$ nel piano $sigma tau$ con area tratteggiata compresa  */
+#fig-safe(include "../../figs/materiale-c9-p3-02.typ", caption: [I tre cerchi di Mohr nello stato triassiale: l'area evidenziata racchiude tutte le coppie $(sigma, tau)$ possibili al variare della giacitura in $P$.]) /* figura materiale-c9-p3-02: Tre cerchi di Mohr $a$, $b$, $c$ nel piano $sigma tau$ */
 
 L'area tratteggiata tra i tre cerchi è il luogo di tutte le coppie $(sigma, tau)$ possibili per qualsiasi normale $bold(n)$ in $P$. La tensione normale varia in $[sigma_3, sigma_1]$, mentre la tensione tangenziale raggiunge il massimo assoluto sul cerchio più grande (attorno a $p_2$):
 
@@ -63,7 +63,7 @@ $ bold(sigma) = mat(sigma_(x x), tau_(y x), 0; tau_(x y), sigma_(y y), 0; 0, 0, 
     Fissato il verso positivo di $alpha$ attorno a $z$ con la regola della mano destra, si posizionano nel piano $sigma tau$ i punti delle facce $x$ e $y$: se $tau_(i j)$ genera una coppia concorde con $alpha$, il punto sta nel *semipiano negativo* ($tau < 0$); se discorde, nel *semipiano positivo* ($tau > 0$).
   ],
   [
-    #fig-safe(image("../../figs/materiale-c9-p3-03.jpg")) /* figura materiale-c9-p3-03, pagina 16: Cubetto elementare con terna $x y z$, rotazione positiva $alpha$ attorno a $z$ e tensioni  */
+    #fig-safe(include "../../figs/materiale-c9-p3-03.typ") /* figura materiale-c9-p3-03: Cubetto elementare e costruzione inversa del cerchio di Mohr */
   ],
 )
 

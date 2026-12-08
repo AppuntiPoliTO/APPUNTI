@@ -108,31 +108,33 @@ circle(B, 0.072, { fill: COL_BLUE, stroke: null });
 // VISTA DESTRA: Sezione trasversale nel piano (z, y)
 // =========================================================================
 
-const C = [xC, 0];
-const r1 = 0.87;
-const a0 = 205;
-const a1 = 230;
-const r2 = 0.82;
-const a2 = -15.3;
+const R_sec = 1.48;
+const xCs = 4.05;
+const C = [xCs, 0];
+const r1 = 1.12;
+const a0 = 196;
+const a1 = 236;
+const r2 = 1.02;
+const a2 = -18;
 
 const P_B0 = polar(r1, a0, C);
 const P_B = polar(r1, a1, C);
 const P_2 = polar(r2, a2, C);
 
 // --- Circonferenza di sezione ---
-circle(C, R, { stroke: "#222222", width: 0.85, fill: "white" });
+circle(C, R_sec, { stroke: "#222222", width: 0.85, fill: "white" });
 
 // --- Assi y e z ---
-line(xC, -R - 0.34, xC, R, ST_AXIS);
-arrow(xC, R, xC, R + 0.80, {
+line(xCs, -R_sec - 0.34, xCs, R_sec, ST_AXIS);
+arrow(xCs, R_sec, xCs, R_sec + 0.75, {
   stroke: "black",
   width: 0.75,
   headSize: 0.16,
   headAngle: 26,
 });
 
-line(xC - R, 0, xC + R + 0.22, 0, ST_AXIS);
-arrow(xC - R, 0, xC - R - 0.82, 0, {
+line(xCs - R_sec, 0, xCs + R_sec + 0.25, 0, ST_AXIS);
+arrow(xCs - R_sec, 0, xCs - R_sec - 0.78, 0, {
   stroke: "black",
   width: 0.75,
   headSize: 0.16,
@@ -140,30 +142,30 @@ arrow(xC - R, 0, xC - R - 0.82, 0, {
 });
 
 // --- Raggi r1, r2 ---
-line(C, polar(r1 + 0.16, a0, C), ST_RAD);
-line(C, polar(r1 + 0.16, a1, C), ST_RAD);
+line(C, polar(r1 + 0.18, a0, C), ST_RAD);
+line(C, polar(r1 + 0.18, a1, C), ST_RAD);
 line(C, P_2, ST_RAD);
 
 // --- Angolo theta nella sezione ---
-const rTh = 0.45;
+const rTh = 0.56;
 arc(C[0], C[1], rTh, a0, a1, ST_THIN);
 arcArrow(C[0], C[1], rTh, 166, a0, {
   ...ST_THIN,
   headSize: 0.11,
   headAngle: 22,
 });
-arcArrow(C[0], C[1], rTh, 250, a1, {
+arcArrow(C[0], C[1], rTh, 256, a1, {
   ...ST_THIN,
   headSize: 0.11,
   headAngle: 22,
 });
 
 // --- Elementi dA1, dA2 e forze tangenziali dF1, dF2 ---
-rotatedSquare(P_B, 0.21, a1, { stroke: "#333333", width: 0.6, fill: "white" });
-rotatedSquare(P_2, 0.20, a2, { stroke: "#333333", width: 0.6, fill: "white" });
+rotatedSquare(P_B, 0.23, a1, { stroke: "#333333", width: 0.6, fill: "white" });
+rotatedSquare(P_2, 0.22, a2, { stroke: "#333333", width: 0.6, fill: "white" });
 
-const F1_end = polar(0.56, a1 + 90, P_B);
-const F2_end = polar(0.56, a2 + 90, P_2);
+const F1_end = polar(0.62, a1 + 90, P_B);
+const F2_end = polar(0.62, a2 + 90, P_2);
 arrow(P_B, F1_end, { stroke: "black", width: 0.7, headSize: 0.13, headAngle: 22 });
 arrow(P_2, F2_end, { stroke: "black", width: 0.7, headSize: 0.13, headAngle: 22 });
 
@@ -189,15 +191,15 @@ label("$theta$", [xOp + 0.05, -0.34], { anchor: "right", dx: 0.03, size: 9.5 });
 label("$x$", [xOp + 1.38, -0.10], { anchor: "below", dy: -0.05, size: 10 });
 
 // --- Etichette vista destra ---
-label("$y$", [xC, R + 0.72], { anchor: "right", dx: 0.14, size: 10.5 });
-label("$z$", [xC - R - 0.66, -0.10], { anchor: "below", dy: -0.06, size: 10.5 });
-label("$theta$", [xC - 0.26, 0.14], { anchor: "above", dy: 0.04, size: 9.5 });
-label("$B_0$", P_B0, { anchor: "above", dy: 0.11, size: 9.5 });
-label("$B$", [P_B[0] - 0.13, P_B[1]], { anchor: "left", dx: -0.05, size: 9.5 });
-label("$r_1$", mid(C, P_B, 0.56), { anchor: "above-left", dx: -0.04, dy: 0.03, size: 9.5 });
-label("$d A_1$", [P_B[0] + 0.15, P_B[1]], { anchor: "right", dx: 0.05, size: 10 });
-label("$d F_1$", F1_end, { anchor: "below", dy: -0.07, size: 10 });
-label("$r_2$", mid(C, P_2, 0.52), { anchor: "above", dy: 0.07, size: 9.5 });
-label("$d A_2$", [P_2[0] + 0.05, P_2[1] - 0.14], { anchor: "below", dy: -0.06, size: 10 });
-label("$d F_2$", F2_end, { anchor: "above-left", dx: -0.06, dy: 0.04, size: 10 });
+label("$y$", [xCs + 0.22, R_sec + 0.68], { anchor: "center", size: 10.5 });
+label("$z$", [xCs - R_sec - 0.68, -0.16], { anchor: "center", size: 10.5 });
+label("$theta$", [xCs - 0.72, -0.42], { anchor: "center", size: 9.5 });
+label("$B_0$", [P_B0[0] - 0.28, P_B0[1] - 0.08], { anchor: "center", size: 9.5 });
+label("$B$", [P_B[0] - 0.22, P_B[1] + 0.12], { anchor: "center", size: 9.5 });
+label("$r_1$", [mid(C, P_B, 0.58)[0] + 0.14, mid(C, P_B, 0.58)[1] - 0.18], { anchor: "center", size: 9.5 });
+label("$d A_1$", [P_B[0] + 0.34, P_B[1] + 0.05], { anchor: "center", size: 9.5 });
+label("$d F_1$", [F1_end[0] + 0.18, F1_end[1] - 0.16], { anchor: "center", size: 9.5 });
+label("$r_2$", mid(C, P_2, 0.52), { anchor: "above", dy: 0.09, size: 9.5 });
+label("$d A_2$", [P_2[0] + 0.08, P_2[1] - 0.28], { anchor: "center", size: 9.5 });
+label("$d F_2$", [F2_end[0] + 0.24, F2_end[1] + 0.06], { anchor: "center", size: 9.5 });
 ```)

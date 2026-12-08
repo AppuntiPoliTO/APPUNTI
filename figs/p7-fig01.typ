@@ -65,8 +65,8 @@ arrow([xMid + dimGap, yDim], [xR, yDim], ST_DIM_ARROW);
 
 // --- Livello 6: Etichette ---
 label("$d x$", [xMid, yDim], { anchor: "center", size: 11.5 });
-label("$display(integral_(A^*) sigma_(x x) d x d A)$", [xL - 0.32, yInt], { anchor: "left", size: 11 });
-label("$display(integral_(A^*) (sigma_(x x) + (d sigma_(x x))/(d x)) d x d A)$", [xR + 0.42, yInt], { anchor: "right", size: 11 });
+label("$display(integral_(A^*) sigma_(x x) dif A)$", [xL - 0.32, yInt], { anchor: "left", size: 11 });
+label("$display(integral_(A^*) (sigma_(x x) + (dif sigma_(x x))/(dif x) dif x) dif A)$", [xR + 0.42, yInt], { anchor: "right", size: 11 });
 label("$t_(x y) d x$", [-0.55, 0.47], { anchor: "below", size: 10 });
 label("$y$", [cx, 0.16], { anchor: "left", dx: -0.12, size: 10.5 });
 label("$x$", [-0.42, cy], { anchor: "below", dy: -0.14, size: 10.5 });

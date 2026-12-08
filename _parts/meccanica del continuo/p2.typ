@@ -76,7 +76,7 @@ I *piani ottaedrici* sono gli otto piani passanti per il punto $P$ le cui normal
     $ bold(n) = vec(1 \/ sqrt(3), 1 \/ sqrt(3), 1 \/ sqrt(3)) $
   ],
   [
-    #fig-safe(image("../../figs/materiale-c9-p2-01.jpg")) /* figura materiale-c9-p2-01, pagina 15: Ottaedro regolare centrato nell'origine del riferimento principale con assi $p_1$, $p_2$,  */
+    #fig-safe(include "../../figs/materiale-c9-p2-01.typ") /* figura materiale-c9-p2-01: Ottaedro regolare centrato nell'origine del riferimento principale con assi $p_1$, $p_2$, $p_3$ */
   ],
 )
 
