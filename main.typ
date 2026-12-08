@@ -6,3 +6,4 @@
 
 Inizia a scrivere qui...
 #include "caratteristiche di sollecitazione.typ"
+#include "geometria delle aree.typ"
