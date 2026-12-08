@@ -7,3 +7,4 @@
 Inizia a scrivere qui...
 #include "caratteristiche di sollecitazione.typ"
 #include "geometria delle aree.typ"
+#include "sollecitazioni semplici e solido di de saint-venant.typ"
