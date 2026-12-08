@@ -6,7 +6,12 @@
   let kw = if m.width > 0pt { size.width / m.width } else { 1 }
   let kh = if m.height > 0pt { max-h / m.height } else { 1 }
   let k = calc.min(1, kw, kh)
-  figure(scale(k * 100%, body, reflow: true), caption: caption)
+  let scaled = scale(k * 100%, body, reflow: true)
+  if caption == none {
+    align(center, scaled)
+  } else {
+    figure(scaled, caption: caption)
+  }
 })
 
 #let img-flag(id, pagina: none, src: none, kind: none, desc: "", max-h: 6cm, caption: none) = {
