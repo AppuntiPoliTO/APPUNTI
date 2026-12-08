@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.4cm, ```js
 // --- Parametri e stili ---
 const L = 4.6;
 const x0 = 1.60;
@@ -47,8 +47,8 @@ arrow(x1, yT - hT, x1, yT, ST_REAC);
 // Etichette taglio T
 label("$+$", x0 + 0.18 * L, yT + 0.34 * hT, { anchor: "center", size: 9, color: C_MAIN });
 label("$-$", x1 - 0.16 * L, yT - 0.50 * hT, { anchor: "center", size: 9, color: C_MAIN });
-label("$(q l)/2$", x0, yT + hT / 2, { anchor: "left", dx: -0.16, size: 9, color: C_REAC });
-label("$(q l)/2$", x1, yT - hT / 2, { anchor: "right", dx: 0.16, size: 9, color: C_REAC });
+label("$(q l)/2$", x0, yT + hT / 2, { anchor: "left", dx: -0.16, size: 12, color: C_REAC });
+label("$(q l)/2$", x1, yT - hT / 2, { anchor: "right", dx: 0.16, size: 12, color: C_REAC });
 
 circle(xCirc, yT + 0.50, rCirc, ST_CIRC);
 label("$T$", xCirc, yT + 0.50, { anchor: "center", size: 9, color: C_MAIN });
@@ -72,15 +72,15 @@ const yArc = yM + 0.28;
 arcArrow(x0 + 0.12, yArc, rArc, 118, 238, ST_REAC);
 arcArrow(x1 - 0.12, yArc, rArc, 62, -58, ST_REAC);
 
-label("$(q l^2)/12$", x0 + 0.12 - rArc, yArc, { anchor: "left", dx: -0.16, size: 9, color: C_REAC });
-label("$(q l^2)/12$", x1 - 0.12 + rArc, yArc, { anchor: "right", dx: 0.16, size: 9, color: C_REAC });
+label("$(q l^2)/12$", x0 + 0.12 - rArc, yArc, { anchor: "left", dx: -0.16, size: 12, color: C_REAC });
+label("$(q l^2)/12$", x1 - 0.12 + rArc, yArc, { anchor: "right", dx: 0.16, size: 12, color: C_REAC });
 
 // Massimo momento in mezzeria
 const pMax = [xMid, yM - hMBot];
 const pLead = [xMid + 0.78, yM - hMBot - 0.26];
 arrow(pMax, pLead, ST_LEAD);
 circle(pMax, 0.055, { fill: C_MAIN, stroke: null });
-label("$(q l^2)/24$", pLead, { anchor: "right", dx: 0.15, size: 9, color: C_MAIN });
+label("$(q l^2)/24$", pLead, { anchor: "right", dx: 0.15, size: 12, color: C_MAIN });
 
 circle(xCirc, yM + 0.72, rCirc, ST_CIRC);
 label("$M$", xCirc, yM + 0.72, { anchor: "center", size: 9, color: C_MAIN });
