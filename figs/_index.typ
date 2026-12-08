@@ -28,4 +28,8 @@
   "materiale-c6-p7-02": (type: "png", path: "materiale-c6-p7-02.jpg"),
   "materiale-c6-p8-01": (type: "png", path: "materiale-c6-p8-01.jpg"),
   "materiale-c6-p8-02": (type: "png", path: "materiale-c6-p8-02.jpg"),
+  "materiale-c8-p1-01": (type: "typ", path: "materiale-c8-p1-01.typ"),
+  "materiale-c8-p1-02": (type: "typ", path: "materiale-c8-p1-02.typ"),
+  "materiale-c8-p2-01": (type: "typ", path: "materiale-c8-p2-01.typ"),
+  "materiale-c8-p2-02": (type: "typ", path: "materiale-c8-p2-02.typ"),
 )
