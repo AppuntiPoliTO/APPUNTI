@@ -40,7 +40,7 @@ Ripetendo la costruzione per i fasci incardinati su $p_1$ e $p_2$, si ottengono 
 
 #fig-safe(include "../../figs/materiale-c9-p3-02.typ", caption: [I tre cerchi di Mohr nello stato triassiale: l'area evidenziata racchiude tutte le coppie $(sigma, tau)$ possibili al variare della giacitura in $P$.]) /* figura materiale-c9-p3-02: Tre cerchi di Mohr $a$, $b$, $c$ nel piano $sigma tau$ */
 
-L'area tratteggiata tra i tre cerchi è il luogo di tutte le coppie $(sigma, tau)$ possibili per qualsiasi normale $bold(n)$ in $P$. La tensione normale varia in $[sigma_3, sigma_1]$, mentre la tensione tangenziale raggiunge il massimo assoluto sul cerchio più grande (attorno a $p_2$):
+L'area evidenziata tra i tre cerchi è il luogo di tutte le coppie $(sigma, tau)$ possibili per qualsiasi normale $bold(n)$ in $P$. La tensione normale varia in $[sigma_3, sigma_1]$, mentre la tensione tangenziale raggiunge il massimo assoluto sul cerchio più grande (attorno a $p_2$):
 
 $ tau_"max" = (sigma_1 - sigma_3) / 2 $
 

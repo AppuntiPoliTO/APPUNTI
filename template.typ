@@ -256,7 +256,7 @@
     #v(0.25cm, weak: true)
     #text(size: 20pt, weight: "bold", fill: black)[Appunti di Fondamenti di Meccanica Strutturale] \
     #v(0.2cm, weak: true)
-    #text(size: 11.5pt, style: "italic", fill: c-neutro)[Corso della Prof. Firrone] \
+    #text(size: 11.5pt, style: "italic", fill: c-neutro)[Corso del Prof. Firrone] \
     #v(0.18cm, weak: true)
     #line(length: 100%, stroke: 0.6pt + black)
     #v(0.25cm, weak: true)
@@ -295,12 +295,12 @@
       #text(size: 10.5pt, weight: "bold", fill: black)[Guida alla lettura e convenzioni del corso]
       #v(0.25em)
       #set text(size: 9pt)
-      Questo volume raccoglie la trattazione completa di *Analisi Matematica*, integrando teoria, dimostrazioni rigorose, esempi e richiami diretti dai temi d'esame e dai feedback ufficiali del corso.
+      Questo volume raccoglie la trattazione di *Fondamenti di Meccanica Strutturale*, integrando teoria, dimostrazioni, esempi e le domande ricorrenti d'esame all'interno dei rispettivi capitoli.
       #v(0.35em)
-      - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un teorema.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*ardesia*]) = _Dimostrazione / Nota d'esame / Procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
-      - *Codice cromatico delle figure:* #swatch(c-geo, [assi, pareti e quote]) · #swatch(c-norm, [curve $f(x)$ e grafici]) · #swatch(c-vel, [tangenti, asintoti e intorni]) · #swatch(c-forza, [confronti e intervalli]) · #swatch(c-fluido, [aree integrali]).
-      - *Convenzioni di notazione:* $Rbar = RR union {-infinity, +infinity}$, $dom f$ dominio di $f$, $xbar$ punto di accumulazione nei limiti, $x_0$ punto di derivazione/sviluppo o singolarità, $B_delta (xbar)$ intorno di raggio $delta$, $log$ logaritmo naturale, $dif x$ differenziale diritto, $C^k (I)$ classe delle funzioni derivabili $k$ volte con derivata continua su $I$.
+      - *Codifica visiva del testo:* *grassetto* = concetto chiave o grandezza fisica; _corsivo_ = termine appena definito o ipotesi (_isotropo_, _lineare elastico_, _piccoli spostamenti_); #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un'equazione.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota fisica / richiamo_; #swatch(c-esame, [*ardesia*]) = _Nota d'esame e procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
+      - *Codice cromatico delle figure:* #swatch(c-geo, [travi, sezioni, vincoli e quote]) · #swatch(c-vel, [carichi applicati]) · #swatch(c-norm, [reazioni vincolari, normali e curve]) · #swatch(c-forza, [tensioni e diagrammi delle CdS]) · #swatch(c-fluido, [riempimento dei diagrammi]).
+      - *Convenzioni di notazione:* asse della trave $x$, sezione nel piano $y$-$z$; caratteristiche di sollecitazione $N$, $T_y$, $T_z$, $M_t$, $M_(f y)$, $M_(f z)$; tensioni $sigma_(x x)$, $tau_(x y)$; deformazioni $epsilon_(x x)$, $gamma_(x y)$; costanti elastiche $E$, $G$, $nu$; momenti d'inerzia $I_y$, $I_z$, $I_p$, $I_t$.
     ],
   )
 }
@@ -328,7 +328,7 @@
         spacing: 3pt,
         grid(
           columns: (1fr, 1fr),
-          align(left)[_Appunti di Analisi Matematica_],
+          align(left)[_Appunti di Fondamenti di Meccanica Strutturale_],
           align(right)[#cur.body],
         ),
         line(length: 100%, stroke: 0.4pt + luma(205)),

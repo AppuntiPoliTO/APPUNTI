@@ -95,9 +95,10 @@ Questo approccio consente di sfruttare i *casi notevoli* di travi a singola camp
 La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazioni agli estremi degli schemi isostatici fondamentali di lunghezza $L$ e rigidezza flessionale $E I_z$ costante, utili nell'applicazione diretta del principio di sovrapposizione degli effetti:
 
 #block(breakable: false)[
-  #set text(size: 9.5pt)
+  #set text(size: 9pt)
   #table(
     columns: (1.7fr, 1.05fr, 1.25fr),
+    inset: (x: 5pt, y: 4pt),
     align: (left, center, center),
     fill: (_, row) => if row == 0 { c-tabella-head } else if calc.odd(row) { white } else { c-tabella-stripe },
     table.header(
@@ -110,7 +111,7 @@ La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazion
     [*Mensola*, coppia $M$ all'estremità], [$(M L^2) / (2 E I_z)$], [$theta_"lib" = (M L) / (E I_z)$],
     [*Appoggiata*, forza $P$ in mezzeria], [$(P L^3) / (48 E I_z)$], [$theta_A = theta_B = (P L^2) / (16 E I_z)$],
     [*Appoggiata*, carico uniforme $q$], [$(5 q L^4) / (384 E I_z)$], [$theta_A = theta_B = (q L^3) / (24 E I_z)$],
-    [*Appoggiata*, coppia $M$ in un estremo ($B$)], [$(M L^2) / (9 sqrt(3) E I_z)$ \ _(a $x = L \/ sqrt(3)$)_], [$theta_B = (M L) / (3 E I_z)$, $theta_A = (M L) / (6 E I_z)$],
+    [*Appoggiata*, coppia $M$ in un estremo ($B$)], [$(M L^2) / (9 sqrt(3) E I_z)$ \ _(a $x = L \/ sqrt(3)$ da $A$)_], [$theta_B = (M L) / (3 E I_z)$, $theta_A = (M L) / (6 E I_z)$],
   )
 ]
 

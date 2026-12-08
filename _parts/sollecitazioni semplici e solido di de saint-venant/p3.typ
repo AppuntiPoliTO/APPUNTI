@@ -40,7 +40,7 @@ La teoria tecnica delle travi deriva dagli studi sull'elasticità sviluppati da 
   gutter: 1.2em,
   [
     Il solido è definito dalle seguenti ipotesi fondamentali:
-    - #ipotesi[materiale lineare elastico, omogeneo e isotropo];
+    - #ipotesi[materiale lineare elastico, omogeneo e isotropo]\;
     - geometria cilindrica retta a sezione trasversale costante, con dimensioni della sezione molto minori rispetto alla lunghezza del cilindro;
     - solido libero ed equilibrato sotto il sistema di carichi esterni;
     - #ipotesi[forze di volume nulle e forze di superficie applicate esclusivamente sulle basi], con superficie laterale scarica.

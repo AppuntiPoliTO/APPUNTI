@@ -1,6 +1,7 @@
 #import "../../figs/_helpers.typ": fig-safe, img-flag
 #import "../../template.typ": *
 
+#set list(spacing: 0.55em)
 = Sistemi e modelli
 
 La meccanica strutturale studia l'equilibrio, la deformazione e la resistenza dei corpi solidi soggetti a carichi esterni e vincoli. Prima di analizzare le sollecitazioni interne e lo stato tensionale, occorre scegliere il modello geometrico più adeguato al componente reale e classificarne il sistema di vincoli dal punto di vista cinematico e statico.
@@ -21,9 +22,10 @@ Un corpo rigido libero possiede $3$ *gradi di libertà* (GdL) nel piano (due tra
 I *vincoli* limitano gli spostamenti di uno o più punti della struttura introducendo un numero di *gradi di vincolo* (GdV) pari al numero di componenti di moto impedite, a ciascuno dei quali corrisponde una reazione vincolare incognita:
 
 #block(breakable: false)[
-  #set text(size: 9.5pt)
+  #set text(size: 9pt)
   #table(
     columns: (1.2fr, 0.55fr, 1.5fr, 1.4fr),
+    inset: (x: 5pt, y: 4pt),
     align: (left, center, left, left),
     fill: (_, row) => if row == 0 { c-tabella-head } else if calc.odd(row) { white } else { c-tabella-stripe },
     table.header(
