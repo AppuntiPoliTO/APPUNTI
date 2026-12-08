@@ -95,7 +95,6 @@ Questo approccio consente di sfruttare i *casi notevoli* di travi a singola camp
 La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazioni agli estremi degli schemi isostatici fondamentali di lunghezza $L$ e rigidezza flessionale $E I_z$ costante, utili nell'applicazione diretta del principio di sovrapposizione degli effetti:
 
 #block(breakable: false)[
-  #set text(size: 8.8pt)
   #table(
     columns: (1.7fr, 1.05fr, 1.25fr),
     inset: (x: 5pt, y: 3pt),
