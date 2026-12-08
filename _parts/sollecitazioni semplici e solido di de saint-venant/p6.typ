@@ -14,7 +14,7 @@ Per materiale omogeneo, _isotropo_ ed _elastico lineare_, la legge di Hooke a ta
 
 $ tau = G gamma = G r theta / l $
 
-#fig-safe(image("../../figs/materiale-c6-p6-01.jpg"), caption: [Tronco circolare di lunghezza $l$ soggetto a momento torcente $M_t$ (sinistra) e sezione trasversale con forze tangenziali elementari (destra).]) /* figura materiale-c6-p6-01, pagina 7: Ridurre il ritaglio ai soli due schemi affiancati, eliminando eventuali testi di contorno  */
+#fig-safe(include "../../figs/p6-fig01.typ", caption: [Tronco circolare di lunghezza $l$ soggetto a momento torcente $M_t$ (sinistra) e sezione trasversale con forze tangenziali elementari (destra).]) /* figura materiale-c6-p6-01, pagina 7: Ridurre il ritaglio ai soli due schemi affiancati, eliminando eventuali testi di contorno  */
 
 Su ogni area elementare $dif A$ a distanza $r$ dal baricentro agisce la forza tangenziale $dif F = tau dif A$, ortogonale al raggio. Imponendo l'equivalenza alla rotazione attorno all'asse $x$, si ottiene:
 
@@ -84,7 +84,7 @@ Consideriamo una trave con sezione chiusa a parete sottile di forma generica e s
     - il *flusso di taglio* $q = tau s$ è costante lungo tutto il perimetro chiuso della sezione.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p6-02.jpg")) /* figura materiale-c6-p6-02, pagina 20: Sezione chiusa a parete sottile di forma generica con linea mediana tratteggiata, area rac */
+    #fig-safe(include "../../figs/p6-fig02.typ") /* figura materiale-c6-p6-02, pagina 20: Sezione chiusa a parete sottile di forma generica con linea mediana tratteggiata, area rac */
   ],
 )
 
@@ -98,7 +98,7 @@ Su un tratto elementare di parete di lunghezza $dif l$ e area $dif A = s dif l$ 
     Detto $delta$ il braccio di $dif F$ rispetto al baricentro della sezione (distanza dal baricentro alla retta tangente alla linea mediana), il triangolo elementare di base $dif l$ e altezza $delta$ ha area $dif Omega = (1 \/ 2) delta dif l$, da cui $dif l dot delta = 2 dif Omega$.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p6-03.jpg")) /* figura materiale-c6-p6-03, pagina 22: Elemento infinitesimo di parete sottile di spessore $s$ e lunghezza $dif l$, con forza tan */
+    #fig-safe(include "../../figs/p6-fig03.typ") /* figura materiale-c6-p6-03, pagina 22: Elemento infinitesimo di parete sottile di spessore $s$ e lunghezza $dif l$, con forza tan */
   ],
 )
 

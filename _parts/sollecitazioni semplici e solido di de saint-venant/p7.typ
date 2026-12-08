@@ -32,7 +32,7 @@ Sezioniamo la sezione trasversale con una corda di larghezza $b$ parallela all'a
     Imponiamo l'equilibrio alla traslazione lungo l'asse $x$ della porzione superiore del concio, compresa tra le due aree $A^*$ distanti $dif x$. La forza tangenziale $t_(x y) dif x$ scambiata sul piano di taglio equilibra la differenza tra le risultanti delle tensioni normali $sigma_(x x)$ agenti sulle due facce trasversali.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p7-01.jpg")) /* figura materiale-c6-p7-01, pagina 9: Schema laterale del concio di lunghezza $dif x$ con terna $x, y, z$ e taglio tratteggiato  */
+    #fig-safe(include "../../figs/p7-fig01.typ") /* figura materiale-c6-p7-01, pagina 9: Schema laterale del concio di lunghezza $dif x$ con terna $x, y, z$ e taglio tratteggiato  */
   ],
 )
 
