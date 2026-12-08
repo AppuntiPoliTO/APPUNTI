@@ -95,10 +95,10 @@ Questo approccio consente di sfruttare i *casi notevoli* di travi a singola camp
 La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazioni agli estremi degli schemi isostatici fondamentali di lunghezza $L$ e rigidezza flessionale $E I_z$ costante, utili nell'applicazione diretta del principio di sovrapposizione degli effetti:
 
 #block(breakable: false)[
-  #set text(size: 9pt)
+  #set text(size: 8.8pt)
   #table(
     columns: (1.7fr, 1.05fr, 1.25fr),
-    inset: (x: 5pt, y: 4pt),
+    inset: (x: 5pt, y: 3pt),
     align: (left, center, center),
     fill: (_, row) => if row == 0 { c-tabella-head } else if calc.odd(row) { white } else { c-tabella-stripe },
     table.header(
@@ -117,6 +117,8 @@ La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazion
 
 === Esempio: trave appoggiata con sbalzo
 
+#[
+#show math.equation.where(block: true): set block(above: 0.75em, below: 0.75em)
 #figrid(
   columns: (1.15fr, 0.85fr),
   gutter: 1.2em,
@@ -146,3 +148,4 @@ $ v_1 = theta_(B, 1) dot a = (F_1 (2 a)^2) / (16 E I_z) a = (F_1 a^3) / (4 E I_z
 *Sovrapposizione dei contributi.* Assumendo positivi gli spostamenti rivolti verso l'alto, la freccia risultante nell'estremità libera $C$ è la somma algebrica dei tre contributi:
 
 $ v_T = v_1 - v_2 - v_3 = (F_1 a^3) / (4 E I_z) - (2 F_2 a^3) / (3 E I_z) - (F_2 a^3) / (3 E I_z) = (F_1 a^3) / (4 E I_z) - (F_2 a^3) / (E I_z) $
+]
