@@ -61,30 +61,45 @@ Consideriamo un portale piano isostatico formato da due sottostrutture collegate
   ],
 )
 
-Separando il portale nella cerniera interna $C$, si impone prima l'equilibrio della sottostruttura 2 ($C D E$, con $H_C$ assunta verso sinistra e $V_C$ verso l'alto) e poi quello della sottostruttura 1 ($A F B C$, dove in $C$ agiscono le azioni uguali e contrarie, $H_C$ verso destra e $V_C$ verso il basso, con $H_A$ verso sinistra, $V_A$ verso il basso e $V_B$ verso l'alto):
+*1. Reazioni vincolari.* Separando il portale nella cerniera interna $C$, si risolve prima la sottostruttura 2 ($C D E$, assumendo $H_C$ a sinistra, $V_C$ e $V_E$ verso l'alto) e poi la sottostruttura 1 ($A F B C$, dove in $C$ agiscono le azioni opposte $H_C$ a destra e $V_C$ verso il basso, con $H_A$ a sinistra, $V_A$ verso il basso e $V_B$ verso l'alto):
 
 $
   &"Sottostruttura 2" (C D E): quad &&cases(
-    -H_C + q L = 0 &==> H_C = 2000 "N",
-    2 L V_E - q (2 L) L + q L dot L / 2 = 0 &==> V_E = 1500 "N",
-    V_C + V_E - q (2 L) = 0 &==> V_C = 2500 "N",
+    -H_C + q L = 0 &quad ==> H_C = 2000 "N",
+    2 L V_E - q (2 L) L + q L dot L / 2 = 0 &quad ==> V_E = 1500 "N",
+    V_C + V_E - q (2 L) = 0 &quad ==> V_C = 2500 "N",
   ) \
   &"Sottostruttura 1" (A F B C): quad &&cases(
-    -H_A + H_C = 0 &==> H_A = 2000 "N",
-    V_A L - H_A L - q L dot L / 2 - V_C L = 0 &==> V_A = 5500 "N",
-    V_B - V_A - q L - V_C = 0 &==> V_B = 10000 "N",
+    -H_A + H_C = 0 &quad ==> H_A = 2000 "N",
+    V_A L - H_A L - q L dot L / 2 - V_C L = 0 &quad ==> V_A = 5500 "N",
+    V_B - V_A - q L - V_C = 0 &quad ==> V_B = 10000 "N",
   )
 $
 
-Tutti i risultati sono positivi, quindi i versi effettivi coincidono con quelli assunti (e soddisfano l'equilibrio globale del portale).
+Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quelli assunti.
 
-Percorrendo il portale in senso orario ($A -> F -> B -> C -> D -> E$) con fibre interne assunte come inferiori ($M_f > 0$ tende le fibre interne), i vincoli e i nodi individuano cinque tratti regolari. Nei tratti con sezione positiva ($S_1^+$, $S_2^+$, $S_4^+$) si isola il tronco a monte e la coordinata locale $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con sezione negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
+*2. Caratteristiche di sollecitazione.* Percorrendo il portale in senso orario ($A -> F -> B -> C -> D -> E$) con fibre interne assunte come inferiori ($M_f > 0$ tende le fibre interne), i vincoli e i nodi individuano cinque tratti regolari. Nei tratti con faccia positiva ($S_1^+$, $S_2^+$, $S_4^+$) la coordinata $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con faccia negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
 
-- *ritto* $A F$ ($S_1^+$, $xi in [0, L]$ da $A$ a $F$): $N = V_A = 5500 "N"$ (trazione), $T = H_A = 2000 "N"$, $M_f (xi) = H_A xi$ (lineare da $0$ in $A$ a $4000 "N m"$ in $F$);
-- *tratto* $F B$ ($S_2^+$, $xi in [0, L]$ da $F$ a $B$): $N = H_A = 2000 "N"$ (trazione), $T = -V_A = -5500 "N"$, $M_f (xi) = H_A L - V_A xi$ (lineare da $4000 "N m"$ in $F$ a $-7000 "N m"$ in $B$, con zero in $xi_0 = H_A L \/ V_A = 8 \/ 11 "m" approx 0.73 "m"$ da $F$);
-- *tratto* $B C$ ($S_3^-$, $xi in [0, L]$ da $C$ a $B$): $N = H_C = 2000 "N"$ (trazione), $T (xi) = V_C + q xi$ (da $2500 "N"$ in $C$ a $4500 "N"$ in $B$), $M_f (xi) = -V_C xi - q xi^2 \/ 2$ (parabolico da $0$ in $C$ a $-7000 "N m"$ in $B$);
-- *tratto* $C D$ ($S_4^+$, $xi in [0, 2 L]$ da $C$ a $D$): $N = H_C = 2000 "N"$ (trazione), $T (xi) = V_C - q xi$ (da $2500 "N"$ in $C$ a $-1500 "N"$ in $D$), $M_f (xi) = V_C xi - q xi^2 \/ 2$ (parabolico da $0$ in $C$ a $2000 "N m"$ in $D$), con $T = 0$ per $xi^* = V_C \/ q = 2.5 "m"$ da $C$ dove $M_(f, "max") = 3125 "N m"$;
-- *ritto* $D E$ ($S_5^-$, $xi in [0, L]$ da $E$ a $D$): $N = -V_E = -1500 "N"$ (compressione), $T (xi) = -q xi$ (da $0$ in $E$ a $-2000 "N"$ in $D$), $M_f (xi) = q xi^2 \/ 2$ (parabolico da $0$ in $E$ a $2000 "N m"$ in $D$).
+#block(breakable: false)[
+  #set text(size: 9pt)
+  #table(
+    columns: (auto, auto, auto, auto, 1fr),
+    align: (left, left, center, left, left),
+    fill: (_, row) => if row == 0 { c-tabella-head } else if calc.odd(row) { white } else { c-tabella-stripe },
+    table.header(
+      text(fill: c-tabella-head-text, weight: "bold")[Tratto],
+      text(fill: c-tabella-head-text, weight: "bold")[Sezione e $xi$],
+      text(fill: c-tabella-head-text, weight: "bold")[$N$ [N]],
+      text(fill: c-tabella-head-text, weight: "bold")[$T (xi)$ [N]],
+      text(fill: c-tabella-head-text, weight: "bold")[$M_f (xi)$ [N m] e valori notevoli],
+    ),
+    [*Ritto* $A F$], [$S_1^+$, $[0, L]$ da $A$ a $F$], [$+5500$ \ _(traz.)_], [$+2000$], [$H_A xi$: lineare da $0$ ($A$) a $+4000$ ($F$)],
+    [*Tratto* $F B$], [$S_2^+$, $[0, L]$ da $F$ a $B$], [$+2000$ \ _(traz.)_], [$-5500$], [$H_A L - V_A xi$: lineare da $+4000$ ($F$) a $-7000$ ($B$); nullo a $xi_0 = 8 \/ 11 "m" approx 0.73 "m"$ da $F$],
+    [*Tratto* $B C$], [$S_3^-$, $[0, L]$ da $C$ a $B$], [$+2000$ \ _(traz.)_], [$V_C + q xi$ \ ($+2500 -> +4500$)], [$-V_C xi - q xi^2 \/ 2$: parabolico da $0$ ($C$) a $-7000$ ($B$)],
+    [*Tratto* $C D$], [$S_4^+$, $[0, 2 L]$ da $C$ a $D$], [$+2000$ \ _(traz.)_], [$V_C - q xi$ \ ($+2500 -> -1500$)], [$V_C xi - q xi^2 \/ 2$: parabolico da $0$ ($C$) a $+2000$ ($D$); $T = 0$ a $xi^* = 2.5 "m"$ con $M_(f, "max") = +3125$],
+    [*Ritto* $D E$], [$S_5^-$, $[0, L]$ da $E$ a $D$], [$-1500$ \ _(compr.)_], [$-q xi$ \ ($0 -> -2000$)], [$q xi^2 \/ 2$: parabolico da $0$ ($E$) a $+2000$ ($D$)],
+  )
+]
 
 #fig-safe(include "../../figs/materiale-c4-p2-03.typ", caption: [Diagramma del momento flettente $M_f$ del portale, tracciato dalla parte delle fibre tese.]) /* figura materiale-c4-p2-03, pagina 19: Mostrare soltanto il diagramma inferiore del momento flettente $M_f$ del portale $A F B C  */
 
