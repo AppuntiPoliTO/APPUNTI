@@ -16,15 +16,13 @@ $ epsilon_(x x) = (Delta l) / l $
 
 Per caratterizzare staticamente la risposta meccanica dei materiali si eseguono prove sperimentali di trazione e compressione mediante macchine idrauliche o elettromeccaniche, costituite da una struttura fissa e da una struttura mobile dotate di ganasce di serraggio per il provino. La prova di trazione è condotta preferibilmente in _controllo di deformazione_, applicando il carico lentamente in modo da rimanere in regime statico (per i metalli si imposta una velocità di deformazione compresa tra $2.5 dot 10^(-4) "s"^(-1)$ e $2.5 dot 10^(-3) "s"^(-1)$), secondo le prescrizioni delle normative tecniche (ad esempio UNI EN ISO).
 
-#grid(
-  columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+#figrid(
+
   [
     I provini per la prova di trazione presentano due *teste di serraggio* raccordate a un tratto utile calibrato di lunghezza iniziale $L_0$ e sezione iniziale $S_0$. Si impiegano di norma provini a sezione circolare con rapporto $L_0 \/ d approx 15$, oppure provini piatti a sezione rettangolare ($S_0 = a b$). Al termine della prova si rilevano la lunghezza finale $L_u$ e l'area ristretta $S_u$ nella zona di rottura. Per le prove di compressione si adottano invece provini cilindrici corti.
   ],
   [
-    #fig-safe(include "../../figs/p1-fig01.typ") /* figura materiale-c6-p1-01, pagina 8: Ridisegna i tre schemi del provino di trazione: provino cilindrico con sezione $S_0$, diam */
+    #include "../../figs/p1-fig01.typ" /* figura materiale-c6-p1-01, pagina 8: Ridisegna i tre schemi del provino di trazione: provino cilindrico con sezione $S_0$, diam */
   ],
 )
 
