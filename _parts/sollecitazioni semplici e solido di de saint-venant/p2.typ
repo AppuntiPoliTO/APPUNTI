@@ -23,7 +23,7 @@ dove il rapporto $E A \/ l$ definisce la *rigidezza assiale* della trave.
     La costante adimensionale $nu$ è il *coefficiente di Poisson*, compreso tra $0.25$ e $0.35$ per i materiali metallici.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p2-01.jpg")) /* figura materiale-c6-p2-01, pagina 3: Mostrare il provino prismatico indeformato (linea continua, lunghezza $l$ e larghezza $a$) */
+    #fig-safe(include "../../figs/p2-fig01.typ") /* figura materiale-c6-p2-01, pagina 3: Mostrare il provino prismatico indeformato (linea continua, lunghezza $l$ e larghezza $a$) */
   ],
 )
 

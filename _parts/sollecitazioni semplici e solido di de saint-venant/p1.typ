@@ -32,7 +32,7 @@ Per caratterizzare staticamente la risposta meccanica dei materiali si eseguono 
 
 Dalla prova di trazione si ricava il *diagramma tensione-deformazione* $sigma$-$epsilon$, che lega la tensione nominale all'allungamento relativo ed è convenzionalmente suddiviso in quattro zone principali, illustrate nella figura seguente.
 
-#fig-safe(image("../../figs/materiale-c6-p1-02.jpg"), caption: [Diagramma tensione-deformazione $sigma$-$epsilon$ di un materiale duttile con le quattro zone caratteristiche.]) /* figura materiale-c6-p1-02, pagina 10: Ridisegna la curva $sigma$-$epsilon$ con assi etichettati $sigma$ (verticale) ed $epsilon$ */
+#fig-safe(include "../../figs/p1-fig02.typ", caption: [Diagramma tensione-deformazione $sigma$-$epsilon$ di un materiale duttile con le quattro zone caratteristiche.]) /* figura materiale-c6-p1-02, pagina 10: Ridisegna la curva $sigma$-$epsilon$ con assi etichettati $sigma$ (verticale) ed $epsilon$ */
 
 Le quattro regioni del diagramma descrivono l'evoluzione del comportamento meccanico del provino al crescere della deformazione:
 
