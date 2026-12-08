@@ -118,19 +118,10 @@ La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazion
 
 #[
 #show math.equation.where(block: true): set block(above: 0.75em, below: 0.75em)
-#figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
-  [
-    Consideriamo una trave prismatica $A B C$ di rigidezza flessionale $E I_z$ costante, vincolata con un carrello in $A$ e una cerniera in $B$ (luce $A B = 2 a$) e dotata di uno sbalzo $B C$ di lunghezza $a$. La trave è caricata da una forza verticale $F_1$ verso il basso in mezzeria del tratto $A B$, da una forza verticale $F_2$ verso il basso all'estremità libera $C$ e da una forza assiale $F_3$ in $C$. Si vuole determinare la freccia verticale totale $v_T$ in $C$.
-  ],
-  [
-    .]
-  ],
-)
-#figure(include "../../figs/materiale-c7-p2-02.typ" /* figura materiale-c7-p2-02, pagina 11: Schema statico della trave $A B C$ con carrello in $A$, cerniera in $B$, estremità libera  */
-    #v(0.35em)
-    #dida[Trave semplicemente appoggiata con sbalzo soggetta a più carichi concentrati
+
+Consideriamo una trave prismatica $A B C$ di rigidezza flessionale $E I_z$ costante, vincolata con un carrello in $A$ e una cerniera in $B$ (luce $A B = 2 a$) e dotata di uno sbalzo $B C$ di lunghezza $a$. La trave è caricata da una forza verticale $F_1$ verso il basso in mezzeria del tratto $A B$, da una forza verticale $F_2$ verso il basso all'estremità libera $C$ e da una forza assiale $F_3$ in $C$. Si vuole determinare la freccia verticale totale $v_T$ in $C$.
+
+#figure(include "../../figs/materiale-c7-p2-02.typ")
 Nell'ipotesi di _piccoli spostamenti_, la forza assiale $F_3$ induce solo sforzo normale nel tratto $B C$ senza generare momento flettente né spostamento trasversale in $C$. La freccia verticale $v_T$ si ottiene quindi sovrapponendo i soli effetti di $F_1$ e $F_2$.
 
 *Contributo del solo carico $F_1$.* Il tratto $A B$ si comporta come una trave semplicemente appoggiata di luce $2 a$ con carico concentrato in mezzeria, mentre lo sbalzo $B C$ è scarico ($M_(f z) = 0$) e rimane rettilineo ruotando rigidamente dell'angolo $theta_(B, 1)$ assunto dalla sezione in $B$. Dal caso notevole della trave appoggiata con carico in mezzeria si ha $theta_(B, 1) = F_1 (2 a)^2 \/ (16 E I_z)$ in senso antiorario, che solleva l'estremità $C$ verso l'alto di:
