@@ -89,7 +89,7 @@ label("B", [-1.50, -0.06], { anchor: "below-right", dx: 0.04, dy: -0.03, size: 1
 label("C", ptC, { anchor: "above", dy: 0.07, size: 10 });
 label("D", ptD, { anchor: "right", dx: 0.12, dy: 0.02, size: 10 });
 label("$D'$", [ptDp[0] + 0.16, ptDp[1] + 0.06], { anchor: "center", size: 9.5, color: COL_RED });
-label("curva reale", [1.15, 1.88], { anchor: "center", size: 8.5, color: COL_RED });
+label("curva reale", [2.52, 1.82], { anchor: "center", size: 8.5, color: COL_RED });
 label("K", [ptK[0] - 0.12, ptK[1] + 0.15], { anchor: "center", size: 9.5, color: COL_BLUE });
 label("L", [ptL[0] - 0.16, yO + 0.20], { anchor: "center", size: 9, color: COL_BLUE });
 label("$epsilon_\"pl\"$", [(xO + xL) / 2 + 0.06, yO - 0.22], { anchor: "center", size: 8.5, color: COL_BLUE });

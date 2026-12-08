@@ -44,13 +44,13 @@ label("$z$", [Cz[0] - 0.96, Cz[1] - 0.62], { anchor: "center", size: 9.5 });
 arrow([Cx[0] + 0.05, Cx[1] + 0.12], [Cx[0] + 0.82, Cx[1] + 0.12], ST_SIG);
 arrow([Cx[0] - 0.10, Cx[1] - 0.38], [Cx[0] - 0.10, Cx[1] + 0.42], ST_TAU);
 label("$sigma_(x x)$", [Cx[0] + 0.78, Cx[1] + 0.36], { anchor: "center", size: 9.2, color: "#8c3824" });
-label("$tau_(x y)$", [Cx[0] + 0.34, Cx[1] - 0.48], { anchor: "center", size: 9.2, color: "#1f4e8c" });
+label("$tau_(x y)$", [Cx[0] + 0.38, Cx[1] - 0.62], { anchor: "center", size: 9.2, color: "#1f4e8c" });
 
 // Tensioni sulla faccia superiore (+y): sigma_yy, tau_yx
 arrow([Cy[0] + 0.18, Cy[1] + 0.05], [Cy[0] + 0.18, Cy[1] + 0.78], ST_SIG);
 arrow([Cy[0] - 0.45, Cy[1] - 0.08], [Cy[0] + 0.42, Cy[1] - 0.08], ST_TAU);
 label("$sigma_(y y)$", [Cy[0] + 0.56, Cy[1] + 0.65], { anchor: "center", size: 9.2, color: "#8c3824" });
-label("$tau_(y x)$", [Cy[0] - 0.62, Cy[1] + 0.20], { anchor: "center", size: 9.2, color: "#1f4e8c" });
+label("$tau_(y x)$", [Cy[0] - 0.72, Cy[1] + 0.26], { anchor: "center", size: 9.2, color: "#1f4e8c" });
 
 // Faccia z scarica
 label("$sigma_(z z) = tau_(x z) = tau_(y z) = 0$", [0.05, -1.35], { anchor: "center", size: 8.8, color: "#475569" });
