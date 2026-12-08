@@ -95,6 +95,8 @@ Applicando la costruzione inversa ai casi più frequenti nelle strutture si otte
   $ sigma_1, sigma_3 = sigma / 2 plus.minus sqrt((sigma / 2)^2 + tau^2) $
 - *stato di tensione piana* (piastra sottile con $sigma_(z z) = tau_(x z) = tau_(y z) = 0$): una tensione principale è nulla lungo $z$ e le due nel piano $x y$ seguono la formula generale della costruzione inversa.
 
+#fig-safe(include "../../figs/materiale-c9-p3-04.typ", max-h: 4.5cm, caption: [Cerchi di Mohr per due stati notevoli d'esame: (a) flesso-torsione ($sigma_1 > 0$, $sigma_2 = 0$, $sigma_3 < 0$) e (b) stato piano con $sigma_1, sigma_2 > 0$ concordi ($sigma_3 = 0$).])
+
 #nota-attenzione(titolo: "Attenzione — Terza tensione principale negli stati piani")[
   In uno stato di tensione piana occorre includere sempre $sigma_(z z) = 0$ nell'ordinamento $sigma_1 gt.eq sigma_2 gt.eq sigma_3$: se le due tensioni principali nel piano $x y$ hanno lo stesso segno, il cerchio più grande che fissa $tau_"max"$ è definito da $sigma_(z z) = 0$ e dalla massima tensione principale in modulo, non dal cerchio nel piano $x y$.
 ]

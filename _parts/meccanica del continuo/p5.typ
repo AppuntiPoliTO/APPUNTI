@@ -12,7 +12,7 @@ Determinare la risposta meccanica di un continuo tridimensionale soggetto a forz
 
 Per determinarle univocamente occorrono *15 equazioni*, ripartite in tre gruppi:
 
-- *equazioni indefinite di equilibrio* (3 equazioni differenziali alle derivate parziali): legano le derivate delle tensioni alle forze di volume $(X, Y, Z)$, imponendo l'equilibrio del volumetto infinitesimo;
+- *equazioni indefinite di equilibrio* (3 equazioni differenziali alle derivate parziali): legano le derivate delle tensioni alle forze di volume $(Phi_(V x), Phi_(V y), Phi_(V z))$, imponendo l'equilibrio del volumetto infinitesimo;
 - *equazioni di congruenza cinematica* (6 equazioni differenziali): esprimono le deformazioni tramite le derivate prime di $(u, v, w)$, garantendo continuità senza vuoti né compenetrazioni;
 - *equazioni costitutive o legge di Hooke* (6 equazioni algebriche): legano deformazioni e tensioni tramite le costanti elastiche del materiale.
 
@@ -60,15 +60,15 @@ La matrice $6 times 6$ $[D]$ è il *tensore di deformabilità* (o cedevolezza), 
 
 Nel caso generale di *materiale anisotropo* (es. schiume metalliche), i tensori del quarto ordine $D_(i j h k)$ ed $E_(i j h k)$ hanno $3^4 = 81$ componenti; la simmetria di $bold(sigma)$ e $bold(epsilon)$ le riduce a $6 times 6 = 36$, e la simmetria delle matrici ($D_(r s) = D_(s r)$) a *21 coefficienti elastici indipendenti*. Le simmetrie interne del materiale riducono ulteriormente tali costanti:
 
-- *materiale ortotropo* (es. compositi): ha tre piani di simmetria ortogonali; lungo le direzioni principali di ortotropia $1, 2, 3$ tensioni normali e tangenziali si disaccoppiano e restano *9* coefficienti indipendenti ($E_1, E_2, E_3, nu_(2 1), nu_(3 1), nu_(3 2), G_(1 2), G_(2 3), G_(1 3)$):
+- *materiale ortotropo* (es. compositi): ha tre piani di simmetria ortogonali; lungo le direzioni principali di ortotropia $1, 2, 3$ tensioni normali e tangenziali si disaccoppiano e restano *9* coefficienti indipendenti ($E_1, E_2, E_3, nu_(2 1), nu_(3 1), nu_(3 2), G_(1 2), G_(1 3), G_(2 3)$):
   $
     [D] = mat(
       1 / E_1, - nu_(2 1) / E_2, - nu_(3 1) / E_3, 0, 0, 0;
       , 1 / E_2, - nu_(3 2) / E_3, 0, 0, 0;
       , , 1 / E_3, 0, 0, 0;
       , , , 1 / G_(1 2), 0, 0;
-      , , , , 1 / G_(2 3), 0;
-      "simm.", , , , , 1 / G_(1 3)
+      , , , , 1 / G_(1 3), 0;
+      "simm.", , , , , 1 / G_(2 3)
     )
   $
 - *materiale isotropo* (es. metalli e polimeri non caricati): le proprietà non dipendono dalla direzione e i parametri indipendenti si riducono a *2* soli ($E$ e $nu$), poiché $G$ è fissato da:

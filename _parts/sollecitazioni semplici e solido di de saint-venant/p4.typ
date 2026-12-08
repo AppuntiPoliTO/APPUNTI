@@ -123,9 +123,3 @@ $ sigma_(x x) = - M_(f z) / I_z y $
 )
 
 #nota-attenzione(titolo: "Attenzione — Segni nella formula di Navier")[Nella terna destrorsa $(x, y, z)$ un momento positivo $M_(f z)$ genera compressione nel semipiano $y > 0$ (segno meno in $sigma_(x x) = - (M_(f z) \/ I_z) y$), mentre un momento positivo $M_(f y)$ genera trazione nel semipiano $z > 0$ (segno più in $sigma_(x x) = (M_(f y) \/ I_y) z$). Verificare sempre il verso delle fibre tese e compresse dal senso fisico di inflessione.]
-
-=== Modulo di resistenza a flessione
-
-_Integrazione (non presente nelle slide):_ per una sezione simmetrica rispetto all'asse neutro $z$, con fibra più distante a quota $y_"max"$, la massima tensione normale in valore assoluto è $sigma_(x x, "max") = abs(M_(f z)) \/ W_(f z)$, dove $W_(f z) = I_z \/ y_"max"$ è il *modulo di resistenza a flessione* (in $"mm"^3$). Per una sezione rettangolare di base $b$ e altezza $h$ e per una sezione circolare piena di diametro $d$ valgono i risultati:
-
-$ W_(f z) = (b h^2) / 6, quad W_f = (pi d^3) / 32 $

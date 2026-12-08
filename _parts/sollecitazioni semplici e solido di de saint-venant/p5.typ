@@ -99,7 +99,7 @@ dove $rho_z = sqrt(I_z \/ A)$ è il *raggio d'inerzia* della sezione rispetto al
     Consideriamo una flessione retta con $M_(f z) > 0$ (fibre superiori compresse per $y > 0$, fibre inferiori tese per $y < 0$) a cui si aggiunge uno sforzo normale di compressione $N < 0$. Risulta $y_n < 0$: l'asse neutro resta parallelo all'asse $z$, ma *trasla* dal baricentro $G$ verso la zona tesa. La zona compressa si amplia ($y > y_n$) con un incremento in modulo della tensione massima di compressione, mentre la zona tesa si riduce ($y < y_n$) con una diminuzione della tensione massima di trazione. Se il carico di compressione è sufficientemente elevato da rendere $abs(y_n) gt.eq abs(y''_"max")$, l'asse neutro esce dalla sezione e l'intera sezione lavora a compressione.
   ],
   [
-    #img-flag("materiale-c6-p5-02", kind: "diagram", desc: "Schema di sovrapposizione delle tensioni normali per presso-flessione su sezione rettangolare alta 5 cm e larga 2.5 cm con baricentro $G$, asse $y$ verticale verso l'alto e asse $z$ orizzontale. A destra della sezione mostrare tre diagrammi affiancati uniti dai simboli $+$ e $=$: (1) diagramma rettangolare uniforme di compressione $N / A$ con frecce entranti a sinistra e segno $-$; (2) diagramma lineare a farfalla di flessione retta $- (M_(f z) / I_z) y$ passante per $G$, negativo in alto ($-$) e positivo in basso ($+$); (3) diagramma risultante lineare $sigma_(x x) = N / A - (M_(f z) / I_z) y$ con asse neutro traslato in basso a quota $y_n < 0$ (linea orizzontale tratteggiata etichettata «asse neutro» e quota $y_n$ da $G$), zona compressa superiore più estesa ($-$) e zona tesa inferiore ridotta ($+$).")
+    #fig-safe(include "../../figs/p5-fig02.typ")
   ],
 )
 

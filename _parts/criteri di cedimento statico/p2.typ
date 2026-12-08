@@ -156,21 +156,29 @@ A seconda del tipo di cedimento considerato, la condizione di sicurezza e la def
 - *rigidezza (freccia massima)*: l'inflessione elastica $v$ non deve eccedere il limite prescritto $v_"lim"$ (tipicamente $l \/ 200 div l \/ 300$):
   $ v lt.eq v_"lim" quad ==> quad "CS" = v_"lim" / v $
 - *instabilità elastica*: per un carico di compressione $P < 0$, il valore assoluto del carico applicato non deve superare il carico critico ridotto $P_"cr" \/ "CS"$:
-  $ |P| lt.eq P_"cr" / "CS" quad ==> quad "CS" = P_"cr" / |P| $
+  $ abs(P) lt.eq P_"cr" / "CS" quad ==> quad "CS" = P_"cr" / abs(P) $
 
 La scelta del valore di progetto di $"CS"$ dipende da tre fattori principali: il livello di confidenza sulle proprietà meccaniche del materiale, il grado di accuratezza dei modelli di calcolo e la conoscenza delle condizioni operative di servizio. La tabella seguente riassume i valori orientativi adottati nella pratica progettuale.
 
-#table(
-  columns: (1.1fr, 2.2fr, 0.4fr),
-  align: (left, left, center),
-  [*Criterio di valutazione*], [*Condizione*], [*CS*],
-  [Prove sui materiali], [Lotti impiegati valutati sperimentalmente], [$1.5$],
-  [Prove sui materiali], [Prove disponibili su materiali analoghi], [$2$],
-  [Prove sui materiali], [Poche informazioni disponibili sui materiali], [$3$],
-  [Modelli di calcolo], [Modelli analitici e numerici validati sperimentalmente], [$1.5$],
-  [Modelli di calcolo], [Modelli di carico e tensioni accurati], [$2$],
-  [Modelli di calcolo], [Modelli di carico e tensioni schematici], [$3$],
-  [Condizioni operative], [Condizioni ambientali identiche a quelle di test], [$1.5$],
-  [Condizioni operative], [Scarsa variabilità delle condizioni ambientali], [$2$],
-  [Condizioni operative], [Moderata variabilità delle condizioni ambientali], [$3$],
-)
+#block(breakable: false)[
+  #set text(size: 9.5pt)
+  #table(
+    columns: (1.1fr, 2.2fr, 0.4fr),
+    align: (left, left, center),
+    fill: (_, row) => if row == 0 { c-tabella-head } else if calc.odd(row) { white } else { c-tabella-stripe },
+    table.header(
+      text(fill: c-tabella-head-text, weight: "bold")[Criterio di valutazione],
+      text(fill: c-tabella-head-text, weight: "bold")[Condizione],
+      text(fill: c-tabella-head-text, weight: "bold")[CS],
+    ),
+    [Prove sui materiali], [Lotti impiegati valutati sperimentalmente], [$1.5$],
+    [Prove sui materiali], [Prove disponibili su materiali analoghi], [$2$],
+    [Prove sui materiali], [Poche informazioni disponibili sui materiali], [$3$],
+    [Modelli di calcolo], [Modelli analitici e numerici validati sperimentalmente], [$1.5$],
+    [Modelli di calcolo], [Modelli di carico e tensioni accurati], [$2$],
+    [Modelli di calcolo], [Modelli di carico e tensioni schematici], [$3$],
+    [Condizioni operative], [Condizioni ambientali identiche a quelle di test], [$1.5$],
+    [Condizioni operative], [Scarsa variabilità delle condizioni ambientali], [$2$],
+    [Condizioni operative], [Moderata variabilità delle condizioni ambientali], [$3$],
+  )
+]

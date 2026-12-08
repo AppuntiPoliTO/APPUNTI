@@ -131,9 +131,9 @@ Sostituendo la prima formula di Bredt, $tau = M_t \/ (2 Omega s)$, l'integrale d
 
 $ U = 1 / (2 G) integral.cont (M_t^2) / (4 Omega^2 s^2) s dif l = (M_t^2) / (8 G Omega^2) integral.cont (dif l) / s $
 
-Dal bilancio energetico $L_e = U$, ovvero $(1 \/ 2) M_t theta_u = (M_t^2 \/ (8 G Omega^2)) integral.cont (dif l) \/ s$, si ricava la *seconda formula di Bredt* per l'angolo unitario di torsione:
+Dal bilancio energetico $L_e = U$, ovvero $(1 \/ 2) M_t theta_u = (M_t^2 \/ (8 G Omega^2)) integral.cont (dif l) \/ s$, si ricava la *seconda formula di Bredt* per l'angolo unitario di torsione $theta_u$ e per l'angolo di rotazione totale $theta = theta_u l$ su un tronco di lunghezza $l$:
 
-$ theta_u = M_t / (4 G Omega^2) integral.cont (dif l) / s $
+$ theta_u = M_t / (4 G Omega^2) integral.cont (dif l) / s, quad theta = theta_u l = (M_t l) / (4 G Omega^2) integral.cont (dif l) / s $
 
 Confrontando con $theta_u = M_t \/ (G I_t)$ si identifica il fattore di rigidezza torsionale $I_t = 4 Omega^2 \/ integral.cont (dif l \/ s)$. Se la parete è composta da $n$ tratti di lunghezza $l_i$ e spessore costante $s_i$, la formula si riscrive come somma finita:
 
@@ -143,10 +143,20 @@ $ theta_u = M_t / (4 G Omega^2) sum_(i = 1)^n l_i / s_i $
 
 === Esempio: sezione scatolare rettangolare a parete sottile
 
-Data una sezione chiusa rettangolare di dimensioni esterne $l_1$ e $l_2$ e quattro pareti di spessori $s_1, s_2, s_3, s_4$ soggetta a $M_t$, l'area racchiusa dalla linea mediana vale:
+#grid(
+  columns: (1.15fr, 0.85fr),
+  column-gutter: 1.2em,
+  align: (left + horizon, center + horizon),
+  [
+    Data una sezione chiusa rettangolare di dimensioni esterne $l_1$ e $l_2$ e quattro pareti di spessori $s_1, s_2, s_3, s_4$ soggetta a $M_t$, l'area racchiusa dalla linea mediana vale:
 
-$ Omega = (l_1 - s_2 / 2 - s_4 / 2) (l_2 - s_1 / 2 - s_3 / 2) $
+    $ Omega = (l_1 - s_2 / 2 - s_4 / 2) (l_2 - s_1 / 2 - s_3 / 2) $
 
-Le tensioni tangenziali nei quattro tratti sono $tau_i = M_t \/ (2 Omega s_i)$ (per $i = 1, 2, 3, 4$) e l'angolo unitario di torsione, indicate con $l_1, l_2, l_3, l_4$ le lunghezze dei quattro lati, risulta:
+    Le tensioni tangenziali nei quattro tratti sono $tau_i = M_t \/ (2 Omega s_i)$ (per $i = 1, 2, 3, 4$) e l'angolo unitario di torsione, indicate con $l_1, l_2, l_3, l_4$ le lunghezze medie dei quattro lati, risulta:
 
-$ theta_u = M_t / (4 G Omega^2) (l_1 / s_1 + l_2 / s_2 + l_3 / s_3 + l_4 / s_4) $
+    $ theta_u = M_t / (4 G Omega^2) (l_1 / s_1 + l_2 / s_2 + l_3 / s_3 + l_4 / s_4) $
+  ],
+  [
+    #fig-safe(include "../../figs/p6-fig04.typ")
+  ],
+)

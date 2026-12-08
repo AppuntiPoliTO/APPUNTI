@@ -9,7 +9,7 @@ In analogia idrodinamica con la torsione, le tensioni tangenziali prodotte dal t
 
 $ integral_A tau_(x y) dif A = T_y quad "e" quad integral_A tau_(x z) dif A = T_z = 0 $
 
-La distribuzione delle tensioni tangenziali non è uniforme e presenta un valore medio lungo la direzione del taglio pari a $tau_m = T_y \/ A$. Nelle sezioni compatte, tali tensioni risultano in genere molto inferiori alle tensioni normali dovute alla flessione: in una mensola di lunghezza $1 "m"$ e sezione quadrata di lato $0.1 "m"$ caricata all'estremità da $1000 "N"$, all'incastro si ha $sigma_"max" = 60 "MPa"$ contro $tau_m = 1 "MPa"$.
+La distribuzione delle tensioni tangenziali non è uniforme e presenta un valore medio lungo la direzione del taglio pari a $tau_m = T_y \/ A$. Nelle sezioni compatte, tali tensioni risultano in genere molto inferiori alle tensioni normali dovute alla flessione: in una mensola di lunghezza $1 "m"$ e sezione quadrata di lato $0.1 "m"$ caricata all'estremità da $1000 "N"$, all'incastro si ha $sigma_"max" = 6 "MPa"$ contro $tau_m = 0.1 "MPa"$.
 
 Poiché il comportamento a taglio non ammette una descrizione cinematica semplice come la trazione o la flessione, lo si studia separatamente nei due piani coordinati $x y$ e $x z$, risolvendo il caso generale mediante il principio di sovrapposizione degli effetti.
 
@@ -40,9 +40,9 @@ Scrivendo l'equilibrio lungo $x$ e dividendo per $dif x$ si ricava il flusso tan
 
 $ t_(x y) dif x + integral_(A^*) sigma_(x x) dif A - integral_(A^*) (sigma_(x x) + (dif sigma_(x x)) / (dif x) dif x) dif A = 0 ==> t_(x y) = integral_(A^*) (dif sigma_(x x)) / (dif x) dif A $
 
-Sostituendo la formula di Navier $sigma_(x x) = M_(f z) y \/ I_z$ e ricordando che $T_y = (dif M_(f z)) / (dif x)$, il flusso diventa:
+Sostituendo la formula di Navier $sigma_(x x) = - M_(f z) y \/ I_z$ e ricordando che $T_y = (dif M_(f z)) / (dif x)$, si ottiene $t_(x y) = - (T_y S_z^(A^*)) / I_z$, dove il segno meno indica che per $T_y > 0$ il flusso tangenziale sulla faccia inferiore della porzione $A^*$ è diretto nel verso negativo di $x$ (come mostrato in figura). Lavorando in valore assoluto lungo il verso effettivo del flusso si scrive:
 
-$ t_(x y) = integral_(A^*) (dif M_(f z)) / (dif x) y / I_z dif A = T_y / I_z integral_(A^*) y dif A = (T_y S_z^(A^*)) / I_z $
+$ t_(x y) = integral_(A^*) (dif abs(sigma_(x x))) / (dif x) dif A = T_y / I_z integral_(A^*) y dif A = (T_y S_z^(A^*)) / I_z $
 
 dove $S_z^(A^*) = integral_(A^*) y dif A$ è il *momento statico* della porzione $A^*$ rispetto all'asse baricentrico $z$ dell'intera sezione. Nell'ipotesi di #ipotesi[tensione tangenziale uniforme lungo la corda $b$], si ha $t_(x y) = tau_(x y) b$ e si ottiene la *formula di Jourawski*:
 

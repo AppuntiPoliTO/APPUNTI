@@ -5,6 +5,14 @@
 
 La meccanica del continuo descrive il comportamento di un corpo solido a livello locale, definendo in ogni punto lo stato di tensione, lo stato di deformazione e le leggi di equilibrio e costitutive che li collegano. Questa formulazione generalizza la teoria tecnica della trave a geometrie e stati di sollecitazione tridimensionali arbitrari.
 
+== Concetto di tensore
+
+Un *tensore* è un ente matematico che rappresenta una grandezza fisica in modo intrinseco, indipendente dal sistema di riferimento cartesiano scelto, le cui componenti si trasformano secondo leggi algebriche lineari definite al ruotare della terna di riferimento. In meccanica si incontrano tensori di diverso ordine:
+- *ordine 0 (scalari)*: individuati da un solo numero (temperatura $T$, massa, energia elastica specifica $u$);
+- *ordine 1 (vettori)*: individuati da $3$ componenti in un riferimento 3D (forza $bold(F)$, spostamento $bold(u)$, vettore tensione $bold(t)$);
+- *ordine 2 (matrici $3 times 3$)*: individuati da $9$ componenti (tensore delle tensioni $bold(sigma)$, tensore delle deformazioni $bold(epsilon)$, tensore d'inerzia);
+- *ordine 4*: caratterizzati da $3^4 = 81$ componenti, come i tensori elastici $D_(i j h k)$ ed $E_(i j h k)$ della legge di Hooke generalizzata.
+
 #domanda-esame(numero: 20)[Definire il vettore tensione e spiegare perché non basta a descrivere lo stato di tensione; introdurre il tensore degli sforzi, la reciprocità (Cauchy) e le giaciture principali.]
 == Stato di tensione e tensore degli sforzi
 
@@ -60,7 +68,17 @@ La matrice $bold(sigma)$ è il *tensore delle tensioni* (o *tensore degli sforzi
 
 === Reciprocità delle tensioni tangenziali
 
-Consideriamo un cubetto elementare infinitesimo di spigoli $dif x, dif y, dif z$ centrato in $P$. Nell'ipotesi di #ipotesi[assenza di coppie di volume distribuite], imponiamo l'equilibrio alla rotazione del cubetto rispetto all'asse $x$ passante per $P$. Le uniche componenti che generano momento attorno a $x$ sono le tensioni tangenziali $tau_(y z)$, agenti sulle facce normali a $y$ di area $dif A_y = dif x dif z$ con braccio complessivo $dif y$, e le tensioni $tau_(z y)$, agenti sulle facce normali a $z$ di area $dif A_z = dif x dif y$ con braccio $dif z$:
+#grid(
+  columns: (1.15fr, 0.85fr),
+  column-gutter: 1.2em,
+  align: (left + horizon, center + horizon),
+  [
+    Consideriamo un cubetto elementare infinitesimo di spigoli $dif x, dif y, dif z$ centrato in $P$. Nell'ipotesi di #ipotesi[assenza di coppie di volume distribuite], imponiamo l'equilibrio alla rotazione del cubetto rispetto all'asse $x$ passante per $P$. Le uniche componenti che generano momento attorno a $x$ sono le tensioni tangenziali $tau_(y z)$, agenti sulle facce normali a $y$ di area $dif A_y = dif x dif z$ con braccio complessivo $dif y$, e le tensioni $tau_(z y)$, agenti sulle facce normali a $z$ di area $dif A_z = dif x dif y$ con braccio $dif z$:
+  ],
+  [
+    #fig-safe(include "../../figs/materiale-c9-p1-03.typ", max-h: 4.2cm)
+  ],
+)
 
 $ sum M_x = 0 quad ==> quad tau_(y z) dif A_y dif y - tau_(z y) dif A_z dif z = 0 quad ==> quad tau_(y z) (dif x dif y dif z) = tau_(z y) (dif x dif y dif z) $
 

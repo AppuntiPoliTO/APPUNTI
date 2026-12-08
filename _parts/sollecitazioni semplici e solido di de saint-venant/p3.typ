@@ -56,6 +56,13 @@ Allineando l'asse longitudinale del cilindro all'asse $x$ e disponendo la sezion
 $ sigma_(y y) = 0, quad sigma_(z z) = 0, quad tau_(y z) = tau_(z y) = 0 $
 Sulla generica sezione trasversale del solido di De Saint-Venant agiscono pertanto unicamente tre componenti di tensione: la tensione normale $sigma_(x x)$ e le due tensioni tangenziali $tau_(x y)$ e $tau_(x z)$.
 
+In virtù di tali ipotesi (forze di volume nulle e $sigma_(y y) = sigma_(z z) = tau_(y z) = 0$), le equazioni indefinite di equilibrio del continuo e le leggi costitutive di Hooke si semplificano notevolmente:
+- *equazioni indefinite di equilibrio*:
+  $ (partial sigma_(x x)) / (partial x) + (partial tau_(x y)) / (partial y) + (partial tau_(x z)) / (partial z) = 0, quad (partial tau_(x y)) / (partial x) = 0, quad (partial tau_(x z)) / (partial x) = 0 $
+  le tensioni tangenziali $tau_(x y)$ e $tau_(x z)$ risultano indipendenti dalla coordinata assiale $x$ e la tensione normale $sigma_(x x)$ varia al più linearmente con $x$;
+- *leggi costitutive (Hooke)*:
+  $ epsilon_(x x) = sigma_(x x) / E, quad epsilon_(y y) = epsilon_(z z) = - nu / E sigma_(x x), quad gamma_(x y) = tau_(x y) / G, quad gamma_(x z) = tau_(x z) / G, quad gamma_(y z) = 0 $
+
 === Metodo inverso e principio di De Saint-Venant
 
 Per determinare lo stato di tensione e di deformazione associato a ciascuna sollecitazione semplice, De Saint-Venant evita la risoluzione diretta delle equazioni differenziali dell'elasticità con condizioni al contorno puntuali sulle basi e ricorre al *metodo inverso* (o _semi-inverso_).

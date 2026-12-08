@@ -50,11 +50,11 @@ $ (dif theta) / (dif x) = (M_(f z) (x)) / (E I_z) quad "e" quad (dif^2 v) / (dif
 
 Nota la caratteristica di sollecitazione $M_(f z) (x)$ lungo la trave, la rotazione flessionale e la freccia si ottengono mediante una doppia integrazione dell'equazione differenziale. Integrando una prima volta si ricava la rotazione:
 
-$ theta (x) = (dif v (x)) / (dif x) = integral_0^x (M_(f z) (x)) / (E I_z) dif x + C_1 $
+$ theta (x) = (dif v (x)) / (dif x) = integral_0^x (M_(f z) (xi)) / (E I_z) dif xi + C_1 $
 
 Integrando una seconda volta si ottiene l'espressione della linea elastica:
 
-$ v (x) = integral_0^x theta (x) dif x + C_2 = integral_0^x (integral_0^x (M_(f z) (x)) / (E I_z) dif x) dif x + C_1 x + C_2 $
+$ v (x) = integral_0^x theta (xi) dif xi + C_2 = integral_0^x (integral_0^xi (M_(f z) (eta)) / (E I_z) dif eta) dif xi + C_1 x + C_2 $
 
 Le costanti di integrazione $C_1$ e $C_2$ si determinano imponendo le *condizioni al contorno* (o condizioni di vincolo), cioè i valori noti di spostamento trasversale e rotazione nei punti in cui sono applicati i vincoli:
 

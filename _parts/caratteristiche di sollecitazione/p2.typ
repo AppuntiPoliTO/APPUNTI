@@ -78,7 +78,19 @@ $
 
 Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quelli assunti.
 
-*2. Caratteristiche di sollecitazione.* Percorrendo il portale in senso orario ($A -> F -> B -> C -> D -> E$) con fibre interne assunte come inferiori ($M_f > 0$ tende le fibre interne), i vincoli e i nodi individuano cinque tratti regolari. Nei tratti con faccia positiva ($S_1^+$, $S_2^+$, $S_4^+$) la coordinata $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con faccia negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
+*2. Caratteristiche di sollecitazione.* Percorrendo il portale in senso orario ($A -> F -> B -> C -> D -> E$) con fibre interne assunte come inferiori ($M_f > 0$ tende le fibre interne), i vincoli e i nodi individuano cinque tratti regolari.
+
+#grid(
+  columns: (1.2fr, 0.8fr),
+  column-gutter: 1.2em,
+  align: (left + horizon, center + horizon),
+  [
+    Sui ritti verticali la terna locale $(x, y)$ ruota solidalmente all'asse della trave: sul ritto $A F$ ($x$ verso l'alto), le fibre interne del portale stanno a destra (corrispondenti alle fibre inferiori $y < 0$ della trave orizzontale), per cui $N > 0$ è verso l'alto, $T > 0$ è verso destra e $M_f > 0$ tende le fibre interne. Nei tratti con faccia positiva ($S_1^+$, $S_2^+$, $S_4^+$) $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con faccia negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
+  ],
+  [
+    #fig-safe(include "../../figs/materiale-c4-p2-04.typ", max-h: 4.2cm)
+  ],
+)
 
 #block(breakable: false)[
   #set text(size: 10pt)
