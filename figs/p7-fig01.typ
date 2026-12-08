@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.2cm, ```js
 // --- Parametri geometrici (1 unità = 1 cm) ---
 const xL = -2.20;
 const xR = -0.02;
