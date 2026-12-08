@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.3cm, ```js
 const ST_WALL = { stroke: "black", width: 1.1, fill: "#e2e8f0" };
 const ST_HOLE = { stroke: "black", width: 1.0, fill: "white" };
 const ST_MED = { stroke: "#1f4e8c", width: 0.9, dash: [5, 3] };
