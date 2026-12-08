@@ -9,15 +9,14 @@ Per descrivere lo stato di sollecitazione all'interno di un corpo deformabile me
 - *omogeneità*: le proprietà meccaniche del materiale non dipendono dal punto né dalle dimensioni dell'elemento di volume considerato;
 - *isotropia*: le proprietà meccaniche sono identiche lungo tutte le direzioni uscenti da un punto.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo un corpo in equilibrio statico sotto un sistema generico di forze esterne e sezioniamolo idealmente con un piano. Ciascuna delle due parti separate resta in equilibrio sotto l'azione dei carichi e delle reazioni vincolari esterni applicati su di essa e delle *forze generalizzate interne* (le caratteristiche di sollecitazione) che l'altra parte esercita in modo continuo sulla sezione trasversale.
   ],
   [
-    #fig-safe(include "../../figs/p3-fig02.typ") /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
+    #include "../../figs/p3-fig02.typ" /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
   ],
 )
 
@@ -36,10 +35,9 @@ Lo stato di tensione in $P$ è completamente determinato quando si conoscono le 
 
 La teoria tecnica delle travi deriva dagli studi sull'elasticità sviluppati da De Saint-Venant, che individuò un insieme di ipotesi semplificative capaci di rendere trattabile il problema elastico tridimensionale mantenendo validità ingegneristica. Il modello così definito prende il nome di *solido di De Saint-Venant*.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Il solido è definito dalle seguenti ipotesi fondamentali:
     - #ipotesi[materiale lineare elastico, omogeneo e isotropo];
@@ -48,7 +46,7 @@ La teoria tecnica delle travi deriva dagli studi sull'elasticità sviluppati da 
     - #ipotesi[forze di volume nulle e forze di superficie applicate esclusivamente sulle basi], con superficie laterale scarica.
   ],
   [
-    #fig-safe(include "../../figs/p3-fig01.typ") /* figura materiale-c6-p3-02, pagina 12: Tenere solo il cilindro inferiore del ritaglio (scartare il cilindro superiore duplicato); */
+    #include "../../figs/p3-fig01.typ" /* figura materiale-c6-p3-02, pagina 12: Tenere solo il cilindro inferiore del ritaglio (scartare il cilindro superiore duplicato); */
   ],
 )
 

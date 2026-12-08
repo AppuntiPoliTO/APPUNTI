@@ -74,31 +74,29 @@ La tensione tangenziale massima assoluta si manifesta quindi nel tratto di spess
 
 Consideriamo una trave con sezione chiusa a parete sottile di forma generica e spessore $s$ (costante o variabile) piccolo rispetto alle dimensioni della sezione. La trattazione si fonda sulle ipotesi di #ipotesi[parete sottile]:
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     - la tensione tangenziale $tau$ è uniforme lungo lo spessore $s$ e pari al valor medio $tau_m$ sulla linea mediana;
     - la tensione $tau$ è ovunque tangente alla linea mediana tra bordo interno ed esterno;
     - il *flusso di taglio* $q = tau s$ è costante lungo tutto il perimetro chiuso della sezione.
   ],
   [
-    #fig-safe(include "../../figs/p6-fig02.typ") /* figura materiale-c6-p6-02, pagina 20: Sezione chiusa a parete sottile di forma generica con linea mediana tratteggiata, area rac */
+    #include "../../figs/p6-fig02.typ" /* figura materiale-c6-p6-02, pagina 20: Sezione chiusa a parete sottile di forma generica con linea mediana tratteggiata, area rac */
   ],
 )
 
 Su un tratto elementare di parete di lunghezza $dif l$ e area $dif A = s dif l$ agisce la forza tangenziale infinitesima $dif F = tau dif A = tau s dif l = q dif l$, tangente alla linea mediana.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Detto $delta$ il braccio di $dif F$ rispetto al baricentro della sezione (distanza dal baricentro alla retta tangente alla linea mediana), il triangolo elementare di base $dif l$ e altezza $delta$ ha area $dif Omega = (1 \/ 2) delta dif l$, da cui $dif l dot delta = 2 dif Omega$.
   ],
   [
-    #fig-safe(include "../../figs/p6-fig03.typ") /* figura materiale-c6-p6-03, pagina 22: Elemento infinitesimo di parete sottile di spessore $s$ e lunghezza $dif l$, con forza tan */
+    #include "../../figs/p6-fig03.typ" /* figura materiale-c6-p6-03, pagina 22: Elemento infinitesimo di parete sottile di spessore $s$ e lunghezza $dif l$, con forza tan */
   ],
 )
 
@@ -143,10 +141,9 @@ $ theta_u = M_t / (4 G Omega^2) sum_(i = 1)^n l_i / s_i $
 
 === Esempio: sezione scatolare rettangolare a parete sottile
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Data una sezione chiusa rettangolare di dimensioni esterne $l_1$ e $l_2$ e quattro pareti di spessori $s_1, s_2, s_3, s_4$ soggetta a $M_t$, l'area racchiusa dalla linea mediana vale:
 
@@ -157,6 +154,6 @@ $ theta_u = M_t / (4 G Omega^2) sum_(i = 1)^n l_i / s_i $
     $ theta_u = M_t / (4 G Omega^2) (l_1 / s_1 + l_2 / s_2 + l_3 / s_3 + l_4 / s_4) $
   ],
   [
-    #fig-safe(include "../../figs/p6-fig04.typ")
+    #include "../../figs/p6-fig04.typ"
   ],
 )

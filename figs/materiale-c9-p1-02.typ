@@ -129,7 +129,7 @@ label("$Phi_(V x)$", [0.26, -0.15], { anchor: "below", size: 9, color: COL_LOAD 
 label("$sigma_(x x)$", sxNegEnd, { anchor: "left", dx: -0.15, size: 9, color: COL_STRESS });
 label("$sigma_(x x) + (partial sigma_(x x)) / (partial x) dif x$", sxPosEnd, { anchor: "right", dx: 0.16, size: 9, color: COL_STRESS });
 
-label("$tau_(y x)$", [mid(tyNegStart, tyNegEnd)[0], Cf[1] + 0.16], { anchor: "above", size: 9, color: COL_STRESS });
+label("$tau_(y x)$", [-1.05, Cf[1] - 0.18], { anchor: "below", size: 9, color: COL_STRESS });
 label("$tau_(y x) + (partial tau_(y x)) / (partial y) dif y$", tyPosLeadB, { anchor: "right", dx: 0.14, size: 9, color: COL_STRESS });
 
 label("$tau_(z x)$", tzNegStart, { anchor: "right", dx: 0.14, size: 9, color: COL_STRESS });

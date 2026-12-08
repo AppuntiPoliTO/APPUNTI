@@ -41,7 +41,7 @@ circle(P, 0.055, { fill: "#8c3824", stroke: null });
 label("$sigma$", [4.25, -0.24], { anchor: "center", size: 10.5 });
 label("$tau$", [-0.24, 2.05], { anchor: "center", size: 10.5 });
 label("$O$", [-0.18, -0.22], { anchor: "center", size: 9.5 });
-label("$sigma_2$", [s2x - 0.14, -0.26], { anchor: "center", size: 9.8 });
+label("$sigma_2$", [s2x - 0.24, -0.26], { anchor: "center", size: 9.8 });
 label("$C$", [xc2, -0.25], { anchor: "center", size: 9.8 });
 label("$sigma_1$", [s1x + 0.16, -0.26], { anchor: "center", size: 9.8 });
 label("$P(sigma, tau)$", [P[0] + 0.48, P[1] + 0.20], { anchor: "center", size: 9.5, color: "#8c3824" });

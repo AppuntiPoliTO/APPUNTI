@@ -31,10 +31,9 @@ Ricavando la costante $k = N \/ (E A)$ e sostituendola nell'espressione di $sigm
 
 $ sigma_(x x) = N / A $
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Per verificare la coerenza della soluzione con le rimanenti caratteristiche di sollecitazione nulle, imponiamo le equazioni di equivalenza dei momenti flettenti $M_(f z) = 0$ e $M_(f y) = 0$:
 
@@ -43,7 +42,7 @@ $ sigma_(x x) = N / A $
     Poiché $sigma_(x x) != 0$, le due uguaglianze sono soddisfatte solo se i momenti statici $S_z = integral_A y dif A$ e $S_y = integral_A z dif A$ si annullano, ossia se gli assi $y$ e $z$ sono baricentrici.
   ],
   [
-    #fig-safe(include "../../figs/p4-fig01.typ") /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
+    #include "../../figs/p4-fig01.typ" /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
   ],
 )
 
@@ -70,10 +69,9 @@ $ epsilon_(x x) = (dif u) / (dif x) = - (dif alpha_z) / (dif x) y = - k_z y $
 
 dove $k_z = (dif alpha_z) / (dif x)$ rappresenta la curvatura della linea elastica nel piano $x y$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     La stessa relazione di congruenza si ricava per via geometrica isolando un concio inflesso di raggio di curvatura $R$ e centro $O$. La fibra neutra $A B$ conserva lunghezza $l$, mentre una fibra $C D$ posta a distanza $y$ dall'asse neutro assume lunghezza $l + Delta l$. Dalla similitudine dei settori circolari $O A B$ e $O C D$ segue:
 
@@ -82,7 +80,7 @@ dove $k_z = (dif alpha_z) / (dif x)$ rappresenta la curvatura della linea elasti
     Identificando la curvatura con $k_z = 1 \/ R$, si ritrova $epsilon_(x x) = - k_z y$.
   ],
   [
-    #fig-safe(include "../../figs/p4-fig03.typ") /* figura materiale-c6-p4-02, pagina 16: Mostrare il concio di trave inflesso con centro di curvatura $O$, raggio $R$, fibra neutra */
+    #include "../../figs/p4-fig03.typ" /* figura materiale-c6-p4-02, pagina 16: Mostrare il concio di trave inflesso con centro di curvatura $O$, raggio $R$, fibra neutra */
   ],
 )
 
@@ -106,10 +104,9 @@ dove $I_z = integral_A y^2 dif A$ è il momento d'inerzia della sezione rispetto
 
 $ sigma_(x x) = - M_(f z) / I_z y $
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     La tensione normale varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, sul quale si annulla, e raggiunge i valori estremi sulle fibre più lontane da esso. Un momento $M_(f z) > 0$ comprime le fibre con $y > 0$ ($sigma_(x x) < 0$) e tende le fibre con $y < 0$ ($sigma_(x x) > 0$). Nel caso analogo di flessione retta nel piano $x z$ con il solo momento $M_(f y) != 0$, lo stesso sviluppo conduce a:
 
@@ -118,7 +115,7 @@ $ sigma_(x x) = - M_(f z) / I_z y $
     con asse neutro coincidente con l'asse baricentrico $y$.
   ],
   [
-    #fig-safe(include "../../figs/p4-fig02.typ") /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
+    #include "../../figs/p4-fig02.typ" /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
   ],
 )
 

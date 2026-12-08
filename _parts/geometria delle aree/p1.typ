@@ -58,10 +58,9 @@ Il momento statico rispetto a una retta qualsiasi è quindi pari al prodotto del
 
 == Teorema di trasposizione e sezioni composte
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo due rette parallele $y_1$ e $y_2$ poste a mutua distanza $d$, con distanze dal baricentro pari a $b_1$ e $b_2 = b_1 + d$. Noti $S_1 = integral_A z_1 dif A = A b_1$ e $S_2 = integral_A z_2 dif A = A b_2$, il momento statico rispetto all'asse $y_2$ si scrive:
 
@@ -70,7 +69,7 @@ Il momento statico rispetto a una retta qualsiasi è quindi pari al prodotto del
     Il termine $A d$ è detto *momento di trasporto*. Quando $y_1$ è baricentrico ($S_1 = 0$), si ritrova $S_2 = A d_G$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c5-p1-01.typ") /* figura materiale-c5-p1-01, pagina 18: Ridimensiona e pulisci lo schema del teorema di trasposizione: contorno chiuso della sezio */
+    #include "../../figs/materiale-c5-p1-01.typ" /* figura materiale-c5-p1-01, pagina 18: Ridimensiona e pulisci lo schema del teorema di trasposizione: contorno chiuso della sezio */
   ],
 )
 
@@ -90,15 +89,14 @@ $ y_G = (sum_(i=1)^n A_i y_(G i)) / A = S_z / A, quad z_G = (sum_(i=1)^n A_i z_(
 
 Determiniamo le coordinate del baricentro della sezione a L in figura, con tutte le lunghezze in $"mm"$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Scomponiamo la sezione nei due rettangoli $A_1$ (base $30 "mm"$, altezza $10 "mm"$) e $A_2$ (base $15 "mm"$, altezza $20 "mm"$), ponendo l'origine degli assi $y, z$ nello spigolo inferiore destro. Per simmetria di ciascun rettangolo, i baricentri parziali hanno coordinate $(z_(G 1), y_(G 1)) = (15, 5) "mm"$ e $(z_(G 2), y_(G 2)) = (7.5, 20) "mm"$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c5-p1-02.typ") /* figura materiale-c5-p1-02, pagina 23: Sezione a L nel piano $y z$ con origine nello spigolo inferiore destro, asse $y$ verso l'a */
+    #include "../../figs/materiale-c5-p1-02.typ" /* figura materiale-c5-p1-02, pagina 23: Sezione a L nel piano $y z$ con origine nello spigolo inferiore destro, asse $y$ verso l'a */
   ],
 )
 

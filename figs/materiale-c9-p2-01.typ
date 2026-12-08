@@ -51,5 +51,5 @@ arrow(Gface, nEnd, ST_NORM);
 label("$p_1$", [-2.18, -1.35], { anchor: "center", size: 10.5 });
 label("$p_2$", [2.62, -0.58], { anchor: "center", size: 10.5 });
 label("$p_3$", [0.22, 2.38], { anchor: "center", size: 10.5 });
-label("$bold(n)$", [nEnd[0] + 0.16, nEnd[1] + 0.10], { anchor: "center", size: 10.5, color: "#8c3824" });
+label("$bold(n)$", [nEnd[0] + 0.24, nEnd[1] + 0.20], { anchor: "center", size: 10.5, color: "#8c3824" });
 ```)

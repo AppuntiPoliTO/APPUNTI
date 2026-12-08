@@ -43,6 +43,6 @@ label("$l_2$", [x0 - 0.68, 0], { anchor: "center", size: 10 });
 label("$s_1$", [0.1, y0 + L2 + 0.24], { anchor: "center", size: 9.5 });
 label("$s_2$", [x0 + L1 + 0.28, 0.1], { anchor: "center", size: 9.5 });
 label("$s_3$", [0.55, y0 + s3 / 2], { anchor: "above", dy: 0.22, size: 9.5 });
-label("$s_4$", [x0 - 0.08, 0.55], { anchor: "left", dx: 0.36, size: 9.5 });
+label("$s_4$", [x0 + s4 + 0.28, 0.35], { anchor: "center", size: 9.5 });
 label("$Omega$", [0, 0], { anchor: "center", size: 12, color: "#1f4e8c" });
 ```)

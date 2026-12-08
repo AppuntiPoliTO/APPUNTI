@@ -24,15 +24,14 @@ Consideriamo un concio di trave di lunghezza $dif x$ privo di carico trasversale
 
 Sezioniamo la sezione trasversale con una corda di larghezza $b$ parallela all'asse $z$, isolando la porzione di area $A^*$ delimitata dalla corda e dalla superficie esterna della trave. Definiamo il *flusso della tensione tangenziale* attraverso la corda come $t_(x y) = integral_b tau_(x y) dif z$. Per la proprietà di _reciprocità delle tensioni tangenziali_ ($tau_(x y) = tau_(y x)$), lo stesso flusso $t_(y x) = t_(x y)$ agisce sul piano longitudinale ortogonale alla corda.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Imponiamo l'equilibrio alla traslazione lungo l'asse $x$ della porzione superiore del concio, compresa tra le due aree $A^*$ distanti $dif x$. La forza tangenziale $t_(x y) dif x$ scambiata sul piano di taglio equilibra la differenza tra le risultanti delle tensioni normali $sigma_(x x)$ agenti sulle due facce trasversali.
   ],
   [
-    #fig-safe(include "../../figs/p7-fig01.typ") /* figura materiale-c6-p7-01, pagina 9: Schema laterale del concio di lunghezza $dif x$ con terna $x, y, z$ e taglio tratteggiato  */
+    #include "../../figs/p7-fig01.typ" /* figura materiale-c6-p7-01, pagina 9: Schema laterale del concio di lunghezza $dif x$ con terna $x, y, z$ e taglio tratteggiato  */
   ],
 )
 
@@ -74,15 +73,14 @@ Applichiamo la formula di Jourawski alle principali geometrie di sezione per det
 
 La sezione rettangolare rappresenta il caso più diretto, poiché la larghezza della corda non varia lungo l'altezza.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     In una sezione rettangolare di base $b$ e altezza $h$, la corda $b (y) = b$ è costante e il momento d'inerzia vale $I_z = b h^3 \/ 12$. La porzione superiore delimitata dalla coordinata $y$ ha area $b (h \/ 2 - y)$ e baricentro $G_0$ a distanza $y_0 = h \/ 4 + y \/ 2$ dall'asse $z$, per cui il suo momento statico è $S_z (y) = (b \/ 2) (h^2 \/ 4 - y^2)$.
   ],
   [
-    #fig-safe(include "../../figs/p7-fig02.typ") /* figura materiale-c6-p7-02, pagina 17: Sezione rettangolare $b times h$ con assi $y, z$, porzione tratteggiata $S_z (y)$ con bari */
+    #include "../../figs/p7-fig02.typ" /* figura materiale-c6-p7-02, pagina 17: Sezione rettangolare $b times h$ con assi $y, z$, porzione tratteggiata $S_z (y)$ con bari */
   ],
 )
 

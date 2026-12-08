@@ -33,15 +33,14 @@ La posizione del CTT si individua immediatamente nei seguenti casi:
 - con due assi di simmetria, il CTT coincide con la loro intersezione e quindi con $G$ (rettangolo, cerchio, doppio T);
 - nelle sezioni sottili a tratti rettilinei concorrenti (sezioni a T o a L), il CTT coincide con l'intersezione delle linee medie.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Quando il CTT non è noto per simmetria, come nella sezione aperta a C, lo si determina imponendo l'equivalenza statica tra il taglio $T_y$ applicato nel CTT e le risultanti delle tensioni tangenziali nei tratti della sezione: $T_z = integral_A tau_(x z) dif A$ nelle due ali (coppia di braccio $h$) e $T_y = integral_A tau_(x y) dif A$ nell'anima.
   ],
   [
-    #fig-safe(include "../../figs/p8-fig01.typ") /* figura materiale-c6-p8-02, pagina 17: Sezione aperta sottile a C con assi $y, z$, baricentro $G$, centro di taglio CTT sull'asse */
+    #include "../../figs/p8-fig01.typ" /* figura materiale-c6-p8-02, pagina 17: Sezione aperta sottile a C con assi $y, z$, baricentro $G$, centro di taglio CTT sull'asse */
   ],
 )
 

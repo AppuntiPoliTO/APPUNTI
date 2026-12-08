@@ -29,16 +29,16 @@ circle([s2a, 0], 0.045, { fill: "black", stroke: null });
 circle([s1a, 0], 0.045, { fill: "black", stroke: null });
 
 label("$sigma_3$", [s3a - 0.16, -0.24], { anchor: "center", size: 9 });
-label("$sigma_2 = 0$", [s2a - 0.25, -0.24], { anchor: "center", size: 8.8 });
+label("$sigma_2 = 0$", [s2a + 0.42, -0.26], { anchor: "center", size: 8.8 });
 label("$sigma_1$", [s1a + 0.18, -0.24], { anchor: "center", size: 9 });
 label("$tau_\"max\"$", [cBigA + 0.34, rBigA * 0.55], { anchor: "center", size: 9, color: "#8c3824" });
 label("(a) Flesso-torsione", [cx1 + 0.1, -1.95], { anchor: "center", size: 9.2 });
 
 // --- Pannello (b) Stato piano con sigma_1, sigma_2 > 0 concordi (sigma_3 = 0) ---
 const cx2 = 2.6;
-arrow([cx2 - 0.7, 0], [cx2 + 3.2, 0], ST_AX);
+arrow([cx2 - 0.7, 0], [cx2 + 3.55, 0], ST_AX);
 arrow([cx2, -1.65], [cx2, 1.75], ST_AX);
-label("$sigma$", [cx2 + 3.15, -0.22], { anchor: "center", size: 9.5 });
+label("$sigma$", [cx2 + 3.48, -0.24], { anchor: "center", size: 9.5 });
 label("$tau$", [cx2 - 0.22, 1.65], { anchor: "center", size: 9.5 });
 
 const s3b = cx2; // 0
@@ -56,9 +56,9 @@ circle([s3b, 0], 0.045, { fill: "black", stroke: null });
 circle([s2b, 0], 0.045, { fill: "black", stroke: null });
 circle([s1b, 0], 0.045, { fill: "black", stroke: null });
 
-label("$sigma_3 = 0$", [s3b - 0.35, -0.24], { anchor: "center", size: 8.8 });
-label("$sigma_2$", [s2b, -0.24], { anchor: "center", size: 9 });
-label("$sigma_1$", [s1b + 0.18, -0.24], { anchor: "center", size: 9 });
+label("$sigma_3 = 0$", [s3b - 0.52, -0.24], { anchor: "center", size: 8.8 });
+label("$sigma_2$", [s2b, -0.34], { anchor: "center", size: 9 });
+label("$sigma_1$", [s1b + 0.20, -0.24], { anchor: "center", size: 9 });
 label("$tau_\"max\"$", [cBigB + 0.34, rBigB * 0.55], { anchor: "center", size: 9, color: "#8c3824" });
 label("(b) Stato piano ($sigma_1, sigma_2 > 0$)", [cx2 + 1.25, -1.95], { anchor: "center", size: 9.2 });
 ```)

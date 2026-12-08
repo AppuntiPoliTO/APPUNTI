@@ -22,10 +22,9 @@ $
   sum F_z &= 0 quad & sum M_z &= 0
 $
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Lo studio si conduce riducendo tutte le azioni sull'asse $x$ dell'albero e scomponendo l'equilibrio nei due piani coordinati $x y$ e $x z$. Nel caso tipico di un *albero di cambio automobilistico* supportato da cuscinetti e dotato di ruote dentate elicoidali di raggio primitivo $r$, ogni ingranaggio trasmette sul dente tre componenti di forza:
     - la forza tangenziale $F_t$, che genera il momento torcente $M_t = F_t r$ e flette l'albero in un piano;
@@ -33,7 +32,7 @@ $
     - la forza assiale $F_x$, che oltre a sollecitare l'albero a sforzo normale $N$ introduce una *coppia flettente concentrata di trasporto* $M_"tr" = F_x r$ quando viene trasportata dal raggio primitivo $r$ all'asse dell'albero.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p3-01.typ")
+    #include "../../figs/materiale-c4-p3-01.typ"
   ],
 )
 

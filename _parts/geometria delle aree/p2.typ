@@ -48,17 +48,16 @@ $ I_p = integral_0^R r^2 (2 pi r dif r) = (pi R^4) / 2 = (pi D^4) / 32, quad I_d
 
 Il teorema di trasposizione consente di trasferire i momenti d'inerzia tra assi paralleli e di calcolare quelli delle sezioni composte per somma dei singoli contributi.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo una sezione di area $A$ e due rette parallele $r_1$ e $r_2$ a distanza $d$. Un elemento $dif A$ a distanza $a_1$ da $r_1$ dista $a_2 = a_1 + d$ da $r_2$, quindi:
 
     $ I_2 = integral_A (a_1 + d)^2 dif A = I_1 + A d^2 + 2 S_1 d $
   ],
   [
-    #fig-safe(include "../../figs/materiale-c5-p2-01.typ") /* figura materiale-c5-p2-01, pagina 11: Schema del teorema di trasposizione di Huygens-Steiner: contorno chiuso della sezione $A$, */
+    #include "../../figs/materiale-c5-p2-01.typ" /* figura materiale-c5-p2-01, pagina 11: Schema del teorema di trasposizione di Huygens-Steiner: contorno chiuso della sezione $A$, */
   ],
 )
 
@@ -88,17 +87,16 @@ Per una sezione composta da $n$ figure elementari, per additività dell'integral
 
 Riprendiamo la sezione a L già scomposta nei rettangoli $A_1$ ($30 times 10 "mm"^2$) e $A_2$ ($15 times 20 "mm"^2$), con baricentro $z_G = 11.25 "mm"$ e $y_G = 12.5 "mm"$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Dai baricentri parziali $(z_(G 1), y_(G 1)) = (15, 5) "mm"$ e $(z_(G 2), y_(G 2)) = (7.5, 20) "mm"$ rispetto allo spigolo inferiore destro si ricavano le coordinate relative rispetto a $G$:
     - $A_1$: $Delta z_1 = +3.75 "mm"$, $Delta y_1 = -7.5 "mm"$;
     - $A_2$: $Delta z_2 = -3.75 "mm"$, $Delta y_2 = +7.5 "mm"$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c5-p2-02.typ") /* figura materiale-c5-p2-02, pagina 13: Sezione a L con assi baricentrici $y_G$ (verso l'alto) e $z_G$ (verso sinistra) centrati n */
+    #include "../../figs/materiale-c5-p2-02.typ" /* figura materiale-c5-p2-02, pagina 13: Sezione a L con assi baricentrici $y_G$ (verso l'alto) e $z_G$ (verso sinistra) centrati n */
   ],
 )
 

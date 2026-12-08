@@ -17,15 +17,14 @@ Il tracciamento dei diagrammi di sforzo normale $N$, taglio $T$ e momento flette
 
 Applichiamo la procedura a una trave rettilinea isostatica di lunghezza $3 a$, con carrello in $A$, cerniera in $B$ e sbalzo a destra di $B$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     I dati geometrici e di carico sono $a = 400 "mm"$, $F_1 = 2000 "N"$, $F_2 = 2000 "N"$ e $F_3 = 30000 "N"$. Le forze verticali $F_1$ e $F_2$ sono dirette verso il basso, rispettivamente a distanza $a$ da $A$ e all'estremità libera dello sbalzo, dove agisce anche la forza assiale $F_3$ diretta verso destra.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p2-01.typ") /* figura materiale-c4-p2-01, pagina 1: Schema della trave appoggiata con tratto a sbalzo: carrello in $A$, cerniera in $B$, caric */
+    #include "../../figs/materiale-c4-p2-01.typ" /* figura materiale-c4-p2-01, pagina 1: Schema della trave appoggiata con tratto a sbalzo: carrello in $A$, cerniera in $B$, caric */
   ],
 )
 
@@ -49,15 +48,14 @@ Quindi $H_B$ è diretta verso sinistra, $V_B$ verso l'alto e il carrello in $A$ 
 
 Consideriamo un portale piano isostatico formato da due sottostrutture collegate da una cerniera interna in $C$.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     La sottostruttura 1 ($A F B C$) è vincolata a terra con una cerniera in $A$ e un carrello in $B$; la sottostruttura 2 ($C D E$) è appoggiata a terra tramite il carrello in $E$. I nodi $F$ e $D$ sono incastri interni rigidi. I dati geometrici e di carico sono $L = 2 "m"$ (con $A F = F B = B C = D E = L$ e $C D = 2 L$) e carico distribuito uniforme $q = 1000 "N/m"$, verticale verso il basso lungo $B D$ e orizzontale verso destra sul ritto $D E$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p2-02.typ") /* figura materiale-c4-p2-02, pagina 9: Schema del portale piano $A F B C D E$ con cerniera in $A$, carrelli in $B$ ed $E$, cernie */
+    #include "../../figs/materiale-c4-p2-02.typ" /* figura materiale-c4-p2-02, pagina 9: Schema del portale piano $A F B C D E$ con cerniera in $A$, carrelli in $B$ ed $E$, cernie */
   ],
 )
 
@@ -80,15 +78,14 @@ Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quel
 
 *2. Caratteristiche di sollecitazione.* Percorrendo il portale in senso orario ($A -> F -> B -> C -> D -> E$) con fibre interne assunte come inferiori ($M_f > 0$ tende le fibre interne), i vincoli e i nodi individuano cinque tratti regolari.
 
-#grid(
+#figrid(
   columns: (1.2fr, 0.8fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Sui ritti verticali la terna locale $(x, y)$ ruota solidalmente all'asse della trave: sul ritto $A F$ ($x$ verso l'alto), le fibre interne del portale stanno a destra (corrispondenti alle fibre inferiori $y < 0$ della trave orizzontale), per cui $N > 0$ è verso l'alto, $T > 0$ è verso destra e $M_f > 0$ tende le fibre interne. Nei tratti con faccia positiva ($S_1^+$, $S_2^+$, $S_4^+$) $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con faccia negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p2-04.typ", max-h: 4.2cm)
+    #include "../../figs/materiale-c4-p2-04.typ"
   ],
 )
 

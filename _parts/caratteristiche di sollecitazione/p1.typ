@@ -12,15 +12,14 @@ _Integrazione (non presente nelle slide):_ nel modello di trave di Eulero-Bernou
 
 Consideriamo una generica trave in equilibrio sotto i carichi esterni e le reazioni vincolari note e separiamola idealmente in due tronchi in corrispondenza di una sezione retta $S$. Perché ciascun tronco resti in equilibrio, l'altro tronco deve trasmettergli attraverso $S$ un sistema di azioni interne dette *caratteristiche di sollecitazione*, che per il principio di azione e reazione sono uguali e contrarie sui due tronchi adiacenti.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Nello spazio, fissata una terna locale $(x, y, z)$ con l'asse $x$ tangente all'asse longitudinale della trave e gli assi $y$ e $z$ nel piano della sezione retta, le caratteristiche di sollecitazione sono sei: tre componenti di forza e tre componenti di momento.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p1-01.typ") /* figura materiale-c4-p1-01, pagina 7: Tronco di trave 3D con sezione retta e terna locale $x$, $y$, $z$ (asse $x$ longitudinale) */
+    #include "../../figs/materiale-c4-p1-01.typ" /* figura materiale-c4-p1-01, pagina 7: Tronco di trave 3D con sezione retta e terna locale $x$, $y$, $z$ (asse $x$ longitudinale) */
   ],
 )
 
@@ -37,15 +36,14 @@ In una generica sezione $S$, le forze interne ($N$, $T_y$, $T_z$) sono le somme 
 
 Quando l'asse della trave e tutte le azioni esterne giacciono nel piano $x$-$y$, le caratteristiche di sollecitazione si riducono a tre: sforzo normale $N$, sforzo di taglio $T$ (o $T_y$) e momento flettente $M_f$ (o $M_z$), a cui si affianca eventualmente il momento torcente $M_t$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Per assegnare univocamente i segni, si definisce *faccia positiva* ($+$) la sezione la cui normale uscente è concorde con il versore dell'asse $x$ (sezione destra del tronco) e *faccia negativa* ($-$) la sezione con normale discorde (sezione sinistra).
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p1-02.typ") /* figura materiale-c4-p1-02, pagina 15: Concio rettangolare di trave nel piano con asse longitudinale tratteggiato, coordinata $x$ */
+    #include "../../figs/materiale-c4-p1-02.typ" /* figura materiale-c4-p1-02, pagina 15: Concio rettangolare di trave nel piano con asse longitudinale tratteggiato, coordinata $x$ */
   ],
 )
 
@@ -90,15 +88,14 @@ Il taglio varia linearmente da $q l$ in $A$ a $0$ in $x = l$, mentre il momento 
 
 Per ricavare i legami differenziali tra le caratteristiche di sollecitazione e il carico esterno, studiamo l'equilibrio di un elemento di trave di lunghezza infinitesima $dif x$.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo un concio infinitesimo di lunghezza $dif x$ soggetto a un carico trasversale distribuito $q (x)$, assunto positivo se diretto verso l'alto (concorde con l'asse $y$). Procedendo nel verso positivo di $x$, taglio e momento flettente subiscono gli incrementi infinitesimi $dif T$ e $dif M_f$ tra la faccia negativa e la faccia positiva.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c4-p1-03.typ") /* figura materiale-c4-p1-03, pagina 27: Concio infinitesimo di trave di lunghezza $dif x$ con faccia sinistra «-» ($N$, $T$ verso  */
+    #include "../../figs/materiale-c4-p1-03.typ" /* figura materiale-c4-p1-03, pagina 27: Concio infinitesimo di trave di lunghezza $dif x$ con faccia sinistra «-» ($N$, $T$ verso  */
   ],
 )
 

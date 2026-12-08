@@ -5,17 +5,16 @@
 
 Per studiare come variano i momenti del secondo ordine al variare dell'orientazione del riferimento, consideriamo una coppia di assi ortogonali $a, b$ ruotata di un angolo $alpha$ rispetto agli assi $z, y$ con la stessa origine $O$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Nel riferimento ruotato un elemento infinitesimo $dif A$ di coordinate $(z, y)$ ha distanza $d = z sin alpha + y cos alpha$ dall'asse $a$ e coordinata $a = z cos alpha - y sin alpha$ lungo $a$. Integrando sull'area $A$ si ottiene il momento d'inerzia rispetto alla retta $a$:
 
     $ I_a = integral_A (z sin alpha + y cos alpha)^2 dif A $
   ],
   [
-    #fig-safe(include "../../figs/materiale-c5-p3-01.typ") /* figura materiale-c5-p3-01, pagina 11: Schema della sezione $A$ con origine $O$, assi cartesiani $z$ (verso sinistra) e $y$ (vers */
+    #include "../../figs/materiale-c5-p3-01.typ" /* figura materiale-c5-p3-01, pagina 11: Schema della sezione $A$ con origine $O$, assi cartesiani $z$ (verso sinistra) e $y$ (vers */
   ],
 )
 
@@ -65,14 +64,13 @@ Il segno negativo indica una rotazione oraria di $36.99 degree$ rispetto a $z_G$
 
 Le leggi di trasformazione per rotazione ammettono una rappresentazione grafica nel piano cartesiano $(I_i, I_(i j))$, con i momenti assiali in ascissa e il momento centrifugo in ordinata rivolta verso il basso.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Fissata una coppia di assi ortogonali $(z, y)$, i punti $P (I_z, -I_(y z))$ e $Q (I_y, I_(y z))$ sono diametralmente opposti su una circonferenza centrata sull'asse delle ascisse in $( (I_z + I_y) \/ 2, 0 )$. Al variare di $alpha$ i punti $(I_a, -I_(a b))$ e $(I_b, I_(a b))$ percorrono tale circonferenza: le due intersezioni con l'asse delle ascisse ($I_(i j) = 0$) forniscono direttamente i momenti principali $I_zeta$ e $I_eta$, mentre le rette che uniscono $P$ a tali intersezioni individuano le direzioni principali $zeta, eta$ e l'angolo di rotazione $alpha$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c5-p3-02.typ") /* figura materiale-c5-p3-02, pagina 13: Cerchio di Mohr dei momenti d'inerzia nel piano $I_i$ (ascissa verso destra) e $I_(i j)$ ( */
+    #include "../../figs/materiale-c5-p3-02.typ" /* figura materiale-c5-p3-02, pagina 13: Cerchio di Mohr dei momenti d'inerzia nel piano $I_i$ (ascissa verso destra) e $I_(i j)$ ( */
   ],
 )

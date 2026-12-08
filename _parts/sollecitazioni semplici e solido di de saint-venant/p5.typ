@@ -59,15 +59,14 @@ $ tan beta = tan theta dot I_y / I_z $
 
 Per verificare il rapporto tra asse neutro e *asse di sollecitazione*, consideriamo una trave a mensola di lunghezza $l$ e sezione rettangolare, caricata all'estremità libera da una forza $P$ passante per il baricentro e inclinata di un angolo $theta$ rispetto all'asse $z$. Le componenti del carico valgono $P sin theta$ lungo $-y$ e $P cos theta$ lungo $-z$, e generano all'incastro i momenti flettenti di modulo $abs(M_(f z)) = P l sin theta$ e $abs(M_(f y)) = P l cos theta$, il cui rapporto restituisce proprio $tan theta = abs(M_(f z)) \/ abs(M_(f y))$.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Poiché l'asse di sollecitazione (retta d'azione di $P$) è inclinato di $theta$ rispetto all'asse $z$, la retta a esso perpendicolare forma il medesimo angolo $theta$ con l'asse $y$. Nella sezione rettangolare i momenti d'inerzia principali sono diversi ($I_z != I_y$), quindi $tan beta = tan theta dot (I_y \/ I_z) != tan theta$ e dunque $beta != theta$: l'asse neutro non è perpendicolare all'asse di sollecitazione e nessuno dei due coincide con gli assi principali d'inerzia. Questo regime prende il nome di *flessione deviata*.
   ],
   [
-    #fig-safe(include "../../figs/p5-fig01.typ") /* figura materiale-c6-p5-01, pagina 15: Mostrare la sezione rettangolare con assi principali baricentrici $y$ (verso l'alto) e $z$ */
+    #include "../../figs/p5-fig01.typ" /* figura materiale-c6-p5-01, pagina 15: Mostrare la sezione rettangolare con assi principali baricentrici $y$ (verso l'alto) e $z$ */
   ],
 )
 
@@ -91,15 +90,14 @@ $ N / A - M_(f z) / I_z y_n = 0 ==> y_n = (N I_z) / (A M_(f z)) = (N rho_z^2) / 
 
 dove $rho_z = sqrt(I_z \/ A)$ è il *raggio d'inerzia* della sezione rispetto all'asse baricentrico $z$.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo una flessione retta con $M_(f z) > 0$ (fibre superiori compresse per $y > 0$, fibre inferiori tese per $y < 0$) a cui si aggiunge uno sforzo normale di compressione $N < 0$. Risulta $y_n < 0$: l'asse neutro resta parallelo all'asse $z$, ma *trasla* dal baricentro $G$ verso la zona tesa. La zona compressa si amplia ($y > y_n$) con un incremento in modulo della tensione massima di compressione, mentre la zona tesa si riduce ($y < y_n$) con una diminuzione della tensione massima di trazione. Se il carico di compressione è sufficientemente elevato da rendere $abs(y_n) gt.eq abs(y''_"max")$, l'asse neutro esce dalla sezione e l'intera sezione lavora a compressione.
   ],
   [
-    #fig-safe(include "../../figs/p5-fig02.typ")
+    #include "../../figs/p5-fig02.typ"
   ],
 )
 

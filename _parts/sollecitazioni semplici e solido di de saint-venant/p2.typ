@@ -13,17 +13,16 @@ $ Delta l = (P l) / (E A) quad arrow.r.double quad P = (E A) / l Delta l $
 
 dove il rapporto $E A \/ l$ definisce la *rigidezza assiale* della trave.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Sperimentalmente, all'allungamento longitudinale si accompagna una contrazione trasversale proporzionale, descritta dalla deformazione:
     $ epsilon_(y y) = -(Delta a) / a = -nu epsilon_(x x) = -nu / E sigma_(x x) $
     La costante adimensionale $nu$ è il *coefficiente di Poisson*, compreso tra $0.25$ e $0.35$ per i materiali metallici.
   ],
   [
-    #fig-safe(include "../../figs/p2-fig01.typ") /* figura materiale-c6-p2-01, pagina 3: Mostrare il provino prismatico indeformato (linea continua, lunghezza $l$ e larghezza $a$) */
+    #include "../../figs/p2-fig01.typ" /* figura materiale-c6-p2-01, pagina 3: Mostrare il provino prismatico indeformato (linea continua, lunghezza $l$ e larghezza $a$) */
   ],
 )
 

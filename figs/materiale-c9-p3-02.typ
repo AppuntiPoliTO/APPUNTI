@@ -39,10 +39,10 @@ circle([s1, 0], 0.05, { fill: "black", stroke: null });
 label("$sigma$", [5.15, -0.24], { anchor: "center", size: 10.5 });
 label("$tau$", [-0.24, 2.35], { anchor: "center", size: 10.5 });
 label("$sigma_3$", [s3 - 0.15, -0.26], { anchor: "center", size: 10 });
-label("$sigma_2$", [s2, -0.26], { anchor: "center", size: 10 });
-label("$sigma_1$", [s1 + 0.18, -0.26], { anchor: "center", size: 10 });
+label("$sigma_2$", [s2 + 0.22, -0.34], { anchor: "center", size: 10 });
+label("$sigma_1$", [s1 + 0.22, -0.26], { anchor: "center", size: 10 });
 label("$tau_\"max\" = (sigma_1 - sigma_3) / 2$", [cBig + 0.25, rBig + 0.28], { anchor: "center", size: 9.5, color: "#8c3824" });
 label("$a$", [cL, rL + 0.22], { anchor: "center", size: 9.5, color: "#1f4e8c" });
 label("$b$", [cR, rR + 0.22], { anchor: "center", size: 9.5, color: "#1f4e8c" });
-label("$c$", [cBig - 0.85, rBig - 0.18], { anchor: "center", size: 9.5, color: "#1f4e8c" });
+label("$c$", [cBig - 1.20, rBig + 0.16], { anchor: "center", size: 9.5, color: "#1f4e8c" });
 ```)
