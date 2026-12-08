@@ -24,7 +24,7 @@ Per caratterizzare staticamente la risposta meccanica dei materiali si eseguono 
     I provini per la prova di trazione presentano due *teste di serraggio* raccordate a un tratto utile calibrato di lunghezza iniziale $L_0$ e sezione iniziale $S_0$. Si impiegano di norma provini a sezione circolare con rapporto $L_0 \/ d approx 15$, oppure provini piatti a sezione rettangolare ($S_0 = a b$). Al termine della prova si rilevano la lunghezza finale $L_u$ e l'area ristretta $S_u$ nella zona di rottura. Per le prove di compressione si adottano invece provini cilindrici corti.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p1-01.jpg")) /* figura materiale-c6-p1-01, pagina 8: Ridisegna i tre schemi del provino di trazione: provino cilindrico con sezione $S_0$, diam */
+    #fig-safe(include "../../figs/p1-fig01.typ") /* figura materiale-c6-p1-01, pagina 8: Ridisegna i tre schemi del provino di trazione: provino cilindrico con sezione $S_0$, diam */
   ],
 )
 
