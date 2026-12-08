@@ -34,7 +34,7 @@ for (const yy of [-1.2, -0.4, 0.4, 1.2]) {
   arrow([x1 + w1, yy], [x1 + 0.05, yy], ST_ARW_C);
 }
 label("$-$", [x1 + w1 / 2, yTop + 0.28], { anchor: "center", size: 11, color: "#8c3824" });
-label("$N / A$", [x1 + w1 / 2, yBot - 0.40], { anchor: "center", size: 9.5 });
+label("$N / A$", [x1 + w1 / 2, yBot - 0.58], { anchor: "center", size: 9.5 });
 
 // Simbolo +
 label("$+$", [-0.95, 0], { anchor: "center", size: 12 });
@@ -52,7 +52,7 @@ arrow([x2 - w2 * 0.55, -0.70], [x2 - 0.05, -0.70], ST_ARW_T);
 arrow([x2 - w2, -1.25], [x2 - 0.05, -1.25], ST_ARW_T);
 label("$-$", [x2 + w2 * 0.6, yTop + 0.28], { anchor: "center", size: 11, color: "#8c3824" });
 label("$+$", [x2 - w2 * 0.6, yBot - 0.28], { anchor: "center", size: 11, color: "#1f4e8c" });
-label("$- (M_(f z) / I_z) y$", [x2 + 0.15, yBot - 0.55], { anchor: "center", size: 9.2 });
+label("$- (M_(f z) / I_z) y$", [x2 + 0.15, yBot - 0.65], { anchor: "center", size: 9.2 });
 
 // Simbolo =
 label("$=$", [1.75, 0], { anchor: "center", size: 12 });
@@ -78,9 +78,9 @@ arrow([x3 - wBot, -1.35], [x3 - 0.05, -1.35], ST_ARW_T);
 const xQ = x3 - 0.50;
 arrow([xQ, 0], [xQ, yn], { stroke: "#0c5a78", width: 0.65, head: "both", headSize: 0.12, headAngle: 20 });
 label("$y_n$", [xQ - 0.28, yn / 2], { anchor: "center", size: 9.5, color: "#0c5a78" });
-label("asse neutro", [x3 + 1.50, yn], { anchor: "left", dx: 0.05, size: 8.8, color: "#0c5a78" });
+label("asse neutro", [x3 + 2.25, yn], { anchor: "center", size: 8.8, color: "#0c5a78" });
 
 label("$-$", [x3 + wTop * 0.6, yTop + 0.28], { anchor: "center", size: 11, color: "#8c3824" });
 label("$+$", [x3 - wBot * 0.7, yBot - 0.28], { anchor: "center", size: 11, color: "#1f4e8c" });
-label("$sigma_(x x)$", [x3 + 0.35, yBot - 0.50], { anchor: "center", size: 9.8 });
+label("$sigma_(x x)$", [x3 + 0.35, yBot - 0.58], { anchor: "center", size: 9.8 });
 ```)

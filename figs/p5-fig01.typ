@@ -57,16 +57,16 @@ arc(O[0], O[1], rTheta * 0.90, -thetaDeg, 0, ST_ARC_BLUE);
 arc(O[0], O[1], rBeta, neuAng, 90, ST_ARC_RED);
 
 // --- Etichette ---
-label("asse di sollecitazione", [sollTop[0] + 0.10, sollTop[1] + 0.25], { anchor: "center", size: 10.5, color: COL_BLUE });
+label("asse di sollecitazione", [sollTop[0] - 0.35, sollTop[1] + 0.24], { anchor: "center", size: 10.5, color: COL_BLUE });
 label("$y$", [O[0] - 0.24, 1.62], { anchor: "center", size: 11, color: "black" });
 label("$z$", [-2.32, O[1] + 0.24], { anchor: "center", size: 11, color: "black" });
 
 label("$beta$", vadd(O, polar(rBeta + 0.24, (neuAng + 90) / 2)), { anchor: "center", size: 10.5, color: COL_RED });
 label("$theta$", vadd(O, polar(rTheta + 0.26, (perpAng + neuAng) / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
-label("$theta$", vadd(O, polar(rTheta * 0.90 + 0.24, -thetaDeg / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
+label("$theta$", vadd(O, polar(rTheta * 0.90 + 0.38, -thetaDeg / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
 
 label("$P$", [forceEnd[0] + 0.22, forceEnd[1] - 0.12], { anchor: "center", size: 11, color: "black" });
-label("asse neutro", [neuRight[0] + 0.10, neuRight[1] + 0.18], { anchor: "left", size: 10.5, color: COL_RED });
+label("asse neutro", [neuRight[0] + 0.85, neuRight[1] + 0.10], { anchor: "center", size: 10.5, color: COL_RED });
 
 label("$perp$ all’asse di", [2.95, 0.72], { anchor: "center", size: 10, color: "black" });
 label("sollecitazione", [2.95, 0.26], { anchor: "center", size: 10, color: "black" });

@@ -27,5 +27,5 @@ arcArrow(0, 1.6, 0.46, 150, 20, { stroke: "#2e6b3e", width: 1.0, headSize: 0.14,
 label("$N$", [0.20, 2.25], { anchor: "center", size: 9.5, color: "#2e6b3e" });
 label("$T$", [0.75, 1.78], { anchor: "center", size: 9.5, color: "#2e6b3e" });
 label("$M_f$", [-0.62, 1.98], { anchor: "center", size: 9.5, color: "#2e6b3e" });
-label("fibre tese ($M_f > 0$)", [0.62, -0.65], { anchor: "left", dx: 0.05, size: 8.5, color: "#8c3824" });
+label("fibre tese \\ ($M_f > 0$)", [1.45, -0.55], { anchor: "center", size: 8.5, color: "#8c3824" });
 ```)

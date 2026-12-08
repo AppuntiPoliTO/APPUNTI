@@ -77,7 +77,7 @@ line([-3.18, -0.71], [-2.05, -0.74], ST_LEADER);
 line([-2.98, 0.67], [-1.67, 0.19], ST_LEADER);
 line([-1.34, 1.32], [-0.89, 0.66], ST_LEADER);
 line([ptC[0], 1.94], [ptC[0], 1.56], ST_LEADER);
-line([2.02, 1.25], [1.25, 1.02], ST_LEADER);
+line([2.24, 0.96], [1.30, 0.98], ST_LEADER);
 
 // --- Etichette dei punti notevoli e degli assi ---
 label("$sigma$", [xO - 0.22, yAxisMax - 0.12], { anchor: "center", size: 11 });
@@ -89,9 +89,9 @@ label("B", [-1.50, -0.06], { anchor: "below-right", dx: 0.04, dy: -0.03, size: 1
 label("C", ptC, { anchor: "above", dy: 0.07, size: 10 });
 label("D", ptD, { anchor: "right", dx: 0.12, dy: 0.02, size: 10 });
 label("$D'$", [ptDp[0] + 0.16, ptDp[1] + 0.06], { anchor: "center", size: 9.5, color: COL_RED });
-label("curva reale", [ptDp[0] + 0.45, ptDp[1] - 0.22], { anchor: "center", size: 8.5, color: COL_RED });
+label("curva reale", [1.15, 1.88], { anchor: "center", size: 8.5, color: COL_RED });
 label("K", [ptK[0] - 0.12, ptK[1] + 0.15], { anchor: "center", size: 9.5, color: COL_BLUE });
-label("L", [ptL[0] + 0.02, yO + 0.18], { anchor: "center", size: 9, color: COL_BLUE });
+label("L", [ptL[0] - 0.16, yO + 0.20], { anchor: "center", size: 9, color: COL_BLUE });
 label("$epsilon_\"pl\"$", [(xO + xL) / 2 + 0.06, yO - 0.22], { anchor: "center", size: 8.5, color: COL_BLUE });
 label("$epsilon_\"el\"$", [(xL + ptK[0]) / 2, yO - 0.22], { anchor: "center", size: 8.5, color: COL_BLUE });
 label("$epsilon$", [3.10, yO], { anchor: "below", dy: -0.10, size: 11 });
@@ -109,8 +109,8 @@ label("zona di \\ incrudimento", [-2.06, 1.38], {
 label("strizione provino", [ptC[0], 1.96], {
   anchor: "above", dy: 0.06, size: 9.5, color: COL_TEXT
 });
-label("zona di \\ snervamento locale", [2.10, 1.25], {
-  anchor: "right", dx: 0.06, size: 9.5, color: COL_TEXT
+label("zona di \\ snervamento locale", [2.30, 0.92], {
+  anchor: "right", dx: 0.04, size: 9.5, color: COL_TEXT
 });
 label("cedimento finale \\ del provino", [2.27, -0.14], {
   anchor: "right", dx: 0.0, size: 9.5, color: COL_TEXT
