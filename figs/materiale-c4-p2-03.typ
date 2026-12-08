@@ -73,34 +73,37 @@ circle(4 * L - 2000 * k, H, 0.045, { fill: COL_DIAG, stroke: "white", width: 0.4
 circle(4 * L, H - 2000 * k, 0.045, { fill: COL_DIAG, stroke: "white", width: 0.4 });
 
 // --- Livello 4: segni cerchiati e simbolo Mf ---
-function signBadge(x, y, sign, r) {
+// --- Livello 4: segni cerchiati e simbolo Mf ---
+function signBadge(x, y, sign, r, sz = 8) {
   circle(x, y, r, { stroke: COL_DIAG, width: 0.55, fill: "white" });
-  label(sign, [x, y], { anchor: "center", size: 8, color: COL_DIAG });
+  label(sign, [x, y], { anchor: "center", size: sz, color: COL_DIAG });
 }
 
 signBadge(0.24, H * 0.44, "$+$", 0.125);
-signBadge(0.28, H - 0.30, "$+$", 0.125);
+signBadge(0.26, H - 0.30, "$+$", 0.115);
 signBadge(L + 0.16, H + 0.72, "$-$", 0.13);
 signBadge(2.90 * L, H - 0.34, "$+$", 0.13);
-signBadge(4 * L - 0.20, H - 0.52, "$+$", 0.12);
+signBadge(4 * L - 0.22, H - 0.26, "$+$", 0.10, 7);
 
 circle(2 * L, 0.62, 0.38, { stroke: COL_INK, width: 0.75, fill: "white" });
 label("$M_f$", [2 * L, 0.62], { anchor: "center", size: 9.5, color: COL_INK });
 
 // --- Livello 5: etichette nodi ---
 label("$A$", [0, 0], { anchor: "left", dx: -0.18, size: 9, color: COL_INK });
+// --- Livello 5: etichette nodi ---
+label("$A$", [0, 0], { anchor: "left", dx: -0.18, size: 9, color: COL_INK });
 label("$F$", [0, H], { anchor: "above-left", dx: -0.14, dy: 0.14, size: 9, color: COL_INK });
-label("$B$", [L, H], { anchor: "below", dy: -0.18, size: 9, color: COL_INK });
+label("$B$", [L, H], { anchor: "below-right", dx: 0.10, dy: -0.18, size: 9, color: COL_INK });
 label("$C$", [2 * L, H], { anchor: "below-left", dx: -0.12, dy: -0.18, size: 9, color: COL_INK });
-label("$D$", [4 * L, H], { anchor: "above-right", dx: 0.14, dy: 0.14, size: 9, color: COL_INK });
+label("$D$", [4 * L, H], { anchor: "above-right", dx: 0.16, dy: 0.14, size: 9, color: COL_INK });
 label("$E$", [4 * L, 0], { anchor: "right", dx: 0.18, size: 9, color: COL_INK });
 
 // --- Livello 6: valori notevoli (posizionati sui rispettivi vertici senza sovrapposizioni) ---
 label('$4000 "N m"$', [0, H - 4000 * k], { anchor: "left", dx: -0.18, size: 8.5, color: COL_DIAG });
-label('$4000 "N m"$', [4000 * k, H], { anchor: "above", dy: 0.16, size: 8.5, color: COL_DIAG });
+label('$4000 "N m"$', [4000 * k, H - 0.34], { anchor: "right", dx: 0.04, size: 8.5, color: COL_DIAG });
 label('$-7000 "N m"$', [L, H + 7000 * k], { anchor: "above", dy: 0.16, size: 8.5, color: COL_DIAG });
 label('$0$', [2 * L + 0.12, H], { anchor: "above-right", dx: 0.08, dy: 0.14, size: 8.5, color: COL_DIAG });
 label('$3125 "N m"$', [xMaxCD, yMaxCD], { anchor: "below", dy: -0.18, size: 8.5, color: COL_DIAG });
-label('$2000 "N m"$', [4 * L - 2000 * k, H], { anchor: "above", dy: 0.16, size: 8.5, color: COL_DIAG });
+label('$2000 "N m"$', [4 * L - 2000 * k, H], { anchor: "above-left", dx: -0.04, dy: 0.16, size: 8.5, color: COL_DIAG });
 label('$2000 "N m"$', [4 * L, H - 2000 * k], { anchor: "right", dx: 0.18, size: 8.5, color: COL_DIAG });
 ```)
