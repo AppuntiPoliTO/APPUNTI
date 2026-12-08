@@ -66,17 +66,16 @@ _Nota: $I'_2$ è sempre minore o uguale a zero e si annulla soltanto in uno stat
 
 I *piani ottaedrici* sono gli otto piani passanti per il punto $P$ le cui normali formano angoli uguali con i tre assi principali $p_1, p_2, p_3$, ossia hanno coseni direttori uguali in valore assoluto.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Nel riferimento principale $p_1 p_2 p_3$, le otto giaciture ottaedriche definiscono le facce di un ottaedro regolare i cui vertici giacciono sugli assi principali. Considerando la faccia nel primo ottante, la normale unitaria che individua il piano ottaedrico è:
 
     $ bold(n) = vec(1 \/ sqrt(3), 1 \/ sqrt(3), 1 \/ sqrt(3)) $
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p2-01.typ") /* figura materiale-c9-p2-01: Ottaedro regolare centrato nell'origine del riferimento principale con assi $p_1$, $p_2$, $p_3$ */
+    #include "../../figs/materiale-c9-p2-01.typ" /* figura materiale-c9-p2-01: Ottaedro regolare centrato nell'origine del riferimento principale con assi $p_1$, $p_2$, $p_3$ */
   ],
 )
 

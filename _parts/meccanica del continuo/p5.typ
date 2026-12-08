@@ -23,16 +23,15 @@ Il sistema si completa con le *condizioni al contorno* sulla frontiera $S = S_f 
 
 Per caratterizzare il comportamento elastico di un materiale si applicano separatamente le singole componenti di tensione e si misurano le deformazioni prodotte.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Nella prova di trazione monoassiale su un materiale isotropo, in campo _lineare elastico_ (tratto iniziale $O A$ della curva $sigma$-$epsilon$), la dilatazione assiale è proporzionale alla tensione applicata tramite il *modulo di elasticità normale* (o *di Young*) $E$:
     $ epsilon_(x x) = sigma_(x x) / E $
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p5-01.typ") /* figura materiale-c9-p5-01: Diagramma tensione-deformazione $sigma$-$epsilon$ con pendenza $E$ */
+    #include "../../figs/materiale-c9-p5-01.typ" /* figura materiale-c9-p5-01: Diagramma tensione-deformazione $sigma$-$epsilon$ con pendenza $E$ */
   ],
 )
 

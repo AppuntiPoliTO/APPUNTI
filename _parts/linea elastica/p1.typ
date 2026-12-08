@@ -10,15 +10,14 @@ Nello studio della deformabilità delle travi inflesse, il calcolo della deforma
 
 Consideriamo una trave rettilinea ad asse $x$, soggetta a flessione nel piano $x y$, con asse $y$ orientato verso l'alto. La *freccia* $v (x)$ è lo spostamento verticale in direzione $y$ subito dal generico punto dell'asse passando dalla configurazione indeformata a quella deformata; la *rotazione flessionale* $theta (x)$ della generica sezione trasversale è l'angolo formato tra l'asse $x$ e la tangente alla curva deformata. Nel sistema di riferimento scelto, una freccia rivolta verso l'alto e una rotazione antioraria sono positive, mentre una freccia verso il basso e una rotazione oraria sono negative.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo sulla deformata due punti infinitamente vicini: il primo ad ascissa $x$, con freccia $v$ e rotazione $theta$, e il secondo ad ascissa $x + dif x$, con freccia $v + dif v$ e rotazione $theta + dif theta$. Indicata con $s$ la coordinata curvilinea lungo l'asse deformato, la distanza tra i due punti lungo la curva è $dif s$, e le normali alle due sezioni formano l'angolo $dif theta$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c7-p1-01.typ") /* figura materiale-c7-p1-01, pagina 4: Schema della deformata della trave tra le ascisse $x$ e $x + dif x$ con origine nell'appog */
+    #include "../../figs/materiale-c7-p1-01.typ" /* figura materiale-c7-p1-01, pagina 4: Schema della deformata della trave tra le ascisse $x$ e $x + dif x$ con origine nell'appog */
   ],
 )
 

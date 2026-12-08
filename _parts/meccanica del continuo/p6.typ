@@ -18,10 +18,9 @@ Nella pratica ingegneristica assumono particolare rilievo due casi bidimensional
 
 === Stato di tensione piano
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Nello *stato di tensione piano* le sole componenti di tensione non nulle giacciono nel piano $x y$ ($sigma_(x x) != 0$, $sigma_(y y) != 0$, $tau_(x y) != 0$), mentre tutte le componenti agenti trasversalmente a tale piano sono nulle:
 
@@ -32,7 +31,7 @@ Nella pratica ingegneristica assumono particolare rilievo due casi bidimensional
     La direzione $z$, normale al piano delle tensioni, risulta quindi una direzione principale a tensione nulla.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p6-01.typ") /* figura materiale-c9-p6-01: Cubetto elementare in stato di tensione piano */
+    #include "../../figs/materiale-c9-p6-01.typ" /* figura materiale-c9-p6-01: Cubetto elementare in stato di tensione piano */
   ],
 )
 

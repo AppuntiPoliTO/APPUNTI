@@ -29,15 +29,14 @@ Nel metodo delle forze un sistema di grado di iperstaticità $n = "GdV" - "GdL"$
 
 Consideriamo una trave rettilinea di lunghezza $l$, modulo elastico $E$ e momento d'inerzia $I_z$ costanti, incastrata agli estremi $A$ ($x = 0$) e $B$ ($x = l$) e soggetta a un carico uniformemente distribuito $q$ diretto verso il basso.
 
-#grid(
+#figrid(
   columns: (1fr, 1fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Nel piano la trave possiede $3$ GdL e $6$ GdV (tre per ciascun incastro), quindi il grado di iperstaticità è $n = 6 - 3 = 3$. Come prima alternativa di risoluzione eliminiamo completamente l'incastro in $B$, sostituendolo con le tre reazioni incognite $V_B$, $O_B$ e $M_B$. Otteniamo così $n + 1 = 4$ mensole isostatiche incastrate in $A$: la prima caricata da $q$ e le successive caricate rispettivamente da $V_B$, $O_B$ e $M_B$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c8-p1-01.typ") /* figura materiale-c8-p1-01, pagina 7: Mostrare lo schema della trave doppiamente incastrata con carico distribuito $q$ e luce $l */
+    #include "../../figs/materiale-c8-p1-01.typ" /* figura materiale-c8-p1-01, pagina 7: Mostrare lo schema della trave doppiamente incastrata con carico distribuito $q$ e luce $l */
   ],
 )
 

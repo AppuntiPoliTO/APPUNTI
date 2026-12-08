@@ -110,15 +110,14 @@ La tensione normale dovuta a $M_f$ varia linearmente con la distanza dall'asse n
 
 $ sigma = M_f / W_f = (32 M_f) / (pi D^3), quad tau = M_t / W_t = (16 M_t) / (pi D^3) = M_t / (2 W_f) $
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Isolando un cubetto elementare nel punto più sollecitato, la faccia tangente alla superficie esterna della trave è scarica; la direzione radiale è pertanto una direzione principale a tensione nulla ($sigma_r = 0$). Lo stato tensionale è piano, caratterizzato dalla sola tensione normale assiale $sigma$ e dalla tensione tangenziale torsionale $tau$ sulla sezione trasversale.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c10-p2-03.typ") /* figura materiale-c10-p2-03, pagina 2: Cubetto elementare in stato di tensione piano di flesso-torsione con direzione principale  */
+    #include "../../figs/materiale-c10-p2-03.typ" /* figura materiale-c10-p2-03, pagina 2: Cubetto elementare in stato di tensione piano di flesso-torsione con direzione principale  */
   ],
 )
 

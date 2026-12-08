@@ -116,15 +116,16 @@ La tabella seguente raccoglie in valore assoluto le frecce massime e le rotazion
 
 === Esempio: trave appoggiata con sbalzo
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo una trave prismatica $A B C$ di rigidezza flessionale $E I_z$ costante, vincolata con un carrello in $A$ e una cerniera in $B$ (luce $A B = 2 a$) e dotata di uno sbalzo $B C$ di lunghezza $a$. La trave è caricata da una forza verticale $F_1$ verso il basso in mezzeria del tratto $A B$, da una forza verticale $F_2$ verso il basso all'estremità libera $C$ e da una forza assiale $F_3$ in $C$. Si vuole determinare la freccia verticale totale $v_T$ in $C$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c7-p2-02.typ", caption: [Trave semplicemente appoggiata con sbalzo soggetta a più carichi concentrati.]) /* figura materiale-c7-p2-02, pagina 11: Schema statico della trave $A B C$ con carrello in $A$, cerniera in $B$, estremità libera  */
+    #include "../../figs/materiale-c7-p2-02.typ" /* figura materiale-c7-p2-02, pagina 11: Schema statico della trave $A B C$ con carrello in $A$, cerniera in $B$, estremità libera  */
+    #v(0.35em)
+    #dida[Trave semplicemente appoggiata con sbalzo soggetta a più carichi concentrati.]
   ],
 )
 

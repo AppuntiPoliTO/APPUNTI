@@ -34,15 +34,14 @@ Nell'ipotesi di #ipotesi[materiale a comportamento fragile], in cui il cedimento
 
 $ sigma_"id" = max(sigma_1, sigma_2, sigma_3) lt.eq sigma_l $
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     In uno stato di tensione piano ($sigma_3 = 0$), assumendo pari resistenza limite $sigma_l$ a trazione e a compressione, il dominio di sicurezza nel piano delle tensioni principali $(sigma_1, sigma_2)$ è il quadrato delimitato dalle quattro rette $sigma_1 = plus.minus sigma_l$ e $sigma_2 = plus.minus sigma_l$. Ogni punto interno al dominio soddisfa simultaneamente le disuguaglianze $|sigma_1| lt.eq sigma_l$ e $|sigma_2| lt.eq sigma_l$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c10-p1-01.typ") /* figura materiale-c10-p1-01, pagina 15: Dominio di resistenza di Rankine nel piano delle tensioni principali $sigma_1$ (ascissa) e */
+    #include "../../figs/materiale-c10-p1-01.typ" /* figura materiale-c10-p1-01, pagina 15: Dominio di resistenza di Rankine nel piano delle tensioni principali $sigma_1$ (ascissa) e */
   ],
 )
 

@@ -23,15 +23,14 @@ $ epsilon = (dif l' - dif l) / (dif l) = (dif u) / (dif l) $
 
 Per definire lo scorrimento si considerano due segmenti inizialmente ortogonali uscenti da uno stesso punto $O$, sottoposti a distorsione nel piano che li contiene.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Siano $O P$ e $O Q$ due segmenti ortogonali di lunghezze $l$ e $h$. Durante la deformazione i punti $O, P, Q$ si portano in $o, p, q$ e i segmenti ruotano degli angoli $alpha$ e $beta$ rispetto alle direzioni originarie. Nell'ipotesi di #ipotesi[piccoli spostamenti], gli angoli si approssimano con $alpha approx v \/ l$ e $beta approx u \/ h$.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c9-p4-01.jpg")) /* figura materiale-c9-p4-01, pagina 10: Schema dello scorrimento: a sinistra i segmenti ortogonali O P (lunghezza $l$) e O Q (lung */
+    #image("../../figs/materiale-c9-p4-01.jpg") /* figura materiale-c9-p4-01, pagina 10: Schema dello scorrimento: a sinistra i segmenti ortogonali O P (lunghezza $l$) e O Q (lung */
   ],
 )
 
@@ -47,15 +46,14 @@ $ gamma = (dif v) / (dif l) + (dif u) / (dif h) $
 
 Consideriamo nel riferimento cartesiano $x y z$ un segmento vettore infinitesimo $dif bold(X)$ che, a seguito del moto complessivo, si trasforma nel vettore $dif bold(x)$. Nell'ipotesi di #ipotesi[campo di spostamenti continuo e derivabile], se il primo estremo di $dif bold(X)$ subisce lo spostamento $bold(U)$, il secondo estremo subisce lo spostamento $bold(U) + dif bold(U)$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Dalla chiusura del poligono vettoriale mostrato in figura vale $bold(U) + dif bold(x) = dif bold(X) + bold(U) + dif bold(U)$, da cui segue $dif bold(x) = dif bold(X) + dif bold(U)$. Semplificare il vettore $bold(U)$ comune ai due estremi equivale a depurare il moto dalla traslazione rigida, ininfluente sulla deformazione; in $dif bold(U)$ restano attivi la rotazione rigida, la dilatazione e lo scorrimento.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c9-p4-02.jpg")) /* figura materiale-c9-p4-02, pagina 12: Poligono vettoriale del segmento infinitesimo prima e dopo lo spostamento: vettore inferio */
+    #image("../../figs/materiale-c9-p4-02.jpg") /* figura materiale-c9-p4-02, pagina 12: Poligono vettoriale del segmento infinitesimo prima e dopo lo spostamento: vettore inferio */
   ],
 )
 

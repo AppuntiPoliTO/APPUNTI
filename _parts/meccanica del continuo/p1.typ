@@ -32,15 +32,14 @@ Al variare della giacitura passante per $P$ variano dunque il modulo, la direzio
 
 Per ricavare la legge di trasformazione del vettore tensione al variare della giacitura, si analizza l'equilibrio di un volume elementare a forma di tetraedro nell'intorno del punto $P$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Isoliamo un *tetraedro di Cauchy*, ottenuto intersecando i tre piani coordinati cartesiani $x, y, z$ con un piano obliquo di area infinitesima $dif A$ e normale uscente $bold(n) = vec(n_x, n_y, n_z)$. Le aree delle tre facce coordinate sono le proiezioni di $dif A$, ossia $dif A_x = n_x dif A$, $dif A_y = n_y dif A$ e $dif A_z = n_z dif A$, dove $n_x, n_y, n_z$ sono i coseni direttori di $bold(n)$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p1-01.typ") /* figura materiale-c9-p1-01, pagina 6: Tetraedro elementare di Cauchy nel punto P con assi cartesiani x, y, z, faccia obliqua di  */
+    #include "../../figs/materiale-c9-p1-01.typ" /* figura materiale-c9-p1-01, pagina 6: Tetraedro elementare di Cauchy nel punto P con assi cartesiani x, y, z, faccia obliqua di  */
   ],
 )
 
@@ -68,15 +67,14 @@ La matrice $bold(sigma)$ è il *tensore delle tensioni* (o *tensore degli sforzi
 
 === Reciprocità delle tensioni tangenziali
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo un cubetto elementare infinitesimo di spigoli $dif x, dif y, dif z$ centrato in $P$. Nell'ipotesi di #ipotesi[assenza di coppie di volume distribuite], imponiamo l'equilibrio alla rotazione del cubetto rispetto all'asse $x$ passante per $P$. Le uniche componenti che generano momento attorno a $x$ sono le tensioni tangenziali $tau_(y z)$, agenti sulle facce normali a $y$ di area $dif A_y = dif x dif z$ con braccio complessivo $dif y$, e le tensioni $tau_(z y)$, agenti sulle facce normali a $z$ di area $dif A_z = dif x dif y$ con braccio $dif z$:
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p1-03.typ", max-h: 4.2cm)
+    #include "../../figs/materiale-c9-p1-03.typ"
   ],
 )
 
@@ -134,15 +132,14 @@ $ bold(sigma)_(1 2 3) = bold(P)^T bold(sigma)_(x y z) bold(P) = mat(sigma_1, 0, 
 
 _Integrazione (non presente nelle slide):_ per garantire l'equilibrio statico in ogni punto interno del continuo al variare spaziale del campo di tensione, imponiamo l'equilibrio alla traslazione di un parallelepipedo elementare infinitesimo di spigoli $dif x, dif y, dif z$ centrato in $P$. Poiché le componenti di tensione variano con continuità nello spazio, tra due facce opposte distanti $dif x, dif y, dif z$ ciascuna componente subisce un incremento del primo ordine espresso dallo sviluppo di Taylor arrestato alla derivata prima.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Considerando la direzione $x$, sulle due facce di area $dif y dif z$ agiscono $-sigma_(x x)$ e $sigma_(x x) + (partial sigma_(x x)) / (partial x) dif x$; sulle due facce di area $dif x dif z$ agiscono $-tau_(y x)$ e $tau_(y x) + (partial tau_(y x)) / (partial y) dif y$; sulle due facce di area $dif x dif y$ agiscono $-tau_(z x)$ e $tau_(z x) + (partial tau_(z x)) / (partial z) dif z$. A tali forze superficiali si somma la componente $Phi_(V x) dif x dif y dif z$ della forza di volume agente sul volume elementare.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p1-02.typ") /* figura materiale-c9-p1-02: Cubetto elementare di spigoli $dif x$, $dif y$, $dif z$ centrato in P con terna $x, y, z$  */
+    #include "../../figs/materiale-c9-p1-02.typ" /* figura materiale-c9-p1-02: Cubetto elementare di spigoli $dif x$, $dif y$, $dif z$ centrato in P con terna $x, y, z$  */
   ],
 )
 

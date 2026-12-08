@@ -17,15 +17,14 @@ Un comportamento analogo si manifesta in una trave snella soggetta a compression
 
 Per determinare analiticamente il carico critico studiamo il modello dell'asta appoggiata-cernierata soggetta a compressione centrata.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Consideriamo una trave rettilinea di lunghezza $l$, vincolata con un carrello in $A$ e una cerniera in $B$, compressa da una forza assiale $P$ applicata lungo l'asse $x$. Nell'ipotesi di #ipotesi[materiale lineare elastico e piccoli spostamenti], assumiamo che esista una configurazione equilibrata perturbata caratterizzata dallo spostamento trasversale $y (x)$ nel piano $x y$ e dal conseguente accorciamento assiale $u$ dell'estremo $A$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c11-p1-01.typ") /* figura materiale-c11-p1-01, pagina 5: Asta di Eulero orizzontale lunga $l$ con carrello in $A$ (spostamento assiale $u$), cernie */
+    #include "../../figs/materiale-c11-p1-01.typ" /* figura materiale-c11-p1-01, pagina 5: Asta di Eulero orizzontale lunga $l$ con carrello in $A$ (spostamento assiale $u$), cernie */
   ],
 )
 
@@ -71,10 +70,9 @@ La derivazione precedente si riferisce al caso fondamentale di asta appoggiata-c
 
 $ P_"cr" = (pi^2 E I_z) / l_0^2 $
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     I quattro schemi di vincolo fondamentali per un'asta di lunghezza $l$ compressa da $P_"cr"$ presentano le seguenti lunghezze libere:
     - appoggio e cerniera: $l_0 = l$, $P_"cr" = (pi^2 E I_z) / l^2$;
@@ -83,7 +81,7 @@ $ P_"cr" = (pi^2 E I_z) / l_0^2 $
     - doppio pendolo e incastro: $l_0 = l \/ 2$, $P_"cr" = (4 pi^2 E I_z) / l^2$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c11-p1-02.typ") /* figura materiale-c11-p1-02, pagina 9: Quattro schemi di vincolo dell'asta compressa di lunghezza $l$ con carico assiale $P_cr$:  */
+    #include "../../figs/materiale-c11-p1-02.typ" /* figura materiale-c11-p1-02, pagina 9: Quattro schemi di vincolo dell'asta compressa di lunghezza $l$ con carico assiale $P_cr$:  */
   ],
 )
 

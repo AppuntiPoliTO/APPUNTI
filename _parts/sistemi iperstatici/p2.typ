@@ -9,15 +9,14 @@ Nel metodo delle forze la scelta dei gradi di vincolo da sopprimere non è univo
 
 Riprendiamo la trave doppiamente incastrata di lunghezza $l$, rigidezza flessionale costante $E I_z$ e carico uniformemente distribuito $q$ diretto verso il basso, già risolta nella prima alternativa. Il sistema possiede $6$ GdV e $3$ GdL, quindi $n = 3$ gradi di iperstaticità.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     In assenza di carichi lungo l'asse della trave, liberiamo la traslazione orizzontale in $B$ e le due rotazioni agli estremi $A$ e $B$. Gli incastri si trasformano così in una cerniera in $A$ e un carrello in $B$, mentre le incognite iperstatiche flessionali sono i momenti di incastro $M_A$ e $M_B$, assunti entrambi antiorari. Il sistema si scompone nella sovrapposizione di tre travi semplicemente appoggiate, caricate rispettivamente da $q$, $M_A$ e $M_B$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c8-p2-01.typ") /* figura materiale-c8-p2-01, pagina 1: Mostrare i tre schemi sovrapposti della trave semplicemente appoggiata di luce $l$ (cernie */
+    #include "../../figs/materiale-c8-p2-01.typ" /* figura materiale-c8-p2-01, pagina 1: Mostrare i tre schemi sovrapposti della trave semplicemente appoggiata di luce $l$ (cernie */
   ],
 )
 
@@ -83,14 +82,13 @@ Un sistema strutturale possiede *simmetria assiale* se, dividendolo in due metà
 - le rotazioni $psi$ e gli spostamenti ortogonali all'asse di simmetria (nel caso della trave orizzontale, lo spostamento assiale $u$) sono uguali e opposti nelle due metà, quindi si annullano sull'asse di simmetria ($u = 0$, $psi = 0$);
 - gli spostamenti paralleli all'asse di simmetria (la freccia verticale $v$) sono uguali e concordi nelle due metà.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Sfruttando tali condizioni, lo studio di un sistema assialmente simmetrico si riduce a una sola metà della struttura, applicando in corrispondenza dell'asse di simmetria un *vincolo di simmetria* (doppio pendolo) che impedisce la traslazione ortogonale $u$ e la rotazione $psi$, lasciando libera la traslazione parallela all'asse ($T_y = 0$). Nella trave doppiamente incastrata di lunghezza $l$, la metà di luce $l \/ 2$ passa così da $3$ a $2$ gradi di iperstaticità; in assenza di carichi assiali resta una sola incognita iperstatica, il momento flettente $M_(l \/ 2)$ in mezzeria, e occorre risolvere soltanto due sistemi isostatici (uno con il carico $q$ e uno con $M_(l \/ 2)$).
   ],
   [
-    #fig-safe(include "../../figs/materiale-c8-p2-02.typ") /* figura materiale-c8-p2-02, pagina 15: Mostrare in alto la trave doppiamente incastrata di luce $l$ con carico distribuito $q$ e  */
+    #include "../../figs/materiale-c8-p2-02.typ" /* figura materiale-c8-p2-02, pagina 15: Mostrare in alto la trave doppiamente incastrata di luce $l$ con carico distribuito $q$ e  */
   ],
 )

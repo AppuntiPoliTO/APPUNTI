@@ -23,15 +23,14 @@ Quadrando e sommando membro a membro si elimina $alpha$ e si ottiene l'equazione
 
 $ (sigma - (sigma_1 + sigma_2) / 2)^2 + tau^2 = ((sigma_1 - sigma_2) / 2)^2 $
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     La circonferenza ha centro $C = ((sigma_1 + sigma_2) \/ 2, 0)$ e raggio $r = (sigma_1 - sigma_2) \/ 2$, e interseca l'asse $sigma$ nelle tensioni principali $sigma_1$ e $sigma_2$. Alla rotazione fisica $alpha$ della giacitura attorno a $p_3$ corrisponde sul cerchio un angolo al centro doppio pari a $2 alpha$.
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p3-01.typ") /* figura materiale-c9-p3-01: Cerchio di Mohr nel piano $sigma tau$ per il fascio attorno a $p_3$ */
+    #include "../../figs/materiale-c9-p3-01.typ" /* figura materiale-c9-p3-01: Cerchio di Mohr nel piano $sigma tau$ per il fascio attorno a $p_3$ */
   ],
 )
 
@@ -55,15 +54,14 @@ Sia $z$ la direzione principale nota (priva di tensioni tangenziali sulla relati
 
 $ bold(sigma) = mat(sigma_(x x), tau_(y x), 0; tau_(x y), sigma_(y y), 0; 0, 0, sigma_(z z)) $
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+  gutter: 1.2em,
   [
     Fissato il verso positivo di $alpha$ attorno a $z$ con la regola della mano destra, si posizionano nel piano $sigma tau$ i punti delle facce $x$ e $y$: se $tau_(i j)$ genera una coppia concorde con $alpha$, il punto sta nel *semipiano negativo* ($tau < 0$); se discorde, nel *semipiano positivo* ($tau > 0$).
   ],
   [
-    #fig-safe(include "../../figs/materiale-c9-p3-03.typ") /* figura materiale-c9-p3-03: Cubetto elementare e costruzione inversa del cerchio di Mohr */
+    #include "../../figs/materiale-c9-p3-03.typ" /* figura materiale-c9-p3-03: Cubetto elementare e costruzione inversa del cerchio di Mohr */
   ],
 )
 
