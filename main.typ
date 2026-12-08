@@ -5,3 +5,4 @@
 = FMS
 
 Inizia a scrivere qui...
+#include "caratteristiche di sollecitazione.typ"
