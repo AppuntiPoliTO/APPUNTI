@@ -82,7 +82,7 @@ dove $k_z = (dif alpha_z) / (dif x)$ rappresenta la curvatura della linea elasti
     Identificando la curvatura con $k_z = 1 \/ R$, si ritrova $epsilon_(x x) = - k_z y$.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p4-02.jpg")) /* figura materiale-c6-p4-02, pagina 16: Mostrare il concio di trave inflesso con centro di curvatura $O$, raggio $R$, fibra neutra */
+    #fig-safe(include "../../figs/p4-fig03.typ") /* figura materiale-c6-p4-02, pagina 16: Mostrare il concio di trave inflesso con centro di curvatura $O$, raggio $R$, fibra neutra */
   ],
 )
 
@@ -118,7 +118,7 @@ $ sigma_(x x) = - M_(f z) / I_z y $
     con asse neutro coincidente con l'asse baricentrico $y$.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p4-03.jpg")) /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
+    #fig-safe(include "../../figs/p4-fig02.typ") /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
   ],
 )
 

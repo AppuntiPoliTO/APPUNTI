@@ -67,7 +67,7 @@ Per verificare il rapporto tra asse neutro e *asse di sollecitazione*, consideri
     Poiché l'asse di sollecitazione (retta d'azione di $P$) è inclinato di $theta$ rispetto all'asse $z$, la retta a esso perpendicolare forma il medesimo angolo $theta$ con l'asse $y$. Nella sezione rettangolare i momenti d'inerzia principali sono diversi ($I_z != I_y$), quindi $tan beta = tan theta dot (I_y \/ I_z) != tan theta$ e dunque $beta != theta$: l'asse neutro non è perpendicolare all'asse di sollecitazione e nessuno dei due coincide con gli assi principali d'inerzia. Questo regime prende il nome di *flessione deviata*.
   ],
   [
-    #fig-safe(image("../../figs/materiale-c6-p5-01.jpg")) /* figura materiale-c6-p5-01, pagina 15: Mostrare la sezione rettangolare con assi principali baricentrici $y$ (verso l'alto) e $z$ */
+    #fig-safe(include "../../figs/p5-fig01.typ") /* figura materiale-c6-p5-01, pagina 15: Mostrare la sezione rettangolare con assi principali baricentrici $y$ (verso l'alto) e $z$ */
   ],
 )
 
