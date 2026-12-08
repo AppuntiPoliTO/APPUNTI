@@ -67,7 +67,7 @@ circle([sp3, 0], 0.045, { fill: "black", stroke: null });
 circle([sp2, 0], 0.045, { fill: "black", stroke: null });
 
 label("$P_x (sigma_(x x), -tau_(x y))$", [ptX[0] + 0.62, ptX[1] - 0.42], { anchor: "center", size: 8.5, color: "#8c3824" });
-label("$P_y (sigma_(y y), +tau_(x y))$", [ptY[0] + 0.22, ptY[1] + 0.38], { anchor: "center", size: 8.5, color: "#8c3824" });
+label("$P_y (sigma_(y y), +tau_(x y))$", [ptY[0] + 0.10, ptY[1] + 0.64], { anchor: "center", size: 8.5, color: "#8c3824" });
 label("$sigma_C$", [sc - 0.12, -0.28], { anchor: "center", size: 8.8 });
 label("$sigma_(p 3)$", [sp3 - 0.22, -0.26], { anchor: "center", size: 8.8 });
 label("$sigma_(p 2)$", [sp2 + 0.26, -0.26], { anchor: "center", size: 8.8 });
