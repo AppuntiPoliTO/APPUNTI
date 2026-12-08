@@ -81,7 +81,7 @@ Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quel
 *2. Caratteristiche di sollecitazione.* Percorrendo il portale in senso orario ($A -> F -> B -> C -> D -> E$) con fibre interne assunte come inferiori ($M_f > 0$ tende le fibre interne), i vincoli e i nodi individuano cinque tratti regolari. Nei tratti con faccia positiva ($S_1^+$, $S_2^+$, $S_4^+$) la coordinata $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con faccia negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
 
 #block(breakable: false)[
-  #set text(size: 9pt)
+  #set text(size: 10pt)
   #table(
     columns: (auto, auto, auto, auto, 1fr),
     align: (left, left, center, left, left),
