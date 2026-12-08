@@ -110,13 +110,13 @@ $ sigma_(x x) = - M_(f z) / I_z y $
   [
     La tensione normale varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, sul quale si annulla, e raggiunge i valori estremi sulle fibre più lontane da esso. Un momento $M_(f z) > 0$ comprime le fibre con $y > 0$ ($sigma_(x x) < 0$) e tende le fibre con $y < 0$ ($sigma_(x x) > 0$). Nel caso analogo di flessione retta nel piano $x z$ con il solo momento $M_(f y) != 0$, lo stesso sviluppo conduce a:
 
-    $ sigma_(x x) = M_(f y) / I_y z $
-
-    con asse neutro coincidente con l'asse baricentrico $y$.
+   
   ],
   [
     #include "../../figs/p4-fig02.typ" /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
   ],
 )
+ $ sigma_(x x) = M_(f y) / I_y z $
 
+    con asse neutro coincidente con l'asse baricentrico $y$.
 #nota-attenzione(titolo: "Attenzione — Segni nella formula di Navier")[Nella terna destrorsa $(x, y, z)$ un momento positivo $M_(f z)$ genera compressione nel semipiano $y > 0$ (segno meno in $sigma_(x x) = - (M_(f z) \/ I_z) y$), mentre un momento positivo $M_(f y)$ genera trazione nel semipiano $z > 0$ (segno più in $sigma_(x x) = (M_(f y) \/ I_y) z$). Verificare sempre il verso delle fibre tese e compresse dal senso fisico di inflessione.]
