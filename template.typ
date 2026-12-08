@@ -1,16 +1,18 @@
-#import "@preview/cetz:0.3.4": canvas, draw
+#import "@preview/cetz:0.4.2"
+#import "@preview/cetz:0.4.2": canvas, draw
+#import "@preview/cetz-plot:0.1.3": plot
 
 // ---------------------------------------------------------------
-// Palette unificata della collana (Analisi 2 · ECM · Meccanica dei Fluidi)
+// Palette unificata della collana (Analisi · ECM · Meccanica dei Fluidi)
 // ---------------------------------------------------------------
 #let c-primario           = rgb("#1e3a5f") // Blu ardesia: mappe, header tabelle, titoli note d'esame
-#let c-teorema            = rgb("#334155") // Unificato con c-esame (ardesia)
+#let c-teorema            = rgb("#334155") // Ardesia scuro: dimostrazioni e note
 #let c-attenzione         = rgb("#881337") // Bordeaux sobrio: attenzione / trappole d'esame
 #let c-esame              = rgb("#334155") // Ardesia scuro: bordo nota d'esame
 #let c-domanda            = rgb("#0c5a78") // Blu petrolio: badge, bordo sx e titolo domande d'esame
 #let c-domanda-bg         = rgb("#e9f1fb") // Sfondo azzurro traslucido per domande ricorrenti
 #let c-domanda-border     = rgb("#9ec6da") // Cornice sottile domande d'esame
-#let c-neutro             = rgb("#475569") // Ardesia: didascalie, testatine
+#let c-neutro             = rgb("#475569") // Ardesia: didascalie, testatine, titoli esempi
 #let c-tabella-head       = rgb("#1e3a5f")
 #let c-tabella-head-text  = white
 #let c-tabella-stripe     = rgb("#f8fafc")
@@ -18,29 +20,34 @@
 #let c-tabella-accent     = rgb("#eef4f8")
 
 // ---------------------------------------------------------------
-// Palette unica per tutte le figure vettoriali di MdF (da template.typ)
+// Palette unica per tutte le figure vettoriali (uniformata a MdF)
 // ---------------------------------------------------------------
-#let c-geo    = black                 // pareti, assi, quote
-#let c-vel    = rgb("#8c3824")        // velocità e profili di velocità
-#let c-norm   = rgb("#1f4e8c")        // versori normali e curve secondarie
-#let c-forza  = rgb("#2e6b3e")        // sforzi, forze, gradienti di pressione
+#let c-geo    = black                 // assi, pareti, quote
+#let c-vel    = rgb("#8c3824")        // tangenti, asintoti, intorni e punti critici
+#let c-norm   = rgb("#1f4e8c")        // curve f(x), grafici principali
+#let c-forza  = rgb("#2e6b3e")        // maggioranti/minoranti, intervalli, forze
 #let c-aux    = rgb("#666666")        // linee ausiliarie e di costruzione
-#let c-fluido = rgb("#d0e1f9")        // riempimento di fluido (serbatoi, piezometri)
-#let c-riemp  = luma(230)             // riempimento di solidi (piastre, corpi)
-
-// Alias FMS (stessi colori, nomi della meccanica strutturale)
-#let c-carico = c-vel                 // carichi applicati: forze, coppie, distribuiti
-#let c-reaz   = c-norm                // reazioni vincolari, normali, curve di confronto
-#let c-tens   = c-forza               // tensioni sigma e tau, diagrammi delle CdS
-#let c-diag   = c-fluido              // riempimento dei diagrammi
+#let c-fluido = rgb("#d0e1f9")        // riempimenti di aree e intervalli
+#let c-riemp  = luma(230)             // riempimenti neutri
 
 // ---------------------------------------------------------------
-// Simboli e scorciatoie condivise
+// Simboli e scorciatoie condivise di Analisi Matematica
 // ---------------------------------------------------------------
-#let circ = sym.degree
-#let varphi = $phi$
+#let circ       = sym.degree
+#let varphi     = $phi.alt$
 #let varepsilon = $epsilon$
-#let Rey = math.upright("Re")
+#let qed        = $space square.filled$
+#let dom        = $op("dom")$
+#let intA       = $op("int")$
+#let Fr         = $op("Fr")$
+#let sgn        = $op("sgn")$
+#let xbar       = $overline(x)$
+#let xtilde     = $tilde(x)$
+#let Rbar       = $overline(RR)$
+#let intsup     = $overline(integral)$
+#let intinf     = $underline(integral)$
+#let Re         = $op("Re")$
+#let Im         = $op("Im")$
 
 #let fit-box(body) = layout(size => {
   let m = measure(body)
@@ -56,7 +63,7 @@
   body,
 )
 
-// Etichetta discreta allineata a destra alla fine di sezione o esercizio
+// Etichetta discreta allineata a destra alla fine di sezione o blocco
 #let tag-esame(label) = block(
   above: 0.15em,
   below: 0.55em,
@@ -77,58 +84,114 @@
 // Riquadri semantici
 // ---------------------------------------------------------------
 
-// Box neutro: richiamo tecnico / osservazione fisica
+// Box neutro: richiamo tecnico / osservazione matematica
 #let nota(body) = block(
+  above: 1.15em,
+  below: 1.15em,
   width: 100%,
   fill: rgb("#f8fafc"),
   stroke: (left: 2pt + rgb("#94a3b8")),
-  inset: 8pt,
+  inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
   body,
 )
 
-// Box ardesia/blu: nota d'esame e collegamenti alle prove
+// Box neutro con titolo: esempi svolti e controesempi
+#let esempio(titolo: "Esempio", breakable: false, body) = block(
+  above: 1.15em,
+  below: 1.15em,
+  width: 100%,
+  fill: rgb("#f8fafc"),
+  stroke: (left: 2pt + rgb("#94a3b8")),
+  inset: (x: 11pt, y: 10pt),
+  radius: (right: 3pt),
+  breakable: breakable,
+  [
+    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-neutro)[#titolo.])
+    #body
+  ],
+)
+
+// Box ardesia: dimostrazioni rigorose (con QED finale e tag opzionale anti-orfano)
+#let dimostrazione(titolo: "Dimostrazione", breakable: true, tag: none, body) = block(
+  above: 1.15em,
+  below: 1.15em,
+  width: 100%,
+  fill: rgb("#f8fafc"),
+  stroke: (left: 2pt + c-teorema),
+  inset: (x: 11pt, y: 10pt),
+  radius: (right: 3pt),
+  breakable: breakable,
+  [
+    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-teorema)[#titolo.])
+    #body #h(1fr) #qed
+    #if tag != none {
+      v(0.28em)
+      align(
+        right,
+        box(
+          fill: rgb("#f1f5f9"),
+          stroke: 0.45pt + rgb("#cbd5e1"),
+          inset: (x: 5pt, y: 1.8pt),
+          radius: 2pt,
+          text(size: 7.5pt, style: "italic", fill: rgb("#475569"), tag),
+        ),
+      )
+    }
+  ],
+)
+
+// Box ardesia/blu: nota d'esame, criteri di rigore e collegamenti alle prove
 #let nota-esame(titolo: "Nota d'esame", body) = block(
+  above: 1.15em,
+  below: 1.15em,
   width: 100%,
   fill: rgb("#f4f6f9"),
   stroke: (left: 2pt + c-esame),
-  inset: 8pt,
+  inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
   [
-    #text(weight: "bold", fill: c-primario)[#titolo.] #body
+    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-primario)[#titolo.])
+    #body
   ],
 )
 
 // Box unificato ardesia/blu: procedura risolutiva
 #let nota-metodo(titolo: "Procedura risolutiva", body) = block(
+  above: 1.15em,
+  below: 1.15em,
   width: 100%,
   fill: rgb("#f4f6f9"),
   stroke: (left: 2pt + c-esame),
-  inset: 8pt,
+  inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
   [
-    #text(weight: "bold", fill: c-primario)[#titolo.] #body
+    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-primario)[#titolo.])
+    #body
   ],
 )
 
 // Box bordeaux sobrio: trappole d'esame ed errori frequenti (zero underline)
 #let nota-attenzione(titolo: "Attenzione — Trappola d'esame", body) = block(
+  above: 1.15em,
+  below: 1.15em,
   width: 100%,
   fill: rgb("#fdf8f8"),
   stroke: (left: 2pt + c-attenzione),
-  inset: 8pt,
+  inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
   [
-    #text(weight: "bold", fill: c-attenzione)[#titolo.] #body
+    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-attenzione)[#titolo.])
+    #body
   ],
 )
-
-// Box dedicato alle domande ricorrenti di teoria (senza risposta interna; posto subito sopra la trattazione)
 #let domanda-esame(numero: none, domanda) = block(
+  above: 1.3em,
+  below: 0.65em,
   width: 100%,
   fill: c-domanda-bg,
   stroke: (
@@ -137,7 +200,7 @@
     right: 0.6pt + c-domanda-border,
     bottom: 0.6pt + c-domanda-border,
   ),
-  inset: (x: 8pt, y: 6.5pt),
+  inset: (x: 10pt, y: 8pt),
   radius: (right: 3pt),
   breakable: false,
   sticky: true,
@@ -156,6 +219,8 @@
 
 // Scheda decisionale compatta
 #let mappa-decisionale(titolo, body) = block(
+  above: 0.9em,
+  below: 0.9em,
   width: 100%,
   fill: rgb("#f8fafc"),
   stroke: 0.6pt + rgb("#cbd5e1"),
@@ -186,15 +251,15 @@
 // ---------------------------------------------------------------
 #let frontespizio() = {
   align(center)[
-    #v(0.2cm)
+    #v(0.1cm)
     #line(length: 100%, stroke: 1.4pt + black)
-    #v(0.35cm, weak: true)
-    #text(size: 20pt, weight: "bold", fill: black)[Appunti di Fondamenti di Meccanica Strutturale] \
     #v(0.25cm, weak: true)
-    #text(size: 11.5pt, style: "italic", fill: c-neutro)[Corso dei Proff. Delprete e Firrone] \
+    #text(size: 20pt, weight: "bold", fill: black)[Appunti di Analisi Matematica] \
     #v(0.2cm, weak: true)
+    #text(size: 11.5pt, style: "italic", fill: c-neutro)[Corso della Prof.ssa Luisa Mazzi] \
+    #v(0.18cm, weak: true)
     #line(length: 100%, stroke: 0.6pt + black)
-    #v(0.35cm, weak: true)
+    #v(0.25cm, weak: true)
 
     #grid(
       columns: (1fr, 1fr),
@@ -209,7 +274,7 @@
         #text(size: 9pt, fill: c-neutro)[Anno Accademico 2025/2026]
       ],
     )
-    #v(0.25cm)
+    #v(0.18cm)
   ]
 }
 
@@ -230,12 +295,12 @@
       #text(size: 10.5pt, weight: "bold", fill: black)[Guida alla lettura e convenzioni del corso]
       #v(0.25em)
       #set text(size: 9pt)
-      Questo volume raccoglie la trattazione di *Fondamenti di Meccanica Strutturale* in forma compatta, con le domande ricorrenti d'esame all'interno dei rispettivi capitoli.
+      Questo volume raccoglie la trattazione completa di *Analisi Matematica*, integrando teoria, dimostrazioni rigorose, esempi e richiami diretti dai temi d'esame e dai feedback ufficiali del corso.
       #v(0.35em)
-      - *Codifica visiva del testo:* *grassetto* = concetto chiave o grandezza fisica; _corsivo_ = termine appena definito o ipotesi (_isotropo_, _lineare elastico_, _piccoli spostamenti_); #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un'equazione.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota fisica / richiamo_; #swatch(c-esame, [*ardesia*]) = _Nota d'esame e procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente di teoria_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
-      - *Codice cromatico delle figure:* #swatch(c-geo, [travi, sezioni, vincoli e quote]) · #swatch(c-carico, [carichi applicati]) · #swatch(c-reaz, [reazioni vincolari e normali]) · #swatch(c-tens, [tensioni e diagrammi delle CdS]) · #swatch(c-diag, [riempimento dei diagrammi]).
-      - *Convenzioni di notazione:* asse della trave $x$, sezione nel piano $y$-$z$; caratteristiche di sollecitazione $N$, $T_y$, $T_z$, $M_t$, $M_(f y)$, $M_(f z)$; tensioni $sigma_(x x)$, $tau_(x y)$; deformazioni $epsilon_(x x)$, $gamma_(x y)$; costanti elastiche $E$, $G$, $nu$; momenti d'inerzia $I_y$, $I_z$, $I_p$, $I_t$.
+      - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un teorema.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*ardesia*]) = _Dimostrazione / Nota d'esame / Procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
+      - *Codice cromatico delle figure:* #swatch(c-geo, [assi, pareti e quote]) · #swatch(c-norm, [curve $f(x)$ e grafici]) · #swatch(c-vel, [tangenti, asintoti e intorni]) · #swatch(c-forza, [confronti e intervalli]) · #swatch(c-fluido, [aree integrali]).
+      - *Convenzioni di notazione:* $Rbar = RR union {-infinity, +infinity}$, $dom f$ dominio di $f$, $xbar$ punto di accumulazione nei limiti, $x_0$ punto di derivazione/sviluppo o singolarità, $B_delta (xbar)$ intorno di raggio $delta$, $log$ logaritmo naturale, $dif x$ differenziale diritto, $C^k (I)$ classe delle funzioni derivabili $k$ volte con derivata continua su $I$.
     ],
   )
 }
@@ -243,10 +308,10 @@
 // ---------------------------------------------------------------
 // Regole tipografiche condivise (usate sia da `setup` che da `conf`)
 // ---------------------------------------------------------------
-#let _regole-base(body) = {
+#let _regole-base(body, chapter-offset: 0) = {
   set page(
     paper: "a4",
-    margin: (top: 1.85cm, bottom: 1.65cm, x: 1.5cm),
+    margin: (top: 1.5cm, bottom: 2.0cm, x: 2.0cm),
     numbering: "1",
     number-align: bottom + right,
     header: context {
@@ -258,12 +323,12 @@
       if prev.len() == 0 { return }
       let cur = prev.last()
       if cur.body == [Indice] { return }
-      set text(size: 8.5pt, fill: c-neutro)
+      set text(size: 9.5pt, fill: c-neutro)
       stack(
         spacing: 3pt,
         grid(
           columns: (1fr, 1fr),
-          align(left)[_Appunti di Fondamenti di Meccanica Strutturale_],
+          align(left)[_Appunti di Analisi Matematica_],
           align(right)[#cur.body],
         ),
         line(length: 100%, stroke: 0.4pt + luma(205)),
@@ -271,24 +336,34 @@
     },
   )
 
-  set text(lang: "it", size: 10.5pt, fill: black)
-  set par(justify: true, leading: 0.64em)
-  set figure(numbering: none, supplement: [Figura], gap: 0.7em)
+  set text(lang: "it", region: "IT", fill: black)
+  set par(justify: true, leading: 0.80em, spacing: 1.12em)
+  set list(spacing: 0.78em, indent: 0.4em)
+  set enum(spacing: 0.78em, indent: 0.4em)
+  set figure(numbering: none, supplement: [Figura], gap: 0.75em)
   show figure.caption: set text(size: 9.5pt, style: "italic", fill: c-neutro)
 
   set table(
     stroke: 0.45pt + c-tabella-stroke,
-    inset: (x: 6pt, y: 4.5pt),
+    inset: (x: 7pt, y: 6.5pt),
   )
-
-  // Equazioni numerate per capitolo (per @eq:...), senza mostrare il numero sul blocco
+  show table: set text(top-edge: "bounds", bottom-edge: "bounds")
+  show table: set par(leading: 0.65em, spacing: 0.75em)
+  // Equazioni senza numerino visivo (coerente con template di riferimento)
   set math.equation(numbering: n => numbering("(1.1)", counter(heading).get().first(), n))
+  show math.equation.where(block: true): set block(above: 1.15em, below: 1.15em)
   show math.equation.where(block: true): it => {
     if it.numbering == none { it } else { math.equation(block: true, numbering: none, it.body) }
   }
 
-  // Numerazione gerarchica fino al 3° livello; 4° livello senza numero
-  set heading(numbering: "1.1.1")
+  // Numerazione gerarchica fino al 3° livello (con offset per Capitolo 0); 4° livello senza numero
+  set heading(numbering: (..nums) => {
+    let a = nums.pos()
+    if a.len() == 0 { "" } else {
+      let first = calc.max(0, a.first() - chapter-offset)
+      (str(first), ..a.slice(1).map(str)).join(".")
+    }
+  })
   show heading.where(level: 4): set heading(numbering: none)
 
   // Stile Capitolo (=): rigorosamente NERO (etichetta, titolo, filetto)
@@ -299,7 +374,7 @@
     v(0.35cm)
     block(width: 100%, below: 0.95em, sticky: true, {
       text(size: 9pt, fill: black, weight: "semibold", tracking: 0.1em)[
-        CAPITOLO #context counter(heading).display("1")
+        CAPITOLO #context str(calc.max(0, counter(heading).get().first() - chapter-offset))
       ]
       v(0.12em)
       text(size: 17pt, weight: "bold", fill: black, it.body)
@@ -309,40 +384,63 @@
   }
 
   show heading.where(level: 2): set text(size: 12.5pt, weight: "bold", fill: black)
-  show heading.where(level: 2): set block(above: 1.4em, below: 0.7em, sticky: true)
+  show heading.where(level: 2): set block(above: 1.75em, below: 0.85em, sticky: true)
 
   show heading.where(level: 3): set text(size: 11pt, weight: "semibold", fill: black)
-  show heading.where(level: 3): set block(above: 1.15em, below: 0.55em, sticky: true)
+  show heading.where(level: 3): set block(above: 1.35em, below: 0.65em, sticky: true)
 
   show heading.where(level: 4): set text(size: 10.5pt, style: "italic", weight: "semibold", fill: black)
-  show heading.where(level: 4): set block(above: 0.85em, below: 0.4em, sticky: true)
+  show heading.where(level: 4): set block(above: 1.0em, below: 0.5em, sticky: true)
 
   body
 }
 
 // Setup completo per il documento principale (`#show: setup`)
+// Setup completo per il documento principale (`#show: setup`)
 #let setup(body) = {
-  show: _regole-base
+  show: _regole-base.with(chapter-offset: 1)
 
   frontespizio()
 
-  show outline.entry.where(level: 1): it => {
-    v(0.45em, weak: true)
-    strong(
-      link(
-        it.element.location(),
-        it.indented(it.prefix(), it.body() + h(1fr) + it.page()),
+  heading(level: 1, numbering: none, outlined: false)[Indice]
+  v(-0.35em)
+  block(width: 100%, {
+    set text(size: 8.5pt)
+    set par(leading: 0.48em, spacing: 0.25em, justify: false)
+    show outline.entry.where(level: 1): it => block(
+      width: 100%,
+      above: 0.55em,
+      below: 0.18em,
+      sticky: true,
+      strong(
+        link(
+          it.element.location(),
+          it.indented(it.prefix(), it.body() + h(1fr) + it.page()),
+        ),
       ),
     )
-  }
-  show outline.entry.where(level: 2): set block(above: 0.25em)
-  show outline: it => {
-    show heading: set block(below: 0.8em)
-    it
-  }
-  outline(title: [Indice], indent: 1.4em, depth: 2)
+    show outline.entry.where(level: 2): set block(above: 0.16em, below: 0.16em)
 
-  v(0.55cm)
+    context layout(avail => {
+      let gutter = 14pt
+      let col-w = (avail.width - gutter) / 2
+      let indice = outline(title: none, indent: 0.9em, depth: 2)
+      let full-h = measure(width: col-w, indice).height
+      // +30pt di tolleranza per a-capo e sticky: true sui capitoli
+      let target-h = calc.min(avail.height, full-h / 2 + 30pt)
+      block(
+        width: 100%,
+        height: target-h,
+        columns(2, gutter: gutter, indice),
+      )
+    })
+  })
+
+  // Con l'indice bilanciato su 2 colonne resta spazio in fondo a pagina 1:
+  // così elimini anche la pagina 2 quasi vuota!
+  // (Se invece preferisci tenere la Guida alla lettura da sola su pag. 2,
+  //  sostituisci `#v(1fr)` con `#pagebreak(weak: true)`.)
+  v(1fr)
   guida-lettura()
   pagebreak()
 
@@ -351,12 +449,12 @@
 
 // Retrocompatibilità per compilazione standalone dei singoli capitoli (`#show: conf`)
 #let conf(body) = {
-  show: _regole-base
+  show: _regole-base.with(chapter-offset: 0)
   body
 }
 
 // ---------------------------------------------------------------
-// Helper grafici e derivazioni di MdF (mantenuti da template.typ)
+// Helper grafici e derivazioni condivisi
 // ---------------------------------------------------------------
 #let dida(body) = align(center, text(size: 9pt, fill: c-neutro, body))
 
@@ -364,7 +462,7 @@
   testo,
   figura,
   columns: (1fr, 1fr),
-  gutter: 2.3em,
+  gutter: 1.6em,
   figura-a-sinistra: false,
 ) = {
   let adattata = layout(size => {
@@ -400,52 +498,6 @@
   stroke: (paint: c-aux, thickness: 0.8pt, dash: "dashed"),
 )
 
-#let parete(x0, x1, y, sotto: true, passo: 0.45) = {
-  draw.line((x0, y), (x1, y), stroke: 1pt + c-geo)
-  let n = calc.floor((x1 - x0 - 0.2) / passo) + 1
-  let d = if sotto { -0.16 } else { 0.16 }
-  for i in range(n) {
-    let x = x0 + 0.15 + i * passo
-    draw.line((x, y), (x + d, y + d), stroke: 0.55pt + c-geo)
-  }
-}
-
-#let profilo(x0, y0, f, H: 1.8, s: 1.1, n: 6) = {
-  draw.line((x0, y0), (x0, y0 + H), stroke: 0.6pt + c-aux)
-  let pts = range(0, 41).map(i => (x0 + s * f(i / 40), y0 + H * i / 40))
-  draw.line(..pts, stroke: 1.1pt + c-vel)
-  for i in range(0, n + 1) {
-    let eta = 0.08 + 0.84 * i / n
-    let u = f(eta)
-    if calc.abs(u) > 0.10 {
-      freccia((x0, y0 + H * eta), (x0 + s * u, y0 + H * eta), col: c-vel, sp: 0.65pt)
-    }
-  }
-}
-
-#let caso-gradiente(x0, y0, k, titolo, verso) = {
-  let W = 5.4
-  let H = 1.9
-  parete(x0, x0 + W, y0)
-  parete(x0, x0 + W, y0 + H, sotto: false)
-  profilo(x0 + 2.6, y0, eta => (eta - 1) * (1 + k * eta), H: H, s: 1.15)
-  etichetta((x0 + W / 2, y0 + H + 0.48), titolo)
-  etichetta((x0 + 2.0, y0 - 0.38), $-U$, col: c-vel)
-
-  let ym = y0 + H * 0.55
-  if verso < 0 {
-    etichetta((x0 + 0.45, ym + 0.35), $p^-$, col: c-forza)
-    etichetta((x0 + W - 0.45, ym + 0.35), $p^+$, col: c-forza)
-    freccia((x0 + W - 0.35, ym), (x0 + W - 1.55, ym), col: c-forza, sp: 1pt)
-    etichetta((x0 + W - 0.95, ym - 0.32), $-nabla p$, col: c-forza)
-  } else {
-    etichetta((x0 + 0.45, ym + 0.35), $p^+$, col: c-forza)
-    etichetta((x0 + W - 0.45, ym + 0.35), $p^-$, col: c-forza)
-    freccia((x0 + W - 1.55, ym), (x0 + W - 0.35, ym), col: c-forza, sp: 1pt)
-    etichetta((x0 + W - 0.95, ym - 0.32), $-nabla p$, col: c-forza)
-  }
-}
-
 #let passo(t) = {
   let spieg = text(size: 8pt, fill: c-aux, t)
   $quad limits(stretch(arrow.r.double, size: #(100% + 1.2em)))^display(#spieg) quad$
@@ -456,3 +508,32 @@
 }
 
 #let motivo(t) = text(size: 9.5pt, fill: c-aux, t)
+
+#let stile-plot(zero: $0$) = draw.set-style(
+  axes: (
+    stroke: 0.75pt + c-geo,
+    tick: (
+      stroke: 0.55pt + c-geo,
+      length: 0.14cm,
+      label: (offset: 0.12cm),
+    ),
+    label: (offset: 0.12cm),
+    padding: 0.12cm,
+    overshoot: 0.38cm,
+    shared-zero: zero,
+  ),
+  legend: (
+    stroke: 0.5pt + c-tabella-stroke,
+    fill: rgb(255, 255, 255, 235),
+    padding: 0.14,
+    item: (spacing: 0.08, preview: (width: 0.55, margin: 0.12)),
+  ),
+)
+
+#let punto-plot(pts, fill: c-vel, stroke: 0.9pt + c-vel, size: 0.16) = plot.add(
+  pts,
+  mark: "o",
+  mark-size: size,
+  mark-style: (fill: fill, stroke: stroke),
+  style: (stroke: none),
+)
