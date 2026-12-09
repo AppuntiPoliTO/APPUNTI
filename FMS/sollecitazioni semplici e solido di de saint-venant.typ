@@ -1,0 +1,8 @@
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p1.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p2.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p3.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p4.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p5.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p6.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p7.typ"
+#include "_parts/sollecitazioni semplici e solido di de saint-venant/p8.typ"

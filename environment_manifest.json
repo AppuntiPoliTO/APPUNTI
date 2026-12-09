@@ -8,8 +8,13 @@
       "name": "_ALDOMORO_ Analisi 2"
     },
     {
-      "at": 1796491377,
+      "at": 1796816078,
       "deleted": true,
+      "name": "_ALDOMORO_ elettrotecnica"
+    },
+    {
+      "at": 1796756947,
+      "deleted": false,
       "name": "_ALDOMORO_ fms"
     },
     {
@@ -84,11 +89,13 @@
     }
   ],
   "folders": [
-    "_ALDOMORO_ elettrotecnica",
     "Analisi_2",
     "FMS",
     "AN2 Colori",
     "Meccanica_dei_Fluidi_completa",
-    "ECM Colori _copia_ _copia_"
+    "ECM Colori _copia_ _copia_",
+    "Analisi_1",
+    "_ALDOMORO_ fms",
+    "Elettrotecnica"
   ]
 }
