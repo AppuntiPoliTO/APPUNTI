@@ -17,7 +17,7 @@ $
 
 La *potenza istantanea* assorbita dal bipolo è $p (t) = v (t) i (t)$. Quando tensione e corrente sono sfasate, $p (t)$ diventa negativa negli intervalli in cui $v (t)$ e $i (t)$ hanno segni discordi: in tali intervalli il bipolo restituisce temporaneamente energia alla rete.
 
-#fig-safe(include "../../figs/slide-c4-p1-01.typ", caption: [Andamento su un periodo di $v (t)$, $i (t)$ e $p (t)$ per sfasamento $phi = -pi \/ 4$: la potenza oscilla a frequenza doppia $2 f$ e risulta negativa quando $v (t)$ e $i (t)$ hanno segni discordi.]) /* figura slide-c4-p1-01, pagina 4: Ridisegna il grafico delle forme d'onda su un periodo (asse orizzontale $t / T$ da $0$ a $ */
+#fig-safe(include "../../figs/slide-c4-p1-01.typ") /* figura slide-c4-p1-01, pagina 4: Ridisegna il grafico delle forme d'onda su un periodo (asse orizzontale $t / T$ da $0$ a $ */
 
 Applicando la formula di Werner $sin alpha sin beta = (1 \/ 2) [cos (alpha - beta) - cos (alpha + beta)]$, si ricava:
 
@@ -38,7 +38,7 @@ La potenza istantanea è quindi somma di due contributi, $p (t) = p_a (t) + p_r 
 
 Per un'impedenza passiva con $phi != 0$ entrambe le componenti sono presenti: poiché $p_a (t)$ si annulla periodicamente mentre $p_r (t)$ cambia segno, la potenza $p (t)$ risulta negativa in due intervalli per periodo.
 
-#fig-safe(include "../../figs/slide-c4-p1-02.typ", caption: [Scomposizione della potenza istantanea $p (t)$ in componente attiva $p_a (t)$ e componente reattiva $p_r (t)$ per $phi = -pi \/ 4$.]) /* figura slide-c4-p1-02, pagina 16: Ridisegna il grafico delle tre curve $p (t)$, $p_a (t)$ e $p_r (t)$ sull'intervallo $[0, 2 */
+#fig-safe(include "../../figs/slide-c4-p1-02.typ") /* figura slide-c4-p1-02, pagina 16: Ridisegna il grafico delle tre curve $p (t)$, $p_a (t)$ e $p_r (t)$ sull'intervallo $[0, 2 */
 
 #nota-attenzione(titolo: "Attenzione — Frequenza e segno della potenza istantanea")[
   In regime sinusoidale alla frequenza $f$, la potenza istantanea $p (t)$ oscilla a frequenza doppia $2 f$ attorno al valor medio $V I cos phi$. Anche per un'impedenza passiva, $p (t)$ è negativa negli intervalli in cui tensione e corrente hanno segno opposto, cioè sempre tranne nel caso puramente resistivo ($phi = 0$).
@@ -90,9 +90,11 @@ $ P = V I cos phi $
 
 La potenza attiva si misura in watt ($"W"$), mentre $cos phi$ è detto *fattore di potenza*. Per un bipolo passivo $P gt.eq 0$, con $P = 0$ nei bipoli puramente reattivi ($L$ e $C$ ideali).
 
-L'integrale della componente reattiva $p_r (t)$ su un periodo è invece nullo, perché gli elementi dinamici immagazzinano e restituiscono la stessa energia a ogni ciclo. Per quantificare questo scambio oscillante si definisce la *potenza reattiva* $Q$ come il coefficiente (con segno) di $p_r (t)$:
+#block(breakable: false)[
+  L'integrale della componente reattiva $p_r (t)$ su un periodo è invece nullo, perché gli elementi dinamici immagazzinano e restituiscono la stessa energia a ogni ciclo. Per quantificare questo scambio oscillante si definisce la *potenza reattiva* $Q$ come il coefficiente (con segno) di $p_r (t)$:
 
-$ Q = V I sin phi $
+  $ Q = V I sin phi $
+]
 
 La potenza reattiva si misura in volt-ampere reattivi ($"var"$). Per un bipolo passivo il suo segno identifica la natura del carico: $Q > 0$ per un carico _induttivo_ ($0 < phi lt.eq pi \/ 2$), $Q < 0$ per un carico _capacitivo_ ($-pi \/ 2 lt.eq phi < 0$) e $Q = 0$ per un carico puramente _resistivo_ ($phi = 0$).
 

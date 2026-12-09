@@ -8,7 +8,7 @@ Un carico trifase senza neutro costituisce un *tripolo* con correnti di linea ta
 
 $ overline(S) = overline(E)_1 overline(I)_1^* + overline(E)_2 overline(I)_2^* + overline(E)_3 overline(I)_3^* = P + j Q $
 
-Scegliendo come riferimento il morsetto $3$, l'espressione si riduce a $overline(S) = overline(V)_(1 3) overline(I)_1^* + overline(V)_(2 3) overline(I)_2^*$; per il teorema di Boucherot valgono sempre $P = P_1 + P_2 + P_3$ e $Q = Q_1 + Q_2 + Q_3$.
+Scegliendo come riferimento il morsetto $3$, l'espressione si riduce a $overline(S) = overline(V)_(1 3) overline(I)_1^* + overline(V)_(2 3) overline(I)_2^*$; infatti, anche a carico squilibrato senza neutro, vale $sum overline(E)'_k overline(I)_k^* = sum (overline(E)_k - overline(V)_(O' O)) overline(I)_k^* = sum overline(E)_k overline(I)_k^*$ poiché $sum overline(I)_k = 0$. Per il teorema di Boucherot valgono sempre $P = P_1 + P_2 + P_3$ e $Q = Q_1 + Q_2 + Q_3$.
 
 === Potenza di un carico equilibrato
 
@@ -26,7 +26,7 @@ $ overline(S) = sqrt(3) V I e^(j phi) = P + j Q, quad S = sqrt(P^2 + Q^2) = sqrt
 In funzione dell'impedenza di fase, le potenze valgono:
 
 - carico a stella ($overline(Z)_Y = R_Y + j X_Y$, corrente di linea $I$): $P = 3 R_Y I^2$, $Q = 3 X_Y I^2$, $S = 3 |overline(Z)_Y| I^2$;
-- carico a triangolo ($overline(Z)_Delta = R_Delta + j X_Delta$, corrente di fase $I_f = I \/ sqrt(3)$): $P = 3 R_Delta I_f^2$, $Q = 3 X_Delta I_f^2$, $S = 3 |overline(Z)_Delta| I_f^2$.
+- carico a triangolo ($overline(Z)_Delta = R_Delta + j X_Delta$, corrente di fase $I_f = I \/ sqrt(3)$): $P = 3 R_Delta I_f^2 = R_Delta I^2$, $Q = 3 X_Delta I_f^2 = X_Delta I^2$, $S = 3 |overline(Z)_Delta| I_f^2 = |overline(Z)_Delta| I^2$.
 
 Poiché $overline(Z)_Delta = 3 overline(Z)_Y$ e $I_f^2 = I^2 \/ 3$, le due espressioni sono equivalenti. Per il metodo di Boucherot, note $P$, $Q$ e $V$ a una sezione, la corrente di linea è $I = sqrt(P^2 + Q^2) \/ (sqrt(3) V)$.
 
@@ -40,6 +40,32 @@ Il collegamento a triangolo è preferito nella pratica perché richiede capacit�
 
 #nota-attenzione(titolo: "Attenzione — Potenza attiva nel rifasamento")[
   Il rifasamento non modifica la potenza attiva $P$ assorbita dal carico né la tensione $V$ ai suoi morsetti: riduce soltanto $Q' = P tan phi'$, la corrente di linea $I'$ e le perdite Joule lungo la linea.
+]
+
+#esempio-esame[Rifasamento e tensione a inizio linea][
+  #grid(
+    columns: (1.15fr, 0.85fr),
+    column-gutter: 1.2em,
+    align: (left + horizon, center + horizon),
+    [
+      Nel circuito trifase simmetrico ed equilibrato in figura ($V = 400 #u("V")$, $overline(Z)_l = (0.15 + j 0.05) #u("Ω")$, $overline(Z)_1 = (2 + j 3) #u("Ω")$, $f = 50 #u("Hz")$), calcolare: (a) il valore efficace $I_1$ della corrente assorbita dal carico $overline(Z)_1$; (b) la capacità $C_Delta$ di una terna di condensatori a triangolo che rifasa il carico $1$ a $cos phi' = 0.95$; (c) la tensione concatenata efficace $V_g$ a inizio linea con il carico rifasato.
+    ],
+    [
+      #fig-safe(include "../../figs/slide-c5-p3-01.typ") /* figura slide-c5-p3-01, pagina 1: Mostrare lo schema pulito del circuito trifase dell'esercizio d'esame: a sinistra i tre ge */
+    ],
+  )
+
+  _(a) Corrente $I_1$._ Sul carico equilibrato a stella agisce la tensione di fase $E_1 = V \/ sqrt(3)$, per cui:
+
+  $ I_1 = (V \/ sqrt(3)) / (|overline(Z)_1|) = (400 \/ sqrt(3)) / sqrt(2^2 + 3^2) = 64.05 #u("A") $
+
+  _(b) Capacità $C_Delta$._ Le potenze del carico $1$ valgono $P_1 = 3 R_1 I_1^2 = 24.62 #u("kW")$ e $Q_1 = 3 X_1 I_1^2 = 36.92 #u("kvar")$, con $tan phi_1 = 1.5$. Da $cos phi' = 0.95$ segue $tan phi' = 0.3287$ e $Q_C = P_1 (tan phi' - tan phi_1) = -28.83 #u("kvar")$. Con $omega = 2 pi f = 100 pi #u("rad/s")$:
+
+  $ C_Delta = - Q_C / (3 omega V^2) = (28.83 dot 10^3) / (3 dot 100 pi dot 400^2) = 191.201 #u("μF") $
+
+  _(c) Tensione $V_g$ a inizio linea._ A carico rifasato si hanno $P' = P_1 = 24.62 #u("kW")$ e $Q' = P' tan phi' = 8.091 #u("kvar")$, quindi la corrente di linea è $I' = sqrt(P'^2 + Q'^2) \/ (sqrt(3) V) = 37.40 #u("A")$. Le potenze sulla linea valgono $P_l = 3 R_l I'^2 = 0.629 #u("kW")$ e $Q_l = 3 X_l I'^2 = 0.210 #u("kvar")$; per Boucherot, $P_g = P' + P_l = 25.24 #u("kW")$ e $Q_g = Q' + Q_l = 8.300 #u("kvar")$, da cui:
+
+  $ V_g = sqrt(P_g^2 + Q_g^2) / (sqrt(3) I') = (10^3 sqrt(25.24^2 + 8.300^2)) / (sqrt(3) dot 37.40) = 410.24 #u("V") $
 ]
 
 == Vantaggi della trasmissione trifase e neutro
@@ -64,28 +90,4 @@ I tre termini pulsanti a pulsazione $2 omega$ formano infatti una terna simmetri
 
 In presenza di carichi squilibrati o di utenze monofase derivate tra fase e centro stella, tra $O$ e $O'$ insorge una tensione $overline(V)_(O' O) != 0$ che altera le tensioni di fase sui carichi. Aggiungendo un quarto conduttore (*conduttore di neutro*) tra $O$ e $O'$ si vincolano i centri stella allo stesso potenziale ($overline(V)_(O' O) = 0$, $overline(E)'_k = overline(E)_k$) offrendo il percorso alla corrente di squilibrio $overline(I)_N = overline(I)_1 + overline(I)_2 + overline(I)_3$, ma rinunciando al risparmio del $25%$ di rame.
 
-=== Esempio d'esame: Rifasamento e tensione a inizio linea
-
-#grid(
-  columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
-  [
-    Nel circuito trifase simmetrico ed equilibrato in figura ($V = 400 "V"$, $overline(Z)_l = 0.15 + j 0.05 Omega$, $overline(Z)_1 = 2 + j 3 Omega$, $f = 50 "Hz"$), calcolare: (a) il valore efficace $I_1$ della corrente assorbita dal carico $overline(Z)_1$; (b) la capacità $C_Delta$ di una terna di condensatori a triangolo che rifasa il carico $1$ a $cos phi' = 0.95$; (c) la tensione concatenata efficace $V_g$ a inizio linea con il carico rifasato.
-  ],
-  [
-    #fig-safe(include "../../figs/slide-c5-p3-01.typ") /* figura slide-c5-p3-01, pagina 1: Mostrare lo schema pulito del circuito trifase dell'esercizio d'esame: a sinistra i tre ge */
-  ],
-)
-
-_(a) Corrente $I_1$._ Sul carico equilibrato a stella agisce la tensione di fase $E_1 = V \/ sqrt(3)$, per cui:
-
-$ I_1 = (V \/ sqrt(3)) / (|overline(Z)_1|) = (400 \/ sqrt(3)) / sqrt(2^2 + 3^2) = 64.05 "A" $
-
-_(b) Capacità $C_Delta$._ Le potenze del carico $1$ valgono $P_1 = 3 R_1 I_1^2 = 24.62 "kW"$ e $Q_1 = 3 X_1 I_1^2 = 36.92 "kvar"$, con $tan phi_1 = 1.5$. Da $cos phi' = 0.95$ segue $tan phi' = 0.3287$ e $Q_C = P_1 (tan phi' - tan phi_1) = -28.83 "kvar"$. Con $omega = 2 pi f = 100 pi "rad/s"$:
-
-$ C_Delta = - Q_C / (3 omega V^2) = (28.83 dot 10^3) / (3 dot 100 pi dot 400^2) = 191.201 "µF" $
-
-_(c) Tensione $V_g$ a inizio linea._ A carico rifasato si hanno $P' = P_1 = 24.62 "kW"$ e $Q' = P' tan phi' = 8.091 "kvar"$, quindi la corrente di linea è $I' = sqrt(P'^2 + Q'^2) \/ (sqrt(3) V) = 37.40 "A"$. Le potenze sulla linea valgono $P_l = 3 R_l I'^2 = 0.629 "kW"$ e $Q_l = 3 X_l I'^2 = 0.210 "kvar"$; per Boucherot, $P_g = P' + P_l = 25.24 "kW"$ e $Q_g = Q' + Q_l = 8.300 "kvar"$, da cui:
-
-$ V_g = sqrt(P_g^2 + Q_g^2) / (sqrt(3) I') = (sqrt(25.24^2 + 8.300^2) dot 10^3) / (sqrt(3) dot 37.40) = 410.24 "V" $
+#fig-safe(include "../../figs/fig-c5-neutro.typ")

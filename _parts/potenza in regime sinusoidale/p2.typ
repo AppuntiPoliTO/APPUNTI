@@ -41,14 +41,16 @@ dove $cos phi = R \/ Z$ e $sin phi = X \/ Z$. Poiché per un'impedenza passiva r
 
 La tabella seguente riassume le relazioni costitutive e di potenza dei bipoli fondamentali in regime sinusoidale, tutti in convenzione degli utilizzatori.
 
-#table(
-  columns: (0.45fr, 0.75fr, 1.35fr, 1.95fr),
-  table.header([*Bipolo*], [*Sfasamento*], [*Relazione fasoriale*], [*Potenza complessa $overline(S) = overline(V) overline(I)^*$*]),
-  [$R$], [$phi = 0$], [$overline(V) = R overline(I)$], [$R I^2 = V^2 \/ R = P gt.eq 0$, $Q = 0$],
-  [$C$], [$phi = -pi \/ 2$], [$overline(V) = j X_C overline(I)$, $X_C = -1 \/ (omega C)$], [$j X_C I^2 = j V^2 \/ X_C = j Q_C lt.eq 0$, $P = 0$],
-  [$L$], [$phi = pi \/ 2$], [$overline(V) = j X_L overline(I)$, $X_L = omega L$], [$j X_L I^2 = j V^2 \/ X_L = j Q_L gt.eq 0$, $P = 0$],
-  [$overline(Z)$], [$phi = arctan (X \/ R)$], [$overline(V) = overline(Z) overline(I)$], [$overline(Z) I^2 = V^2 \/ overline(Z)^* = P + j Q$],
-)
+#block(breakable: false)[
+  #table(
+    columns: (0.40fr, 0.95fr, 1.30fr, 1.85fr),
+    table.header([*Bipolo*], [*Sfasamento*], [*Relazione fasoriale*], [*Potenza complessa $overline(S) = overline(V) overline(I)^*$*]),
+    [$R$], [$phi = 0$], [$overline(V) = R overline(I)$], [$R I^2 = V^2 \/ R = P gt.eq 0$, $Q = 0$],
+    [$C$], [$phi = -pi \/ 2$], [$overline(V) = j X_C overline(I)$, $X_C = -1 \/ (omega C)$], [$j X_C I^2 = j V^2 \/ X_C = j Q_C$ ($Q_C lt.eq 0$, $P = 0$)],
+    [$L$], [$phi = pi \/ 2$], [$overline(V) = j X_L overline(I)$, $X_L = omega L$], [$j X_L I^2 = j V^2 \/ X_L = j Q_L$ ($Q_L gt.eq 0$, $P = 0$)],
+    [$overline(Z)$], [$phi = arctan (X \/ R)$], [$overline(V) = overline(Z) overline(I)$], [$overline(Z) I^2 = V^2 \/ overline(Z)^* = P + j Q$],
+  )
+]
 
 #nota-attenzione(titolo: "Attenzione — Coniugato e somma delle potenze apparenti")[
   Nella definizione $overline(S) = overline(V) overline(I)^*$ il coniugato va applicato al fasore della corrente: ometterlo o applicarlo alla tensione inverte il segno della potenza reattiva $Q$. Inoltre la potenza apparente $S$ non si somma algebricamente tra bipoli diversi: per un insieme di carichi si sommano prima le potenze attive $P$ e le potenze reattive $Q$, e solo dopo si calcola $S_"tot" = sqrt(P_"tot"^2 + Q_"tot"^2)$.
@@ -81,43 +83,43 @@ Il teorema di Boucherot fornisce un efficace strumento di risoluzione circuitale
   + Aggiornare il bilancio di $P$ e $Q$ alla sezione adiacente (sommando le potenze di linea se si procede verso il generatore, sottraendole se si procede verso il carico) e ripetere fino a determinare tutte le incognite.
 ]
 
-=== Esempio d'esame: analisi di una rete con il metodo delle potenze
+#esempio-esame[Analisi di una rete con il metodo delle potenze][
+  #grid(
+    columns: (1.1fr, 0.9fr),
+    column-gutter: 1.2em,
+    align: (left + horizon, center + horizon),
+    [
+      Dato il circuito monofase in figura, con $V_"in" = 230 #u("V")$, $P_"in" = 5 #u("kW")$, $cos phi_"in" = 0.5$ (induttivo), $P_A = 3 #u("kW")$, $Q_A = 3 #u("kvar")$, $overline(Z)_L = (0.2 + j 0.25) #u("Ω")$ e $f = 50 #u("Hz")$, calcolare con il metodo delle potenze:
+      - il valore efficace della corrente $I_A$ assorbita dal carico $A$;
+      - la tensione $V_1$ ai morsetti del carico 1;
+      - il valore dell'induttanza $L_1$ del carico 1.
+    ],
+    [
+      #fig-safe(include "../../figs/slide-c4-p2-02.typ") /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
+    ],
+  )
 
-#grid(
-  columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
-  [
-    Dato il circuito monofase in figura, con $V_"in" = 230 "V"$, $P_"in" = 5 "kW"$, $cos phi_"in" = 0.5$ (induttivo), $P_A = 3 "kW"$, $Q_A = 3 "kvar"$, $overline(Z)_L = 0.2 + j 0.25 Omega$ e $f = 50 "Hz"$, calcolare con il metodo delle potenze:
-    - il valore efficace della corrente $I_A$ assorbita dal carico $A$;
-    - la tensione $V_1$ ai morsetti del carico 1;
-    - il valore dell'induttanza $L_1$ del carico 1.
-  ],
-  [
-    #fig-safe(include "../../figs/slide-c4-p2-02.typ") /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
-  ],
-)
+  *a) Corrente $I_A$ assorbita dal carico $A$.* Poiché il carico $A$ è collegato direttamente ai morsetti di ingresso alla tensione $V_"in"$, la corrente efficace si ricava dalla potenza apparente $S_A = sqrt(P_A^2 + Q_A^2)$:
 
-*a) Corrente $I_A$ assorbita dal carico $A$.* Poiché il carico $A$ è collegato direttamente ai morsetti di ingresso alla tensione $V_"in"$, la corrente efficace si ricava dalla potenza apparente $S_A = sqrt(P_A^2 + Q_A^2)$:
+  $ I_A = sqrt(P_A^2 + Q_A^2) / V_"in" = sqrt((3 dot 10^3)^2 + (3 dot 10^3)^2) / 230 = 18.45 #u("A") $
 
-$ I_A = sqrt(P_A^2 + Q_A^2) / V_"in" = sqrt((3 dot 10^3)^2 + (3 dot 10^3)^2) / 230 = 18.45 "A" $
+  *b) Tensione $V_1$ del carico 1.* Da $cos phi_"in" = 0.5$ segue $phi_"in" = 60 degree$ e $tan phi_"in" = sqrt(3)$, da cui la potenza reattiva entrante $Q_"in" = P_"in" tan phi_"in" = 5000 sqrt(3) approx 8660.25 #u("var")$. Applicando il teorema di Boucherot alla sezione a valle del carico $A$ (sezione 2, ancora a tensione $V_"in"$), si determinano le potenze $P_2$ e $Q_2$ dirette verso la linea e il carico 1:
 
-*b) Tensione $V_1$ del carico 1.* Da $cos phi_"in" = 0.5$ segue $phi_"in" = 60 degree$ e $tan phi_"in" = sqrt(3)$, da cui la potenza reattiva entrante $Q_"in" = P_"in" tan phi_"in" = 5000 sqrt(3) approx 8660.25 "var"$. Applicando il teorema di Boucherot alla sezione a valle del carico $A$ (sezione 2, ancora a tensione $V_"in"$), si determinano le potenze $P_2$ e $Q_2$ dirette verso la linea e il carico 1:
+  $ cases(P_2 = P_"in" - P_A = 5000 - 3000 = 2000 #u("W"), Q_2 = Q_"in" - Q_A = 8660.25 - 3000 = 5660.25 #u("var")) $
 
-$ cases(P_2 = P_"in" - P_A = 5000 - 3000 = 2000 "W", Q_2 = Q_"in" - Q_A = 8660.25 - 3000 = 5660.25 "var") $
+  La corrente $I_1$ che percorre l'impedenza di linea $overline(Z)_L = R_L + j X_L$ risulta quindi:
 
-La corrente $I_1$ che percorre l'impedenza di linea $overline(Z)_L = R_L + j X_L$ risulta quindi:
+  $ I_1 = sqrt(P_2^2 + Q_2^2) / V_"in" = sqrt(2000^2 + 5660.25^2) / 230 approx 26.10 #u("A") $
 
-$ I_1 = sqrt(P_2^2 + Q_2^2) / V_"in" = sqrt(2000^2 + 5660.25^2) / 230 approx 26.10 "A" $
+  Le potenze attiva e reattiva assorbite dalla linea valgono $P_L = R_L I_1^2 = 0.2 dot 26.10^2 approx 136.25 #u("W")$ e $Q_L = X_L I_1^2 = 0.25 dot 26.10^2 approx 170.31 #u("var")$. Sottraendole da $P_2$ e $Q_2$ si ottengono le potenze alla sezione del carico 1:
 
-Le potenze attiva e reattiva assorbite dalla linea valgono $P_L = R_L I_1^2 = 0.2 dot 26.10^2 approx 136.25 "W"$ e $Q_L = X_L I_1^2 = 0.25 dot 26.10^2 approx 170.31 "var"$. Sottraendole da $P_2$ e $Q_2$ si ottengono le potenze alla sezione del carico 1:
+  $ cases(P_1 = P_2 - P_L = 2000 - 136.25 = 1863.75 #u("W"), Q_1 = Q_2 - Q_L = 5660.25 - 170.31 = 5489.94 #u("var")) $
 
-$ cases(P_1 = P_2 - P_L = 2000 - 136.25 = 1863.75 "W", Q_1 = Q_2 - Q_L = 5660.25 - 170.31 = 5489.94 "var") $
+  Nota la corrente $I_1$ in ingresso al carico 1, la tensione efficace ai suoi morsetti è:
 
-Nota la corrente $I_1$ in ingresso al carico 1, la tensione efficace ai suoi morsetti è:
+  $ V_1 = sqrt(P_1^2 + Q_1^2) / I_1 = sqrt(1863.75^2 + 5489.94^2) / 26.10 = 222.13 #u("V") $
 
-$ V_1 = sqrt(P_1^2 + Q_1^2) / I_1 = sqrt(1863.75^2 + 5489.94^2) / 26.10 = 222.13 "V" $
+  *c) Induttanza $L_1$ del carico 1.* Nel parallelo $R_1$–$L_1$ alimentato alla tensione $V_1$, il resistore assorbe l'intera potenza attiva $P_1$ mentre l'induttore assorbe l'intera potenza reattiva $Q_1 = V_1^2 \/ X_(L 1) = V_1^2 \/ (omega L_1)$, con $omega = 2 pi f = 100 pi #u("rad/s")$. Invertendo la relazione si ricava:
 
-*c) Induttanza $L_1$ del carico 1.* Nel parallelo $R_1$–$L_1$ alimentato alla tensione $V_1$, il resistore assorbe l'intera potenza attiva $P_1$ mentre l'induttore assorbe l'intera potenza reattiva $Q_1 = V_1^2 \/ X_(L 1) = V_1^2 \/ (omega L_1)$, con $omega = 2 pi f = 100 pi "rad/s"$. Invertendo la relazione si ricava:
-
-$ L_1 = V_1^2 / (omega Q_1) = 222.13^2 / (100 pi dot 5489.94) = 28.6 "mH" $
+  $ L_1 = V_1^2 / (omega Q_1) = 222.13^2 / (100 pi dot 5489.94) = 28.6 #u("mH") $
+]

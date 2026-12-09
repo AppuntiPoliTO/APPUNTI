@@ -10,6 +10,8 @@ I carichi trifase si realizzano collegando tre impedenze secondo due configurazi
 
 Un carico trifase si dice *equilibrato* quando le tre impedenze sono uguali in modulo e fase ($overline(Z)_1 = overline(Z)_2 = overline(Z)_3 = overline(Z)$); in caso contrario è *squilibrato*.
 
+#fig-safe(include "../../figs/slide-c5-p2-03.typ") /* figura slide-c5-p2-03, pagina 17: Schemi delle connessioni a stella (Y) e a triangolo (Delta) dei carichi trifase */
+
 #grid(
   columns: (1.15fr, 0.85fr),
   column-gutter: 1.2em,
@@ -41,7 +43,19 @@ Nell'ipotesi di #ipotesi[terna simmetrica di generatori e carico a stella equili
 
 $ overline(V)_(O' O) = ((overline(E)_1 + overline(E)_2 + overline(E)_3) / overline(Z)_Y) / (3 / overline(Z)_Y) = (overline(E)_1 + overline(E)_2 + overline(E)_3) / 3 = 0 $
 
-Poiché $overline(V)_(O' O) = 0$, ogni centro stella $O'$ di carico equilibrato è equipotenziale con $O$ ($O' equiv O$): su ciascuna impedenza agisce la tensione del rispettivo generatore ($overline(E)'_k = overline(E)_k$) e le tre fasi sono elettricamente disaccoppiate. Ciascuna fase si studia tramite il *circuito monofase equivalente*, formato dal generatore $overline(E)_1$ chiuso su $overline(Z)_Y$ tra il morsetto $1$ e il riferimento $O equiv O'$. Per una terna diretta ($overline(E)_1 = E e^(j 0)$), le correnti di linea coincidono con quelle di fase e valgono:
+#grid(
+  columns: (1.15fr, 0.85fr),
+  column-gutter: 1.2em,
+  align: (left + horizon, center + horizon),
+  [
+    Poiché $overline(V)_(O' O) = 0$, ogni centro stella $O'$ di carico equilibrato è equipotenziale con $O$ ($O' equiv O$): su ciascuna impedenza agisce la tensione del rispettivo generatore ($overline(E)'_k = overline(E)_k$) e le tre fasi sono elettricamente disaccoppiate. Ciascuna fase si studia tramite il *circuito monofase equivalente*, formato dal generatore $overline(E)_1$ chiuso su $overline(Z)_Y$ (e l'eventuale impedenza di linea $overline(Z)_l$) tra il morsetto $1$ e il riferimento $O equiv O'$.
+  ],
+  [
+    #fig-safe(include "../../figs/fig-c5-monofase-eq.typ")
+  ],
+)
+
+Per una terna diretta ($overline(E)_1 = E e^(j 0)$), le correnti di linea coincidono con quelle di fase e valgono:
 
 $ overline(I)_1 = E / Z_Y e^(-j phi), quad overline(I)_2 = E / Z_Y e^(j (- (2 pi) / 3 - phi)), quad overline(I)_3 = E / Z_Y e^(j ((2 pi) / 3 - phi)) $
 
@@ -89,32 +103,32 @@ Sostituendo ogni carico equilibrato a triangolo con la propria stella equivalent
   + Se richiesto, risalire alle tensioni concatenate ($V = sqrt(3) E$) e alle correnti di fase nei carichi a triangolo ($I_f = I \/ sqrt(3)$).
 ]
 
-=== Esempio d'esame: Carichi equilibrati in parallelo
+#esempio-esame[Carichi equilibrati in parallelo][
+  #grid(
+    columns: (1.15fr, 0.85fr),
+    column-gutter: 1.2em,
+    align: (left + horizon, center + horizon),
+    [
+      Nel circuito trifase simmetrico ed equilibrato in figura sono in parallelo un carico $1$ a stella ($overline(Z)_1 = (8 + j 6) #u("Ω")$) e un carico $2$ a triangolo con $P_2 = 14.4 #u("kW")$, $Q_2 = 6 #u("kvar")$ e corrente di fase $I_(f 2) = 20 #u("A")$. Calcolare: (a) l'impedenza $overline(Z)_2$; (b) le potenze $P_1$ e $Q_1$ del carico $1$; (c) la corrente in ingresso $I_"in"$.
+    ],
+    [
+      #fig-safe(include "../../figs/fig-c5-ex-par.typ")
+    ],
+  )
 
-#grid(
-  columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
-  [
-    Nel circuito trifase simmetrico ed equilibrato in figura sono in parallelo un carico $1$ a stella ($overline(Z)_1 = 8 + j 6 Omega$) e un carico $2$ a triangolo con $P_2 = 14.4 "kW"$, $Q_2 = 6 "kvar"$ e corrente di fase $I_(f 2) = 20 "A"$. Calcolare: (a) l'impedenza $overline(Z)_2$; (b) le potenze $P_1$ e $Q_1$ del carico $1$; (c) la corrente in ingresso $I_"in"$.
-  ],
-  [
-    #fig-safe(include "../../figs/slide-c5-p2-03.typ") /* figura slide-c5-p2-03, pagina 1: Mostrare lo schema del circuito trifase dell'esercizio d'esame: tre linee orizzontali para */
-  ],
-)
+  _(a) Impedenza $overline(Z)_2$._ Nel carico $2$ equilibrato ciascuna impedenza $overline(Z)_2 = R_2 + j X_2$ è percorsa da $I_(f 2)$, sicché $P_2 = 3 R_2 I_(f 2)^2$ e $Q_2 = 3 X_2 I_(f 2)^2$. Invertendo le relazioni si ottiene:
 
-_(a) Impedenza $overline(Z)_2$._ Nel carico $2$ equilibrato ciascuna impedenza $overline(Z)_2 = R_2 + j X_2$ è percorsa da $I_(f 2)$, sicché $P_2 = 3 R_2 I_(f 2)^2$ e $Q_2 = 3 X_2 I_(f 2)^2$. Invertendo le relazioni si ottiene:
+  $ R_2 = P_2 / (3 I_(f 2)^2) = 12 #u("Ω"), quad X_2 = Q_2 / (3 I_(f 2)^2) = 5 #u("Ω") ==> overline(Z)_2 = (12 + j 5) #u("Ω") $
 
-$ R_2 = P_2 / (3 I_(f 2)^2) = 12 Omega, quad X_2 = Q_2 / (3 I_(f 2)^2) = 5 Omega ==> overline(Z)_2 = 12 + j 5 Omega $
+  _(b) Potenze $P_1$ e $Q_1$ del carico $1$._ Ogni impedenza del carico $2$ a triangolo è sottoposta alla tensione concatenata $V_2 = Z_2 I_(f 2) = sqrt(R_2^2 + X_2^2) I_(f 2) = 260 #u("V")$. Poiché i due carichi sono in parallelo senza impedenze di linea, si ha $V_1 = V_2 = 260 #u("V")$. Sul carico $1$ a stella agisce la tensione stellata $V_1 \/ sqrt(3)$, per cui la corrente di linea vale:
 
-_(b) Potenze $P_1$ e $Q_1$ del carico $1$._ Ogni impedenza del carico $2$ a triangolo è sottoposta alla tensione concatenata $V_2 = Z_2 I_(f 2) = sqrt(R_2^2 + X_2^2) I_(f 2) = 260 "V"$. Poiché i due carichi sono in parallelo senza impedenze di linea, si ha $V_1 = V_2 = 260 "V"$. Sul carico $1$ a stella agisce la tensione stellata $V_1 \/ sqrt(3)$, per cui la corrente di linea vale:
+  $ I_1 = (V_1 \/ sqrt(3)) / sqrt(R_1^2 + X_1^2) = (260 \/ sqrt(3)) / sqrt(8^2 + 6^2) = 15.01 #u("A") $
 
-$ I_1 = (V_1 \/ sqrt(3)) / sqrt(R_1^2 + X_1^2) = (260 \/ sqrt(3)) / sqrt(8^2 + 6^2) = 15.01 "A" $
+  Le potenze attiva e reattiva assorbite dal carico $1$ risultano:
 
-Le potenze attiva e reattiva assorbite dal carico $1$ risultano:
+  $ P_1 = 3 R_1 I_1^2 = 5.408 #u("kW"), quad Q_1 = 3 X_1 I_1^2 = 4.056 #u("kvar") $
 
-$ P_1 = 3 R_1 I_1^2 = 5.408 "kW", quad Q_1 = 3 X_1 I_1^2 = 4.056 "kvar" $
+  _(c) Corrente in ingresso $I_"in"$._ Alla sezione di ingresso la tensione concatenata è $V_3 = V_2 = V_1 = 260 #u("V")$ e, per il teorema di Boucherot, le potenze totali valgono $P_3 = P_1 + P_2 = 19.808 #u("kW")$ e $Q_3 = Q_1 + Q_2 = 10.056 #u("kvar")$. Dalla potenza apparente trifase $S_3 = sqrt(3) V_3 I_"in" = sqrt(P_3^2 + Q_3^2)$ segue:
 
-_(c) Corrente in ingresso $I_"in"$._ Alla sezione di ingresso la tensione concatenata è $V_3 = V_2 = V_1 = 260 "V"$ e, per il teorema di Boucherot, le potenze totali valgono $P_3 = P_1 + P_2 = 19.808 "kW"$ e $Q_3 = Q_1 + Q_2 = 10.056 "kvar"$. Dalla potenza apparente trifase $S_3 = sqrt(3) V_3 I_"in" = sqrt(P_3^2 + Q_3^2)$ segue:
-
-$ I_"in" = sqrt(P_3^2 + Q_3^2) / (sqrt(3) V_3) = (sqrt(19.808^2 + 10.056^2) dot 10^3) / (sqrt(3) dot 260) = 49.33 "A" $
+  $ I_"in" = sqrt(P_3^2 + Q_3^2) / (sqrt(3) V_3) = (10^3 sqrt(19.808^2 + 10.056^2)) / (sqrt(3) dot 260) = 49.33 #u("A") $
+]
