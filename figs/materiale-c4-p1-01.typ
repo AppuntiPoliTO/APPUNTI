@@ -174,6 +174,6 @@ label("$M_x$", P(2.95, -0.15, -0.45), { anchor: "right", dx: 0.16, size: LABEL_S
 label("$T_y$", P(0, 1.18, 0), { anchor: "right", dx: 0.18, size: LABEL_SIZE, color: C_GREEN });
 label("$M_y$", P(0.50, 2.25, 0), { anchor: "below-right", dx: 0.12, dy: -0.06, size: LABEL_SIZE, color: C_GREEN });
 
-label("$T_z$", P(0, -0.34, 0.92), { anchor: "below-right", dx: 0.06, dy: -0.08, size: LABEL_SIZE, color: C_BLUE });
+label("$T_z$", P(0, -0.42, 1.42), { anchor: "center", size: LABEL_SIZE, color: C_BLUE });
 label("$M_z$", P(-0.30, 0.42, 1.85), { anchor: "above-left", dx: -0.08, dy: 0.10, size: LABEL_SIZE, color: C_BLUE });
 ```)

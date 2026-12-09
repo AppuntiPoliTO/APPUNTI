@@ -26,7 +26,7 @@ const B_pt = ptR(R_n);
 const D_pt = ptR(R_cd);
 
 // --- Stili ---
-const COL_BLUE = "#4a7ebb";
+const COL_BLUE = "#1f4e8c";
 const ST_BEAM = { stroke: "black", width: 1.35, cap: "round", join: "round" };
 const ST_AXIS = { stroke: "#333333", width: 0.55, dash: [10, 4, 1.5, 4] };
 const ST_FIBER = { stroke: "#333333", width: 0.55, dash: [6, 4] };

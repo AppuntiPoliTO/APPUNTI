@@ -33,7 +33,7 @@ const yInt = 1.90;
 
 // --- Stili condivisi ---
 const ST_BODY = { stroke: "black", width: 0.9, fill: "white" };
-const ST_CUT = { stroke: "#e00000", width: 2.3, dash: [6.0, 2.3], cap: "butt" };
+const ST_CUT = { stroke: "#8c3824", width: 2.3, dash: [6.0, 2.3], cap: "butt" };
 const ST_AXIS = { stroke: "black", width: 0.55 };
 const ST_DIM = { stroke: "black", width: 0.5 };
 const ST_DIM_ARROW = { stroke: "black", width: 0.55, headSize: 0.28, headAngle: 16 };

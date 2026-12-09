@@ -132,6 +132,6 @@ label("$sigma_(x x) + (partial sigma_(x x)) / (partial x) dif x$", sxPosEnd, { a
 label("$tau_(y x)$", [-0.88, Cf[1] + 0.14], { anchor: "above", size: 9, color: COL_STRESS });
 label("$tau_(y x) + (partial tau_(y x)) / (partial y) dif y$", tyPosLeadB, { anchor: "right", dx: 0.14, size: 9, color: COL_STRESS });
 
-label("$tau_(z x)$", tzNegStart, { anchor: "right", dx: 0.14, size: 9, color: COL_STRESS });
+label("$tau_(z x)$", [-0.10, Cbot[1] - 0.22], { anchor: "center", size: 9, color: COL_STRESS });
 label("$tau_(z x) + (partial tau_(z x)) / (partial z) dif z$", [0.55, BTR[1] + 0.18], { anchor: "above", size: 9, color: COL_STRESS });
 ```)

@@ -19,9 +19,9 @@ const zAngle = -148.5;
 
 const C = [xRight1, 0];
 
-const COL_X = "#e60000";
-const COL_Y = "#008000";
-const COL_Z = "#0080ff";
+const COL_X = "#8c3824";
+const COL_Y = "#2e6b3e";
+const COL_Z = "#1f4e8c";
 
 const ST_BODY = { stroke: "black", width: 1.35, fill: null, cap: "round", join: "round" };
 const ST_HIDDEN = { stroke: "#222222", width: 0.65, fill: null, dash: [3.5, 2.5], cap: "round" };
@@ -154,5 +154,5 @@ label("$T_y$", [-1.58, 1.84], { anchor: "center", size: 11.5, color: COL_Y });
 label("$M_y$", [-0.45, 1.16], { anchor: "center", size: 11.5, color: COL_Y });
 
 label("$T_z$", [-2.62, -0.34], { anchor: "center", size: 11.5, color: COL_Z });
-label("$M_z$", [-1.85, -1.16], { anchor: "center", size: 11.5, color: COL_Z });
+label("$M_z$", [-1.92, -1.44], { anchor: "center", size: 11.5, color: COL_Z });
 ```)

@@ -14,9 +14,9 @@ const ST_THIN = { stroke: "#222222", width: 0.55 };
 const ST_RAD = { stroke: "#444444", width: 0.55 };
 const ST_AXIS = { stroke: "#333333", width: 0.45, dash: "dash-dotted" };
 
-const COL_RED = "#e50909";
-const COL_BLUE = "#0000cc";
-const COL_GREEN = "#009a4a";
+const COL_RED = "#8c3824";
+const COL_BLUE = "#1f4e8c";
+const COL_GREEN = "#2e6b3e";
 
 // --- Helper geometrici ---
 function rotatedSquare(center, side, degAngle, opts) {
@@ -59,8 +59,8 @@ arrow(xOp + 0.80, 0, xOp + 1.52, 0, {
 
 // --- Momento torcente Mt ---
 arcArrow(xO + 0.65, 0, 1.38, 186, 150, {
-  stroke: "black",
-  width: 0.75,
+  stroke: COL_RED,
+  width: 0.85,
   headSize: 0.14,
   headAngle: 24,
 });
@@ -179,13 +179,13 @@ circle(P_2, 0.072, { fill: COL_GREEN, stroke: null });
 // =========================================================================
 
 // --- Etichette vista sinistra ---
-label("$M_t$", [-4.58, 0.72], { anchor: "left", dx: -0.04, size: 10 });
+label("$M_t$", [-4.58, 0.72], { anchor: "left", dx: -0.04, size: 10, color: COL_RED });
 label("$O$", O, { anchor: "above-right", dx: 0.08, dy: 0.07, size: 9.5 });
 label("$A_0$", A0, { anchor: "below", dy: -0.10, size: 9.5 });
 label("$l$", [-1.55, 0], { anchor: "center", size: 9.5 });
 label("$gamma_1$", [-2.62, -0.58], { anchor: "right", dx: 0.08, size: 10 });
-label("$O'$", Op, { anchor: "above-right", dx: 0.07, dy: 0.07, size: 9.5 });
-label("$B_0$", [xOp - 0.22, 0.16], { anchor: "center", size: 9.5 });
+label("$O'$", [xOp + 0.16, 0.18], { anchor: "center", size: 9.5 });
+label("$B_0$", [xOp - 0.34, 0.24], { anchor: "center", size: 9.5 });
 label("$B$", B, { anchor: "below-right", dx: 0.08, dy: -0.02, size: 9.5 });
 label("$theta$", [xOp + 0.05, -0.34], { anchor: "right", dx: 0.03, size: 9.5 });
 label("$x$", [xOp + 1.38, -0.10], { anchor: "below", dy: -0.05, size: 10 });
@@ -201,5 +201,5 @@ label("$d A_1$", [P_B[0] + 0.48, P_B[1] + 0.16], { anchor: "center", size: 9.5 }
 label("$d F_1$", [F1_end[0] + 0.26, F1_end[1] - 0.30], { anchor: "center", size: 9.5 });
 label("$r_2$", mid(C, P_2, 0.52), { anchor: "above", dy: 0.09, size: 9.5 });
 label("$d A_2$", [P_2[0] + 0.12, P_2[1] - 0.34], { anchor: "center", size: 9.5 });
-label("$d F_2$", [F2_end[0] + 0.36, F2_end[1] + 0.14], { anchor: "center", size: 9.5 });
+label("$d F_2$", [F2_end[0] + 0.56, F2_end[1] + 0.18], { anchor: "center", size: 9.5 });
 ```)

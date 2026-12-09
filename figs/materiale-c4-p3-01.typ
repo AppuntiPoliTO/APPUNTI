@@ -32,6 +32,6 @@ label("$F_t$ (entrante)", [xG - 1.35, r + 0.35], { anchor: "center", size: 8.8, 
 label("$arrow.r.double$", [1.15, 0.72], { anchor: "center", size: 13, color: "#1f4e8c" });
 arrow([1.65, 0], [2.65, 0], ST_TR);
 arcArrow(1.95, 0, 0.65, 65, -65, ST_TR);
-label("$F_x$", [2.80, -0.38], { anchor: "center", size: 9.5, color: "#1f4e8c" });
+label("$F_x$", [3.02, -0.42], { anchor: "center", size: 9.5, color: "#1f4e8c" });
 label("$M_\"tr\" = F_x r$", [2.35, 0.88], { anchor: "center", size: 9.5, color: "#1f4e8c" });
 ```)

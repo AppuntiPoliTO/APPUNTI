@@ -13,7 +13,7 @@ const B_LOCAL = [0.12, -1.52];
 const ST_CONTOUR = { stroke: "black", width: 1.5, cap: "round", join: "round" };
 const ST_HIDDEN = { stroke: "#222222", width: 0.65, dash: [4, 3.2], cap: "round" };
 const ST_AXIS = { stroke: "black", width: 0.6, headSize: 0.16, headAngle: 22 };
-const ST_STRESS = { stroke: "#0506e8", width: 1.75, headSize: 0.22, headAngle: 22, cap: "round" };
+const ST_STRESS = { stroke: "#2e6b3e", width: 1.75, headSize: 0.22, headAngle: 22, cap: "round" };
 
 // --- Helper geometrici ---
 function drawSectionLeft(cx, cy, styleOpts) {
@@ -86,7 +86,7 @@ arrow(P0, P_sigma, ST_STRESS);
 arrow(P0, P_tauXY, ST_STRESS);
 arrow(P0, P_tauXZ, ST_STRESS);
 
-label("$sigma_(x x)$", [1.04, yBot0 - 0.22], { anchor: "below-right", size: 12 });
-label("$tau_(x y)$", [-0.10, -3.08], { anchor: "left", size: 12 });
-label("$tau_(x z)$", [-1.02, -3.96], { anchor: "left", size: 12 });
+label("$sigma_(x x)$", [1.04, yBot0 - 0.22], { anchor: "below-right", size: 12, color: "#2e6b3e" });
+label("$tau_(x y)$", [-0.10, -3.08], { anchor: "left", size: 12, color: "#2e6b3e" });
+label("$tau_(x z)$", [-1.02, -3.96], { anchor: "left", size: 12, color: "#2e6b3e" });
 ```)

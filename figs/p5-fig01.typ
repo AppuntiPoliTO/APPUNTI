@@ -14,8 +14,8 @@ const rTheta = 0.78;
 const rBeta = 0.50;
 
 // --- Palette e stili ---
-const COL_BLUE = "#0000c8";
-const COL_RED = "#eb0808";
+const COL_BLUE = "#1f4e8c";
+const COL_RED = "#8c3824";
 
 const ST_SECTION = { width: 2.0, stroke: "black", fill: "white" };
 const ST_AXIS = { width: 0.75, stroke: "black" };
@@ -24,7 +24,7 @@ const ST_BLUE = { width: 1.45, stroke: COL_BLUE };
 const ST_RED = { width: 1.45, stroke: COL_RED };
 const ST_ARC_BLUE = { width: 1.15, stroke: COL_BLUE };
 const ST_ARC_RED = { width: 1.25, stroke: COL_RED };
-const ST_FORCE = { width: 2.1, stroke: "black", headSize: 0.26, headAngle: 22 };
+const ST_FORCE = { width: 2.1, stroke: COL_RED, headSize: 0.26, headAngle: 22 };
 
 // --- Sezione rettangolare ---
 rect(O[0] - b2, O[1] - h2, 2 * b2, 2 * h2, ST_SECTION);
@@ -61,11 +61,11 @@ label("asse di sollecitazione", [sollTop[0] - 0.35, sollTop[1] + 0.24], { anchor
 label("$y$", [O[0] - 0.24, 1.62], { anchor: "center", size: 11, color: "black" });
 label("$z$", [-2.32, O[1] + 0.24], { anchor: "center", size: 11, color: "black" });
 
-label("$beta$", vadd(O, polar(rBeta + 0.24, (neuAng + 90) / 2)), { anchor: "center", size: 10.5, color: COL_RED });
-label("$theta$", vadd(O, polar(rTheta + 0.26, (perpAng + neuAng) / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
-label("$theta$", vadd(O, polar(rTheta * 0.90 + 0.38, -thetaDeg / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
+label("$beta$", vadd(O, polar(0.98, 74)), { anchor: "center", size: 10.5, color: COL_RED });
+label("$theta$", vadd(O, polar(1.48, 44)), { anchor: "center", size: 10.5, color: COL_BLUE });
+label("$theta$", vadd(O, polar(rTheta * 0.90 + 0.36, -thetaDeg / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
 
-label("$P$", [forceEnd[0] + 0.22, forceEnd[1] - 0.12], { anchor: "center", size: 11, color: "black" });
+label("$P$", [forceEnd[0] + 0.22, forceEnd[1] - 0.12], { anchor: "center", size: 11, color: COL_RED });
 label("asse neutro", [neuRight[0] + 0.85, neuRight[1] + 0.10], { anchor: "center", size: 10.5, color: COL_RED });
 
 label("$perp$ all’asse di", [2.95, 0.72], { anchor: "center", size: 10, color: "black" });

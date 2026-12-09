@@ -26,9 +26,9 @@ const yDG = -1.40;
 const yD = -3.18;
 
 // --- Colori e stili ---
-const C_BLUE = "#558ed5";
-const C_RED = "#e60000";
-const C_PURPLE = "#8064a1";
+const C_BLUE = "#1f4e8c";
+const C_RED = "#8c3824";
+const C_PURPLE = "#2e6b3e";
 
 const ST_PROFILE = { stroke: "black", width: 2.1, fill: "white", join: "miter" };
 const ST_AXIS = { stroke: "black", width: 0.9, headSize: 0.18, headAngle: 24 };
@@ -105,5 +105,5 @@ label("$T_z$", [1.75, -yOut], { anchor: "below", dy: -0.12, size: 12.5, color: C
 
 label("$h$", [xH, 0], { anchor: "right", dx: 0.14, size: 11.5 });
 label('$d_"G"$', [(xWebMid + xG) / 2, yDG], { anchor: "above", dy: 0.12, size: 11 });
-label("$bold(italic(d)) thin bold(?)$", [-1.90, yD], { anchor: "above", dy: 0.12, size: 12.5 });
+label("$d$", [-1.90, yD], { anchor: "above", dy: 0.12, size: 12.5 });
 ```)

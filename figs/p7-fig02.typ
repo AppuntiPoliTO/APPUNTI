@@ -26,9 +26,9 @@ const xDimY = -2.331;
 const yDimB = -3.17;
 
 // --- Stili condivisi ---
-const COL_BLUE = "#4a7eb8";
-const COL_BLUE_TEXT = "#3d5a73";
-const COL_RED = "#e61919";
+const COL_BLUE = "#2e6b3e";
+const COL_BLUE_TEXT = "#2e6b3e";
+const COL_RED = "#8c3824";
 
 const ST_SECTION = { stroke: "black", width: 1.5, fill: null };
 const ST_THIN = { stroke: "#222222", width: 0.5 };
@@ -114,7 +114,7 @@ arrow(-1.60, 0, -3.02, 0, {
 
 // --- Livello 6: Vettori T_y, tau_xy e tau_xy,max ---
 arrow(xC, 0, xC, -1.26, {
-  stroke: "black",
+  stroke: COL_RED,
   width: 3.1,
   headSize: 0.34,
   headAngle: 26
@@ -128,7 +128,7 @@ arrow(xDiag - 0.04, yCut, xDiag + tauAt(yCut), yCut, {
 });
 
 arrow(xDiag - 0.04, 0, xDiag + tauMax, 0, {
-  stroke: COL_RED,
+  stroke: COL_BLUE,
   width: 2.7,
   headSize: 0.25,
   headAngle: 24
@@ -191,19 +191,19 @@ bezier(-1.44, 2.50, -1.16, 2.50, -1.10, 2.34, -0.88, 1.68, {
 label("$S_z(y)$", [-1.50, 2.50], { anchor: "left", size: 11 });
 label("$y$", [xC - 0.16, 2.58], { anchor: "left", size: 10.5 });
 label("$G_0$", [xC + 0.15, yG0 + 0.03], { anchor: "right", size: 10.5 });
-label("$z$", [-3.18, -0.26], { anchor: "center", size: 10.5, color: COL_BLUE_TEXT });
-label("$T_y$", [xC + 0.22, -1.32], { anchor: "right", size: 11.5 });
+label("$z$", [-3.18, -0.26], { anchor: "center", size: 10.5, color: "black" });
+label("$T_y$", [xC + 0.22, -1.32], { anchor: "right", size: 11.5, color: COL_RED });
 label("$tau_(x y)$", [xR + 0.15, 0.50], { anchor: "right", size: 11, color: COL_BLUE_TEXT });
 
-label("$tau_(x y)$", [xDiag + 0.72, yCut + 0.14], {
+label("$tau_(x y)$", [xDiag + 0.72, yCut + 0.22], {
   anchor: "above",
   size: 11,
   color: COL_BLUE_TEXT
 });
-label('$tau_(x y, "max")$', [xDiag + 0.80, 0.12], {
-  anchor: "above",
+label('$tau_(x y, "max")$', [xDiag + 0.90, 0.36], {
+  anchor: "center",
   size: 11,
-  color: COL_RED
+  color: COL_BLUE_TEXT
 });
 
 label("$h$", [xDimH - 0.26, 0], { anchor: "center", angle: 90, size: 10.5 });
