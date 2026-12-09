@@ -18,8 +18,6 @@ Un comportamento analogo si manifesta in una trave snella soggetta a compression
 Per determinare analiticamente il carico critico studiamo il modello dell'asta appoggiata-cernierata soggetta a compressione centrata.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Consideriamo una trave rettilinea di lunghezza $l$, vincolata con un carrello in $A$ e una cerniera in $B$, compressa da una forza assiale $P$ applicata lungo l'asse $x$. Nell'ipotesi di #ipotesi[materiale lineare elastico e piccoli spostamenti], assumiamo che esista una configurazione equilibrata perturbata caratterizzata dallo spostamento trasversale $y (x)$ nel piano $x y$ e dal conseguente accorciamento assiale $u$ dell'estremo $A$.
   ],
