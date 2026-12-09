@@ -54,15 +54,10 @@ Sia $z$ la direzione principale nota (priva di tensioni tangenziali sulla relati
 
 $ bold(sigma) = mat(sigma_(x x), tau_(y x), 0; tau_(x y), sigma_(y y), 0; 0, 0, sigma_(z z)) $
 
-#figrid(
-  [
-    Fissato il verso positivo di $alpha$ attorno a $z$ con la regola della mano destra, si posizionano nel piano $sigma tau$ i punti delle facce $x$ e $y$: se $tau_(i j)$ genera una coppia concorde con $alpha$, il punto sta nel *semipiano negativo* ($tau < 0$); se discorde, nel *semipiano positivo* ($tau > 0$).
-  ],
-  [
-    #include "../../figs/materiale-c9-p3-03.typ" /* figura materiale-c9-p3-03: Cubetto elementare e costruzione inversa del cerchio di Mohr */
-  ],
-)
-
+Fissato il verso positivo di $alpha$ attorno a $z$ con la regola della mano destra, si posizionano nel piano $sigma tau$ i punti delle facce $x$ e $y$: se $tau_(i j)$ genera una coppia concorde con $alpha$, il punto sta nel *semipiano negativo* ($tau < 0$); se discorde, nel *semipiano positivo* ($tau > 0$).
+#figure(
+ align(center)[#include "../../figs/materiale-c9-p3-03.typ"] 
+ )
 I due punti individuano un diametro del cerchio nel piano $x y$, con centro $sigma_C = (sigma_(x x) + sigma_(y y)) \/ 2$ sull'asse $sigma$ e raggio $r$. Le intersezioni con l'asse $sigma$ forniscono le altre due tensioni principali:
 
 $ sigma_(p 2), sigma_(p 3) = sigma_C plus.minus r = (sigma_(x x) + sigma_(y y)) / 2 plus.minus sqrt(((sigma_(x x) - sigma_(y y)) / 2)^2 + tau_(x y)^2) $
