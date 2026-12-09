@@ -79,8 +79,10 @@ arrow([xTopSig, yTop], [x0, yTop], { stroke: "#8c3824", width: 1.15, headSize: 0
 arrow([x0, yBot], [xBotSig, yBot], { stroke: "#2e6b3e", width: 1.15, headSize: 0.14, headAngle: 22 });
 
 // Segni e valori estremi
-label("$minus.circle$", [x0 - 0.35, yTop - 0.30], { anchor: "center", size: 9.0, color: "#8c3824" });
-label("$plus.circle$", [x0 + 0.56, yBot + 0.45], { anchor: "center", size: 9.0, color: "#2e6b3e" });
+circle([x0 - 0.35, yTop - 0.32], 0.13, { stroke: "#8c3824", width: 0.75, fill: "white" });
+label("$-$", [x0 - 0.35, yTop - 0.32], { anchor: "center", size: 8.5, color: "#8c3824" });
+circle([x0 + 0.56, yBot + 0.46], 0.13, { stroke: "#2e6b3e", width: 0.75, fill: "white" });
+label("$+$", [x0 + 0.56, yBot + 0.46], { anchor: "center", size: 8.5, color: "#2e6b3e" });
 label("$sigma'_\"max\"$", [xTopSig - 0.42, yTop + 0.24], { anchor: "center", size: 9.5, color: "#8c3824" });
 label("$sigma''_\"max\"$", [xBotSig + 0.48, yBot - 0.24], { anchor: "center", size: 9.5, color: "#2e6b3e" });
 ```)
