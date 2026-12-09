@@ -7,7 +7,6 @@
 Il *teorema di sovrapposizione degli effetti* traduce in forma circuitale la proprietà di linearità di una rete. Per una #ipotesi[rete lineare contenente $N_g$ generatori indipendenti], ogni tensione e ogni corrente di lato è uguale alla somma algebrica di $N_g$ contributi parziali, ciascuno calcolato risolvendo la rete in cui agisce un solo generatore alla volta mentre tutti gli altri sono _passivati_.
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
   [
     *Passivare* un generatore significa annullarne l'effetto sulla rete imponendo un valore nullo alla sola grandezza da esso fissata, come illustrato in figura:
     - un generatore ideale di tensione $e (t)$ viene portato a $e (t) = 0$, quindi sostituito da un *cortocircuito* (tensione nulla tra i morsetti, corrente libera);
