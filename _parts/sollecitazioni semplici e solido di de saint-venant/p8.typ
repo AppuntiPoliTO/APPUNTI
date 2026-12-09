@@ -34,8 +34,6 @@ La posizione del CTT si individua immediatamente nei seguenti casi:
 - nelle sezioni sottili a tratti rettilinei concorrenti (sezioni a T o a L), il CTT coincide con l'intersezione delle linee medie.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Quando il CTT non è noto per simmetria, come nella sezione aperta a C, lo si determina imponendo l'equivalenza statica tra il taglio $T_y$ applicato nel CTT e le risultanti delle tensioni tangenziali nei tratti della sezione: $T_z = integral_A tau_(x z) dif A$ nelle due ali (coppia di braccio $h$) e $T_y = integral_A tau_(x y) dif A$ nell'anima.
   ],
