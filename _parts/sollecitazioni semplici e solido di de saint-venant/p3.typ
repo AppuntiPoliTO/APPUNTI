@@ -1,7 +1,7 @@
 #import "../../figs/_helpers.typ": fig-safe, img-flag
 #import "../../template.typ": *
 
-== Equilibrio interno e vettore tensione
+#block(breakable: false)[== Equilibrio interno e vettore tensione
 
 Per descrivere lo stato di sollecitazione all'interno di un corpo deformabile mediante la teoria dell'elasticità, si adottano quattro ipotesi di lavoro sul continuo materiale:
 - *continuità*: il corpo riempie in modo continuo l'intero volume occupato, trascurando la struttura discreta della materia così da poter applicare il calcolo infinitesimale;
@@ -9,7 +9,7 @@ Per descrivere lo stato di sollecitazione all'interno di un corpo deformabile me
 - *omogeneità*: le proprietà meccaniche del materiale non dipendono dal punto né dalle dimensioni dell'elemento di volume considerato;
 - *isotropia*: le proprietà meccaniche sono identiche lungo tutte le direzioni uscenti da un punto.
 
-Consideriamo un corpo in equilibrio statico sotto un sistema generico di forze esterne e sezioniamolo idealmente con un piano. Ciascuna delle due parti separate resta in equilibrio sotto l'azione dei carichi e delle reazioni vincolari esterni applicati su di essa e delle *forze generalizzate interne* (le caratteristiche di sollecitazione) che l'altra parte esercita in modo continuo sulla sezione trasversale.
+Consideriamo un corpo in equilibrio statico sotto un sistema generico di forze esterne e sezioniamolo idealmente con un piano. Ciascuna delle due parti separate resta in equilibrio sotto l'azione dei carichi e delle reazioni vincolari esterni applicati su di essa e delle *forze generalizzate interne* (le caratteristiche di sollecitazione) che l'altra parte esercita in modo continuo sulla sezione trasversale.]
 
 #fig-safe(include "../../figs/p3-fig02.typ", max-h: 5.4cm) /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
 
