@@ -33,7 +33,7 @@ Poiché $mu_"fe" \/ mu_0$ è finito ($10^3$--$10^4$), parte delle linee di campo
     Al primario il flusso concatenato è $lambda_1 = N_1 (Phi_p + Phi_(d 1))$, con $Phi_(d 1) = N_1 i_1 \/ cal(R)_(d 1)$. Derivando rispetto al tempo compare un'*induttanza di dispersione* in serie $L_(d 1) = N_1^2 \/ cal(R)_(d 1)$ (e analogamente $L_(d 2) = N_2^2 \/ cal(R)_(d 2)$ al secondario). Poiché il percorso disperso è prevalentemente in aria, le *reattanze di dispersione* $X_1 = omega L_(d 1)$ e $X_2 = omega L_(d 2)$ sono #ipotesi[lineari e indipendenti dalla saturazione].
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c3-p2-02.typ") /* figura sorgenti-c3-p2-02, pagina 15: Schema superiore del trasformatore con flusso principale Phi_p nel nucleo e linee di fluss */
+    #include "../../figs/sorgenti-c3-p2-02.typ" /* figura sorgenti-c3-p2-02, pagina 15: Schema superiore del trasformatore con flusso principale Phi_p nel nucleo e linee di fluss */
   ],
 )
 
