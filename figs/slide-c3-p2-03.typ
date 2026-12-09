@@ -97,6 +97,7 @@ line(x3, yMid + wR / 2, x3, yTop, ST_WIRE);
 
 // --- Componenti ---
 circle(x0, yMid, rSrc, ST_COMP);
+line(x0, yMid - rSrc, x0, yMid + rSrc, ST_WIRE);
 resistorH(xR1, yTop);
 capacitorV(x1, yMid);
 resistorH(xR2, yTop);

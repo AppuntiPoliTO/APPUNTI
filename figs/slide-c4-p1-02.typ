@@ -5,8 +5,8 @@
 const W = 7.6;
 const H = 4.8;
 const xMax = 2 * Math.PI;
-const yMin = -2.0;
-const yMax = 3.05;
+const yMin = -1.2;
+const yMax = 2.45;
 const sy = H / (yMax - yMin);
 
 const xMap = th => (th / xMax) * W;
@@ -18,9 +18,11 @@ const COL_P = "#2e6b3e";
 const COL_PA = "#8c3824";
 const COL_PR = "#1f4e8c";
 
-const pFn = th => Math.SQRT1_2 - Math.cos(2 * th + Math.PI / 4);
-const paFn = th => Math.SQRT2 * (1 - Math.cos(2 * th + Math.PI / 4));
-const prFn = th => -Math.SQRT2 * Math.sin(2 * th + Math.PI / 4);
+const phiI = Math.PI / 4;
+const phi = -Math.PI / 4;
+const paFn = th => Math.cos(phi) * (1 - Math.cos(2 * (th + phiI)));
+const prFn = th => Math.sin(phi) * Math.sin(2 * (th + phiI));
+const pFn = th => paFn(th) + prFn(th);
 
 // --- Assi e tacche ---
 line([0, 0], [0, H], { stroke: COL_AXIS, width: 0.5 });
@@ -52,17 +54,17 @@ parametric(th => [xMap(th), yMap(prFn(th))], 0, xMax, { samples: 240, stroke: CO
 parametric(th => [xMap(th), yMap(pFn(th))], 0, xMax, { samples: 240, stroke: COL_P, width: 0.9 });
 
 // --- Legenda ---
-const legX = 2.54;
-const legY = 3.46;
-const legW = 1.65;
-const legH = 1.26;
+const legX = 2.15;
+const legY = 3.45;
+const legW = 1.75;
+const legH = 1.24;
 
 rect(legX, legY, legW, legH, { fill: "white", stroke: COL_AXIS, width: 0.5 });
 
 const legItems = [
-  [COL_P, "$p(t)$", legY + 1.00],
-  [COL_PA, "$p_a(t)$", legY + 0.63],
-  [COL_PR, "$p_r(t)$", legY + 0.26]
+  [COL_P, "$p (t)$", legY + 0.99],
+  [COL_PA, "$p_a (t)$", legY + 0.62],
+  [COL_PR, "$p_r (t)$", legY + 0.25]
 ];
 
 for (const [col, txt, y] of legItems) {

@@ -63,8 +63,8 @@ label("#align(center)[Rete \\ lineare]", [xBox0 + wBox / 2, yMid], { anchor: "ce
 label("$A$", [xTermL, yTop], { anchor: "above", dy: 0.16, size: 9 });
 label("$B$", [xTermL, yBot], { anchor: "below", dy: -0.16, size: 9 });
 
-label('$E_"th"$', [xSrc - R, yMid], { anchor: "left", dx: -0.16, size: 9 });
-label('$R_"th"$', [xRes, yTop + hRes / 2], { anchor: "above", dy: 0.16, size: 9 });
+label('$italic(E)_"th"$', [xSrc - R, yMid], { anchor: "left", dx: -0.16, size: 9 });
+label('$italic(R)_"th"$', [xRes, yTop + hRes / 2], { anchor: "above", dy: 0.16, size: 9 });
 label("$A$", [xTermR, yTop], { anchor: "above", dy: 0.16, size: 9 });
 label("$B$", [xTermR, yBot], { anchor: "below", dy: -0.16, size: 9 });
 ```)

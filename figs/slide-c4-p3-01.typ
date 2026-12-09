@@ -79,13 +79,13 @@ arcArrow(0, 0, rPhiP, 0, phiPDeg, {
 label("$P$", [xP / 2, 0], { anchor: "below", dy: -0.15, size: LBL_SIZE, color: COL_SIG });
 label("$S$", [xP - 0.10, yQ], { anchor: "above-left", dx: -0.05, dy: 0.10, size: LBL_SIZE, color: COL_CUR });
 label("$S'$", [xP - 0.22, yQp * 0.72], { anchor: "below", dy: -0.10, size: LBL_SIZE, color: COL_SIG });
-label("$Q_c$", [xP, (yQp + yQ) / 2], { anchor: "left", dx: -0.15, size: LBL_SIZE, color: COL_VOL });
+label("$Q_C$", [xP, (yQp + yQ) / 2], { anchor: "left", dx: -0.15, size: LBL_SIZE, color: COL_VOL });
 label("$Q$", [xQBar, (yQp + yQ) / 2], { anchor: "right", dx: 0.15, size: LBL_SIZE, color: COL_CUR });
-label("$Q' = Q + Q_c$", [xQBar, yQp / 2], { anchor: "right", dx: 0.15, size: LBL_SIZE, color: COL_SIG });
-label("$phi.alt$", polar(rPhi + 0.15, (phiDeg + phiPDeg) / 2), {
+label("$Q' = Q + Q_C$", [xQBar, yQp / 2], { anchor: "right", dx: 0.15, size: LBL_SIZE, color: COL_SIG });
+label("$phi$", polar(rPhi + 0.15, (phiDeg + phiPDeg) / 2), {
   anchor: "right", dx: 0.05, size: LBL_SIZE, color: COL_CUR
 });
-label("$phi.alt'$", polar(rPhiP + 0.15, phiPDeg * 0.52), {
+label("$phi'$", polar(rPhiP + 0.15, phiPDeg * 0.52), {
   anchor: "right", dx: 0.05, size: LBL_SIZE, color: COL_SIG
 });
 
@@ -157,7 +157,7 @@ drawPowerFlowArrow(xSec2, yFlow);
 label("$overline(I)'$", [(xIn + 0.08 + xZI - wZI / 2 - 0.10) / 2, yTop + 0.16], {
   anchor: "above", dy: 0.15, size: LBL_SIZE, color: COL_CUR
 });
-label('$overline(Z)_"I"$', [xZI, yTop + hZI / 2], {
+label("$overline(Z)_l$", [xZI, yTop + hZI / 2], {
   anchor: "above", dy: 0.15, size: LBL_SIZE, color: COL_BLK
 });
 label("$C$", [xCap - capW / 2, yMid], {

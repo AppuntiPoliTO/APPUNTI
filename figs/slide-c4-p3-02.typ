@@ -103,7 +103,7 @@ label("$overline(V)$", [vCx - rArc, yMid], {
 label("$P_2, Q_2$", [xLoad2, yBot], {
   anchor: "below", dy: -0.16, size: LBL_SIZE, color: COL_BLK
 });
-label("$P_1, cos phi.alt_1$", [xLoad1 + wLoad / 2, yMid + 0.16], {
+label("$P_1, cos phi_1$", [xLoad1 + wLoad / 2, yMid + 0.16], {
   anchor: "right", dx: 0.16, size: LBL_SIZE, color: COL_BLK
 });
 label("(induttivo)", [xLoad1 + wLoad / 2, yMid - 0.16], {

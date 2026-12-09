@@ -54,7 +54,7 @@
 #let intinf     = $underline(integral)$
 #let Re         = $op("Re")$
 #let Im         = $op("Im")$
-#let u(s)       = $thin #s$
+#let u(s)       = $#h(0.18em) #s$
 
 #let fit-box(body) = layout(size => {
   let m = measure(body)
@@ -328,7 +328,7 @@
       Questo volume raccoglie in forma compatta il *Modulo di Elettrotecnica*: dalle slide del corso, con le domande di teoria ricorrenti negli appelli e un esercizio d'esame risolto per ogni argomento che compare negli esercizi.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un risultato.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota_; #swatch(c-teorema, [*ardesia*]) = _Procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota_; #swatch(c-teorema, [*ardesia*]) = _Procedura_; #swatch(c-primario, [*blu scuro*]) = _Esempio d'esame_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_.
       - *Codice cromatico delle figure:* #swatch(c-comp, [reti e componenti]) · #swatch(c-corr, [correnti]) · #swatch(c-tens, [tensioni]) · #swatch(c-fasore, [fasori e forme d'onda]) · #swatch(c-aux, [costruzioni]).
       - *Convenzioni di notazione:* minuscole $v (t)$, $i (t)$ grandezze istantanee; maiuscole $V$, $I$ valori costanti (DC) o efficaci (AC); $overline(V)$, $overline(I)$ fasori (in valore efficace); $overline(Z) = R + j X$; $overline(S) = overline(V) overline(I)^*$; $E$ e $A$ generatori ideali di tensione e di corrente; convenzione degli utilizzatori salvo avviso; nel trifase $E$ tensione di fase, $V$ concatenata, $I$ di linea.
     ],
