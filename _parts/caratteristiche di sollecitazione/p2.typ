@@ -19,7 +19,7 @@ Applichiamo la procedura a una trave rettilinea isostatica di lunghezza $3 a$, c
 
 #figrid(
   [
-    I dati geometrici e di carico sono $a = 400 "mm"$, $F_1 = 2000 "N"$, $F_2 = 2000 "N"$ e $F_3 = 30000 "N"$. Le forze verticali $F_1$ e $F_2$ sono dirette verso il basso, rispettivamente a distanza $a$ da $A$ e all'estremità libera dello sbalzo, dove agisce anche la forza assiale $F_3$ diretta verso destra.
+    I dati geometrici e di carico sono $a = 400 "mm"$, $F_1 = 2000 "N"$, $F_2 = 2000 "N"$ e $F_3 = 30 thin 000 "N"$. Le forze verticali $F_1$ e $F_2$ sono dirette verso il basso, rispettivamente a distanza $a$ da $A$ e all'estremità libera dello sbalzo, dove agisce anche la forza assiale $F_3$ diretta verso destra.
   ],
   [
     #include "../../figs/materiale-c4-p2-01.typ" /* figura materiale-c4-p2-01, pagina 1: Schema della trave appoggiata con tratto a sbalzo: carrello in $A$, cerniera in $B$, caric */
@@ -29,18 +29,18 @@ Applichiamo la procedura a una trave rettilinea isostatica di lunghezza $3 a$, c
 Dall'equilibrio globale della trave (traslazioni e rotazione rispetto ad $A$) si ricavano le reazioni vincolari:
 
 $
-  F_3 - H_B &= 0 &&==> H_B = 30000 "N" \
+  F_3 - H_B &= 0 &&==> H_B = 30 thin 000 "N" \
   2 a V_B - a F_1 - 3 a F_2 &= 0 &&==> V_B = 4000 "N" \
   V_A + V_B - F_1 - F_2 &= 0 &&==> V_A = 0 "N"
 $
 
 Quindi $H_B$ è diretta verso sinistra, $V_B$ verso l'alto e il carrello in $A$ è scarico. Le discontinuità in $F_1$ e $B$ individuano tre tratti regolari: $A$-$F_1$ (scarico perché $V_A = 0$), $F_1$-$B$ con sezione $S_1^+$ a distanza $x in [0, a]$ da $F_1$ (tronco sinistro) e lo sbalzo con sezione $S_2^-$ a distanza $zeta in [0, a]$ dall'estremità libera (tronco destro). Le caratteristiche risultano:
 
-- *sforzo normale* $N$: nullo su $A B$ e costante di trazione sullo sbalzo, $N = F_3 = 30000 "N"$, con salto in $B$ pari a $H_B$;
+- *sforzo normale* $N$: nullo su $A B$ e costante di trazione sullo sbalzo, $N = F_3 = 30 thin 000 "N"$, con salto in $B$ pari a $H_B$;
 - *sforzo di taglio* $T$: nullo su $A$-$F_1$, costante $T = -F_1 = -2000 "N"$ su $F_1$-$B$ e $T = F_2 = 2000 "N"$ sullo sbalzo, con salto positivo in $B$ pari a $4000 "N" = V_B$;
 - *momento flettente* $M_f$: nullo su $A$-$F_1$ e lineare negativo su entrambi i tratti adiacenti a $B$ ($M_f (x) = -F_1 x$ su $F_1$-$B$, $M_f (zeta) = -F_2 zeta$ sullo sbalzo), con fibre tese superiori e picco in $B$:
 
-  $ M_(f, B) = -F_1 a = -F_2 a = -800000 "N mm" = -800 "N m" $
+  $ M_(f, B) = -F_1 a = -F_2 a = -800 thin 000 "N mm" = -800 "N m" $
 
 == Portale con vincoli interni
 
@@ -66,7 +66,7 @@ $
   &"Sottostruttura 1" (A F B C): quad &&cases(
     -H_A + H_C = 0 &quad ==> H_A = 2000 "N",
     V_A L - H_A L - q L dot L / 2 - V_C L = 0 &quad ==> V_A = 5500 "N",
-    V_B - V_A - q L - V_C = 0 &quad ==> V_B = 10000 "N",
+    V_B - V_A - q L - V_C = 0 &quad ==> V_B = 10 thin 000 "N",
   )
 $
 
@@ -109,5 +109,5 @@ Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quel
 #fig-safe(include "../../figs/materiale-c4-p2-03.typ", caption: [Diagramma del momento flettente $M_f$ del portale, tracciato dalla parte delle fibre tese.]) /* figura materiale-c4-p2-03, pagina 19: Mostrare soltanto il diagramma inferiore del momento flettente $M_f$ del portale $A F B C  */
 
 #nota[
-  Il diagramma di $M_f$ consente verifiche immediate: si annulla in tutte le cerniere e negli appoggi di estremità ($A$, $C$, $E$) e resta continuo in modulo e lato teso nei nodi rigidi $F$ ($4000 "N m"$) e $D$ ($2000 "N m"$), ribaltandosi attorno allo spigolo. In $B$ presenta una cuspide ($M_f (B) = -7000 "N m"$, fibre superiori tese) corrispondente al salto di taglio $Delta T_B = 4500 - (-5500) = 10000 "N" = V_B$, mentre su $C D$ raggiunge il massimo relativo esattamente dove $T = 0$.
+  Il diagramma di $M_f$ consente verifiche immediate: si annulla in tutte le cerniere e negli appoggi di estremità ($A$, $C$, $E$) e resta continuo in modulo e lato teso nei nodi rigidi $F$ ($4000 "N m"$) e $D$ ($2000 "N m"$), ribaltandosi attorno allo spigolo. In $B$ presenta una cuspide ($M_f (B) = -7000 "N m"$, fibre superiori tese) corrispondente al salto di taglio $Delta T_B = 4500 - (-5500) = 10 thin 000 "N" = V_B$, mentre su $C D$ raggiunge il massimo relativo esattamente dove $T = 0$.
 ]

@@ -109,39 +109,39 @@ Il grafico evidenzia due regimi di collasso nettamente distinti:
 
 === Esempio: Carico critico di prima e seconda forma
 
-Consideriamo una trave appoggiata-cernierata di lunghezza $L = 2 "m"$ e modulo elastico $E = 200000 "MPa"$, con sezione rettangolare di dimensioni $b_1 = 50 "mm"$ e $b_2 = 20 "mm"$, soggetta a compressione assiale $F$. Si vogliono determinare i carichi critici di prima ($n = 1$) e seconda ($n = 2$) forma di inflessione.
+Consideriamo una trave appoggiata-cernierata di lunghezza $L = 2 "m"$ e modulo elastico $E = 200 thin 000 "MPa"$, con sezione rettangolare di dimensioni $b_1 = 50 "mm"$ e $b_2 = 20 "mm"$, soggetta a compressione assiale $F$. Si vogliono determinare i carichi critici di prima ($n = 1$) e seconda ($n = 2$) forma di inflessione.
 
 L'inflessione avviene nel piano di minore rigidezza flessionale, quindi si calcola il momento d'inerzia minimo della sezione rettangolare:
 
-$ I_z = (b_1 b_2^3) / 12 = (50 dot 20^3) / 12 approx 33333 "mm"^4 $
+$ I_z = (b_1 b_2^3) / 12 = (50 dot 20^3) / 12 approx 33 thin 333 thin "mm"^4 $
 
 Essendo l'asta appoggiata-cernierata ($l_0 = L = 2000 "mm"$), applicando la formula di Eulero per $n = 1$ e $n = 2$ si ottengono:
 
 $
-  P_"cr,1" &= (pi^2 E I_z) / L^2 = (pi^2 dot 200000 dot 33333) / 2000^2 approx 16450 "N" \
-  P_"cr,2" &= (2^2 pi^2 E I_z) / L^2 = (4 dot pi^2 dot 200000 dot 33333) / 2000^2 approx 65797 "N"
+  P_"cr,1" &= (pi^2 E I_z) / L^2 = (pi^2 dot 200 thin 000 dot 33 thin 333) / 2000^2 approx 16 thin 450 "N" \
+  P_"cr,2" &= (2^2 pi^2 E I_z) / L^2 = (4 dot pi^2 dot 200 thin 000 dot 33 thin 333) / 2000^2 approx 65 thin 797 "N"
 $
 
 === Esempio: Dimensionamento di una trave incastrata compressa
 
-Si vuole dimensionare la sezione di una trave incastrata a un estremo e libera all'altro, di lunghezza $L = 1 "m"$, compressa da un carico assiale $F = 23.5 "kN"$ e realizzata in acciaio S235JR ($E = 200000 "MPa"$, $R_"p0.2" = 235 "MPa"$), imponendo un coefficiente di sicurezza a cedimento duttile $s_S = 2$ e un coefficiente di sicurezza a instabilità elastica $s_"inst el" = 3$.
+Si vuole dimensionare la sezione di una trave incastrata a un estremo e libera all'altro, di lunghezza $L = 1 "m"$, compressa da un carico assiale $F = 23.5 "kN"$ e realizzata in acciaio S235JR ($E = 200 thin 000 "MPa"$, $R_"p0.2" = 235 "MPa"$), imponendo un coefficiente di sicurezza a cedimento duttile $s_S = 2$ e un coefficiente di sicurezza a instabilità elastica $s_"inst el" = 3$.
 
 La verifica a snervamento ($sigma_"id" = F \/ A lt.eq R_"p0.2" \/ s_S$) fissa l'area minima della sezione:
 
-$ A = F / (R_"p0.2" \/ s_S) = 23500 / (235 \/ 2) = 200 "mm"^2 $
+$ A = F / (R_"p0.2" \/ s_S) = (23 thin 500) / (235 \/ 2) = 200 thin "mm"^2 $
 
-La verifica a instabilità elastica ($F lt.eq P_"cr" \/ s_"inst el"$) richiede un carico critico minimo $P_"cr" = s_"inst el" F = 3 dot 23500 = 70500 "N"$. Per la trave incastrata-libera la lunghezza libera d'inflessione è $l_0 = 2 L = 2000 "mm"$, da cui segue il momento d'inerzia minimo necessario:
+La verifica a instabilità elastica ($F lt.eq P_"cr" \/ s_"inst el"$) richiede un carico critico minimo $P_"cr" = s_"inst el" F = 3 dot 23 thin 500 = 70 thin 500 "N"$. Per la trave incastrata-libera la lunghezza libera d'inflessione è $l_0 = 2 L = 2000 "mm"$, da cui segue il momento d'inerzia minimo necessario:
 
-$ I_z = (P_"cr" l_0^2) / (pi^2 E) = (70500 dot 4 dot 1000^2) / (pi^2 dot 200000) approx 142863 "mm"^4 $
+$ I_z = (P_"cr" l_0^2) / (pi^2 E) = (70 thin 500 dot 4 dot 1000^2) / (pi^2 dot 200 thin 000) approx 142 thin 863 thin "mm"^4 $
 
 Per avere uguale resistenza all'inflessione in tutte le direzioni ($I_z = I_y$) e un elevato momento d'inerzia a parità di area contenuta, si sceglie una sezione quadrata cava di lato esterno $h$, spessore $t$ e lato interno $a = h - 2 t$. Imponendo simultaneamente i valori di $A$ e $I_z$ si ottiene il sistema:
 
-$ cases(h^2 - a^2 = 200, (h^4 - a^4) / 12 = (h^2 - a^2) (h^2 + a^2) / 12 = 142863) $
+$ cases(h^2 - a^2 = 200, (h^4 - a^4) / 12 = (h^2 - a^2) (h^2 + a^2) / 12 = 142 thin 863) $
 
-Sostituendo la prima equazione nella seconda si ricava $h^2 + a^2 = (142863 dot 12) / 200 approx 8572 "mm"^2$, quindi $200 + 2 a^2 = 8572$, da cui:
+Sostituendo la prima equazione nella seconda si ricava $h^2 + a^2 = (142 thin 863 dot 12) / 200 approx 8572 thin "mm"^2$, quindi $200 + 2 a^2 = 8572$, da cui:
 
 $ a = sqrt((8572 - 200) / 2) approx 64.70 "mm" quad ==> quad h = sqrt(200 + 64.70^2) approx 66.23 "mm" $
 
 Lo spessore teorico risulta $t = (h - a) \/ 2 = (66.23 - 64.70) \/ 2 = 0.765 "mm"$. Scegliendo la sezione commerciale quadrata cava $70 times 70 times 1 "mm"$ ($a = 68 "mm"$), entrambe le condizioni risultano verificate con margine:
 
-$ A_"sez" = 276 "mm"^2 > 200 "mm"^2 quad , quad I_"sez" = 219052 "mm"^4 > 142863 "mm"^4 $
+$ A_"sez" = 276 thin "mm"^2 > 200 thin "mm"^2 quad , quad I_"sez" = 219 thin 052 thin "mm"^4 > 142 thin 863 thin "mm"^4 $

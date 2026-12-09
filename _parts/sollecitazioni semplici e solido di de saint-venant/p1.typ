@@ -10,7 +10,7 @@ In una trave soggetta a trazione o compressione semplice lungo l'asse $x$, nell'
 
 $ sigma_(x x) = N / A $
 
-Il primo pedice di $sigma_(x x)$ indica la direzione della normale alla sezione considerata, il secondo la direzione della tensione; con il carico espresso in $"N"$ e l'area in $"mm"^2$, l'unità di misura è $"N" \/ "mm"^2 = "MPa"$. L'allungamento assoluto $Delta l$ della trave di lunghezza iniziale $l$ definisce la *deformazione unitaria* (o allungamento relativo):
+Il primo pedice di $sigma_(x x)$ indica la direzione della normale alla sezione considerata, il secondo la direzione della tensione; con il carico espresso in $"N"$ e l'area in $"mm"^2$, l'unità di misura è $"N/mm"^2 = "MPa"$. L'allungamento assoluto $Delta l$ della trave di lunghezza iniziale $l$ definisce la *deformazione unitaria* (o allungamento relativo):
 
 $ epsilon_(x x) = (Delta l) / l $
 
@@ -50,7 +50,7 @@ Dal diagramma $sigma$-$epsilon$ e dalle misure geometriche sul provino si estrag
 
   $ A = (L_u - L_0) / L_0 dot 100 $
 
-_Integrazione (non presente nelle slide):_ Nel tratto elastico lineare si ricava anche il *coefficiente di Poisson* $nu$, definito come il rapporto cambiato di segno tra la deformazione trasversale di contrazione e quella longitudinale di allungamento, $nu = - epsilon_t \/ epsilon_l = - (Delta d \/ d) \/ (Delta l \/ L_0)$. Per un materiale _isotropo_, determinati $E$ e $nu$ dalla prova di trazione, il modulo di elasticità tangenziale segue dalla relazione $G = E \/ (2 (1 + nu))$.
+_Integrazione (non presente nelle slide):_ nel tratto elastico lineare si ricava anche il *coefficiente di Poisson* $nu$, definito come il rapporto cambiato di segno tra la deformazione trasversale di contrazione e quella longitudinale di allungamento, $nu = - epsilon_t \/ epsilon_l = - (Delta d \/ d) \/ (Delta l \/ L_0)$. Per un materiale _isotropo_, determinati $E$ e $nu$ dalla prova di trazione, il modulo di elasticità tangenziale segue dalla relazione $G = E \/ (2 (1 + nu))$.
 
 L'allungamento percentuale a rottura $A$ quantifica l'ampiezza del campo plastico e consente di classificare convenzionalmente i materiali rispetto alla soglia indicativa $A = 5%$: al di sotto di tale valore il comportamento si definisce *fragile* (come nelle ghise), mentre al di sopra si definisce *duttile* (come nella maggior parte dei metalli), con differenze evidenti anche nell'aspetto della superficie di frattura: nei materiali *fragili* la rottura avviene per decoesione frontale lungo una superficie piatta ortogonale all'asse di trazione (governata da $sigma$), mentre nei materiali *duttili* avviene per scorrimento lungo piani inclinati a $45 degree$ con caratteristica frattura a *coppa-cono* (governata da $tau$).
 
@@ -79,6 +79,6 @@ La scelta della tensione limite $sigma_L$ dipende dal comportamento del material
 
 === Esempio: dimensionamento a trazione di un'asta
 
-Si vuole determinare l'area $A$ di un corpo cilindrico in acciaio S235 ($R_p = 235 "MPa"$) sottoposto a uno sforzo di trazione $P = 100000 "N"$, assumendo un coefficiente di sicurezza $s = 1.5$ rispetto allo snervamento. La tensione ammissibile e l'area minima richiesta valgono:
+Si vuole determinare l'area $A$ di un corpo cilindrico in acciaio S235 ($R_p = 235 "MPa"$) sottoposto a uno sforzo di trazione $P = 100 thin 000 "N"$, assumendo un coefficiente di sicurezza $s = 1.5$ rispetto allo snervamento. La tensione ammissibile e l'area minima richiesta valgono:
 
-$ sigma_"amm" = R_p / s = 235 / 1.5 approx 157 "MPa", quad A = P / sigma_"amm" = 100000 / 157 approx 637 "mm"^2 $
+$ sigma_"amm" = R_p / s = 235 / 1.5 approx 157 "MPa", quad A = P / sigma_"amm" = (100 thin 000) / 157 approx 637 thin "mm"^2 $

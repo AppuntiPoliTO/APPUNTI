@@ -21,7 +21,7 @@ Il *momento d'inerzia polare* rispetto a un polo $P$ del piano integra il quadra
 
 $ I_p = integral_A r^2 dif A = integral_A (y^2 + z^2) dif A = I_y + I_z $
 
-_Integrazione (non presente nelle slide):_ Si definiscono *raggi d'inerzia* rispetto agli assi $y$ e $z$ (e al polo $P$) le grandezze lineari $rho_y = sqrt(I_y \/ A)$, $rho_z = sqrt(I_z \/ A)$ e $rho_p = sqrt(I_p \/ A)$, di dimensioni $[L]$. Il raggio d'inerzia è la distanza dall'asse alla quale concentrare l'intera area $A$ per ottenere lo stesso momento d'inerzia della sezione.
+_Integrazione (non presente nelle slide):_ si definiscono *raggi d'inerzia* rispetto agli assi $y$ e $z$ (e al polo $P$) le grandezze lineari $rho_y = sqrt(I_y \/ A)$, $rho_z = sqrt(I_z \/ A)$ e $rho_p = sqrt(I_p \/ A)$, di dimensioni $[L]$. Il raggio d'inerzia è la distanza dall'asse alla quale concentrare l'intera area $A$ per ottenere lo stesso momento d'inerzia della sezione.
 
 #nota-attenzione(titolo: "Attenzione — Segno del momento centrifugo")[
   I momenti assiali e polare sono sempre positivi, mentre $I_(y z)$ ha segno variabile. Inoltre $I_(y z)$ non è in generale nullo rispetto a generici assi baricentrici: si annulla con certezza quando almeno uno dei due assi è di simmetria oppure quando gli assi sono principali d'inerzia.
@@ -83,7 +83,7 @@ Per una sezione composta da $n$ figure elementari, per additività dell'integral
 
 === Esempio: momenti d'inerzia della sezione a L
 
-Riprendiamo la sezione a L già scomposta nei rettangoli $A_1$ ($30 times 10 "mm"^2$) e $A_2$ ($15 times 20 "mm"^2$), con baricentro $z_G = 11.25 "mm"$ e $y_G = 12.5 "mm"$.
+Riprendiamo la sezione a L già scomposta nei rettangoli $A_1$ ($30 times 10 thin "mm"^2$) e $A_2$ ($15 times 20 thin "mm"^2$), con baricentro $z_G = 11.25 "mm"$ e $y_G = 12.5 "mm"$.
 
 #figrid(
   columns: (1.15fr, 0.85fr),
@@ -101,13 +101,13 @@ Riprendiamo la sezione a L già scomposta nei rettangoli $A_1$ ($30 times 10 "mm
 Applicando Huygens-Steiner rispetto agli assi baricentrici $z_G$ e $y_G$ si ottiene:
 
 $
-  I_(z 1) &= (30 dot 10^3) / 12 + (-7.5)^2 dot 300 = 19375 "mm"^4, &quad I_(z 2) &= (15 dot 20^3) / 12 + (7.5)^2 dot 300 = 26875 "mm"^4 \
-  I_(y 1) &= (10 dot 30^3) / 12 + (3.75)^2 dot 300 = 26718.75 "mm"^4, &quad I_(y 2) &= (20 dot 15^3) / 12 + (-3.75)^2 dot 300 = 9843.75 "mm"^4
+  I_(z 1) &= (30 dot 10^3) / 12 + (-7.5)^2 dot 300 = 19 thin 375 thin "mm"^4, &quad I_(z 2) &= (15 dot 20^3) / 12 + (7.5)^2 dot 300 = 26 thin 875 thin "mm"^4 \
+  I_(y 1) &= (10 dot 30^3) / 12 + (3.75)^2 dot 300 = 26 thin 718.75 thin "mm"^4, &quad I_(y 2) &= (20 dot 15^3) / 12 + (-3.75)^2 dot 300 = 9843.75 thin "mm"^4
 $
 
-Sommando i contributi parziali risultano $I_(z G) = I_(z 1) + I_(z 2) = 46250 "mm"^4$ e $I_(y G) = I_(y 1) + I_(y 2) = 36562.5 "mm"^4$. Poiché i rettangoli hanno $I_(y_0 z_0, 1) = I_(y_0 z_0, 2) = 0$ per simmetria, il momento centrifugo rispetto a $y_G, z_G$ vale:
+Sommando i contributi parziali risultano $I_(z G) = I_(z 1) + I_(z 2) = 46 thin 250 thin "mm"^4$ e $I_(y G) = I_(y 1) + I_(y 2) = 36 thin 562.5 thin "mm"^4$. Poiché i rettangoli hanno $I_(y_0 z_0, 1) = I_(y_0 z_0, 2) = 0$ per simmetria, il momento centrifugo rispetto a $y_G, z_G$ vale:
 
 $
-  I_(y z, 1) &= 0 + (3.75) (-7.5) dot 300 = -8437.5 "mm"^4, &quad I_(y z, 2) &= 0 + (-3.75) (7.5) dot 300 = -8437.5 "mm"^4 \
-  I_(y z) &= I_(y z, 1) + I_(y z, 2) = -16875 "mm"^4
+  I_(y z, 1) &= 0 + (3.75) (-7.5) dot 300 = -8437.5 thin "mm"^4, &quad I_(y z, 2) &= 0 + (-3.75) (7.5) dot 300 = -8437.5 thin "mm"^4 \
+  I_(y z) &= I_(y z, 1) + I_(y z, 2) = -16 thin 875 thin "mm"^4
 $

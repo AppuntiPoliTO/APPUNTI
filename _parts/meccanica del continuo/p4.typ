@@ -111,13 +111,13 @@ $
   )
 $
 
-Le componenti di deformazione sono adimensionali e nella pratica ingegneristica si esprimono spesso in $mu "m" \/ "m"$, indicati come _microstrain_ ($mu epsilon$).
+Le componenti di deformazione sono adimensionali e nella pratica ingegneristica si esprimono spesso in $mu"m/m"$, indicati come _microstrain_ ($mu epsilon$).
 
 #nota-attenzione(titolo: "Attenzione — Fattore 1/2 fuori diagonale")[
   Nel tensore delle deformazioni $bold(epsilon)$ i termini fuori diagonale non sono gli scorrimenti ingegneristici $gamma_(i j)$, bensì la loro metà $gamma_(i j) \/ 2$. Lo stesso fattore $1 \/ 2$ compare sull'asse delle ordinate nei cerchi di Mohr delle deformazioni.
 ]
 
-_Integrazione (non presente nelle slide):_ Poiché le sei componenti di deformazione derivano da sole tre componenti di spostamento $u, v, w$, esse non possono essere assegnate in modo indipendente. Eliminando gli spostamenti mediante derivazioni incrociate del secondo ordine si ottengono le *equazioni di congruenza* (o *condizioni di compatibilità di Saint-Venant*), che nel caso piano si riducono a $(partial^2 epsilon_(x x)) / (partial y^2) + (partial^2 epsilon_(y y)) / (partial x^2) = (partial^2 gamma_(x y)) / (partial x partial y)$. Il loro significato fisico è garantire che il campo di deformazione sia integrabile in un campo di spostamenti continuo e univoco, evitando la formazione di vuoti, lacerazioni o sovrapposizioni di materia nel continuo deformato.
+_Integrazione (non presente nelle slide):_ poiché le sei componenti di deformazione derivano da sole tre componenti di spostamento $u, v, w$, esse non possono essere assegnate in modo indipendente. Eliminando gli spostamenti mediante derivazioni incrociate del secondo ordine si ottengono le *equazioni di congruenza* (o *condizioni di compatibilità di Saint-Venant*), che nel caso piano si riducono a $(partial^2 epsilon_(x x)) / (partial y^2) + (partial^2 epsilon_(y y)) / (partial x^2) = (partial^2 gamma_(x y)) / (partial x partial y)$. Il loro significato fisico è garantire che il campo di deformazione sia integrabile in un campo di spostamenti continuo e univoco, evitando la formazione di vuoti, lacerazioni o sovrapposizioni di materia nel continuo deformato.
 
 == Deformazioni principali e cerchi di Mohr
 

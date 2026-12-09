@@ -9,7 +9,7 @@ $ tau_"id" = tau_"max" lt.eq tau_l = sigma_l / 2 $
 
 La tensione limite monoassiale $sigma_l$ coincide con la tensione di snervamento ($R_"eH"$ o $R_"p0.2"$) nella verifica allo snervamento, oppure con la tensione unitaria di rottura $R_m$ nel caso di rottura duttile.
 
-Ordinando le tensioni principali dello stato tridimensionale in modo che $sigma_1 gt.eq sigma_2 gt.eq sigma_3$, la massima tensione tangenziale corrisponde al raggio del cerchio di Mohr più grande, $tau_"max" = |sigma_1 - sigma_3| \/ 2$. Sostituendo nella condizione di non cedimento si ottiene la tensione ideale di Tresca:
+Ordinando le tensioni principali dello stato tridimensionale in modo che $sigma_1 gt.eq sigma_2 gt.eq sigma_3$, la massima tensione tangenziale corrisponde al raggio del cerchio di Mohr più grande, $tau_"max" = |sigma_1 - sigma_3|\/2$. Sostituendo nella condizione di non cedimento si ottiene la tensione ideale di Tresca:
 
 $ sigma_"id" = |sigma_1 - sigma_3| = max(|sigma_1 - sigma_2|, |sigma_2 - sigma_3|, |sigma_1 - sigma_3|) lt.eq sigma_l $
 
@@ -125,7 +125,7 @@ Nel riferimento locale formato dall'asse della trave, dalla direzione circonfere
 
 $ bold(sigma) = mat(sigma, tau, 0; tau, 0, 0; 0, 0, 0) $
 
-Calcolando gli autovalori (o applicando la costruzione dei cerchi di Mohr), si ottengono le tre tensioni principali. Poiché $sqrt((sigma \/ 2)^2 + tau^2) gt.eq |sigma| \/ 2$, le radici sono ordinate come $sigma_1 gt.eq 0$, $sigma_2 = 0$ e $sigma_3 lt.eq 0$:
+Calcolando gli autovalori (o applicando la costruzione dei cerchi di Mohr), si ottengono le tre tensioni principali. Poiché $sqrt((sigma\/2)^2 + tau^2) gt.eq |sigma|\/2$, le radici sono ordinate come $sigma_1 gt.eq 0$, $sigma_2 = 0$ e $sigma_3 lt.eq 0$:
 
 $ sigma_1 = sigma / 2 + sqrt((sigma / 2)^2 + tau^2), quad sigma_2 = 0, quad sigma_3 = sigma / 2 - sqrt((sigma / 2)^2 + tau^2) $
 
@@ -154,7 +154,7 @@ A seconda del tipo di cedimento considerato, la condizione di sicurezza e la def
   $ sigma_"id" lt.eq sigma_"lim" / "CS" quad ==> quad "CS" = sigma_"lim" / sigma_"id" $
 - *rigidezza (freccia massima)*: l'inflessione elastica $v$ non deve eccedere il limite prescritto $v_"lim"$ (tipicamente $l \/ 200 div l \/ 300$):
   $ v lt.eq v_"lim" quad ==> quad "CS" = v_"lim" / v $
-- *instabilità elastica*: per un carico di compressione $P < 0$, il valore assoluto del carico applicato non deve superare il carico critico ridotto $P_"cr" \/ "CS"$:
+- *instabilità elastica*: per un carico di compressione $P < 0$, il valore assoluto del carico applicato non deve superare il carico critico ridotto $P_"cr"\/"CS"$:
   $ abs(P) lt.eq P_"cr" / "CS" quad ==> quad "CS" = P_"cr" / abs(P) $
 
 La scelta del valore di progetto di $"CS"$ dipende da tre fattori principali: il livello di confidenza sulle proprietà meccaniche del materiale, il grado di accuratezza dei modelli di calcolo e la conoscenza delle condizioni operative di servizio. La tabella seguente riassume i valori orientativi adottati nella pratica progettuale.

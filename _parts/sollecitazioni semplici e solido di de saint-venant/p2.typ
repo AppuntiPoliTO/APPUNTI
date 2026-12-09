@@ -47,7 +47,7 @@ Le proprietà meccaniche dei metalli sono caratterizzate da *resistenza* (da pro
 - *acciai* (leghe $"Fe"$-$"C"$ con $"C" < 2%$): distinti per tenore di carbonio in dolci ($0.15%$--$0.25%$), semiduri ($0.25%$--$0.50%$) e duri ($0.50%$--$0.75%$), e per impiego o lega (da costruzione, da bonifica, da cementazione, per molle); tra i legati spiccano gli *inossidabili* ($"Cr"$-$"Mo"$), protetti dalla corrosione da uno strato passivante di ossido di cromo e suddivisi in austenitici (più resistenti a corrosione) e martensitici (più altoresistenziali). Secondo la designazione europea *UNI EN 10027*, le sigle ricorrenti distinguono gli acciai non legati al carbonio (es. `C40`, con tenore di carbonio $approx 0.40%$), gli acciai da costruzione (es. `S235`, `S355`, dove il numero indica $R_p$ minimo in $"MPa"$) e gli acciai legati da bonifica (es. `34CrMo4`);
 - *ghise* (leghe $"Fe"$-$"C"$ con $2.1% < "C" < 4.6%$): grigie, sferoidali, bianche e malleabili, con comportamento fragile privo di snervamento netto;
 - *leghe di alluminio*: leghe $"Al"$-$"Cu"$ (Avional, Duralluminio) e $"Al"$-$"Zn"$ (Ergal), impiegate in ambito aeronautico e veicolistico per il favorevole rapporto resistenza/peso dopo bonifica;
-- *leghe di titanio e magnesio*: il titanio unisce eccellente resistenza, biocompatibilità, amagneticità e massa inferiore del $40%$ rispetto all'acciaio; il magnesio ha la densità più bassa tra i metalli strutturali ($1.8 "g/cm"^3$), con buona lavorabilità e saldabilità.
+- *leghe di titanio e magnesio*: il titanio unisce eccellente resistenza, biocompatibilità, amagneticità e massa inferiore del $40%$ rispetto all'acciaio; il magnesio ha la densità più bassa tra i metalli strutturali ($1.8 thin "g/cm"^3$), con buona lavorabilità e saldabilità.
 
 #table(
   columns: (1.7fr, 0.9fr, 0.55fr, 0.85fr, 1.05fr, 1.05fr),
@@ -67,9 +67,9 @@ Le proprietà meccaniche dei metalli sono caratterizzate da *resistenza* (da pro
 
 Un *materiale composito* combina due o più costituenti insolubili: una *matrice* e delle *cariche* di rinforzo (tipicamente fibre). Si classificano in base alla matrice in compositi a matrice polimerica (PMC, alte proprietà specifiche), metallica (MMC, resistenza ad alta temperatura) e ceramica (CMC, maggiore tenacità); le matrici polimeriche si distinguono a loro volta in *termoindurenti* (come le epossidiche, usate in aeronautica) e *termoplastiche* (Nylon, PEEK, PEI, PPS). In base alla forma delle cariche si ottengono compositi isotropi (particelle sferiche), isotropi nel piano (a piattello) oppure _ortotropi_ (fibre corte o lunghe, unidirezionali o laminati). Le fibre più diffuse sono:
 
-- *vetro*: buona resistenza ($2$--$5 "GPa"$) e tenacità, basso costo, modulo elastico contenuto ($70$--$80 "GPa"$), densità $2.5$--$2.8 "g/cm"^3$;
-- *carbonio*: elevata resistenza ($3.1$--$4.5 "GPa"$) e altissimo modulo elastico ($220$--$800 "GPa"$), bassa densità ($1.7$--$2.1 "g/cm"^3$), costo elevato e bassa tenacità;
-- *aramidiche* (Kevlar, Nomex): buona resistenza ($3.0$--$4.5 "GPa"$), alta tenacità, modulo intermedio ($130$--$150 "GPa"$), densità inferiore a $1.5 "g/cm"^3$.
+- *vetro*: buona resistenza ($2$--$5 "GPa"$) e tenacità, basso costo, modulo elastico contenuto ($70$--$80 "GPa"$), densità $2.5$--$2.8 thin "g/cm"^3$;
+- *carbonio*: elevata resistenza ($3.1$--$4.5 "GPa"$) e altissimo modulo elastico ($220$--$800 "GPa"$), bassa densità ($1.7$--$2.1 thin "g/cm"^3$), costo elevato e bassa tenacità;
+- *aramidiche* (Kevlar, Nomex): buona resistenza ($3.0$--$4.5 "GPa"$), alta tenacità, modulo intermedio ($130$--$150 "GPa"$), densità inferiore a $1.5 thin "g/cm"^3$.
 
 Le proprietà del manufatto decrescono al crescere della frazione di matrice; per un composito a fibre unidirezionali con frazione volumetrica di fibra $phi$, il modulo elastico longitudinale è dato dalla regola delle miscele:
 

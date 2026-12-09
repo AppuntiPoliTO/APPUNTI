@@ -15,9 +15,9 @@ $ tau_(x z) (xi) = (T_y S_z (xi)) / (I_z s) $
 
 Nell'anima verticale l'andamento di $tau_(x y)$ resta invece parabolico come nel modello a sezione spessa: il flusso di taglio converge dalle due semiali superiori verso l'anima, scende nel verso di $T_y$ e si ridistribuisce simmetricamente nelle semiali inferiori.
 
-A titolo di confronto, consideriamo un profilo HEB 200 ($h = 200 "mm"$, larghezza ali $200 "mm"$, spessore ali $s = 15 "mm"$, spessore anima $9 "mm"$, $A = 7530 "mm"^2$, $I_z = 55134750 "mm"^4$) soggetto a $T_y = 100 "kN"$. Nel modello a sezione spessa, sull'ala superiore ($S_z = 277500 "mm"^3$) si ottiene $tau_(x y, a) = 2.5 "MPa"$; all'attacco dell'anima la tensione sale a $tau_(x y, b) = 55.9 "MPa"$ e raggiunge al baricentro ($S_z = 310012.5 "mm"^3$) il massimo $tau_(x y, c) = 62.5 "MPa"$. Nel modello a sezione sottile, per metà ala ($xi = 100 "mm"$) si ha $S_z = 138750 "mm"^3$ e quindi:
+A titolo di confronto, consideriamo un profilo HEB 200 ($h = 200 "mm"$, larghezza ali $200 "mm"$, spessore ali $s = 15 "mm"$, spessore anima $9 "mm"$, $A = 7530 thin "mm"^2$, $I_z = 55 thin 134 thin 750 thin "mm"^4$) soggetto a $T_y = 100 "kN"$. Nel modello a sezione spessa, sull'ala superiore ($S_z = 277 thin 500 thin "mm"^3$) si ottiene $tau_(x y, a) = 2.5 "MPa"$; all'attacco dell'anima la tensione sale a $tau_(x y, b) = 55.9 "MPa"$ e raggiunge al baricentro ($S_z = 310 thin 012.5 thin "mm"^3$) il massimo $tau_(x y, c) = 62.5 "MPa"$. Nel modello a sezione sottile, per metà ala ($xi = 100 "mm"$) si ha $S_z = 138 thin 750 thin "mm"^3$ e quindi:
 
-$ tau_(x z) = (100000 dot 138750) / (55134750 dot 15) = 16.8 "MPa" $
+$ tau_(x z) = (100 thin 000 dot 138 thin 750) / (55 thin 134 thin 750 dot 15) = 16.8 "MPa" $
 
 #fig-safe(include "../../figs/p8-fig02.typ", caption: [Distribuzione delle tensioni tangenziali nel modello a sezione sottile per una HEB 200 con $T_y = 100 "kN"$.]) /* figura materiale-c6-p8-01, pagina 9: Sezione a doppio T HEB 200 quotata ($200$, $200$, $15$, $9$) con assi $y, z$ e distribuzio */
 
@@ -55,15 +55,15 @@ dove $d_G$ è la distanza tra $G$ e la linea media dell'anima e $h$ la distanza 
 
 #[
 #show math.equation.where(block: true): set block(above: 0.65em, below: 0.65em)
-Consideriamo una mensola con sezione a C ($b = 50 "mm"$, $s = 4 "mm"$, $h = 80 "mm"$, $d_G = 14 "mm"$, $I_z = 812480 "mm"^4$) caricata all'estremità da $T_y = 1000 "N"$ passante per $G$. Sull'ala superiore si ha $S_z (xi) = xi s h \/ 2$ e $tau_(x z) (xi) = T_y h xi \/ (2 I_z)$; integrando lungo $b$ si ottengono $T_z$ e la posizione del CTT:
+Consideriamo una mensola con sezione a C ($b = 50 "mm"$, $s = 4 "mm"$, $h = 80 "mm"$, $d_G = 14 "mm"$, $I_z = 812 thin 480 thin "mm"^4$) caricata all'estremità da $T_y = 1000 "N"$ passante per $G$. Sull'ala superiore si ha $S_z (xi) = xi s h \/ 2$ e $tau_(x z) (xi) = T_y h xi \/ (2 I_z)$; integrando lungo $b$ si ottengono $T_z$ e la posizione del CTT:
 
 $ T_z = integral_0^b tau_(x z) s dif xi = (T_y h s b^2) / (4 I_z) = 246.2 "N" quad ==> quad d = d_G + T_z / T_y h = 33.7 "mm" $
 
-Nell'anima verticale il momento statico è massimo sull'asse $z$ ($y = 0$), dove $S_z (0) = (b + s \/ 2) s h \/ 2 + (s \/ 2) (h \/ 2 - s \/ 2)^2 = 11208 "mm"^3$, da cui la tensione massima da taglio:
+Nell'anima verticale il momento statico è massimo sull'asse $z$ ($y = 0$), dove $S_z (0) = (b + s \/ 2) s h \/ 2 + (s \/ 2) (h \/ 2 - s \/ 2)^2 = 11 thin 208 thin "mm"^3$, da cui la tensione massima da taglio:
 
 $ tau_(x y, "max")^"taglio" = (T_y S_z (0)) / (I_z s) = 3.4 "MPa" $
 
-Trasportando $T_y$ da $G$ al CTT nasce il momento torcente $M_t = T_y d = 33.7 "N" dot "m"$. Con il fattore di rigidezza torsionale $I_t = (h - s) s^3 \/ 3 + 2 (b + s \/ 2) s^3 \/ 3 = 3840 "mm"^4$, la tensione massima da torsione vale:
+Trasportando $T_y$ da $G$ al CTT nasce il momento torcente $M_t = T_y d = 33.7 "N" dot "m"$. Con il fattore di rigidezza torsionale $I_t = (h - s) s^3 \/ 3 + 2 (b + s \/ 2) s^3 \/ 3 = 3840 thin "mm"^4$, la tensione massima da torsione vale:
 
 $ tau_(x y, "max")^"torsione" = (M_t s) / I_t = (T_y d s) / I_t = 35.1 "MPa" $
 

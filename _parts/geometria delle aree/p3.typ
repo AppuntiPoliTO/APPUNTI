@@ -54,11 +54,11 @@ Sostituendo $alpha_1$ e $alpha_2$ nell'espressione di $I_a$ si ottengono i due *
 
 === Esempio: assi centrali della sezione a L
 
-Per la sezione a L con momenti baricentrici $I_(z G) = 46250 "mm"^4$, $I_(y G) = 36562.5 "mm"^4$ e $I_(y z) = -16875 "mm"^4$, l'angolo di rotazione del riferimento centrale $zeta, eta$ rispetto a $z_G, y_G$ vale:
+Per la sezione a L con momenti baricentrici $I_(z G) = 46 thin 250 thin "mm"^4$, $I_(y G) = 36 thin 562.5 thin "mm"^4$ e $I_(y z) = -16 thin 875 thin "mm"^4$, l'angolo di rotazione del riferimento centrale $zeta, eta$ rispetto a $z_G, y_G$ vale:
 
-$ alpha_1 = 1 / 2 arctan ( (2 dot (-16875)) / (46250 - 36562.5) ) = -36.99 degree, quad alpha_2 = alpha_1 + 90 degree = 53.01 degree $
+$ alpha_1 = 1 / 2 arctan ( (2 dot (-16 thin 875)) / (46 thin 250 - 36 thin 562.5) ) = -36.99 degree, quad alpha_2 = alpha_1 + 90 degree = 53.01 degree $
 
-Il segno negativo indica una rotazione oraria di $36.99 degree$ rispetto a $z_G$. Sostituendo $alpha_1$ e $alpha_2$ nella legge di trasformazione di $I_a$ si ricavano i momenti centrali d'inerzia $I_zeta approx 58963 "mm"^4$ e $I_eta approx 23850 "mm"^4$.
+Il segno negativo indica una rotazione oraria di $36.99 degree$ rispetto a $z_G$. Sostituendo $alpha_1$ e $alpha_2$ nella legge di trasformazione di $I_a$ si ricavano i momenti centrali d'inerzia $I_zeta approx 58 thin 963 thin "mm"^4$ e $I_eta approx 23 thin 850 thin "mm"^4$.
 
 == Costruzione grafica del cerchio di Mohr
 

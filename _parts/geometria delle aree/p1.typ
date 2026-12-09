@@ -9,7 +9,7 @@ L'*asse geometrico* di una trave è la linea luogo dei baricentri delle sue sezi
 
 == Momenti statici e del secondo ordine
 
-Consideriamo una generica sezione piana $A$ di un corpo con #ipotesi[densità superficiale $rho$ costante] (espressa in $"kg" \/ "m"^2$). La forza peso elementare agente sull'area infinitesima $dif A$ vale $dif P = g rho dif A$, e la risultante complessiva ha modulo:
+Consideriamo una generica sezione piana $A$ di un corpo con #ipotesi[densità superficiale $rho$ costante] (espressa in $"kg/m"^2$). La forza peso elementare agente sull'area infinitesima $dif A$ vale $dif P = g rho dif A$, e la risultante complessiva ha modulo:
 
 $ P = integral_A dif P = g rho integral_A dif A = g rho A $
 
@@ -108,6 +108,6 @@ Raccogliamo aree e momenti statici parziali nella tabella seguente:
   [*Totale* $A$], [$600$], [$11.25$], [$6750$], [$12.5$], [$7500$],
 )
 
-Dividendo per $A = 600 "mm"^2$ si ottiene il baricentro della sezione a L:
+Dividendo per $A = 600 thin "mm"^2$ si ottiene il baricentro della sezione a L:
 
 $ z_G = S_y / A = 6750 / 600 = 11.25 "mm", quad y_G = S_z / A = 7500 / 600 = 12.5 "mm" $
