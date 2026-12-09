@@ -145,9 +145,9 @@ $ theta_u = M_t / (4 G Omega^2) sum_(i = 1)^n l_i / s_i $
 
     $ Omega = (l_1 - s_2 / 2 - s_4 / 2) (l_2 - s_1 / 2 - s_3 / 2) $
 
-    Le tensioni tangenziali nei quattro tratti sono $tau_i = M_t \/ (2 Omega s_i)$ (per $i = 1, 2, 3, 4$) e l'angolo unitario di torsione, indicate con $l_1, l_2, l_3, l_4$ le lunghezze medie dei quattro lati, risulta:
+    Le tensioni tangenziali nei quattro tratti sono $tau_i = M_t \/ (2 Omega s_i)$ (per $i = 1, 2, 3, 4$) e l'angolo unitario di torsione, indicate con $l_(m 1), l_(m 2), l_(m 3), l_(m 4)$ le lunghezze medie dei quattro lati, risulta:
 
-    $ theta_u = M_t / (4 G Omega^2) (l_1 / s_1 + l_2 / s_2 + l_3 / s_3 + l_4 / s_4) $
+    $ theta_u = M_t / (4 G Omega^2) (l_(m 1) / s_1 + l_(m 2) / s_2 + l_(m 3) / s_3 + l_(m 4) / s_4) $
   ],
   [
     #include "../../figs/p6-fig04.typ"

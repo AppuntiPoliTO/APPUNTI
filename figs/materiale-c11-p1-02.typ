@@ -165,7 +165,7 @@ for (const p of panels) {
     label("$l_0 approx l / sqrt(2)$", [(x0 + xF) / 2, yQ + 0.26], { anchor: "center", size: 9.0, color: "#1f4e8c" });
 
     label("3. Appoggio e incastro", [p.cx, p.cy - 0.55], { anchor: "center", size: 9.5 });
-    label("$l_0 = l / sqrt(2) , quad P_\"cr\" = (2 pi^2 E I_z) / l^2$", [p.cx, p.cy - 1.12], { anchor: "center", size: 9.5 });
+    label("$l_0 approx l / sqrt(2) , quad P_\"cr\" approx (2 pi^2 E I_z) / l^2$", [p.cx, p.cy - 1.12], { anchor: "center", size: 9.5 });
   }
 
   if (p.id === 4) {

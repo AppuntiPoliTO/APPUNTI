@@ -30,9 +30,9 @@ Le funzioni $f$ (nel sistema principale) e $g$ (nel riferimento cartesiano) non 
 
 == Criterio di Rankine
 
-Nell'ipotesi di #ipotesi[materiale a comportamento fragile], in cui il cedimento è dominato dalla frattura di modo I, il *criterio di Rankine* (della massima tensione normale) stabilisce che il cedimento non avviene finché la massima tensione principale non supera la tensione limite monoassiale $sigma_l = R_m$:
+Nell'ipotesi di #ipotesi[materiale a comportamento fragile], in cui il cedimento è dominato dalla frattura di modo I, il *criterio di Rankine* (della massima tensione normale) stabilisce che il cedimento non avviene finché la massima tensione principale in valore assoluto (assumendo pari resistenza limite $sigma_l = R_m$ a trazione e a compressione) non supera $sigma_l$, mentre per materiali fragili con limiti distinti si impongono $sigma_"max" lt.eq R_(m, t)$ e $|sigma_"min"| lt.eq R_(m, c)$:
 
-$ sigma_"id" = max(sigma_1, sigma_2, sigma_3) lt.eq sigma_l $
+$ sigma_"id" = max(|sigma_1|, |sigma_2|, |sigma_3|) lt.eq sigma_l $
 
 #figrid(
   columns: (1.15fr, 0.85fr),

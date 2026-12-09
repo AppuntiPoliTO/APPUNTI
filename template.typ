@@ -147,8 +147,8 @@
   above: 1.15em,
   below: 1.15em,
   width: 100%,
-  fill: rgb("#f4f6f9"),
-  stroke: (left: 2pt + c-esame),
+  fill: rgb("#eef3f9"),
+  stroke: (left: 2.4pt + c-primario),
   inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
@@ -163,8 +163,8 @@
   above: 1.15em,
   below: 1.15em,
   width: 100%,
-  fill: rgb("#f4f6f9"),
-  stroke: (left: 2pt + c-esame),
+  fill: rgb("#eef3f9"),
+  stroke: (left: 2.4pt + c-primario),
   inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
@@ -298,8 +298,8 @@
       Questo volume raccoglie la trattazione di *Fondamenti di Meccanica Strutturale*, integrando teoria, dimostrazioni, esempi e le domande ricorrenti d'esame all'interno dei rispettivi capitoli.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o grandezza fisica; _corsivo_ = termine appena definito o ipotesi (_isotropo_, _lineare elastico_, _piccoli spostamenti_); #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un'equazione.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota fisica / richiamo_; #swatch(c-esame, [*ardesia*]) = _Nota d'esame e procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
-      - *Codice cromatico delle figure:* #swatch(c-geo, [travi, sezioni, vincoli e quote]) · #swatch(c-vel, [carichi applicati]) · #swatch(c-norm, [reazioni vincolari, normali e curve]) · #swatch(c-forza, [tensioni e diagrammi delle CdS]) · #swatch(c-fluido, [riempimento dei diagrammi]).
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota fisica / richiamo_; #swatch(c-primario, [*blu ardesia*]) = _Nota d'esame e procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_.
+      - *Codice cromatico delle figure:* #swatch(c-geo, [travi, sezioni, vincoli e quote]) · #swatch(c-vel, [carichi applicati]) · #swatch(c-norm, [reazioni, normali, curve e diagrammi $M_f$]) · #swatch(c-forza, [tensioni e diagrammi di taglio $T$]) · #swatch(c-fluido, [riempimenti]).
       - *Convenzioni di notazione:* asse della trave $x$, sezione nel piano $y$-$z$; caratteristiche di sollecitazione $N$, $T_y$, $T_z$, $M_t$, $M_(f y)$, $M_(f z)$; tensioni $sigma_(x x)$, $tau_(x y)$; deformazioni $epsilon_(x x)$, $gamma_(x y)$; costanti elastiche $E$, $G$, $nu$; momenti d'inerzia $I_y$, $I_z$, $I_p$, $I_t$.
     ],
   )

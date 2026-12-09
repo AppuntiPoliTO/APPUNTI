@@ -93,4 +93,4 @@ Applicando i casi notevoli della mensola di lunghezza $l \/ 2$ incastrata in $A$
 
 $ - (q (l \/ 2)^3) / (6 E I_z) + (M_(l \/ 2) (l \/ 2)) / (E I_z) = 0 quad ==> quad M_(l \/ 2) = (q l^2) / 24 $
 
-Dall'equilibrio alla rotazione della mezza trave si ricava immediatamente anche il momento d'incastro agli estremi $M_A = M_(l \/ 2) - q (l \/ 2)^2 \/ 2 = - q l^2 \/ 12$, ritrovando in due soli passaggi l'intera soluzione già ottenuta con il metodo delle forze.
+Dall'equilibrio alla rotazione della mezza trave si ricava immediatamente anche il momento flettente all'incastro $M_(f z)(0) = M_(l \/ 2) - q (l \/ 2)^2 \/ 2 = - q l^2 \/ 12$ (corrispondente alla reazione antioraria $M_A = + q l^2 \/ 12$), ritrovando in due soli passaggi l'intera soluzione già ottenuta con il metodo delle forze.
