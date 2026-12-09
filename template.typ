@@ -346,7 +346,7 @@
 #let _regole-base(body, chapter-offset: 0) = {
   set page(
     paper: "a4",
-    margin: (top: 1.5cm, bottom: 2.0cm, x: 2.0cm),
+    margin: (top: 1.85cm, bottom: 1.65cm, x: 1.5cm),
     numbering: "1",
     number-align: bottom + right,
     header: context {
