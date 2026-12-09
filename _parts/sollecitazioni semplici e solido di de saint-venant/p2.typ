@@ -14,8 +14,6 @@ $ Delta l = (P l) / (E A) quad arrow.r.double quad P = (E A) / l Delta l $
 dove il rapporto $E A \/ l$ definisce la *rigidezza assiale* della trave.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Sperimentalmente, all'allungamento longitudinale si accompagna una contrazione trasversale proporzionale, descritta dalla deformazione:
     $ epsilon_(y y) = -(Delta a) / a = -nu epsilon_(x x) = -nu / E sigma_(x x) $
