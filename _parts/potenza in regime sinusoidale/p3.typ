@@ -19,7 +19,7 @@ A parità di #ipotesi[potenza attiva $P_"out"$ richiesta dal carico e di tension
 
 Per rifasare un carico induttivo che assorbe $P > 0$ e $Q > 0$ con sfasamento $phi > 0$, si collega un condensatore di capacità $C$ in parallelo al carico, mantenendo #ipotesi[invariata la tensione efficace $V$ ai morsetti del carico].
 
-#fig-safe(include "../../figs/slide-c4-p3-01.typ") /* figura slide-c4-p3-01, pagina 12: Due pannelli affiancati: a sinistra triangolo delle potenze ($P$, $Q$, $S$, $phi$), segmen */
+#fig-safe(include "../../figs/slide-c4-p3-01.typ", max-h: 4.6cm) /* figura slide-c4-p3-01, pagina 12: Due pannelli affiancati: a sinistra triangolo delle potenze ($P$, $Q$, $S$, $phi$), segmen */
 
 #block(breakable: false)[
   #grid(
@@ -56,13 +56,15 @@ Uguagliando le due relazioni si ottiene la capacità di rifasamento:
 
 $ C = (- Q_C) / (omega V^2) = (P (tan phi - tan phi')) / (omega V^2) $
 
-=== Scelta del fattore di potenza obiettivo
+#block(breakable: false)[
+  === Scelta del fattore di potenza obiettivo
 
-Un rifasamento totale ($Q_C = - Q$, $cos phi' = 1$) richiede capacità elevate e rischia il sovrarifasamento al variare del carico. Il valore obiettivo è fissato dalle norme sulla fatturazione in base alle energie attiva $W_P = integral_T P dif t$ (in $"kWh"$) e reattiva $W_Q = integral_T Q dif t$ (in $"kvarh"$) nel periodo $T$. Per la Direttiva 2012/27/UE (Delibera AEEG 180/2013/R/EEL) non si applicano penali se:
+  Un rifasamento totale ($Q_C = - Q$, $cos phi' = 1$) richiede capacità elevate e rischia il sovrarifasamento al variare del carico. Il valore obiettivo è fissato dalle norme sulla fatturazione in base alle energie attiva $W_P = integral_T P dif t$ (in $"kWh"$) e reattiva $W_Q = integral_T Q dif t$ (in $"kvarh"$) nel periodo $T$. Per la Direttiva 2012/27/UE (Delibera AEEG 180/2013/R/EEL) non si applicano penali se:
 
-$ W_Q lt.eq W_P / 3 ==> tan overline(phi) lt.eq 1 / 3 ==> cos overline(phi) approx 0.95 $
+  $ W_Q lt.eq W_P / 3 ==> tan overline(phi) lt.eq 1 / 3 ==> cos overline(phi) approx 0.95 $
 
-In nessun caso è ammessa l'immissione di potenza reattiva capacitiva in rete ($Q' gt.eq 0$).
+  In nessun caso è ammessa l'immissione di potenza reattiva capacitiva in rete ($Q' gt.eq 0$).
+]
 
 #esempio-esame[Rifasamento di due carichi in parallelo][
   In regime sinusoidale sono noti $V = 230 #u("V")$, $overline(Z) = (100 + j 150) #u("mΩ")$, $P_1 = 3 #u("kW")$, $cos phi_1 = 0.4$ (induttivo), $P_2 = 5 #u("kW")$, $Q_2 = 6 #u("kvar")$ e $f = 50 #u("Hz")$. Calcolare:

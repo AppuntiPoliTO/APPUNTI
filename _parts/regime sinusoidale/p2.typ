@@ -39,7 +39,7 @@ Applicando la regola di derivazione alle equazioni costitutive dei bipoli passiv
 
 #block(breakable: false)[
   #table(
-    columns: (0.95fr, 1.0fr, 1.25fr, 0.9fr, 1.35fr),
+    columns: (0.90fr, 0.95fr, 1.25fr, 1.12fr, 1.33fr),
     [*Componente*], [*Nel tempo*], [*Forma fasoriale*], [*Impedenza* $overline(Z)$], [*Sfasamento* $theta$],
     [Resistore $R$], [$v = R i$], [$overline(V) = R overline(I)$], [$R$], [$0$ (in fase)],
     [Induttore $L$], [$v = L dif i \/ dif t$], [$overline(V) = j omega L overline(I)$], [$j omega L$], [$+pi \/ 2$ ($overline(I)$ in ritardo)],

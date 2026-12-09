@@ -20,9 +20,11 @@ Una rete lineare con un solo elemento dinamico (o più elementi riducibili a un 
   La continuità in $t = 0$ vale esclusivamente per $v_C$ e $i_L$: non va mai imposta a $i_C$, $v_L$ o alle grandezze sui resistori, che possono presentare salti alla commutazione.
 ]
 
-In *regime stazionario* in corrente continua ($t = 0^-$ a regime oppure $t arrow.r +infinity$) tutte le grandezze sono costanti, quindi $dif v_C \/ dif t = 0$ e $dif i_L \/ dif t = 0$:
-- il *condensatore* ha $i_C = 0$ ed equivale a un *circuito aperto*;
-- l'*induttore* ha $v_L = 0$ ed equivale a un *cortocircuito*.
+#block(breakable: false)[
+  In *regime stazionario* in corrente continua ($t = 0^-$ a regime oppure $t arrow.r +infinity$) tutte le grandezze sono costanti, quindi $dif v_C \/ dif t = 0$ e $dif i_L \/ dif t = 0$:
+  - il *condensatore* ha $i_C = 0$ ed equivale a un *circuito aperto*;
+  - l'*induttore* ha $v_L = 0$ ed equivale a un *cortocircuito*.
+]
 
 #domanda-esame(numero: 12)[Soluzione $x (t) = (x (0^+) - x_infinity) e^(-t \/ tau) + x_infinity$: per quali grandezze vale e come si calcola la costante di tempo.]
 == ODE, soluzione generale e costante di tempo
