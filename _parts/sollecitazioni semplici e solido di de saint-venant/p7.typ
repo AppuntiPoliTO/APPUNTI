@@ -29,7 +29,7 @@ Sezioniamo la sezione trasversale con una corda di larghezza $b$ parallela all'a
     Imponiamo l'equilibrio alla traslazione lungo l'asse $x$ della porzione superiore del concio, compresa tra le due aree $A^*$ distanti $dif x$. La forza tangenziale $t_(x y) dif x$ scambiata sul piano di taglio equilibra la differenza tra le risultanti delle tensioni normali $sigma_(x x)$ agenti sulle due facce trasversali.
   ],
   [
-    #include "../../figs/p7-fig01.typ"
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig17.typ"
   ],
 )
 
@@ -76,7 +76,7 @@ La sezione rettangolare rappresenta il caso più diretto, poiché la larghezza d
     In una sezione rettangolare di base $b$ e altezza $h$, la corda $b (y) = b$ è costante e il momento d'inerzia vale $I_z = b h^3 \/ 12$. La porzione superiore delimitata dalla coordinata $y$ ha area $b (h \/ 2 - y)$ e baricentro $G_0$ a distanza $y_0 = h \/ 4 + y \/ 2$ dall'asse $z$, per cui il suo momento statico è $S_z (y) = (b \/ 2) (h^2 \/ 4 - y^2)$.
   ],
   [
-    #include "../../figs/p7-fig02.typ" /* figura materiale-c6-p7-02, pagina 17: Sezione rettangolare $b times h$ con assi $y, z$, porzione tratteggiata $S_z (y)$ con bari */
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig18.typ" /* figura materiale-c6-p7-02, pagina 17: Sezione rettangolare $b times h$ con assi $y, z$, porzione tratteggiata $S_z (y)$ con bari */
   ],
 )
 
@@ -107,6 +107,6 @@ Nelle sezioni a doppio T a parete sottile ($s << b$), le componenti $tau_(x z)$ 
     Assumendo positive le tensioni uscenti dal nodo e negative quelle entranti, la condizione di continuità del flusso si scrive $tau_1 b_1 + tau_2 b_2 + tau_3 b_3 = 0$. Poiché il flusso nell'anima è concorde con $T_y$ (uscente dal nodo superiore), per simmetria i flussi nelle due semiali convergono verso il nodo e alimentano l'anima verticale.
   ],
   [
-    #include "../../figs/p7-fig03.typ"
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig19.typ"
   ],
 )

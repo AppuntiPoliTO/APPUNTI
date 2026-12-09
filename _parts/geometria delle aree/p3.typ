@@ -14,7 +14,7 @@ Per studiare come variano i momenti del secondo ordine al variare dell'orientazi
     $ I_a = integral_A (z sin alpha + y cos alpha)^2 dif A $
   ],
   [
-    #include "../../figs/materiale-c5-p3-01.typ" /* figura materiale-c5-p3-01, pagina 11: Schema della sezione $A$ con origine $O$, assi cartesiani $z$ (verso sinistra) e $y$ (vers */
+    #include "../../figs/geometria-delle-aree/materiale-c5-p3-01.typ" /* figura materiale-c5-p3-01, pagina 11: Schema della sezione $A$ con origine $O$, assi cartesiani $z$ (verso sinistra) e $y$ (vers */
   ],
 )
 
@@ -65,7 +65,7 @@ Sostituendo $alpha_1$ e $alpha_2$ nell'espressione di $I_a$ si ottengono i due *
     Il segno negativo indica una rotazione oraria di $36.99 degree$ rispetto a $z_G$. Sostituendo $alpha_1$ e $alpha_2$ nella legge di trasformazione di $I_a$ si ricavano i momenti centrali d'inerzia $I_zeta approx 58 thin 963 thin "mm"^4$ e $I_eta approx 23 thin 850 thin "mm"^4$.
   ],
   [
-    #include "../../figs/materiale-c5-p3-03.typ"
+    #include "../../figs/geometria-delle-aree/materiale-c5-p3-03.typ"
   ],
 )
 
@@ -80,6 +80,6 @@ Le leggi di trasformazione per rotazione ammettono una rappresentazione grafica 
     Fissata una coppia di assi ortogonali $(z, y)$, i punti $P (I_z, -I_(y z))$ e $Q (I_y, I_(y z))$ sono diametralmente opposti su una circonferenza centrata sull'asse delle ascisse in $( (I_z + I_y) \/ 2, 0 )$. Al variare di $alpha$ i punti $(I_a, -I_(a b))$ e $(I_b, I_(a b))$ percorrono tale circonferenza: le due intersezioni con l'asse delle ascisse ($I_(i j) = 0$) forniscono direttamente i momenti principali $I_zeta$ e $I_eta$, mentre le rette che uniscono $P$ a tali intersezioni individuano le direzioni principali $zeta, eta$ e l'angolo di rotazione $alpha$.
   ],
   [
-    #include "../../figs/materiale-c5-p3-02.typ" /* figura materiale-c5-p3-02, pagina 13: Cerchio di Mohr dei momenti d'inerzia nel piano $I_i$ (ascissa verso destra) e $I_(i j)$ ( */
+    #include "../../figs/geometria-delle-aree/materiale-c5-p3-02.typ" /* figura materiale-c5-p3-02, pagina 13: Cerchio di Mohr dei momenti d'inerzia nel piano $I_i$ (ascissa verso destra) e $I_(i j)$ ( */
   ],
 )

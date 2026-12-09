@@ -14,7 +14,7 @@ Riprendiamo la trave doppiamente incastrata di lunghezza $l$, rigidezza flession
     In assenza di carichi lungo l'asse della trave, liberiamo la traslazione orizzontale in $B$ e le due rotazioni agli estremi $A$ e $B$. Gli incastri si trasformano così in una cerniera in $A$ e un carrello in $B$, mentre le incognite iperstatiche flessionali sono i momenti di incastro $M_A$ e $M_B$, assunti entrambi antiorari. Il sistema si scompone nella sovrapposizione di tre travi semplicemente appoggiate, caricate rispettivamente da $q$, $M_A$ e $M_B$.
   ],
   [
-    #include "../../figs/materiale-c8-p2-01.typ" /* figura materiale-c8-p2-01, pagina 1: Mostrare i tre schemi sovrapposti della trave semplicemente appoggiata di luce $l$ (cernie */
+    #include "../../figs/sistemi-iperstatici/materiale-c8-p2-01.typ" /* figura materiale-c8-p2-01, pagina 1: Mostrare i tre schemi sovrapposti della trave semplicemente appoggiata di luce $l$ (cernie */
   ],
 )
 
@@ -85,7 +85,7 @@ Un sistema strutturale possiede *simmetria assiale* se, dividendolo in due metà
     Sfruttando tali condizioni, lo studio di un sistema assialmente simmetrico si riduce a una sola metà della struttura, applicando in corrispondenza dell'asse di simmetria un *vincolo di simmetria* (doppio pendolo) che impedisce la traslazione ortogonale $u$ e la rotazione $psi$, lasciando libera la traslazione parallela all'asse ($T_y = 0$). Nella trave doppiamente incastrata di lunghezza $l$, la metà di luce $l \/ 2$ passa così da $3$ a $2$ gradi di iperstaticità; in assenza di carichi assiali resta una sola incognita iperstatica, il momento flettente $M_(l \/ 2)$ in mezzeria, e occorre risolvere soltanto due sistemi isostatici (uno con il carico $q$ e uno con $M_(l \/ 2)$).
   ],
   [
-    #include "../../figs/materiale-c8-p2-02.typ" /* figura materiale-c8-p2-02, pagina 15: Mostrare in alto la trave doppiamente incastrata di luce $l$ con carico distribuito $q$ e  */
+    #include "../../figs/sistemi-iperstatici/materiale-c8-p2-02.typ" /* figura materiale-c8-p2-02, pagina 15: Mostrare in alto la trave doppiamente incastrata di luce $l$ con carico distribuito $q$ e  */
   ],
 )
 

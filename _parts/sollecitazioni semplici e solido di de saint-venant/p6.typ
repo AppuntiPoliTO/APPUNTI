@@ -14,7 +14,7 @@ Per materiale omogeneo, _isotropo_ ed _elastico lineare_, la legge di Hooke a ta
 
 $ tau = G gamma = G r theta / l $
 
-#fig-safe(include "../../figs/p6-fig01.typ", caption: [Tronco circolare di lunghezza $l$ soggetto a momento torcente $M_t$ (sinistra) e sezione trasversale con forze tangenziali elementari (destra).]) /* figura materiale-c6-p6-01, pagina 7: Ridurre il ritaglio ai soli due schemi affiancati, eliminando eventuali testi di contorno  */
+#fig-safe(include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig12.typ", caption: [Tronco circolare di lunghezza $l$ soggetto a momento torcente $M_t$ (sinistra) e sezione trasversale con forze tangenziali elementari (destra).]) /* figura materiale-c6-p6-01, pagina 7: Ridurre il ritaglio ai soli due schemi affiancati, eliminando eventuali testi di contorno  */
 
 Su ogni area elementare $dif A$ a distanza $r$ dal baricentro agisce la forza tangenziale $dif F = tau dif A$, ortogonale al raggio. Imponendo l'equivalenza alla rotazione attorno all'asse $x$, si ottiene:
 
@@ -68,7 +68,7 @@ $ I_t = sum_(i = 1)^n 1 / 3 a_i b_i^3 quad quad tau_("max", i) = M_t / I_t b_i $
 La tensione tangenziale massima assoluta si manifesta quindi nel tratto di spessore maggiore.
 
 #figure(
-  include "../../figs/p6-fig05.typ"
+  include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig13.typ"
 )
 
 #nota-attenzione(titolo: "Attenzione — Sezioni non circolari")[Nelle sezioni rettangolari e aperte sottili non si può usare $I_p$ al posto di $I_t$: a causa dell'ingobbamento $I_t$ è molto minore di $I_p$ (scala con $b_i^3$), rendendo i profili aperti scarsamente rigidi a torsione.]
@@ -85,7 +85,7 @@ Consideriamo una trave con sezione chiusa a parete sottile di forma generica e s
     - il *flusso di taglio* $q = tau s$ è costante lungo tutto il perimetro chiuso della sezione.
   ],
   [
-    #include "../../figs/p6-fig02.typ" /* figura materiale-c6-p6-02, pagina 20: Sezione chiusa a parete sottile di forma generica con linea mediana tratteggiata, area rac */
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig14.typ" /* figura materiale-c6-p6-02, pagina 20: Sezione chiusa a parete sottile di forma generica con linea mediana tratteggiata, area rac */
   ],
 )
 
@@ -96,7 +96,7 @@ Su un tratto elementare di parete di lunghezza $dif l$ e area $dif A = s dif l$ 
     Detto $delta$ il braccio di $dif F$ rispetto al baricentro della sezione (distanza dal baricentro alla retta tangente alla linea mediana), il triangolo elementare di base $dif l$ e altezza $delta$ ha area $dif Omega = (1 \/ 2) delta dif l$, da cui $dif l dot delta = 2 dif Omega$.
   ],
   [
-    #include "../../figs/p6-fig03.typ" /* figura materiale-c6-p6-03, pagina 22: Elemento infinitesimo di parete sottile di spessore $s$ e lunghezza $dif l$, con forza tan */
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig15.typ" /* figura materiale-c6-p6-03, pagina 22: Elemento infinitesimo di parete sottile di spessore $s$ e lunghezza $dif l$, con forza tan */
   ],
 )
 
@@ -154,6 +154,6 @@ $ theta_u = M_t / (4 G Omega^2) sum_(i = 1)^n l_i / s_i $
     $ theta_u = M_t / (4 G Omega^2) (l_(m 1) / s_1 + l_(m 2) / s_2 + l_(m 3) / s_3 + l_(m 4) / s_4) $
   ],
   [
-    #include "../../figs/p6-fig04.typ"
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig16.typ"
   ],
 )

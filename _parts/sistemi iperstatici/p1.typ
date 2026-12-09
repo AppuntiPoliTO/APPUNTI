@@ -31,7 +31,7 @@ Consideriamo una trave rettilinea di lunghezza $l$, modulo elastico $E$ e moment
 
 Nel piano la trave possiede $3$ GdL e $6$ GdV (tre per ciascun incastro), quindi il grado di iperstaticità è $n = 6 - 3 = 3$. Come prima alternativa di risoluzione eliminiamo completamente l'incastro in $B$, sostituendolo con le tre reazioni incognite $V_B$, $O_B$ e $M_B$. Otteniamo così $n + 1 = 4$ mensole isostatiche incastrate in $A$: la prima caricata da $q$ e le successive caricate rispettivamente da $V_B$, $O_B$ e $M_B$.
 
-#fig-safe(include "../../figs/materiale-c8-p1-01.typ", max-h: 7.5cm) /* figura materiale-c8-p1-01, pagina 7: Mostrare lo schema della trave doppiamente incastrata con carico distribuito $q$ e luce $l */
+#fig-safe(include "../../figs/sistemi-iperstatici/materiale-c8-p1-01.typ", max-h: 7.5cm) /* figura materiale-c8-p1-01, pagina 7: Mostrare lo schema della trave doppiamente incastrata con carico distribuito $q$ e luce $l */
 
 Assumiamo l'asse $x$ lungo la trave da $A$ verso $B$ e la freccia $v (x)$ positiva verso l'alto, così che l'equazione della linea elastica si scrive $(dif^2 v) / (dif x^2) = M_(f z) (x) \/ (E I_z)$. In tutti e quattro i sistemi l'incastro in $A$ impone le condizioni al contorno $v (0) = 0$ e $(dif v) / (dif x) (0) = 0$, che annullano sempre entrambe le costanti di integrazione.
 
@@ -83,4 +83,4 @@ $ V_A = q l - (q l) / 2 = (q l) / 2, quad O_A = 0, quad M_A = (q l^2) / 2 - (q l
 
 Lo sforzo normale è ovunque nullo; il taglio varia linearmente da $T_y (0) = q l \/ 2$ a $T_y (l) = - q l \/ 2$ annullandosi in mezzeria; il momento flettente ha andamento parabolico con valori negativi agli incastri pari a $- q l^2 \/ 12$ e massimo positivo in mezzeria pari a $M_(f z) (l \/ 2) = q l^2 \/ 24$.
 
-#fig-safe(include "../../figs/materiale-c8-p1-02.typ", caption: [Diagrammi del taglio $T_y$ e del momento flettente $M_(f z)$ per la trave doppiamente incastrata con carico uniformemente distribuito $q$.]) /* figura materiale-c8-p1-02, pagina 22: Ridisegnare i diagrammi sovrapposti di taglio $T_y$ (in alto, lineare da $+(q l) / 2$ a $- */
+#fig-safe(include "../../figs/sistemi-iperstatici/materiale-c8-p1-02.typ", caption: [Diagrammi del taglio $T_y$ e del momento flettente $M_(f z)$ per la trave doppiamente incastrata con carico uniformemente distribuito $q$.]) /* figura materiale-c8-p1-02, pagina 22: Ridisegnare i diagrammi sovrapposti di taglio $T_y$ (in alto, lineare da $+(q l) / 2$ a $- */

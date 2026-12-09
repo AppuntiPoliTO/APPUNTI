@@ -13,7 +13,7 @@ Ordinando le tensioni principali dello stato tridimensionale in modo che $sigma_
 
 $ sigma_"id" = |sigma_1 - sigma_3| = max(|sigma_1 - sigma_2|, |sigma_2 - sigma_3|, |sigma_1 - sigma_3|) lt.eq sigma_l $
 
-#fig-safe(include "../../figs/materiale-c10-p2-01.typ", caption: [Rappresentazione del criterio di Tresca mediante i cerchi di Mohr: il cedimento è evitato se il cerchio principale massimo resta entro le due rette orizzontali $tau = plus.minus sigma_l \/ 2$.]) /* figura materiale-c10-p2-01, pagina 2: Tre cerchi di Mohr per uno stato tensionale 3D con assi $sigma_N$ e $sigma_T$ e intersezio */
+#fig-safe(include "../../figs/criteri-di-cedimento-statico/materiale-c10-p2-01.typ", caption: [Rappresentazione del criterio di Tresca mediante i cerchi di Mohr: il cedimento è evitato se il cerchio principale massimo resta entro le due rette orizzontali $tau = plus.minus sigma_l \/ 2$.]) /* figura materiale-c10-p2-01, pagina 2: Tre cerchi di Mohr per uno stato tensionale 3D con assi $sigma_N$ e $sigma_T$ e intersezio */
 
 In uno stato di tensione piano ($sigma_3 = 0$), denotando con $sigma_1$ e $sigma_2$ le due tensioni principali non nulle nel piano (non necessariamente ordinate), la condizione $max(|sigma_1 - sigma_2|, |sigma_1|, |sigma_2|) lt.eq sigma_l$ si traduce nelle sei disuguaglianze lineari:
 - nel primo e terzo quadrante ($sigma_1$ e $sigma_2$ concordi), $|sigma_1| lt.eq sigma_l$ e $|sigma_2| lt.eq sigma_l$;
@@ -75,7 +75,7 @@ $ sigma_"id" = sqrt(sigma^2 + 3 tau^2) lt.eq sigma_l $
 
 Entrambi i criteri si applicano ai materiali a comportamento duttile, ma conducono a stime differenti della sicurezza in gran parte degli stati di tensione multiassiali. Sovrapponendo nel piano delle tensioni principali $(sigma_1, sigma_2)$ i rispettivi domini di resistenza per uno stato di tensione piano ($sigma_3 = 0$), si osserva che l'esagono di Tresca è completamente inscritto nell'ellisse di von Mises.
 
-#fig-safe(include "../../figs/materiale-c10-p2-02.typ", caption: [Confronto nel piano delle tensioni principali $(sigma_1, sigma_2)$ tra il dominio di Tresca (esagono, linea continua) e il dominio di von Mises (ellisse, linea tratteggiata).]) /* figura materiale-c10-p2-02, pagina 10: Piano delle tensioni principali $sigma_1$ (ascissa) e $sigma_2$ (ordinata) con intersezion */
+#fig-safe(include "../../figs/criteri-di-cedimento-statico/materiale-c10-p2-02.typ", caption: [Confronto nel piano delle tensioni principali $(sigma_1, sigma_2)$ tra il dominio di Tresca (esagono, linea continua) e il dominio di von Mises (ellisse, linea tratteggiata).]) /* figura materiale-c10-p2-02, pagina 10: Piano delle tensioni principali $sigma_1$ (ascissa) e $sigma_2$ (ordinata) con intersezion */
 
 Poiché l'area di sicurezza racchiusa dal criterio di von Mises è maggiore di quella racchiusa dal criterio di Tresca, a parità di stato tensionale il criterio di Tresca calcola una tensione ideale maggiore o uguale a quella di von Mises: il criterio di *Tresca è più conservativo* (più cautelativo), mentre il criterio di *von Mises è meno conservativo*.
 
@@ -117,7 +117,7 @@ $ sigma = M_f / W_f = (32 M_f) / (pi D^3), quad tau = M_t / W_t = (16 M_t) / (pi
     Isolando un cubetto elementare nel punto più sollecitato, la faccia tangente alla superficie esterna della trave è scarica; la direzione radiale è pertanto una direzione principale a tensione nulla ($sigma_r = 0$). Lo stato tensionale è piano, caratterizzato dalla sola tensione normale assiale $sigma$ e dalla tensione tangenziale torsionale $tau$ sulla sezione trasversale.
   ],
   [
-    #include "../../figs/materiale-c10-p2-03.typ" /* figura materiale-c10-p2-03, pagina 2: Cubetto elementare in stato di tensione piano di flesso-torsione con direzione principale  */
+    #include "../../figs/criteri-di-cedimento-statico/materiale-c10-p2-03.typ" /* figura materiale-c10-p2-03, pagina 2: Cubetto elementare in stato di tensione piano di flesso-torsione con direzione principale  */
   ],
 )
 

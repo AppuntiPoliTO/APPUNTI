@@ -19,7 +19,7 @@ Consideriamo una generica trave in equilibrio sotto i carichi esterni e le reazi
     Nello spazio, fissata una terna locale $(x, y, z)$ con l'asse $x$ tangente all'asse longitudinale della trave e gli assi $y$ e $z$ nel piano della sezione retta, le caratteristiche di sollecitazione sono sei: tre componenti di forza e tre componenti di momento.
   ],
   [
-    #include "../../figs/materiale-c4-p1-01.typ" /* figura materiale-c4-p1-01, pagina 7: Tronco di trave 3D con sezione retta e terna locale $x$, $y$, $z$ (asse $x$ longitudinale) */
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p1-01.typ" /* figura materiale-c4-p1-01, pagina 7: Tronco di trave 3D con sezione retta e terna locale $x$, $y$, $z$ (asse $x$ longitudinale) */
   ],
 )
 
@@ -43,7 +43,7 @@ Quando l'asse della trave e tutte le azioni esterne giacciono nel piano $x$-$y$,
     Per assegnare univocamente i segni, si definisce *faccia positiva* ($+$) la sezione la cui normale uscente è concorde con il versore dell'asse $x$ (sezione destra del tronco) e *faccia negativa* ($-$) la sezione con normale discorde (sezione sinistra).
   ],
   [
-    #include "../../figs/materiale-c4-p1-02.typ" /* figura materiale-c4-p1-02, pagina 15: Concio rettangolare di trave nel piano con asse longitudinale tratteggiato, coordinata $x$ */
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p1-02.typ" /* figura materiale-c4-p1-02, pagina 15: Concio rettangolare di trave nel piano con asse longitudinale tratteggiato, coordinata $x$ */
   ],
 )
 
@@ -83,7 +83,7 @@ $
 
 Il taglio varia linearmente da $q l$ in $A$ a $0$ in $x = l$, mentre il momento flettente ha andamento parabolico negativo, da $-q l^2 \/ 2$ all'incastro fino a $0$ con tangente orizzontale all'estremità libera.
 
-#fig-safe(include "../../figs/materiale-c4-p1-04.typ", max-h: 6.2cm, caption: [Diagrammi di taglio $T$ e momento flettente $M_f$ (lato fibre tese) per la mensola con carico concentrato $P$ (a) e carico uniformemente distribuito $q$ (b).])
+#fig-safe(include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p1-04.typ", max-h: 6.2cm, caption: [Diagrammi di taglio $T$ e momento flettente $M_f$ (lato fibre tese) per la mensola con carico concentrato $P$ (a) e carico uniformemente distribuito $q$ (b).])
 
 #domanda-esame(numero: 4)[Ricavare le equazioni indefinite di equilibrio al taglio e al momento flettente per l'elemento trave (con opportuno disegno).]
 == Equazioni indefinite di equilibrio
@@ -97,7 +97,7 @@ Per ricavare i legami differenziali tra le caratteristiche di sollecitazione e i
     Consideriamo un concio infinitesimo di lunghezza $dif x$ soggetto a un carico trasversale distribuito $q (x)$, assunto positivo se diretto verso l'alto (concorde con l'asse $y$). Procedendo nel verso positivo di $x$, taglio e momento flettente subiscono gli incrementi infinitesimi $dif T$ e $dif M_f$ tra la faccia negativa e la faccia positiva.
   ],
   [
-    #include "../../figs/materiale-c4-p1-03.typ" /* figura materiale-c4-p1-03, pagina 27: Concio infinitesimo di trave di lunghezza $dif x$ con faccia sinistra «-» ($N$, $T$ verso  */
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p1-03.typ" /* figura materiale-c4-p1-03, pagina 27: Concio infinitesimo di trave di lunghezza $dif x$ con faccia sinistra «-» ($N$, $T$ verso  */
   ],
 )
 

@@ -11,7 +11,7 @@ Per descrivere lo stato di sollecitazione all'interno di un corpo deformabile me
 
 Consideriamo un corpo in equilibrio statico sotto un sistema generico di forze esterne e sezioniamolo idealmente con un piano. Ciascuna delle due parti separate resta in equilibrio sotto l'azione dei carichi e delle reazioni vincolari esterni applicati su di essa e delle *forze generalizzate interne* (le caratteristiche di sollecitazione) che l'altra parte esercita in modo continuo sulla sezione trasversale.]
 
-#fig-safe(include "../../figs/p3-fig02.typ", max-h: 5.4cm) /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
+#fig-safe(include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig04.typ", max-h: 5.4cm) /* figura materiale-c6-p3-01, pagina 4: Mostrare il corpo cilindrico sezionato con la terna destra $x$, $y$, $z$ e le sei caratter */
 
 Dalle equazioni di equilibrio statico si ricavano la forza risultante $bold(R)$ e il momento risultante $bold(M)$ della distribuzione continua di forze interne agenti su un'area infinitesima $dif A$ centrata nel generico punto $P$ della sezione, di versore normale $bold(n)$. Per passare a grandezze puntuali, si fa tendere a zero l'area $dif A$ sotto l'ipotesi di assenza di coppie distribuite, cioè $lim_(dif A arrow.r 0) bold(M) \/ dif A = bold(0)$, e si definisce il *vettore tensione* in $P$:
 $ bold(t) (bold(n), P) = lim_(dif A arrow.r 0) bold(R) / (dif A) $
@@ -37,7 +37,7 @@ La teoria tecnica delle travi deriva dagli studi sull'elasticità sviluppati da 
     - #ipotesi[forze di volume nulle e forze di superficie applicate esclusivamente sulle basi], con superficie laterale scarica.
   ],
   [
-    #include "../../figs/p3-fig01.typ" /* figura materiale-c6-p3-02, pagina 12: Tenere solo il cilindro inferiore del ritaglio (scartare il cilindro superiore duplicato); */
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig05.typ" /* figura materiale-c6-p3-02, pagina 12: Tenere solo il cilindro inferiore del ritaglio (scartare il cilindro superiore duplicato); */
   ],
 )
 

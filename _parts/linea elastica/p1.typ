@@ -17,7 +17,7 @@ Consideriamo una trave rettilinea ad asse $x$, soggetta a flessione nel piano $x
     Consideriamo sulla deformata due punti infinitamente vicini: il primo ad ascissa $x$, con freccia $v$ e rotazione $theta$, e il secondo ad ascissa $x + dif x$, con freccia $v + dif v$ e rotazione $theta + dif theta$. Indicata con $s$ la coordinata curvilinea lungo l'asse deformato, la distanza tra i due punti lungo la curva è $dif s$, e le normali alle due sezioni formano l'angolo $dif theta$.
   ],
   [
-    #include "../../figs/materiale-c7-p1-01.typ" /* figura materiale-c7-p1-01, pagina 4: Schema della deformata della trave tra le ascisse $x$ e $x + dif x$ con origine nell'appog */
+    #include "../../figs/linea-elastica/materiale-c7-p1-01.typ" /* figura materiale-c7-p1-01, pagina 4: Schema della deformata della trave tra le ascisse $x$ e $x + dif x$ con origine nell'appog */
   ],
 )
 
@@ -75,7 +75,7 @@ Applichiamo il metodo di integrazione della linea elastica a due schemi isostati
 
 Consideriamo una trave a mensola $A B$ di lunghezza $L$, incastrata nell'estremità $B$ ($x = L$) e soggetta a un carico verticale concentrato $P$ rivolto verso il basso nell'estremità libera $A$ ($x = 0$). Si vogliono determinare l'equazione della linea elastica, la freccia $v_A$ e la rotazione $theta_A$ nel punto $A$.
 
-#fig-safe(include "../../figs/materiale-c7-p1-02.typ", caption: [Trave a mensola con carico concentrato all'estremità libera: schema di carico e deformata.]) /* figura materiale-c7-p1-02, pagina 12: Due schemi affiancati della mensola $A B$ di lunghezza $L$, con origine in $A$ e incastro  */
+#fig-safe(include "../../figs/linea-elastica/materiale-c7-p1-02.typ", caption: [Trave a mensola con carico concentrato all'estremità libera: schema di carico e deformata.]) /* figura materiale-c7-p1-02, pagina 12: Due schemi affiancati della mensola $A B$ di lunghezza $L$, con origine in $A$ e incastro  */
 
 Con origine del sistema di riferimento in $A$, il momento flettente lungo tutta la trave tende le fibre superiori ed è quindi negativo: $M_(f z) (x) = - P x$. Sostituendo nell'equazione differenziale della linea elastica si scrive:
 
@@ -107,7 +107,7 @@ Il segno negativo di $v_A$ conferma lo spostamento verso il basso, mentre il seg
 
 Consideriamo una trave $A B$ di lunghezza $L$, semplicemente appoggiata agli estremi $A$ ($x = 0$) e $B$ ($x = L$), sottoposta a un carico uniformemente distribuito $q$ rivolto verso il basso. Si vogliono ricavare l'equazione della linea elastica e la freccia massima $v_"max"$.
 
-#fig-safe(include "../../figs/materiale-c7-p1-03.typ", caption: [Trave semplicemente appoggiata con carico uniformemente distribuito: schema di carico e deformata.]) /* figura materiale-c7-p1-03, pagina 16: Due schemi affiancati della trave semplicemente appoggiata $A B$ di lunghezza $L$ (cernier */
+#fig-safe(include "../../figs/linea-elastica/materiale-c7-p1-03.typ", caption: [Trave semplicemente appoggiata con carico uniformemente distribuito: schema di carico e deformata.]) /* figura materiale-c7-p1-03, pagina 16: Due schemi affiancati della trave semplicemente appoggiata $A B$ di lunghezza $L$ (cernier */
 
 Le reazioni verticali agli appoggi valgono per simmetria $R_A = R_B = q L \/ 2$. Il momento flettente tende le fibre inferiori ed ha espressione parabolica $M_(f z) (x) = q L x \/ 2 - q x^2 \/ 2$; sostituendolo nell'equazione differenziale si ha:
 

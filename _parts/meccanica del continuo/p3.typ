@@ -30,7 +30,7 @@ $ (sigma - (sigma_1 + sigma_2) / 2)^2 + tau^2 = ((sigma_1 - sigma_2) / 2)^2 $
     La circonferenza ha centro $C = ((sigma_1 + sigma_2) \/ 2, 0)$ e raggio $r = (sigma_1 - sigma_2) \/ 2$, e interseca l'asse $sigma$ nelle tensioni principali $sigma_1$ e $sigma_2$. Alla rotazione fisica $alpha$ della giacitura attorno a $p_3$ corrisponde sul cerchio un angolo al centro doppio pari a $2 alpha$.
   ],
   [
-    #include "../../figs/materiale-c9-p3-01.typ" /* figura materiale-c9-p3-01: Cerchio di Mohr nel piano $sigma tau$ per il fascio attorno a $p_3$ */
+    #include "../../figs/meccanica-del-continuo/materiale-c9-p3-01.typ" /* figura materiale-c9-p3-01: Cerchio di Mohr nel piano $sigma tau$ per il fascio attorno a $p_3$ */
   ],
 )
 
@@ -38,7 +38,7 @@ $ (sigma - (sigma_1 + sigma_2) / 2)^2 + tau^2 = ((sigma_1 - sigma_2) / 2)^2 $
 
 Ripetendo la costruzione per i fasci incardinati su $p_1$ e $p_2$, si ottengono tre circonferenze tangenti a coppie nei punti $sigma_1, sigma_2, sigma_3$ dell'asse $sigma$.
 
-#fig-safe(include "../../figs/materiale-c9-p3-02.typ", caption: [I tre cerchi di Mohr nello stato triassiale: l'area evidenziata racchiude tutte le coppie $(sigma, tau)$ possibili al variare della giacitura in $P$.]) /* figura materiale-c9-p3-02: Tre cerchi di Mohr $a$, $b$, $c$ nel piano $sigma tau$ */
+#fig-safe(include "../../figs/meccanica-del-continuo/materiale-c9-p3-02.typ", caption: [I tre cerchi di Mohr nello stato triassiale: l'area evidenziata racchiude tutte le coppie $(sigma, tau)$ possibili al variare della giacitura in $P$.]) /* figura materiale-c9-p3-02: Tre cerchi di Mohr $a$, $b$, $c$ nel piano $sigma tau$ */
 
 L'area evidenziata tra i tre cerchi è il luogo di tutte le coppie $(sigma, tau)$ possibili per qualsiasi normale $bold(n)$ in $P$. La tensione normale varia in $[sigma_3, sigma_1]$, mentre la tensione tangenziale raggiunge il massimo assoluto sul cerchio più grande (attorno a $p_2$):
 
@@ -56,7 +56,7 @@ $ bold(sigma) = mat(sigma_(x x), tau_(y x), 0; tau_(x y), sigma_(y y), 0; 0, 0, 
 
 Fissato il verso positivo di $alpha$ attorno a $z$ con la regola della mano destra, si posizionano nel piano $sigma tau$ i punti delle facce $x$ e $y$: se $tau_(i j)$ genera una coppia concorde con $alpha$, il punto sta nel *semipiano negativo* ($tau < 0$); se discorde, nel *semipiano positivo* ($tau > 0$).
 #figure(
- align(center)[#include "../../figs/materiale-c9-p3-03.typ"] 
+ align(center)[#include "../../figs/meccanica-del-continuo/materiale-c9-p3-03.typ"] 
  )
 I due punti individuano un diametro del cerchio nel piano $x y$, con centro $sigma_C = (sigma_(x x) + sigma_(y y)) \/ 2$ sull'asse $sigma$ e raggio $r$. Le intersezioni con l'asse $sigma$ forniscono le altre due tensioni principali:
 
@@ -90,7 +90,7 @@ Applicando la costruzione inversa ai casi più frequenti nelle strutture si otte
   $ sigma_1, sigma_3 = sigma / 2 plus.minus sqrt((sigma / 2)^2 + tau^2) $
 - *stato di tensione piana* (piastra sottile con $sigma_(z z) = tau_(x z) = tau_(y z) = 0$): una tensione principale è nulla lungo $z$ e le due nel piano $x y$ seguono la formula generale della costruzione inversa.
 
-#fig-safe(include "../../figs/materiale-c9-p3-04.typ", max-h: 4.5cm, caption: [Cerchi di Mohr per due stati notevoli d'esame: (a) flesso-torsione ($sigma_1 > 0$, $sigma_2 = 0$, $sigma_3 < 0$) e (b) stato piano con $sigma_1, sigma_2 > 0$ concordi ($sigma_3 = 0$).])
+#fig-safe(include "../../figs/meccanica-del-continuo/materiale-c9-p3-04.typ", max-h: 4.5cm, caption: [Cerchi di Mohr per due stati notevoli d'esame: (a) flesso-torsione ($sigma_1 > 0$, $sigma_2 = 0$, $sigma_3 < 0$) e (b) stato piano con $sigma_1, sigma_2 > 0$ concordi ($sigma_3 = 0$).])
 
 #nota-attenzione(titolo: "Attenzione — Terza tensione principale negli stati piani")[
   In uno stato di tensione piana occorre includere sempre $sigma_(z z) = 0$ nell'ordinamento $sigma_1 gt.eq sigma_2 gt.eq sigma_3$: se le due tensioni principali nel piano $x y$ hanno lo stesso segno, il cerchio più grande che fissa $tau_"max"$ è definito da $sigma_(z z) = 0$ e dalla massima tensione principale in modulo, non dal cerchio nel piano $x y$.

@@ -16,7 +16,7 @@ $ sigma_(x x) = - M_(f z) / I_z y $
     $ sigma'_"max" = abs((M_(f z) y'_"max") / I_z), quad sigma''_"max" = abs((M_(f z) y''_"max") / I_z) $
   ],
   [
-    #include "../../figs/p5-fig03.typ"
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig09.typ"
   ],
 )
 
@@ -73,7 +73,7 @@ Per verificare il rapporto tra asse neutro e *asse di sollecitazione*, consideri
     Poiché l'asse di sollecitazione (retta d'azione di $P$) è inclinato di $theta$ rispetto all'asse $z$, la retta a esso perpendicolare forma il medesimo angolo $theta$ con l'asse $y$. Nella sezione rettangolare i momenti d'inerzia principali sono diversi ($I_z != I_y$), quindi $tan beta = tan theta dot (I_y \/ I_z) != tan theta$ e dunque $beta != theta$: l'asse neutro non è perpendicolare all'asse di sollecitazione e nessuno dei due coincide con gli assi principali d'inerzia. Questo regime prende il nome di *flessione deviata*.
   ],
   [
-    #include "../../figs/p5-fig01.typ" /* figura materiale-c6-p5-01, pagina 15: Mostrare la sezione rettangolare con assi principali baricentrici $y$ (verso l'alto) e $z$ */
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig10.typ" /* figura materiale-c6-p5-01, pagina 15: Mostrare la sezione rettangolare con assi principali baricentrici $y$ (verso l'alto) e $z$ */
   ],
 )
 
@@ -99,6 +99,6 @@ dove $rho_z = sqrt(I_z \/ A)$ è il *raggio d'inerzia* della sezione rispetto al
 
 Consideriamo una flessione retta con $M_(f z) > 0$ (fibre superiori compresse per $y > 0$, fibre inferiori tese per $y < 0$) a cui si aggiunge uno sforzo normale di compressione $N < 0$. Risulta $y_n < 0$: l'asse neutro resta parallelo all'asse $z$, ma *trasla* dal baricentro $G$ verso la zona tesa. La zona compressa si amplia ($y > y_n$) con un incremento in modulo della tensione massima di compressione, mentre la zona tesa si riduce ($y < y_n$) con una diminuzione della tensione massima di trazione. Se il carico di compressione è sufficientemente elevato da rendere $abs(y_n) gt.eq abs(y''_"max")$, l'asse neutro esce dalla sezione e l'intera sezione lavora a compressione.
 
-#fig-safe(include "../../figs/p5-fig02.typ", max-h: 6.2cm)
+#fig-safe(include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig11.typ", max-h: 6.2cm)
 
 #nota-attenzione(titolo: "Attenzione — Asse neutro in presenza di sforzo normale")[L'asse neutro passa per il baricentro $G$ della sezione soltanto in assenza di sforzo normale ($N = 0$, flessione pura o semplice). In presenza di uno sforzo normale $N != 0$ l'asse neutro trasla parallelamente a sé stesso verso le fibre di segno opposto a $N$ e non è più baricentrico.]

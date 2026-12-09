@@ -22,7 +22,7 @@ Per determinare analiticamente il carico critico studiamo il modello dell'asta a
     Consideriamo una trave rettilinea di lunghezza $l$, vincolata con un carrello in $A$ e una cerniera in $B$, compressa da una forza assiale $P$ applicata lungo l'asse $x$. Nell'ipotesi di #ipotesi[materiale lineare elastico e piccoli spostamenti], assumiamo che esista una configurazione equilibrata perturbata caratterizzata dallo spostamento trasversale $y (x)$ nel piano $x y$ e dal conseguente accorciamento assiale $u$ dell'estremo $A$.
   ],
   [
-    #include "../../figs/materiale-c11-p1-01.typ" /* figura materiale-c11-p1-01, pagina 5: Asta di Eulero orizzontale lunga $l$ con carrello in $A$ (spostamento assiale $u$), cernie */
+    #include "../../figs/instabilita-elastica/materiale-c11-p1-01.typ" /* figura materiale-c11-p1-01, pagina 5: Asta di Eulero orizzontale lunga $l$ con carrello in $A$ (spostamento assiale $u$), cernie */
   ],
 )
 
@@ -70,7 +70,7 @@ $ P_"cr" = (pi^2 E I_z) / l_0^2 $
 
 Fisicamente, $l_0$ rappresenta la distanza tra due *punti di flesso* consecutivi della deformata elastica (sezioni a curvatura e momento flettente nulli, $M_f = 0$), ossia la lunghezza della semionda sinusoidale equivalente dell'asta incernierata agli estremi. Nella figura seguente sono riportati i quattro schemi di vincolo fondamentali con la rispettiva deformata elastica tratteggiata e i punti di flesso evidenziati.
 
-#fig-safe(include "../../figs/materiale-c11-p1-02.typ", max-h: 9.2cm, caption: [I quattro schemi di vincolo fondamentali dell'asta di Eulero con deformata elastica tratteggiata, lunghezza libera d'inflessione $l_0$ e carico critico $P_"cr"$.]) /* figura materiale-c11-p1-02: Quattro schemi di vincolo 2x2 con deformate tratteggiate */
+#fig-safe(include "../../figs/instabilita-elastica/materiale-c11-p1-02.typ", max-h: 9.2cm, caption: [I quattro schemi di vincolo fondamentali dell'asta di Eulero con deformata elastica tratteggiata, lunghezza libera d'inflessione $l_0$ e carico critico $P_"cr"$.]) /* figura materiale-c11-p1-02: Quattro schemi di vincolo 2x2 con deformate tratteggiate */
 
 _Nota: lo studio è stato impostato nel piano $x y$, ma nella realtà l'inflessione avviene sempre nel piano di minore rigidezza flessionale, ossia rispetto all'asse principale d'inerzia della sezione con momento d'inerzia minimo._
 
@@ -95,7 +95,7 @@ $ lambda_"lim" = pi sqrt(E / sigma_"lim") $
 
 A differenza della snellezza geometrica $lambda$, la snellezza limite $lambda_"lim"$ è una grandezza puramente fisica che dipende unicamente dalle proprietà meccaniche del materiale ($E$ e $sigma_"lim"$). Riportando la tensione critica in funzione della snellezza in forma adimensionale rispetto ai valori limite, si ottiene una curva universale valida per qualsiasi materiale elasto-plastico.
 
-#fig-safe(include "../../figs/materiale-c11-p1-03.typ", caption: [Andamento adimensionale della tensione critica in funzione della snellezza: tratto a resistenza costante sotto $lambda_"lim"$ e iperbole di Eulero oltre $lambda_"lim"$.]) /* figura materiale-c11-p1-03, pagina 13: Grafico adimensionale di $sigma_cr / sigma_lim$ in funzione di $lambda / lambda_lim$ da $0 */
+#fig-safe(include "../../figs/instabilita-elastica/materiale-c11-p1-03.typ", caption: [Andamento adimensionale della tensione critica in funzione della snellezza: tratto a resistenza costante sotto $lambda_"lim"$ e iperbole di Eulero oltre $lambda_"lim"$.]) /* figura materiale-c11-p1-03, pagina 13: Grafico adimensionale di $sigma_cr / sigma_lim$ in funzione di $lambda / lambda_lim$ da $0 */
 
 Il grafico evidenzia due regimi di collasso nettamente distinti:
 - per $lambda > lambda_"lim"$ (_aste snelle_), il cedimento avviene per instabilità elastica a una tensione $sigma_"cr" < sigma_"lim"$ governata dall'iperbole di Eulero; poiché $sigma_"cr"$ dipende solo dal modulo di Young $E$ e dalla geometria ($lambda$), la sicurezza all'instabilità non aumenta scegliendo un materiale più resistente, ma solo impiegando un materiale con modulo elastico maggiore oppure riducendo la snellezza;
@@ -123,7 +123,7 @@ $
 $
 
 #fig-safe(
-  include "../../figs/materiale-c11-p1-04.typ",
+  include "../../figs/instabilita-elastica/materiale-c11-p1-04.typ",
   max-h: 3.6cm,
   caption: [Prima ($n = 1$) e seconda ($n = 2$) forma di inflessione per l'asta appoggiata-cernierata dell'esempio.],
 )

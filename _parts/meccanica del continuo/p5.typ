@@ -29,7 +29,7 @@ Per caratterizzare il comportamento elastico di un materiale si applicano separa
     $ epsilon_(x x) = sigma_(x x) / E $
   ],
   [
-    #include "../../figs/materiale-c9-p5-01.typ" /* figura materiale-c9-p5-01: Diagramma tensione-deformazione $sigma$-$epsilon$ con pendenza $E$ */
+    #include "../../figs/meccanica-del-continuo/materiale-c9-p5-01.typ" /* figura materiale-c9-p5-01: Diagramma tensione-deformazione $sigma$-$epsilon$ con pendenza $E$ */
   ],
 )
 

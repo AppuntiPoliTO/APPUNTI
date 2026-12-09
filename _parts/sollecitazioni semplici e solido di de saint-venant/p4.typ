@@ -37,7 +37,7 @@ $ - integral_A sigma_(x x) y dif A = - N / A S_z = 0, quad integral_A sigma_(x x
 
 Poiché $sigma_(x x) != 0$, le due uguaglianze sono soddisfatte solo se i momenti statici $S_z = integral_A y dif A$ e $S_y = integral_A z dif A$ si annullano, ossia se gli assi $y$ e $z$ sono baricentrici.
 
-#fig-safe(include "../../figs/p4-fig01.typ", max-h: 5.5cm) /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
+#fig-safe(include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig06.typ", max-h: 5.5cm) /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
 
 Lo sforzo normale semplice deve pertanto avere retta d'azione passante per il baricentro della sezione trasversale; in caso contrario nascerebbe un momento flettente associato all'eccentricità del carico.
 
@@ -73,7 +73,7 @@ dove $k_z = (dif alpha_z) / (dif x)$ rappresenta la curvatura della linea elasti
     Identificando la curvatura con $k_z = 1 \/ R$, si ritrova $epsilon_(x x) = - k_z y$.
   ],
   [
-    #include "../../figs/p4-fig03.typ" /* figura materiale-c6-p4-02, pagina 16: Mostrare il concio di trave inflesso con centro di curvatura $O$, raggio $R$, fibra neutra */
+    #include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig07.typ" /* figura materiale-c6-p4-02, pagina 16: Mostrare il concio di trave inflesso con centro di curvatura $O$, raggio $R$, fibra neutra */
   ],
 )
 
@@ -103,5 +103,5 @@ $ sigma_(x x) = M_(f y) / I_y z $
 
 con asse neutro coincidente con l'asse baricentrico $y$.
 
-#fig-safe(include "../../figs/p4-fig02.typ", max-h: 5.5cm) /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
+#fig-safe(include "../../figs/sollecitazioni-semplici-e-solido-di-de-saint-venant/sollecitazioni-semplici-e-solido-di-de-saint-venant-fig08.typ", max-h: 5.5cm) /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
 #nota-attenzione(titolo: "Attenzione — Segni nella formula di Navier")[Nella terna destrorsa $(x, y, z)$ un momento positivo $M_(f z)$ genera compressione nel semipiano $y > 0$ (segno meno in $sigma_(x x) = - (M_(f z) \/ I_z) y$), mentre un momento positivo $M_(f y)$ genera trazione nel semipiano $z > 0$ (segno più in $sigma_(x x) = (M_(f y) \/ I_y) z$). Verificare sempre il verso delle fibre tese e compresse dal senso fisico di inflessione.]

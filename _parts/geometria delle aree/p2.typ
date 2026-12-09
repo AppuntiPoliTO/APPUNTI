@@ -55,7 +55,7 @@ Il teorema di trasposizione consente di trasferire i momenti d'inerzia tra assi 
     $ I_2 = integral_A (a_1 + d)^2 dif A = I_1 + A d^2 + 2 S_1 d $
   ],
   [
-    #include "../../figs/materiale-c5-p2-01.typ" /* figura materiale-c5-p2-01, pagina 11: Schema del teorema di trasposizione di Huygens-Steiner: contorno chiuso della sezione $A$, */
+    #include "../../figs/geometria-delle-aree/materiale-c5-p2-01.typ" /* figura materiale-c5-p2-01, pagina 11: Schema del teorema di trasposizione di Huygens-Steiner: contorno chiuso della sezione $A$, */
   ],
 )
 
@@ -94,7 +94,7 @@ Riprendiamo la sezione a L già scomposta nei rettangoli $A_1$ ($30 times 10 thi
     - $A_2$: $Delta z_2 = -3.75 "mm"$, $Delta y_2 = +7.5 "mm"$.
   ],
   [
-    #include "../../figs/materiale-c5-p2-02.typ" /* figura materiale-c5-p2-02, pagina 13: Sezione a L con assi baricentrici $y_G$ (verso l'alto) e $z_G$ (verso sinistra) centrati n */
+    #include "../../figs/geometria-delle-aree/materiale-c5-p2-02.typ" /* figura materiale-c5-p2-02, pagina 13: Sezione a L con assi baricentrici $y_G$ (verso l'alto) e $z_G$ (verso sinistra) centrati n */
   ],
 )
 

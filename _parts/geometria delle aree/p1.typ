@@ -67,7 +67,7 @@ Il momento statico rispetto a una retta qualsiasi è quindi pari al prodotto del
     Il termine $A d$ è detto *momento di trasporto*. Quando $y_1$ è baricentrico ($S_1 = 0$), si ritrova $S_2 = A d_G$.
   ],
   [
-    #include "../../figs/materiale-c5-p1-01.typ" /* figura materiale-c5-p1-01, pagina 18: Ridimensiona e pulisci lo schema del teorema di trasposizione: contorno chiuso della sezio */
+    #include "../../figs/geometria-delle-aree/materiale-c5-p1-01.typ" /* figura materiale-c5-p1-01, pagina 18: Ridimensiona e pulisci lo schema del teorema di trasposizione: contorno chiuso della sezio */
   ],
 )
 
@@ -94,7 +94,7 @@ Determiniamo le coordinate del baricentro della sezione a L in figura, con tutte
     Scomponiamo la sezione nei due rettangoli $A_1$ (base $30 "mm"$, altezza $10 "mm"$) e $A_2$ (base $15 "mm"$, altezza $20 "mm"$), ponendo l'origine degli assi $y, z$ nello spigolo inferiore destro. Per simmetria di ciascun rettangolo, i baricentri parziali hanno coordinate $(z_(G 1), y_(G 1)) = (15, 5) "mm"$ e $(z_(G 2), y_(G 2)) = (7.5, 20) "mm"$.
   ],
   [
-    #include "../../figs/materiale-c5-p1-02.typ" /* figura materiale-c5-p1-02, pagina 23: Sezione a L nel piano $y z$ con origine nello spigolo inferiore destro, asse $y$ verso l'a */
+    #include "../../figs/geometria-delle-aree/materiale-c5-p1-02.typ" /* figura materiale-c5-p1-02, pagina 23: Sezione a L nel piano $y z$ con origine nello spigolo inferiore destro, asse $y$ verso l'a */
   ],
 )
 

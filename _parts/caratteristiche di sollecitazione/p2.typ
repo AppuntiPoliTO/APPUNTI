@@ -22,7 +22,7 @@ Applichiamo la procedura a una trave rettilinea isostatica di lunghezza $3 a$, c
     I dati geometrici e di carico sono $a = 400 "mm"$, $F_1 = 2000 "N"$, $F_2 = 2000 "N"$ e $F_3 = 30 thin 000 "N"$. Le forze verticali $F_1$ e $F_2$ sono dirette verso il basso, rispettivamente a distanza $a$ da $A$ e all'estremità libera dello sbalzo, dove agisce anche la forza assiale $F_3$ diretta verso destra.
   ],
   [
-    #include "../../figs/materiale-c4-p2-01.typ" /* figura materiale-c4-p2-01, pagina 1: Schema della trave appoggiata con tratto a sbalzo: carrello in $A$, cerniera in $B$, caric */
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p2-01.typ" /* figura materiale-c4-p2-01, pagina 1: Schema della trave appoggiata con tratto a sbalzo: carrello in $A$, cerniera in $B$, caric */
   ],
 )
 
@@ -43,7 +43,7 @@ Quindi $H_B$ è diretta verso sinistra, $V_B$ verso l'alto e il carrello in $A$ 
   $ M_(f, B) = -F_1 a = -F_2 a = -800 thin 000 "N mm" = -800 "N m" $
 
 #fig-safe(
-  include "../../figs/materiale-c4-p2-05.typ",
+  include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p2-05.typ",
   max-h: 5.0cm,
   caption: [Diagrammi finali di sforzo normale $N$, taglio $T$ e momento flettente $M_f$ (lato fibre tese) per la trave appoggiata con sbalzo.],
 )
@@ -57,7 +57,7 @@ Consideriamo un portale piano isostatico formato da due sottostrutture collegate
     La sottostruttura 1 ($A F B C$) è vincolata a terra con una cerniera in $A$ e un carrello in $B$; la sottostruttura 2 ($C D E$) è appoggiata a terra tramite il carrello in $E$. I nodi $F$ e $D$ sono incastri interni rigidi. I dati geometrici e di carico sono $L = 2 "m"$ (con $A F = F B = B C = D E = L$ e $C D = 2 L$) e carico distribuito uniforme $q = 1000 "N/m"$, verticale verso il basso lungo $B D$ e orizzontale verso destra sul ritto $D E$.
   ],
   [
-    #include "../../figs/materiale-c4-p2-02.typ" /* figura materiale-c4-p2-02, pagina 9: Schema del portale piano $A F B C D E$ con cerniera in $A$, carrelli in $B$ ed $E$, cernie */
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p2-02.typ" /* figura materiale-c4-p2-02, pagina 9: Schema del portale piano $A F B C D E$ con cerniera in $A$, carrelli in $B$ ed $E$, cernie */
   ],
 )
 
@@ -87,7 +87,7 @@ Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quel
     Sui ritti verticali la terna locale $(x, y)$ ruota solidalmente all'asse della trave: sul ritto $A F$ ($x$ verso l'alto), le fibre interne del portale stanno a destra (corrispondenti alle fibre inferiori $y < 0$ della trave orizzontale), per cui $N > 0$ è verso l'alto, $T > 0$ è verso destra e $M_f > 0$ tende le fibre interne. Nei tratti con faccia positiva ($S_1^+$, $S_2^+$, $S_4^+$) $xi$ cresce nel verso di percorrenza ($dif M_f \/ dif xi = T$); nei tratti con faccia negativa ($S_3^-$, $S_5^-$) si isola il tronco a valle e $xi$ cresce in senso opposto ($dif M_f \/ dif xi = -T$):
   ],
   [
-    #include "../../figs/materiale-c4-p2-04.typ"
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p2-04.typ"
   ],
 )
 
@@ -112,7 +112,7 @@ Poiché tutti i valori risultano positivi, i versi effettivi coincidono con quel
   )
 ]
 
-#fig-safe(include "../../figs/materiale-c4-p2-03.typ", caption: [Diagramma del momento flettente $M_f$ del portale, tracciato dalla parte delle fibre tese.]) /* figura materiale-c4-p2-03, pagina 19: Mostrare soltanto il diagramma inferiore del momento flettente $M_f$ del portale $A F B C  */
+#fig-safe(include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p2-03.typ", caption: [Diagramma del momento flettente $M_f$ del portale, tracciato dalla parte delle fibre tese.]) /* figura materiale-c4-p2-03, pagina 19: Mostrare soltanto il diagramma inferiore del momento flettente $M_f$ del portale $A F B C  */
 
 #nota[
   Il diagramma di $M_f$ consente verifiche immediate: si annulla in tutte le cerniere e negli appoggi di estremità ($A$, $C$, $E$) e resta continuo in modulo e lato teso nei nodi rigidi $F$ ($4000 "N m"$) e $D$ ($2000 "N m"$), ribaltandosi attorno allo spigolo. In $B$ presenta una cuspide ($M_f (B) = -7000 "N m"$, fibre superiori tese) corrispondente al salto di taglio $Delta T_B = 4500 - (-5500) = 10 thin 000 "N" = V_B$, mentre su $C D$ raggiunge il massimo relativo esattamente dove $T = 0$.

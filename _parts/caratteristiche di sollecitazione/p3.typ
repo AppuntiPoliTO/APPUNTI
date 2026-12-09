@@ -30,7 +30,7 @@ $
     - la forza assiale $F_x$, che oltre a sollecitare l'albero a sforzo normale $N$ introduce una *coppia flettente concentrata di trasporto* $M_"tr" = F_x r$ quando viene trasportata dal raggio primitivo $r$ all'asse dell'albero.
   ],
   [
-    #include "../../figs/materiale-c4-p3-01.typ"
+    #include "../../figs/caratteristiche-di-sollecitazione/materiale-c4-p3-01.typ"
   ],
 )
 
