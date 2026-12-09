@@ -27,7 +27,6 @@ Essendo l'equazione lineare e omogenea, invertire la convenzione sui segni la la
 === Legge di Kirchhoff delle tensioni (LKT)
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
   [
     La *legge di Kirchhoff delle tensioni (LKT)* si applica alle maglie chiuse e stabilisce che, a ogni istante, la somma algebrica delle tensioni lungo la maglia è nulla. Fissato un verso di percorrenza (in figura, antiorario), si attribuisce segno positivo alle tensioni concordi e segno negativo a quelle discordi.
   ],
