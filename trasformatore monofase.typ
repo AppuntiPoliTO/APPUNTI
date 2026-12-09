@@ -1,0 +1,5 @@
+#include "_parts/trasformatore monofase/p1.typ"
+#include "_parts/trasformatore monofase/p2.typ"
+#include "_parts/trasformatore monofase/p3.typ"
+#include "_parts/trasformatore monofase/p4.typ"
+#include "_parts/trasformatore monofase/p5.typ"
