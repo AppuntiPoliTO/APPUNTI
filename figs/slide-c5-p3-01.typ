@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.2cm, ```js
 // --- Parametri e stili ---
 const ys = [3.10, 1.55, 0.00];
 const yMid12 = (ys[0] + ys[1]) / 2;
