@@ -114,7 +114,6 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
 ]
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
   [
     Le tensioni ai capi dei due bipoli sono $overline(V)_R = R overline(I)$ (in fase con $overline(I)$) e $overline(V)_L = j omega L overline(I)$ (in anticipo di $pi \/ 2$ rispetto a $overline(I)$). Nel diagramma vettoriale a lato i due fasori ortogonali si sommano secondo la LKT $overline(E) = overline(V)_R + overline(V)_L$, evidenziando che la corrente $overline(I)$ è in ritardo di $|phi_I|$ rispetto alla tensione $overline(E)$.
   ],
@@ -130,7 +129,6 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
 ]
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
   [
     Le tensioni parziali sono $overline(V)_R = R overline(I)$ (in fase con $overline(I)$) e $overline(V)_C = -j \/ (omega C) overline(I)$ (in ritardo di $pi \/ 2$ rispetto a $overline(I)$). Il triangolo rettangolo chiuso da $overline(E) = overline(V)_R + overline(V)_C$ mostra che nel circuito ohmico-capacitivo la corrente $overline(I)$ è in anticipo di $phi_I$ rispetto alla tensione $overline(E)$.
   ],
