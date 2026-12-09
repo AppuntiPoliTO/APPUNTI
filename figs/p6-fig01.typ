@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.3cm, ```js
 // --- Parametri e stili condivisi ---
 const R = 1.15;
 const rx = 0.52;

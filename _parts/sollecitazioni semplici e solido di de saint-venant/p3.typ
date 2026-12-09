@@ -10,8 +10,6 @@ Per descrivere lo stato di sollecitazione all'interno di un corpo deformabile me
 - *isotropia*: le proprietà meccaniche sono identiche lungo tutte le direzioni uscenti da un punto.
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     Consideriamo un corpo in equilibrio statico sotto un sistema generico di forze esterne e sezioniamolo idealmente con un piano. Ciascuna delle due parti separate resta in equilibrio sotto l'azione dei carichi e delle reazioni vincolari esterni applicati su di essa e delle *forze generalizzate interne* (le caratteristiche di sollecitazione) che l'altra parte esercita in modo continuo sulla sezione trasversale.
   ],
@@ -36,8 +34,6 @@ Lo stato di tensione in $P$ è completamente determinato quando si conoscono le 
 La teoria tecnica delle travi deriva dagli studi sull'elasticità sviluppati da De Saint-Venant, che individuò un insieme di ipotesi semplificative capaci di rendere trattabile il problema elastico tridimensionale mantenendo validità ingegneristica. Il modello così definito prende il nome di *solido di De Saint-Venant*.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Il solido è definito dalle seguenti ipotesi fondamentali:
     - #ipotesi[materiale lineare elastico, omogeneo e isotropo]\;

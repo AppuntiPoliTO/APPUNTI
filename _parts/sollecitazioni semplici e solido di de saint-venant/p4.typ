@@ -32,8 +32,6 @@ Ricavando la costante $k = N \/ (E A)$ e sostituendola nell'espressione di $sigm
 $ sigma_(x x) = N / A $
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Per verificare la coerenza della soluzione con le rimanenti caratteristiche di sollecitazione nulle, imponiamo le equazioni di equivalenza dei momenti flettenti $M_(f z) = 0$ e $M_(f y) = 0$:
 
@@ -105,8 +103,6 @@ dove $I_z = integral_A y^2 dif A$ è il momento d'inerzia della sezione rispetto
 $ sigma_(x x) = - M_(f z) / I_z y $
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     La tensione normale varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, sul quale si annulla, e raggiunge i valori estremi sulle fibre più lontane da esso. Un momento $M_(f z) > 0$ comprime le fibre con $y > 0$ ($sigma_(x x) < 0$) e tende le fibre con $y < 0$ ($sigma_(x x) > 0$). Nel caso analogo di flessione retta nel piano $x z$ con il solo momento $M_(f y) != 0$, lo stesso sviluppo conduce a:
 
