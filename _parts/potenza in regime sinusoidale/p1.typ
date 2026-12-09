@@ -62,6 +62,8 @@ $ p (t) = p_r (t) = -V I sin [2 (omega t + phi_I)] $
 
 La potenza ha valor medio nullo e oscilla tra $-V I$ e $+V I$, risultando positiva per metà periodo (accumulo di energia nel campo elettrico) e negativa per l'altra metà (restituzione integrale alla rete).
 
+#pagebreak(weak: true)
+
 === Induttore
 
 Per un induttore ideale si ha $overline(Z) = j omega L$, quindi la tensione è in anticipo di $pi \/ 2$ sulla corrente: $phi = +pi \/ 2$, $cos phi = 0$ e $sin phi = 1$. Anche in questo caso $p_a (t) = 0$ e la potenza è puramente reattiva:

@@ -55,6 +55,8 @@ $ overline(I)_1 = E / Z_Y e^(-j phi), quad overline(I)_2 = E / Z_Y e^(j (- (2 pi
 
 Esse formano una terna simmetrica diretta sfasata di $-phi$ rispetto alle tensioni di fase, di valore efficace comune $I = E \/ Z_Y = V \/ (sqrt(3) Z_Y)$. Se più carichi equilibrati a stella sono in parallelo sulla stessa linea, tutti i loro centri stella sono allo stesso potenziale di $O$ e le rispettive impedenze risultano in parallelo nel circuito monofase equivalente.
 
+#pagebreak(weak: true)
+
 === Circuito Y-Δ e trasformazione stella-triangolo
 
 Consideriamo ora una terna simmetrica di generatori a stella collegata a un carico a triangolo.

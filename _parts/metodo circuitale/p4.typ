@@ -37,7 +37,7 @@ Sostituendo $i_1 = v_(A B) \/ R_1$ e $i_2 = v_(A B) \/ R_2$ nella LKC si ricava 
 
 $ i = v_(A B) (1 / R_1 + 1 / R_2) quad ==> quad R_"eq" = v_(A B) / i = (R_1 R_2) / (R_1 + R_2) $
 
-Per $N$ resistori in parallelo conviene usare le conduttanze $G_k = 1 \/ R_k$, che si sommano direttamente:
+#lead[Per $N$ resistori in parallelo conviene usare le conduttanze $G_k = 1 \/ R_k$, che si sommano direttamente:]
 
 $ G_"eq" = 1 / R_"eq" = sum_(k=1)^N G_k quad ==> quad R_"eq" = (sum_(k=1)^N 1 / R_k)^(-1) $
 

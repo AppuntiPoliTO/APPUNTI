@@ -55,6 +55,7 @@
 #let Re         = $op("Re")$
 #let Im         = $op("Im")$
 #let u(s)       = $#h(0.18em) #s$
+#let lead(body) = block(sticky: true, below: 0.45em, body)
 
 #let fit-box(body) = layout(size => {
   let m = measure(body)
@@ -121,7 +122,7 @@
 )
 
 #let ex-esame-counter = counter("esempio-esame")
-#let esempio-esame(titolo, breakable: true, body) = {
+#let esempio-esame(titolo, intro: none, breakable: true, body) = {
   ex-esame-counter.step()
   block(
     above: 1.25em,
@@ -133,10 +134,14 @@
     radius: (right: 3pt),
     breakable: breakable,
     [
-      #block(width: 100%, above: 0pt, below: 0.72em, sticky: true)[
+      #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, breakable: false)[
         #text(size: 10.5pt, weight: "bold", fill: c-primario)[
           Esempio d'esame #context ex-esame-counter.display() — #titolo
         ]
+        #if intro != none {
+          v(0.72em)
+          intro
+        }
       ]
       #body
     ],

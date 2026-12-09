@@ -1,6 +1,8 @@
 #import "../../figs/_helpers.typ": fig-safe, img-flag
 #import "../../template.typ": *
 
+#pagebreak(weak: true)
+
 #domanda-esame(numero: 18)[Potenza complessa $overline(S) = overline(V) overline(I)^*$: potenza attiva, reattiva, apparente, fattore di potenza e loro segno per un'impedenza passiva.]
 == Potenza complessa e triangolo delle potenze
 
@@ -82,10 +84,7 @@ Il teorema di Boucherot fornisce un efficace strumento di risoluzione circuitale
 ]
 
 #esempio-esame[Analisi di una rete con il metodo delle potenze][
-  Dato il circuito monofase in figura, con $V_"in" = 230 #u("V")$, $P_"in" = 5 #u("kW")$, $cos phi_"in" = 0.5$ (induttivo), $P_A = 3 #u("kW")$, $Q_A = 3 #u("kvar")$, $overline(Z)_L = (0.2 + j 0.25) #u("Ω")$ e $f = 50 #u("Hz")$, calcolare con il metodo delle potenze:
-  - il valore efficace della corrente $I_A$ assorbita dal carico $A$;
-  - la tensione $V_1$ ai morsetti del carico 1;
-  - il valore dell'induttanza $L_1$ del carico 1.
+  Dato il circuito monofase in figura, con $V_"in" = 230 #u("V")$, $P_"in" = 5 #u("kW")$, $cos phi_"in" = 0.5$ (induttivo), $P_A = 3 #u("kW")$, $Q_A = 3 #u("kvar")$, $overline(Z)_L = (0.2 + j 0.25) #u("Ω")$ e $f = 50 #u("Hz")$, calcolare con il metodo delle potenze: (a) il valore efficace della corrente $I_A$ assorbita dal carico $A$; (b) la tensione $V_1$ ai morsetti del carico 1; (c) il valore dell'induttanza $L_1$ del carico 1.
 
   #figure(include "../../figs/potenza-in-regime-sinusoidale/slide-c4-p2-02.typ") /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
 
@@ -97,7 +96,7 @@ Il teorema di Boucherot fornisce un efficace strumento di risoluzione circuitale
 
   $ cases(P_2 = P_"in" - P_A = 5000 - 3000 = 2000 #u("W"), Q_2 = Q_"in" - Q_A = 8660.25 - 3000 = 5660.25 #u("var")) $
 
-  La corrente $I_1$ che percorre l'impedenza di linea $overline(Z)_L = R_L + j X_L$ risulta quindi:
+  #lead[La corrente $I_1$ che percorre l'impedenza di linea $overline(Z)_L = R_L + j X_L$ risulta quindi:]
 
   $ I_1 = sqrt(P_2^2 + Q_2^2) / V_"in" = sqrt(2000^2 + 5660.25^2) / 230 approx 26.10 #u("A") $
 

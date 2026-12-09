@@ -42,11 +42,16 @@ Il collegamento a triangolo è preferito nella pratica perché richiede capacit�
   Il rifasamento non modifica la potenza attiva $P$ assorbita dal carico né la tensione $V$ ai suoi morsetti: riduce soltanto $Q' = P tan phi'$, la corrente di linea $I'$ e le perdite Joule lungo la linea.
 ]
 
-#esempio-esame[Rifasamento e tensione a inizio linea][
-  Nel circuito trifase simmetrico ed equilibrato in figura ($V = 400 #u("V")$, $overline(Z)_l = (0.15 + j 0.05) #u("Ω")$, $overline(Z)_1 = (2 + j 3) #u("Ω")$, $f = 50 #u("Hz")$), calcolare: (a) il valore efficace $I_1$ della corrente assorbita dal carico $overline(Z)_1$; (b) la capacità $C_Delta$ di una terna di condensatori a triangolo che rifasa il carico $1$ a $cos phi' = 0.95$; (c) la tensione concatenata efficace $V_g$ a inizio linea con il carico rifasato.
+#pagebreak(weak: true)
 
-  #figure(include "../../figs/sistemi-trifase/slide-c5-p3-01.typ") /* figura slide-c5-p3-01, pagina 1: Mostrare lo schema pulito del circuito trifase dell'esercizio d'esame: a sinistra i tre ge */
+#esempio-esame(
+  [Rifasamento e tensione a inizio linea],
+  intro: [
+    Nel circuito trifase simmetrico ed equilibrato in figura ($V = 400 #u("V")$, $overline(Z)_l = (0.15 + j 0.05) #u("Ω")$, $overline(Z)_1 = (2 + j 3) #u("Ω")$, $f = 50 #u("Hz")$), calcolare: (a) il valore efficace $I_1$ della corrente assorbita dal carico $overline(Z)_1$; (b) la capacità $C_Delta$ di una terna di condensatori a triangolo che rifasa il carico $1$ a $cos phi' = 0.95$; (c) la tensione concatenata efficace $V_g$ a inizio linea con il carico rifasato.
 
+    #figure(include "../../figs/sistemi-trifase/slide-c5-p3-01.typ") /* figura slide-c5-p3-01, pagina 1: Mostrare lo schema pulito del circuito trifase dell'esercizio d'esame: a sinistra i tre ge */
+  ],
+)[
   _(a) Corrente $I_1$._ Sul carico equilibrato a stella agisce la tensione di fase $E_1 = V \/ sqrt(3)$, per cui:
 
   $ I_1 = (V \/ sqrt(3)) / (|overline(Z)_1|) = (400 \/ sqrt(3)) / sqrt(2^2 + 3^2) = 64.05 #u("A") $
@@ -59,6 +64,8 @@ Il collegamento a triangolo è preferito nella pratica perché richiede capacit�
 
   $ V_g = sqrt(P_g^2 + Q_g^2) / (sqrt(3) I') = (10^3 sqrt(25.24^2 + 8.300^2)) / (sqrt(3) dot 37.40) = 410.24 #u("V") $
 ]
+
+#pagebreak(weak: true)
 
 == Vantaggi della trasmissione trifase e neutro
 

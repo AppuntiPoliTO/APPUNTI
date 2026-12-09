@@ -3,6 +3,8 @@
 
 = Metodi di soluzione e transitori
 
+== Metodo algebrico e bilancio delle equazioni
+
 Risolvere un circuito elettrico significa determinare tutte le *variabili di rete*, cioè la tensione e la corrente su ciascuno dei suoi lati. Per una rete con $l$ lati e $n$ nodi, le incognite complessive sono una tensione e una corrente per ogni lato, ovvero $2 l$ incognite.
 
 Il *metodo algebrico* fornisce un sistema di $2 l$ equazioni linearmente indipendenti, valido per qualsiasi rete, combinando relazioni di natura *fisica* e *topologica*:
@@ -57,7 +59,7 @@ $
   quad
   I_2 = (E_2 - R_3 I_3) / R_2
 $
-Inserendo queste espressioni nella LKC ($I_1 + I_2 = I_3$) e risolvendo rispetto a $I_3$, si ricava la corrente nel ramo centrale:
+#lead[Inserendo queste espressioni nella LKC ($I_1 + I_2 = I_3$) e risolvendo rispetto a $I_3$, si ricava la corrente nel ramo centrale:]
 $
   I_3 = (R_2 E_1 + R_1 E_2) / (R_1 R_2 + R_2 R_3 + R_3 R_1)
 $

@@ -85,11 +85,13 @@ $ v (t) = R A (1 - e^(-t \/ tau)), wide i_C (t) = A e^(-t \/ tau), wide i_R (t) 
 
 Mentre $v (t)$ è continua, $i_C (t)$ salta da $0$ in $0^-$ ad $A$ in $0^+$ (il condensatore scarico si comporta da cortocircuito) per poi decadere a zero.
 
-=== Carica di un induttore (circuito $R L$)
+#block(breakable: false)[
+  === Carica di un induttore (circuito $R L$)
 
-In forma duale, un generatore ideale di tensione $E$ è collegato in serie a un tasto $S$, un resistore $R$ e un induttore $L$; il tasto si chiude a $t = 0$. Per $t < 0$ il circuito è aperto, quindi $i (0^+) = i (0^-) = 0$. Per $t > 0$ la LKT fornisce:
+  In forma duale, un generatore ideale di tensione $E$ è collegato in serie a un tasto $S$, un resistore $R$ e un induttore $L$; il tasto si chiude a $t = 0$. Per $t < 0$ il circuito è aperto, quindi $i (0^+) = i (0^-) = 0$. Per $t > 0$ la LKT fornisce:
 
-$ E - R i - L (dif i) / (dif t) = 0 ==> L / R (dif i) / (dif t) + i = E / R $
+  $ E - R i - L (dif i) / (dif t) = 0 ==> L / R (dif i) / (dif t) + i = E / R $
+]
 
 Con $tau = L \/ R$, $i_infinity = E \/ R$ e $i (0^+) = 0$, la corrente nella maglia e la tensione sull'induttore risultano:
 
@@ -118,7 +120,7 @@ Nel circuito $R C$ serie alimentato da $E$ (con $v_C (0^+) = 0$), si ha $v_C (t)
 
   $ tau = R_1 C_1 = R_2 C_2 = 270 dot 10^3 dot 330 dot 10^(-9) = 89.1 #u("ms") $
 
-  Per continuità vale $v_1 (0^+) = v_2 (0^+) = E \/ 2 = 6 #u("V")$, mentre a regime si ha $v_(1,infinity) = E = 12 #u("V")$ e $v_(2,infinity) = 0$, quindi:
+  #lead[Per continuità vale $v_1 (0^+) = v_2 (0^+) = E \/ 2 = 6 #u("V")$, mentre a regime si ha $v_(1,infinity) = E = 12 #u("V")$ e $v_(2,infinity) = 0$, quindi:]
 
   $
     v_1 (t) &= (E / 2 - E) e^(-t \/ tau) + E = E - E / 2 e^(-t \/ tau) \

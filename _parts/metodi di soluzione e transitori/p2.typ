@@ -50,7 +50,7 @@ Il termine misto $2 R_3 I'_3 I''_3$, in generale diverso da zero, rende $P_(R 3)
 
   #figure(include "../../figs/metodi-di-soluzione-e-transitori/slide-c2-p2-04.typ") /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
 
-  *Calcolo di $I_2$ per sovrapposizione.* Scriviamo $I_2 = I'_2 + I''_2 + I'''_2$ attivando un generatore alla volta:
+  #lead[*Calcolo di $I_2$ per sovrapposizione.* Scriviamo $I_2 = I'_2 + I''_2 + I'''_2$ attivando un generatore alla volta:]
   - _contributo di $A_1$_ ($E_1$ cortocircuito, $A_2$ circuito aperto): il cortocircuito al posto di $E_1$ chiude a massa il nodo centrale, cortocircuitando $R_3$ ed $R_4$ e ponendo $R_1$ ed $R_2$ in parallelo rispetto ad $A_1$; per il partitore di corrente $I'_2 = A_1 R_1 \/ (R_1 + R_2) = 2 dot 45 \/ (45 + 15) = 1.5 #u("A")$;
   - _contributo di $E_1$_ ($A_1$ e $A_2$ circuiti aperti): nella maglia sinistra $R_1$ ed $R_2$ sono in serie ai capi di $E_1$, che spinge corrente verso sinistra (opposta a $I_2$), quindi $I''_2 = - E_1 \/ (R_1 + R_2) = - 15 \/ (45 + 15) = - 0.25 #u("A")$;
   - _contributo di $A_2$_ ($E_1$ cortocircuito, $A_1$ circuito aperto): il cortocircuito centrale cortocircuita la sottorete sinistra ($R_1$, $R_2$), quindi $I'''_2 = 0 #u("A")$.
@@ -121,7 +121,7 @@ La *formula di Millman* (corollario di Millman) fornisce in forma chiusa la tens
   ],
 )
 
-Esprimiamo la corrente di ciascun ramo in funzione di $V_(A B)$ tramite LKT e relazioni costitutive:
+#lead[Esprimiamo la corrente di ciascun ramo in funzione di $V_(A B)$ tramite LKT e relazioni costitutive:]
 
 $
   I_1 &= (E_1 - V_(A B)) / R_1, &quad I_2 &= (E_2 + V_(A B)) / R_2 \

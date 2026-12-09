@@ -31,7 +31,7 @@ In elettrotecnica si impiegano soprattutto *funzioni sinusoidali* della forma $a
   ],
 )
 
-Per una #ipotesi[grandezza puramente sinusoidale], sostituendo nella definizione di valore efficace l'identità $sin^2 (alpha) = (1 - cos (2 alpha)) \/ 2$ e osservando che $cos (2 omega t + 2 phi)$ ha integrale nullo sul periodo $T$, si ottiene:
+#lead[Per una #ipotesi[grandezza puramente sinusoidale], sostituendo nella definizione di valore efficace l'identità $sin^2 (alpha) = (1 - cos (2 alpha)) \/ 2$ e osservando che $cos (2 omega t + 2 phi)$ ha integrale nullo sul periodo $T$, si ottiene:]
 
 $
   A &= sqrt(1 / T integral_(t_0)^(t_0 + T) A_M^2 sin^2 (omega t + phi) dif t)

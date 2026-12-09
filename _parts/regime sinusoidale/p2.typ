@@ -103,6 +103,8 @@ $ overline(V)_(A B) = (sum_k overline(E)_k \/ overline(Z)_k + sum_m overline(A)_
 
 con i segni al numeratore coerenti col verso di $overline(V)_(A B)$ ed escludendo dal denominatore le impedenze in serie ai generatori ideali di corrente.
 
+#pagebreak(weak: true)
+
 == Circuiti RL e RC e diagrammi vettoriali
 
 Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si visualizzano mediante *diagrammi vettoriali* che mostrano immediatamente moduli e sfasamenti relativi.
@@ -145,9 +147,9 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
   Riduciamo la rete da destra verso sinistra calcolando le impedenze equivalenti parziali:
 
   $
-    overline(Z)_1 &= R_4 + j X_(C 2) + j X_(L 2) = (8 + j 3) #u("Ω") \
+    overline(Z)_1 &= R_4 + j X_(C 2) + j X_(L 2) = (8 + j 3) #u("Ω"), &quad
     overline(Z)_2 &= R_3 parallel overline(Z)_1 = (4 (8 + j 3)) / (12 + j 3) = (2.745 + j 0.314) #u("Ω") \
-    overline(Z)_3 &= R_2 + j X_(L 1) + overline(Z)_2 = (7.745 + j 2.314) #u("Ω") \
+    overline(Z)_3 &= R_2 + j X_(L 1) + overline(Z)_2 = (7.745 + j 2.314) #u("Ω"), &quad
     overline(Z)_(A B) &= R_1 + (j X_(C 1) parallel overline(Z)_3) = (12.881 - j 4.001) #u("Ω")
   $
 
@@ -161,8 +163,5 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
 
   Per la LKC al nodo superiore di $R_3$ si ottiene la corrente nel ramo di $R_4$, $overline(I)_4 = overline(I)_2 - overline(I)_3 = (1.353 + j 0.556) #u("A") = 1.462 angle 22.3 degree #u("A")$, da cui la potenza attiva dissipata in $R_4$ e la potenza attiva erogata dal generatore in convenzione dei generatori (v. Sez. 3.4):
 
-  $
-    P_4 &= R_4 I_4^2 = 17.107 #u("W") \
-    P_s &= Re [overline(V)_s overline(I)_s^*] = 708.03 #u("W")
-  $
+  $ P_4 = R_4 I_4^2 = 17.107 #u("W"), wide P_s = Re [overline(V)_s overline(I)_s^*] = 708.03 #u("W") $
 ]

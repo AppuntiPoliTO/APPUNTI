@@ -50,6 +50,8 @@ Se il condensatore parte già carico ($v_1 != 0$), $Delta W_C > 0$ indica energi
 
 Una variazione istantanea a gradino di $v (t)$ richiederebbe corrente e potenza infinite, fisicamente impossibili: la tensione $v_C (t)$ è quindi _continua_ nel tempo ed è la *variabile di stato* del condensatore.
 
+#pagebreak(weak: true)
+
 === Induttore
 
 L'*induttore* immagazzina energia nel campo magnetico di un avvolgimento con flusso concatenato $lambda (t) = L i (t)$, dove $L$ è l'*induttanza* in henry ($"H"$); in presenza di nucleo ferromagnetico saturabile l'induttore è non lineare, con $L = L (i)$. Per #ipotesi[induttanza $L$ costante] e in convenzione degli utilizzatori, dalla legge dell'induzione seguono l'equazione costitutiva e la sua forma integrale:

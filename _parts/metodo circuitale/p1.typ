@@ -29,7 +29,7 @@ $ p (t) = v (t) i (t) $
 
 L'unità di misura è il watt ($1 #u("W") = 1 #u("V") dot 1 #u("A")$). Poiché dipende dal prodotto di $v (t)$ e $i (t)$, la potenza è una grandezza *non lineare*: in generale non si può calcolare sommando gli effetti separati di più cause.
 
-L'*energia elettrica* scambiata dal bipolo nell'intervallo $[t_1, t_2]$ è l'integrale della potenza nel tempo:
+#lead[L'*energia elettrica* scambiata dal bipolo nell'intervallo $[t_1, t_2]$ è l'integrale della potenza nel tempo:]
 
 $ w (t_1, t_2) = integral_(t_1)^(t_2) p (t) dif t = integral_(t_1)^(t_2) v (t) i (t) dif t $
 

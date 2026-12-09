@@ -21,11 +21,13 @@ Ponendo $overline(Z)_1 = R$ e $overline(Z)_2 = overline(Z)_C = -j \/ (omega C)$ 
 
 $ overline(H) (j omega) = 1 / (1 + j omega / omega_0), quad |overline(H)| = 1 / sqrt(1 + (omega / omega_0)^2), quad angle overline(H) = -arctan (omega / omega_0) $
 
-Il comportamento nei tre regimi caratteristici è:
+#block(breakable: false)[
+  Il comportamento nei tre regimi caratteristici è:
 
-- per $omega << omega_0$: $|overline(H)| approx 1$ ($|overline(H)|_"dB" approx 0 #u("dB")$), $angle overline(H) approx 0$;
-- per $omega = omega_0$: $|overline(H)| = 1 \/ sqrt(2)$ ($|overline(H)|_"dB" approx -3 #u("dB")$), $angle overline(H) = -pi \/ 4$;
-- per $omega >> omega_0$: $|overline(H)| approx omega_0 \/ omega$ ($|overline(H)|_"dB" approx -20 log_10 (omega \/ omega_0)$, pendenza $-20 #u("dB/decade")$), $angle overline(H) approx -pi \/ 2$.
+  - per $omega << omega_0$: $|overline(H)| approx 1$ ($|overline(H)|_"dB" approx 0 #u("dB")$), $angle overline(H) approx 0$;
+  - per $omega = omega_0$: $|overline(H)| = 1 \/ sqrt(2)$ ($|overline(H)|_"dB" approx -3 #u("dB")$), $angle overline(H) = -pi \/ 4$;
+  - per $omega >> omega_0$: $|overline(H)| approx omega_0 \/ omega$ ($|overline(H)|_"dB" approx -20 log_10 (omega \/ omega_0)$, pendenza $-20 #u("dB/decade")$), $angle overline(H) approx -pi \/ 2$.
+]
 
 
   #figure(include "../../figs/regime-sinusoidale/slide-c3-p3-01.typ") /* figura slide-c3-p3-01, pagina 9: Mostra i due diagrammi di Bode affiancati di modulo $|overline(H)|$ in dB (asse verticale  */
