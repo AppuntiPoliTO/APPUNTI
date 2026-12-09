@@ -18,7 +18,7 @@ Il punto di lavoro è l'intersezione tra retta di carico e caratteristica del ma
     con riluttanza interna $cal(R)_m = l_m \/ (mu_m S_m)$. Il magnete equivale a un generatore di f.m.m. $F_0$ in serie a $cal(R)_m$, con tensione magnetica al traferro $V_(A B) = F_0 - Phi cal(R)_m$.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p4-01.typ") /* figura sorgenti-c2-p4-01, pagina 10: A sinistra: circuito magnetico chiuso in ferro con permeabilita infinita, magnete permanen */
+    #include "../../figs/sorgenti-c2-p4-01.typ" /* figura sorgenti-c2-p4-01, pagina 10: A sinistra: circuito magnetico chiuso in ferro con permeabilita infinita, magnete permanen */
   ],
 )
 

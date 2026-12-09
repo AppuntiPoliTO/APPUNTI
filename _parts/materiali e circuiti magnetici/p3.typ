@@ -12,7 +12,7 @@ Per ottenere induzioni elevate ($0.2 div 2 "T"$) senza correnti eccessive si usa
     dove $N I$ è la *forza magnetomotrice* (f.m.m., in ampere-spire), somma della *caduta nel ferro* $H_f l_f$ e *al traferro* $H_t l_t$.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p3-01.typ") /* figura sorgenti-c2-p3-01, pagina 13: A sinistra: schema dell'elettromagnete con nucleo ferromagnetico a C dotato di traferro, l */
+    #include "../../figs/sorgenti-c2-p3-01.typ" /* figura sorgenti-c2-p3-01, pagina 13: A sinistra: schema dell'elettromagnete con nucleo ferromagnetico a C dotato di traferro, l */
   ],
 )
 
@@ -43,7 +43,7 @@ Data la non linearità di $mu_f (B)$, la *caratteristica di eccitazione* $Phi (N
     Prima della saturazione $mu_f >> mu_0$: $cal(R)_f << cal(R)_t$ e la f.m.m. cade quasi tutta al traferro ($N I approx H_t l_t = cal(R)_t Phi$), lungo la *retta di traferro*. Quando il nucleo *satura*, $mu_f (B)$ crolla e *la riluttanza del ferro $cal(R)_f (Phi)$ non è più trascurabile*: crescere di flusso richiede correnti (e perdite Joule) eccessive. Le macchine lavorano quindi al *ginocchio* della curva.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p3-02.typ") /* figura sorgenti-c2-p3-02, pagina 21: Grafico cartesiano con asse orizzontale $N I$ [A-spire] e asse verticale $Phi$ [Wb]. Retta */
+    #include "../../figs/sorgenti-c2-p3-02.typ" /* figura sorgenti-c2-p3-02, pagina 21: Grafico cartesiano con asse orizzontale $N I$ [A-spire] e asse verticale $Phi$ [Wb]. Retta */
   ],
 )
 
@@ -63,7 +63,7 @@ dove $L_d = N^2 \/ cal(R)_d$ è l'*induttanza di dispersione*. Poiché $Phi_d$ s
     $ M = L_(A B) = lambda_(A B) / I_B = (N_A Phi_(A, B)) / I_B = L_(B A) $
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p3-03.typ") /* figura sorgenti-c2-p3-03, pagina 26: Sezione schematica di un trasformatore monofase con nucleo ferromagnetico chiuso: avvolgim */
+    #include "../../figs/sorgenti-c2-p3-03.typ" /* figura sorgenti-c2-p3-03, pagina 26: Sezione schematica di un trasformatore monofase con nucleo ferromagnetico chiuso: avvolgim */
   ],
 )
 

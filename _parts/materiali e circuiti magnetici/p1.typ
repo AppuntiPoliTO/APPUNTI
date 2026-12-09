@@ -21,7 +21,7 @@ Nei materiali ferromagnetici $mu_r$ dipende dal punto di lavoro: la struttura cr
     Riducendo $H$ da $+H_M$ a zero permane un'*induzione residua* $B_r$; per annullarla occorre un campo opposto pari al *campo coercitivo* $-H_c$. In eccitazione alternata simmetrica tra $-H_M$ e $+H_M$ il punto di lavoro percorre il *ciclo di isteresi*, la cui area rappresenta l'energia dissipata per unità di volume in un periodo.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p1-01.typ", caption: [Ciclo di isteresi simmetrico nel piano $H$--$B$: l'area racchiusa dal ciclo rappresenta l'energia dissipata per unità di volume in un periodo.]) /* figura sorgenti-c2-p1-01, pagina 18: Ciclo di isteresi simmetrico nel piano H-B con curva di prima magnetizzazione dall'origine */
+    #include "../../figs/sorgenti-c2-p1-01.typ" /* figura sorgenti-c2-p1-01, pagina 18: Ciclo di isteresi simmetrico nel piano H-B con curva di prima magnetizzazione dall'origine */
   ],
 )
 
@@ -43,7 +43,7 @@ $ p_"tot" = K_i f hat(B)^eta + K_"cp" f^2 hat(B)^2 quad ["W/kg"] $
     Per ridurre le perdite per correnti parassite si aumenta $rho$ aggiungendo silicio e si realizza il nucleo con *lamierini* sottili ($0.35 div 0.65 "mm"$) isolati e disposti #ipotesi[parallelamente al flusso $Phi (t)$], interrompendo i percorsi delle correnti parassite (dipendenza da $d^2$). I lamierini a *grani non orientati* (isotropi, $mu_r approx 10^3$) si impiegano in motori e generatori; quelli a *grani orientati*, ottenuti tramite laminazione a freddo ($mu_r approx 10^4$ lungo la laminazione), sono sfruttati per il pacco lamellare dei trasformatori.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p1-02.typ") /* figura sorgenti-c2-p1-02, pagina 34: Confronto tra due pacchi lamellari attraversati verticalmente dal flusso Phi(t). A sinistr */
+    #include "../../figs/sorgenti-c2-p1-02.typ" /* figura sorgenti-c2-p1-02, pagina 34: Confronto tra due pacchi lamellari attraversati verticalmente dal flusso Phi(t). A sinistr */
   ],
 )
 

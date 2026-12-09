@@ -24,7 +24,7 @@ I *materiali isolanti* separano elettricamente gli avvolgimenti dal nucleo ferro
     Gli isolanti rappresentano il primo limite termico delle macchine elettriche. Le *classi di isolamento* (CEI EN 62114) li distinguono in base alla *capacità di resistere alla temperatura* massima di esercizio (Y $90 degree "C"$, A $105 degree "C"$, E $120 degree "C"$, B $130 degree "C"$, F $155 degree "C"$, H $180 degree "C"$, fino a $250 degree "C"$). Un isolante garantisce le sue prestazioni per $20000 "h"$ #ipotesi[se non supera mai la sua temperatura di classe]. Secondo la *legge di invecchiamento*, un aumento di circa $10 degree "C"$ dimezza la vita utile attesa (e una riduzione di $10 degree "C"$ la raddoppia).
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c2-p2-01.typ") /* figura sorgenti-c2-p2-01, pagina 24: Grafico semilogaritmico qualitativo della legge di invecchiamento degli isolanti: asse ori */
+    #include "../../figs/sorgenti-c2-p2-01.typ" /* figura sorgenti-c2-p2-01, pagina 24: Grafico semilogaritmico qualitativo della legge di invecchiamento degli isolanti: asse ori */
   ],
 )
 
