@@ -24,8 +24,6 @@ Il sistema si completa con le *condizioni al contorno* sulla frontiera $S = S_f 
 Per caratterizzare il comportamento elastico di un materiale si applicano separatamente le singole componenti di tensione e si misurano le deformazioni prodotte.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Nella prova di trazione monoassiale su un materiale isotropo, in campo _lineare elastico_ (tratto iniziale $O A$ della curva $sigma$-$epsilon$), la dilatazione assiale è proporzionale alla tensione applicata tramite il *modulo di elasticità normale* (o *di Young*) $E$:
     $ epsilon_(x x) = sigma_(x x) / E $

@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.3cm, ```js
 const ST_AX = { stroke: "black", width: 0.75, headSize: 0.14, headAngle: 22 };
 const ST_BIG = { stroke: "#1f4e8c", width: 1.3, fill: null };
 const ST_SUB = { stroke: "#64748b", width: 0.9, fill: null };
