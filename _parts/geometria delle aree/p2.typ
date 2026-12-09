@@ -49,8 +49,6 @@ $ I_p = integral_0^R r^2 (2 pi r dif r) = (pi R^4) / 2 = (pi D^4) / 32, quad I_d
 Il teorema di trasposizione consente di trasferire i momenti d'inerzia tra assi paralleli e di calcolare quelli delle sezioni composte per somma dei singoli contributi.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Consideriamo una sezione di area $A$ e due rette parallele $r_1$ e $r_2$ a distanza $d$. Un elemento $dif A$ a distanza $a_1$ da $r_1$ dista $a_2 = a_1 + d$ da $r_2$, quindi:
 

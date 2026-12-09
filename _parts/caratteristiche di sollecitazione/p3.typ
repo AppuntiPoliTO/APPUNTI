@@ -23,8 +23,6 @@ $
 $
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     Lo studio si conduce riducendo tutte le azioni sull'asse $x$ dell'albero e scomponendo l'equilibrio nei due piani coordinati $x y$ e $x z$. Nel caso tipico di un *albero di cambio automobilistico* supportato da cuscinetti e dotato di ruote dentate elicoidali di raggio primitivo $r$, ogni ingranaggio trasmette sul dente tre componenti di forza:
     - la forza tangenziale $F_t$, che genera il momento torcente $M_t = F_t r$ e flette l'albero in un piano;

@@ -59,8 +59,6 @@ Il momento statico rispetto a una retta qualsiasi è quindi pari al prodotto del
 == Teorema di trasposizione e sezioni composte
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Consideriamo due rette parallele $y_1$ e $y_2$ poste a mutua distanza $d$, con distanze dal baricentro pari a $b_1$ e $b_2 = b_1 + d$. Noti $S_1 = integral_A z_1 dif A = A b_1$ e $S_2 = integral_A z_2 dif A = A b_2$, il momento statico rispetto all'asse $y_2$ si scrive:
 

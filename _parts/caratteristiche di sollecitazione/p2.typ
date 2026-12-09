@@ -18,8 +18,6 @@ Il tracciamento dei diagrammi di sforzo normale $N$, taglio $T$ e momento flette
 Applichiamo la procedura a una trave rettilinea isostatica di lunghezza $3 a$, con carrello in $A$, cerniera in $B$ e sbalzo a destra di $B$.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     I dati geometrici e di carico sono $a = 400 "mm"$, $F_1 = 2000 "N"$, $F_2 = 2000 "N"$ e $F_3 = 30000 "N"$. Le forze verticali $F_1$ e $F_2$ sono dirette verso il basso, rispettivamente a distanza $a$ da $A$ e all'estremità libera dello sbalzo, dove agisce anche la forza assiale $F_3$ diretta verso destra.
   ],
@@ -49,8 +47,6 @@ Quindi $H_B$ è diretta verso sinistra, $V_B$ verso l'alto e il carrello in $A$ 
 Consideriamo un portale piano isostatico formato da due sottostrutture collegate da una cerniera interna in $C$.
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     La sottostruttura 1 ($A F B C$) è vincolata a terra con una cerniera in $A$ e un carrello in $B$; la sottostruttura 2 ($C D E$) è appoggiata a terra tramite il carrello in $E$. I nodi $F$ e $D$ sono incastri interni rigidi. I dati geometrici e di carico sono $L = 2 "m"$ (con $A F = F B = B C = D E = L$ e $C D = 2 L$) e carico distribuito uniforme $q = 1000 "N/m"$, verticale verso il basso lungo $B D$ e orizzontale verso destra sul ritto $D E$.
   ],
