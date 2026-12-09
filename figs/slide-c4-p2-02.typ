@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0.0;
 const yTop = 3.6;
@@ -31,13 +31,7 @@ const rTerm = 0.07;
 const HEAD = 0.14;
 
 const COL_INK = "#000000";
-const COL_I = "#1f4e8c";
-const COL_V = "#8c3824";
-const COL_AUX = "#666666";
 
-const ST_WIRE = { stroke: COL_INK, width: 1.0, cap: "round", join: "miter" };
-const ST_COMP = { stroke: COL_INK, width: 1.0, fill: "white" };
-const ST_NODE = { stroke: COL_INK, width: 1.0, fill: COL_INK };
 const ST_TERM = { stroke: COL_INK, width: 1.0, fill: "white" };
 const ST_DASH = { stroke: COL_AUX, width: 0.5, dash: "dashed" };
 const ST_I = { stroke: COL_I, width: 0.9, headSize: HEAD };
@@ -74,7 +68,8 @@ line([xL1, yMid - hRL / 2], [xL1, yBot], ST_WIRE);
 // --- Componenti ---
 rect(xA - wA / 2, yA - hA / 2, wA, hA, ST_COMP);
 rect(xZL - wZL / 2, yTop - hZL / 2, wZL, hZL, ST_COMP);
-rect(xR1 - wR / 2, yMid - hRL / 2, wR, hRL, ST_COMP);
+line([xR1, yMid - hRL / 2], [xR1, yMid + hRL / 2], ST_WIRE);
+resistorZ(xR1, yMid, { horiz: false, len: hRL, amp: 0.20 });
 
 for (let i = 0; i < nCoils; i++) {
   const cy = (yMid - hRL / 2) + (2 * i + 1) * rCoil;

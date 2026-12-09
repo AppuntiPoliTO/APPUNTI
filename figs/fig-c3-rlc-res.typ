@@ -44,8 +44,8 @@ label("$R$", x1, yR, { anchor: "left", dx: -0.14, size: 8.5 });
 label("$omega_0$", xRes1, 0, { anchor: "below", dy: -0.14, size: 8.5 });
 label("$omega$", x1 + W, 0, { anchor: "below", dy: -0.14, size: 8.5 });
 label("$|overline(Z)(omega)|$", x1 + W / 2, H, { anchor: "above", dy: 0.14, size: 9 });
-label("capacitivo", x1 + 0.85, H - 0.35, { anchor: "center", size: 7.5, color: "#666666" });
-label("induttivo", x1 + W - 0.80, H - 0.35, { anchor: "center", size: 7.5, color: "#666666" });
+label("capacitivo", x1 + 0.78, yR * 0.45, { anchor: "center", size: 7.5, color: "#666666" });
+label("induttivo", x1 + 2.65, yR * 0.45, { anchor: "center", size: 7.5, color: "#666666" });
 
 // --- Pannello destro: |V_R / V| ---
 line(x2, 0, x2 + W, 0, ST_AXIS);

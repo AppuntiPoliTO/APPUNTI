@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0.0;
 const yTop = 4.2;
@@ -19,12 +19,9 @@ const COL_BLACK = "#000000";
 const COL_CURR = "#1f4e8c";
 const COL_VOLT = "#8c3824";
 
-const ST_WIRE = { stroke: COL_BLACK, width: 1.0 };
-const ST_COMP = { stroke: COL_BLACK, width: 1.0, fill: "white" };
-const ST_NODE = { stroke: COL_BLACK, width: 1.0, fill: COL_BLACK };
 const ST_TERM = { stroke: COL_BLACK, width: 1.0, fill: "white" };
-const ST_CURR = { stroke: COL_CURR, width: 0.9, head: "end", headSize: 0.14, headAngle: 25 };
-const ST_VOLT = { stroke: COL_VOLT, width: 0.9, head: "end", headSize: 0.14, headAngle: 25 };
+const ST_I = { stroke: COL_CURR, width: 0.9, head: "end", headSize: 0.15, headAngle: 25 };
+const ST_V = { stroke: COL_VOLT, width: 0.9, head: "end", headSize: 0.15, headAngle: 25 };
 
 // --- Helper freccia di tensione curva verso l'alto ---
 function voltageArc(xEnds, yLow, yHigh, bulge) {
@@ -33,7 +30,7 @@ function voltageArc(xEnds, yLow, yHigh, bulge) {
   const R = (h * h + bulge * bulge) / (2 * bulge);
   const cx = (xEnds - bulge) + R;
   const halfAng = deg(Math.atan2(h, R - bulge));
-  arcArrow(cx, cy, R, 180 + halfAng, 180 - halfAng, ST_VOLT);
+  arcArrow(cx, cy, R, 180 + halfAng, 180 - halfAng, ST_V);
   return [xEnds - bulge, cy];
 }
 
@@ -43,9 +40,9 @@ line(xA, yBot, x2, yBot, ST_WIRE);
 line(x1, yTop, x1, yBot, ST_WIRE);
 line(x2, yTop, x2, yBot, ST_WIRE);
 
-// --- Resistori ---
-rect(x1 - resW / 2, yResMid - resH / 2, resW, resH, ST_COMP);
-rect(x2 - resW / 2, yResMid - resH / 2, resW, resH, ST_COMP);
+// --- Resistori (zig-zag) ---
+resistorZ(x1, yResMid, { horiz: false, len: resH, amp: 0.24 });
+resistorZ(x2, yResMid, { horiz: false, len: resH, amp: 0.24 });
 
 // --- Nodi e morsetti ---
 circle(x1, yTop, rNode, ST_NODE);
@@ -54,9 +51,9 @@ circle(xA, yTop, rTerm, ST_TERM);
 circle(xA, yBot, rTerm, ST_TERM);
 
 // --- Correnti ---
-arrow([xA - 1.05, yTop], [xA - 0.18, yTop], ST_CURR);
-arrow([x1, yTop - 0.25], [x1, yTop - 0.95], ST_CURR);
-arrow([x2, yTop - 0.25], [x2, yTop - 0.95], ST_CURR);
+arrow([xA - 1.05, yTop], [xA - 0.18, yTop], ST_I);
+arrow([x1, yTop - 0.25], [x1, yTop - 0.95], ST_I);
+arrow([x2, yTop - 0.25], [x2, yTop - 0.95], ST_I);
 
 // --- Tensioni ---
 const pVab = voltageArc(xA - 0.15, yBot + 0.25, yTop - 0.25, 0.32);

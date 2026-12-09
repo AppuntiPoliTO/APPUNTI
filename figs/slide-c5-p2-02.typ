@@ -10,8 +10,8 @@ const ST_WIRE = { stroke: COL_MAIN, width: 1.0 };
 const ST_COMP = { stroke: COL_MAIN, width: 1.0, fill: "white" };
 const ST_GEN  = { stroke: COL_MAIN, width: 1.0, fill: null };
 const ST_NODE = { fill: COL_MAIN, stroke: COL_MAIN, width: 0.5 };
-const ST_CURR = { stroke: COL_CURR, width: 0.9, headSize: 0.14, headAngle: 24 };
-const ST_VOLT = { stroke: COL_VOLT, width: 0.9, headSize: 0.14, headAngle: 24 };
+const ST_CURR = { stroke: COL_CURR, width: 0.9, headSize: 0.17, headAngle: 24 };
+const ST_VOLT = { stroke: COL_VOLT, width: 0.9, headSize: 0.17, headAngle: 24 };
 
 const xL = 0.0;
 const xGen = 1.45;

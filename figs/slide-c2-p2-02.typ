@@ -52,7 +52,7 @@ polyline([[xSrc, yBot], [xSrc, yTop], [xLoadR, yTop], [xLoadR, yBot], [xSrc, yBo
 
 vsource(xSrc, yMid, R, true);
 
-rect(xRes - wRes / 2, yTop - hRes / 2, wRes, hRes, ST_COMP);
+resistorZ(xRes, yTop, { horiz: true, len: wRes, amp: 0.15 });
 rect(xLoadR - wLoad / 2, yMid - hLoad / 2, wLoad, hLoad, ST_BOX);
 
 circle(xTermR, yTop, rTerm, ST_COMP);
@@ -63,8 +63,8 @@ label("#align(center)[Rete \\ lineare]", [xBox0 + wBox / 2, yMid], { anchor: "ce
 label("$A$", [xTermL, yTop], { anchor: "above", dy: 0.16, size: 9 });
 label("$B$", [xTermL, yBot], { anchor: "below", dy: -0.16, size: 9 });
 
-label('$italic(E)_"th"$', [xSrc - R, yMid], { anchor: "left", dx: -0.16, size: 9 });
-label('$italic(R)_"th"$', [xRes, yTop + hRes / 2], { anchor: "above", dy: 0.16, size: 9 });
+label('$E_upright("th")$', [xSrc - R, yMid], { anchor: "left", dx: -0.16, size: 9 });
+label('$R_upright("th")$', [xRes, yTop + hRes / 2], { anchor: "above", dy: 0.16, size: 9 });
 label("$A$", [xTermR, yTop], { anchor: "above", dy: 0.16, size: 9 });
 label("$B$", [xTermR, yBot], { anchor: "below", dy: -0.16, size: 9 });
 ```)

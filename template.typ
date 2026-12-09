@@ -378,7 +378,7 @@
     inset: (x: 7pt, y: 6.5pt),
   )
   show table: set text(top-edge: "bounds", bottom-edge: "bounds")
-  show table: set par(leading: 0.65em, spacing: 0.75em)
+  show table: set par(justify: false, leading: 0.65em, spacing: 0.75em)
   // Equazioni senza numerino visivo (coerente con template di riferimento)
   set math.equation(numbering: n => numbering("(1.1)", counter(heading).get().first(), n))
   show math.equation.where(block: true): set block(above: 1.15em, below: 1.15em)

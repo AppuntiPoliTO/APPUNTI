@@ -41,7 +41,7 @@ arrow([xI0, y1 + 0.16], [xI1, y1 + 0.16], ST_CURR);
 label('$I_"in"$', [(xI0 + xI1) / 2, y1 + 0.16], { anchor: "above", dy: 0.14, size: 9, color: COL_I });
 
 const xV = 1.15;
-arcArrow(xV - 0.85, (y1 + y2) / 2, 1.08, -34, 34, ST_VOLT);
+arcArrow(xV - 0.85, (y1 + y2) / 2, 1.08, -34, 34, { stroke: COL_V, width: 0.95, headSize: 0.17, headAngle: 25 });
 label("$V_3$", [xV + 0.28, (y1 + y2) / 2], { anchor: "right", dx: 0.10, size: 9, color: COL_V });
 
 // --- Carico 1: stella equilibrata (Y) derivata in parallelo ---

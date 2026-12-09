@@ -36,9 +36,8 @@ line(x2, ySwBot, x2 + 0.40, ySwTop + 0.14, ST_WIRE);
 arcArrow(x2, ySwBot, 0.54, 96, 30, ST_SW_ARR);
 
 // --- Ramo 3: resistore R ---
-line(x3, yBot, x3, yMid - rh / 2, ST_WIRE);
-line(x3, yMid + rh / 2, x3, yTop, ST_WIRE);
-rect(x3 - rw / 2, yMid - rh / 2, rw, rh, ST_COMP);
+line(x3, yBot, x3, yTop, ST_WIRE);
+resistorZ(x3, yMid, { horiz: false, len: rh, amp: 0.17 });
 
 // --- Ramo 4: condensatore C ---
 line(x4, yBot, x4, yMid - cg / 2, ST_WIRE);

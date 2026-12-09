@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0.00;
 const yTop = 2.60;
@@ -25,12 +25,6 @@ const HEAD = 0.15;
 const rV = 0.85;
 const aV = 28;
 
-const ST_WIRE = { stroke: "#000000", width: 1.0 };
-const ST_COMP = { stroke: "#000000", width: 1.0, fill: "white" };
-const ST_NODE = { fill: "#000000", stroke: null };
-const ST_CURR = { stroke: "#1f4e8c", width: 0.9, headSize: HEAD };
-const ST_VOLT = { stroke: "#8c3824", width: 0.9, headSize: HEAD };
-
 // --- Conduttori principali ---
 line([xA1, yTop], [xA2, yTop], ST_WIRE);
 line([xA1, yBot], [xA2, yBot], ST_WIRE);
@@ -44,12 +38,12 @@ line([xA1 - R, yMid], [xA1 + R, yMid], ST_WIRE);
 arrow([xA1, yMid + R + 0.08], [xA1, yMid + R + 0.54], ST_CURR);
 
 // --- Ramo R1 e tensione V1 ---
-rect(xR1 - wResV / 2, yMid - hResV / 2, wResV, hResV, ST_COMP);
+resistorZ(xR1, yMid, { horiz: false, len: hResV, amp: 0.15 });
 const cxV1 = xR1 + 0.30 - rV * Math.cos(rad(aV));
 arcArrow(cxV1, yMid, rV, -aV, aV, ST_VOLT);
 
 // --- Ramo superiore R2 e corrente I2 ---
-rect(xR2 - wResH / 2, yTop - hResH / 2, wResH, hResH, ST_COMP);
+resistorZ(xR2, yTop, { horiz: true, len: wResH, amp: 0.15 });
 arrow([3.85, yTop], [4.35, yTop], ST_CURR);
 
 // --- Ramo centrale E1 ---
@@ -57,10 +51,10 @@ circle(xE1, yMid, R, ST_COMP);
 line([xE1, yMid - R], [xE1, yMid + R], ST_WIRE);
 
 // --- Ramo superiore R3 ---
-rect(xR3 - wResH / 2, yTop - hResH / 2, wResH, hResH, ST_COMP);
+resistorZ(xR3, yTop, { horiz: true, len: wResH, amp: 0.15 });
 
 // --- Ramo R4 ---
-rect(xR4 - wResV / 2, yMid - hResV / 2, wResV, hResV, ST_COMP);
+resistorZ(xR4, yMid, { horiz: false, len: hResV, amp: 0.15 });
 
 // --- Ramo A2 (destra) ---
 circle(xA2, yMid, R, ST_COMP);

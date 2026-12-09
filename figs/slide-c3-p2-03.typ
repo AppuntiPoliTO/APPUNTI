@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0.0;
 const yTop = 2.8;
@@ -35,17 +35,13 @@ const C_BLACK = "#000000";
 const C_CURR = "#1f4e8c";
 const C_VOLT = "#8c3824";
 
-const ST_WIRE = { width: 1.0, stroke: C_BLACK };
-const ST_COMP = { width: 1.0, stroke: C_BLACK, fill: "white" };
-const ST_CURR = { width: 0.9, stroke: C_CURR, headSize: 0.16 };
-
 // --- Helper componenti ---
 function resistorH(cx, cy) {
-  rect(cx - wR / 2, cy - hR / 2, wR, hR, ST_COMP);
+  resistorZ(cx, cy, { horiz: true, len: wR, amp: 0.15 });
 }
 
 function resistorV(cx, cy) {
-  rect(cx - hR / 2, cy - wR / 2, hR, wR, ST_COMP);
+  resistorZ(cx, cy, { horiz: false, len: wR, amp: 0.15 });
 }
 
 function capacitorH(cx, cy) {
@@ -123,8 +119,7 @@ arrow([6.08, yTop], [6.48, yTop], ST_CURR);
 
 // --- Etichette ---
 label("$overline(V)_s$", [x0 - rSrc - 0.16, yMid], { anchor: "left", size: 9, color: C_VOLT });
-label("$+$", [x0 + 0.16, yMid + rSrc + 0.22], { anchor: "right", size: 9, color: C_VOLT });
-label("$-$", [x0 + 0.16, yMid - rSrc - 0.22], { anchor: "right", size: 9, color: C_VOLT });
+label("$+$", [x0 - 0.22, yMid + rSrc + 0.18], { anchor: "center", size: 9, color: C_VOLT });
 
 label("$A$", [xAB, yTop], { anchor: "above", dy: 0.20, size: 9, color: C_BLACK });
 label("$B$", [xAB, yBot], { anchor: "below", dy: -0.20, size: 9, color: C_BLACK });

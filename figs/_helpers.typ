@@ -32,6 +32,41 @@ function isource(cx, cy, r = 0.36, up = true) {
   const y2 = up ? cy + r + 0.50 : cy - r - 0.50;
   arrow([cx, y1], [cx, y2], ST_CURR);
 }
+
+// Resistore a zig-zag (stile Lazzeroni), maschera il filo sottostante
+function resistorZ(cx, cy, { horiz = true, len = 0.84, amp = 0.16, peaks = 6 } = {}) {
+  const dx = len / peaks;
+  const pts = [[-len / 2, 0]];
+  for (let k = 0; k < peaks; k++) {
+    pts.push([-len / 2 + (k + 0.5) * dx, (k % 2 === 0 ? 1 : -1) * amp]);
+  }
+  pts.push([len / 2, 0]);
+  group(() => {
+    translate(cx, cy);
+    if (!horiz) rotate(90);
+    rect(-len / 2 + 0.01, -amp - 0.04, len - 0.02, 2 * amp + 0.08, { fill: "white", stroke: null });
+    polyline(pts, { stroke: COL_NET, width: 1.0, join: "miter", cap: "round" });
+  });
+}
+
+function resistorZBetween(p1, p2, len = 1.08, amp = 0.19, peaks = 6) {
+  line(p1, p2, ST_WIRE);
+  const m = mid(p1, p2);
+  const ang = deg(Math.atan2(p2[1] - p1[1], p2[0] - p1[0]));
+  const dx = len / peaks;
+  const pts = [[-len / 2, 0]];
+  for (let k = 0; k < peaks; k++) {
+    pts.push([-len / 2 + (k + 0.5) * dx, (k % 2 === 0 ? 1 : -1) * amp]);
+  }
+  pts.push([len / 2, 0]);
+  group(() => {
+    translate(m[0], m[1]);
+    rotate(ang);
+    rect(-len / 2 + 0.01, -amp - 0.04, len - 0.02, 2 * amp + 0.08, { fill: "white", stroke: null });
+    polyline(pts, { stroke: COL_NET, width: 1.0, join: "miter", cap: "round" });
+  });
+  return m;
+}
 ```.text
 
 #let circuit-draw(unit: 1cm, code) = jsdraw(

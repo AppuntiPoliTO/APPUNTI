@@ -163,7 +163,7 @@ label("$overline(Z)_l$", [xZI, yTop + hZI / 2], {
 label("$C$", [xCap - capW / 2, yMid], {
   anchor: "left", dx: -0.15, size: LBL_SIZE, color: COL_BLK
 });
-label('$overline(I)_"C"$', [xCap + 0.16, yTop - 0.36], {
+label("$overline(I)_C$", [xCap + 0.16, yTop - 0.36], {
   anchor: "right", dx: 0.15, size: LBL_SIZE, color: COL_CUR
 });
 label("$overline(I)$", [xLoad + 0.16, (yTop - 0.10 + yZU + hZU / 2 + 0.12) / 2], {
@@ -172,7 +172,7 @@ label("$overline(I)$", [xLoad + 0.16, (yTop - 0.10 + yZU + hZU / 2 + 0.12) / 2],
 label("$overline(V)$", [vCx - rV, yZU], {
   anchor: "left", dx: -0.10, size: LBL_SIZE, color: COL_VOL
 });
-label('$overline(Z)_"U"$', [xLoad + wZU / 2, yZU], {
+label("$overline(Z)_U$", [xLoad + wZU / 2, yZU], {
   anchor: "right", dx: 0.15, size: LBL_SIZE, color: COL_BLK
 });
 label("$P', Q'$", [xSec1, yFlow - 0.06], {

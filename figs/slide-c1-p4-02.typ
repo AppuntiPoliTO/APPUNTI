@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const R = 2.0;
 const y0 = 1.2;
@@ -13,22 +13,10 @@ const rNode = 0.065;
 const rTerm = 0.075;
 
 const COL_BLACK = "#000000";
-const ST_WIRE = { stroke: COL_BLACK, width: 1.0 };
-const ST_COMP = { stroke: COL_BLACK, width: 1.0, fill: "white" };
-const ST_NODE = { stroke: COL_BLACK, width: 1.0, fill: COL_BLACK };
 const ST_TERM = { stroke: COL_BLACK, width: 1.0, fill: "white" };
 
-// --- Helper resistore lungo un segmento ---
 function resistorBetween(p1, p2) {
-  line(p1, p2, ST_WIRE);
-  const m = mid(p1, p2);
-  const ang = deg(Math.atan2(p2[1] - p1[1], p2[0] - p1[0]));
-  group(() => {
-    translate(m[0], m[1]);
-    rotate(ang);
-    rect(-resLen / 2, -resThick / 2, resLen, resThick, ST_COMP);
-  });
-  return m;
+  return resistorZBetween(p1, p2, resLen, 0.19);
 }
 
 // --- Geometria stella (sinistra) ---

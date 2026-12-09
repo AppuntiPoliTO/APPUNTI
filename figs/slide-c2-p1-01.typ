@@ -1,16 +1,10 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const COL_MAIN = "#000000";
-const COL_I = "#1f4e8c";
-const COL_V = "#8c3824";
-const COL_AUX = "#666666";
-
-const ST_WIRE = { stroke: COL_MAIN, width: 1.0 };
-const ST_COMP = { stroke: COL_MAIN, width: 1.0, fill: "white" };
-const ST_I = { stroke: COL_I, width: 0.9, headSize: 0.14, headAngle: 25 };
-const ST_V = { stroke: COL_V, width: 0.9, headSize: 0.14, headAngle: 25 };
+const ST_I = { stroke: COL_I, width: 0.9, headSize: 0.15, headAngle: 25 };
+const ST_V = { stroke: COL_V, width: 0.9, headSize: 0.15, headAngle: 25 };
 const ST_MESH = { stroke: COL_AUX, width: 0.5, dash: "dashed" };
 const ST_MESH_ARR = { stroke: COL_AUX, width: 0.5, headSize: 0.14, headAngle: 25 };
 
@@ -32,7 +26,7 @@ const yI3 = 1.75;
 
 // --- Helper geometrici ---
 function drawResistor(x, y) {
-  rect(x - rw / 2, y - rh / 2, rw, rh, ST_COMP);
+  resistorZ(x, y, { horiz: false, len: rh, amp: 0.16 });
 }
 
 function drawVoltageSource(x, y) {

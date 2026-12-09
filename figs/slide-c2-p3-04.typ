@@ -33,7 +33,8 @@ line(xR1 + r1W / 2, yTop, xSwL, yTop, ST_WIRE);
 line(xSwR, yTop, x4, yTop, ST_WIRE);
 
 // --- Resistore orizzontale R1 ---
-rect(xR1 - r1W / 2, yTop - r1H / 2, r1W, r1H, ST_COMP);
+line(x1, yTop, xSwL, yTop, ST_WIRE);
+resistorZ(xR1, yTop, { horiz: true, len: r1W, amp: 0.16 });
 
 // --- Interruttore orizzontale (si apre a t = 0) ---
 line(xSwL, yTop, xSwR - 0.06, yTop + 0.44, ST_WIRE);
@@ -58,9 +59,8 @@ line(x3 - cW / 2, yMid - cG / 2, x3 + cW / 2, yMid - cG / 2, ST_WIRE);
 line(x3 - cW / 2, yMid + cG / 2, x3 + cW / 2, yMid + cG / 2, ST_WIRE);
 
 // --- Ramo 4: resistore R2 ---
-line(x4, yBot, x4, yMid - r2H / 2, ST_WIRE);
-line(x4, yMid + r2H / 2, x4, yTop, ST_WIRE);
-rect(x4 - r2W / 2, yMid - r2H / 2, r2W, r2H, ST_COMP);
+line(x4, yBot, x4, yTop, ST_WIRE);
+resistorZ(x4, yMid, { horiz: false, len: r2H, amp: 0.16 });
 
 // --- Nodi ---
 for (const x of [x2, x3]) {

@@ -15,8 +15,8 @@ line(I, Ip, { stroke: COL_AUX, width: 0.65, dash: "dashed" });
 line(IC, Ip, { stroke: COL_AUX, width: 0.65, dash: "dashed" });
 
 // Archi degli sfasamenti
-const rPhi = 1.15;
-const rPhiP = 1.90;
+const rPhi = 1.00;
+const rPhiP = 1.48;
 arcArrow(0, 0, rPhi, 0, phiDeg, { stroke: COL_I, width: 0.55, headSize: 0.13 });
 arcArrow(0, 0, rPhiP, 0, phiPDeg, { stroke: COL_WAVE, width: 0.55, headSize: 0.13 });
 
@@ -32,6 +32,6 @@ label("$overline(I)_C$", [0, IC[1] * 0.55], { anchor: "left", dx: -0.16, size: 9
 label("$overline(I)_C$", [I[0], (I[1] + Ip[1]) / 2], { anchor: "right", dx: 0.16, size: 8.5, color: COL_AUX });
 label("$overline(I)$", [I[0] * 0.55, I[1] * 0.55], { anchor: "below-left", dx: -0.06, dy: -0.06, size: 9, color: COL_I });
 label("$overline(I)' = overline(I) + overline(I)_C$", [Ip[0], Ip[1]], { anchor: "right", dx: 0.14, size: 9, color: COL_WAVE });
-label("$phi$", polar(rPhi + 0.25, phiDeg * 0.62), { anchor: "center", size: 8.5, color: COL_I });
-label("$phi'$", polar(rPhiP + 0.25, phiPDeg * 0.52), { anchor: "center", size: 8.5, color: COL_WAVE });
+label("$phi$", polar(1.22, phiDeg * 0.65), { anchor: "center", size: 8.5, color: COL_I });
+label("$phi'$", polar(1.70, phiPDeg * 0.48), { anchor: "center", size: 8.5, color: COL_WAVE });
 ```)

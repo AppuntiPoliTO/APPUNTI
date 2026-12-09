@@ -33,22 +33,22 @@ line([x4, yBot], [x4, yTop], ST_WIRE);
 
 // --- Ramo 1: E1 e R1 ---
 vsource(x1, ySrc, R, true);
-rect(x1 - wRes / 2, yRes - hRes / 2, wRes, hRes, ST_COMP);
+resistorZ(x1, yRes, { horiz: false, len: hRes, amp: 0.15 });
 arrow([x1, 2.95], [x1, 3.42], ST_CURR);
 arcArrow(x1 + 0.30 - rV * Math.cos(rad(aV)), yRes, rV, aV, -aV, ST_VOLT);
 
 // --- Ramo 2: E2 e R2 ---
 vsource(x2, ySrc, R, false);
-rect(x2 - wRes / 2, yRes - hRes / 2, wRes, hRes, ST_COMP);
+resistorZ(x2, yRes, { horiz: false, len: hRes, amp: 0.15 });
 arrow([x2, 3.42], [x2, 2.95], ST_CURR);
 arcArrow(x2 + 0.30 - rV * Math.cos(rad(aV)), yRes, rV, -aV, aV, ST_VOLT);
 
 // --- Ramo 3: A3 e R3 ---
 isource(x3, ySrc, R, true);
-rect(x3 - wRes / 2, yRes - hRes / 2, wRes, hRes, ST_COMP);
+resistorZ(x3, yRes, { horiz: false, len: hRes, amp: 0.15 });
 
 // --- Ramo 4: R4 ---
-rect(x4 - wRes / 2, yRes4 - hRes / 2, wRes, hRes, ST_COMP);
+resistorZ(x4, yRes4, { horiz: false, len: hRes, amp: 0.15 });
 arrow([x4, 3.42], [x4, 2.95], ST_CURR);
 arcArrow(x4 - 0.30 + rV * Math.cos(rad(aV)), yRes4, rV, 180 + aV, 180 - aV, ST_VOLT);
 
