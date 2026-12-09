@@ -193,10 +193,10 @@ label("$x$", [xOp + 1.38, -0.10], { anchor: "below", dy: -0.05, size: 10 });
 // --- Etichette vista destra ---
 label("$y$", [xCs + 0.22, R_sec + 0.68], { anchor: "center", size: 10.5 });
 label("$z$", [xCs - R_sec - 0.68, -0.16], { anchor: "center", size: 10.5 });
-label("$theta$", [xCs - 0.72, -0.40], { anchor: "center", size: 9.5 });
+label("$theta$", [xCs - 0.72, -0.30], { anchor: "center", size: 9.5 });
 label("$B_0$", [P_B0[0] - 0.34, P_B0[1] - 0.16], { anchor: "center", size: 9.5 });
 label("$B$", [P_B[0] - 0.36, P_B[1] - 0.14], { anchor: "center", size: 9.5 });
-label("$r_1$", [mid(C, P_B, 0.56)[0] - 0.28, mid(C, P_B, 0.56)[1] + 0.08], { anchor: "center", size: 9.5 });
+label("$r_1$", [mid(C, P_B, 0.75)[0] - 0.17, mid(C, P_B, 0.75)[1] + 0.07], { anchor: "center", size: 9.5 });
 label("$d A_1$", [P_B[0] + 0.48, P_B[1] + 0.16], { anchor: "center", size: 9.5 });
 label("$d F_1$", [F1_end[0] + 0.26, F1_end[1] - 0.30], { anchor: "center", size: 9.5 });
 label("$r_2$", mid(C, P_2, 0.52), { anchor: "above", dy: 0.09, size: 9.5 });

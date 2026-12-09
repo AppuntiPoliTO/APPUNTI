@@ -27,7 +27,7 @@ drawCantilever(xa0, xa1, ySch);
 arrow([xa1, ySch + 0.72], [xa1, ySch + 0.04], ST_LOAD);
 label("$P$", [xa1 + 0.25, ySch + 0.48], { anchor: "center", size: 9.5, color: "#8c3824" });
 label("$A$", [xa0 - 0.24, ySch + 0.28], { anchor: "center", size: 9 });
-label("(a) Carico concentrato $P$", [(xa0 + xa1) / 2, ySch + 0.85], { anchor: "center", size: 9.2 });
+label("(a) Carico concentrato $P$", [(xa0 + xa1) / 2, ySch + 1.06], { anchor: "center", size: 9.2 });
 
 // Diagramma T = +P costante
 polygon([[xa0, yT], [xa0, yT + 0.55], [xa1, yT + 0.55], [xa1, yT]], ST_DIAG_T);
@@ -53,7 +53,7 @@ for (let i = 0; i <= 6; i++) {
 }
 label("$q$", [(xb0 + xb1) / 2, ySch + 0.74], { anchor: "center", size: 9.5, color: "#8c3824" });
 label("$A$", [xb0 - 0.24, ySch + 0.28], { anchor: "center", size: 9 });
-label("(b) Carico distribuito $q$", [(xb0 + xb1) / 2, ySch + 1.12], { anchor: "center", size: 9.2 });
+label("(b) Carico distribuito $q$", [(xb0 + xb1) / 2, ySch + 1.06], { anchor: "center", size: 9.2 });
 
 // Diagramma T lineare da +ql a 0
 polygon([[xb0, yT], [xb0, yT + 0.65], [xb1, yT]], ST_DIAG_T);

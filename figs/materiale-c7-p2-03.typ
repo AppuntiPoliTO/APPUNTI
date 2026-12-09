@@ -116,8 +116,8 @@ const y0 = 0.05;
   arrow([xC, y0], [xC, yC3], ST_DIM);
 
   label("$B$", [xB - 0.26, y0 + 0.36], { anchor: "center", size: 8.5 });
-  label("$C$", [xC + 0.18, y0 - 0.10], { anchor: "center", size: 8.5 });
-  label("$v_3$", [xC + 0.24, (y0 + yC3) / 2], { anchor: "center", size: 9, color: "#2e6b3e" });
+  label("$C$", [xC - 0.18, y0 + 0.18], { anchor: "center", size: 8.5 });
+  label("$v_3$", [xC + 0.26, (y0 + yC3) / 2], { anchor: "center", size: 9, color: "#2e6b3e" });
   label("(3) Mensola $B C$ con $F_2$", [cx, -H / 2 + 0.28], { anchor: "center", size: 8.6 });
 }
 ```)

@@ -151,7 +151,7 @@ label("$N_x$", [0.24, 0.30], { anchor: "center", size: 11.5, color: COL_X });
 label("$M_x$", [-0.14, -0.86], { anchor: "center", size: 11.5, color: COL_X });
 
 label("$T_y$", [-1.58, 1.84], { anchor: "center", size: 11.5, color: COL_Y });
-label("$M_y$", [-0.64, 1.04], { anchor: "center", size: 11.5, color: COL_Y });
+label("$M_y$", [-0.45, 1.16], { anchor: "center", size: 11.5, color: COL_Y });
 
 label("$T_z$", [-2.62, -0.34], { anchor: "center", size: 11.5, color: COL_Z });
 label("$M_z$", [-1.85, -1.16], { anchor: "center", size: 11.5, color: COL_Z });
