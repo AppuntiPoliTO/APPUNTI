@@ -60,7 +60,6 @@ Esse formano una terna simmetrica diretta sfasata di $-phi$ rispetto alle tensio
 Consideriamo ora una terna simmetrica di generatori a stella collegata a un carico a triangolo.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
   [
     Nel *circuito Y-$Delta$*, ogni impedenza del carico è sottoposta alla tensione concatenata ($overline(V)_(1 2)$, $overline(V)_(2 3)$, $overline(V)_(3 1)$). Le correnti nei lati del triangolo sono le *correnti di fase* ($overline(I)_(1 2)$, $overline(I)_(2 3)$, $overline(I)_(3 1)$), distinte dalle *correnti di linea* ($overline(I)_1$, $overline(I)_2$, $overline(I)_3$) sui conduttori di alimentazione.
   ],
