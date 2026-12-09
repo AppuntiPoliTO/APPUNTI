@@ -1,13 +1,15 @@
 #import "../../figs/_helpers.typ": fig-safe, img-flag
 #import "../../template.typ": *
 
-== Topologia di un circuito
+#block(breakable: false)[
+  == Topologia di un circuito
 
-Le equazioni costitutive descrivono ogni bipolo isolato, ma per analizzare un circuito occorrono anche le relazioni imposte dalle connessioni tra i componenti, indipendenti dalla loro natura fisica. Nel modello a parametri concentrati le lunghezze dei collegamenti non compaiono nelle equazioni: ciò che conta non è la geometria del disegno, ma la *topologia*, descritta da quattro entità:
-- *nodo*: punto di connessione tra più terminali di componenti;
-- *lato*: insieme di componenti collegati in sequenza senza nodi intermedi;
-- *maglia*: qualsiasi insieme di lati che forma un percorso chiuso;
-- *maglia elementare* (o *anello*): maglia che non contiene altre maglie al suo interno.
+  Le equazioni costitutive descrivono ogni bipolo isolato, ma per analizzare un circuito occorrono anche le relazioni imposte dalle connessioni tra i componenti, indipendenti dalla loro natura fisica. Nel modello a parametri concentrati le lunghezze dei collegamenti non compaiono nelle equazioni: ciò che conta non è la geometria del disegno, ma la *topologia*, descritta da quattro entità:
+  - *nodo*: punto di connessione tra più terminali di componenti;
+  - *lato*: insieme di componenti collegati in sequenza senza nodi intermedi;
+  - *maglia*: qualsiasi insieme di lati che forma un percorso chiuso;
+  - *maglia elementare* (o *anello*): maglia che non contiene altre maglie al suo interno.
+]
 
 #domanda-esame(numero: 5)[Leggi di Kirchhoff: a cosa si applicano, perché non dipendono dal tipo di componente e quante sono le equazioni indipendenti.]
 == Leggi di Kirchhoff
@@ -48,8 +50,8 @@ In un #ipotesi[circuito connesso] con $n$ nodi e $l$ lati, le LKC scritte a tutt
 
 == Ipotesi fondamentale del metodo circuitale
 
-Le leggi di Kirchhoff impongono un bilancio istantaneo, ma i segnali elettromagnetici si propagano a velocità finita, prossima a quella della luce nel vuoto $c approx 3 dot 10^8 "m/s"$. Su una struttura di dimensione caratteristica $L$, il ritardo di propagazione è $Delta tau = L \/ c$: se $Delta tau$ è confrontabile con il periodo $T = 1 \/ f$ del segnale, le variazioni non raggiungono simultaneamente tutti i lati e le leggi di Kirchhoff decadono. L'ipotesi fondamentale del metodo circuitale è quindi la propagazione istantanea, ovvero che la #ipotesi[dimensione fisica del circuito sia trascurabile rispetto alla lunghezza d'onda] $lambda = c T = c \/ f$:
+Le leggi di Kirchhoff impongono un bilancio istantaneo, ma i segnali elettromagnetici si propagano a velocità finita, prossima a quella della luce nel vuoto $c approx 3 dot 10^8 #u("m/s")$. Su una struttura di dimensione caratteristica $L$, il ritardo di propagazione è $Delta tau = L \/ c$: se $Delta tau$ è confrontabile con il periodo $T = 1 \/ f$ del segnale, le variazioni non raggiungono simultaneamente tutti i lati e le leggi di Kirchhoff decadono. L'ipotesi fondamentale del metodo circuitale è quindi la propagazione istantanea, ovvero che la #ipotesi[dimensione fisica del circuito sia trascurabile rispetto alla lunghezza d'onda] $lambda = c T = c \/ f$:
 
 $ L << lambda = c T = c / f $
 
-A frequenza industriale ($f = 50 "Hz"$) risulta $lambda = 6000 "km"$ e la condizione è quasi sempre soddisfatta negli impianti di potenza, mentre può venir meno ad alta frequenza o su linee di trasmissione molto estese.
+A frequenza industriale ($f = 50 #u("Hz")$) risulta $lambda = 6000 #u("km")$ e la condizione è quasi sempre soddisfatta negli impianti di potenza, mentre può venir meno ad alta frequenza o su linee di trasmissione molto estese. Ad esempio, su una linea lunga $L = 1 #u("m")$, il ritardo $Delta tau approx 3.3 #u("ns")$ è del tutto trascurabile a $50 #u("Hz")$ ($T = 20 #u("ms")$), ma rappresenta circa $1 \/ 3$ del periodo a $100 #u("MHz")$ ($T = 10 #u("ns")$).

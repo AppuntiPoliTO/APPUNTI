@@ -20,32 +20,63 @@ Il *teorema di sovrapposizione degli effetti* traduce in forma circuitale la pro
   ],
 )
 
-Consideriamo la rete a due maglie introdotta nella sezione precedente, alimentata dai generatori $E_1$ ed $E_2$ con resistori $R_1$, $R_2$ nei rami laterali ed $R_3$ nel ramo centrale. Per determinare la tensione $V_3$ ai capi di $R_3$ e la corrente $I_3 = V_3 \/ R_3$, esprimiamo la risposta complessiva come somma dei due contributi $V_3 = V_3^((E_1)) + V_3^((E_2))$ e $I_3 = I_3' + I_3''$, mantenendo in ciascun sottocircuito gli stessi versi di riferimento della rete originale.
+Consideriamo la rete a due maglie introdotta nella sezione precedente, alimentata dai generatori $E_1$ ed $E_2$ con resistori $R_1$, $R_2$ nei rami laterali ed $R_3$ nel ramo centrale. Per determinare la tensione $V_3$ ai capi di $R_3$ e la corrente $I_3 = V_3 \/ R_3$, esprimiamo la risposta complessiva come somma dei due contributi $V_3 = V_3^((E_1)) + V_3^((E_2))$ e $I_3 = I'_3 + I''_3$, mantenendo in ciascun sottocircuito gli stessi versi di riferimento della rete originale.
 
 Passivando $E_2$ (cortocircuito), $R_2$ ed $R_3$ risultano in parallelo con resistenza $R_(p 1) = R_2 R_3 \/ (R_2 + R_3)$ in serie a $R_1$; per il partitore di tensione:
 
-$ V_3^((E_1)) = E_1 R_(p 1) / (R_1 + R_(p 1)) ==> I_3' = V_3^((E_1)) / R_3 = (E_1 R_2) / (R_1 R_2 + R_1 R_3 + R_2 R_3) $
+$ V_3^((E_1)) = E_1 R_(p 1) / (R_1 + R_(p 1)) ==> I'_3 = V_3^((E_1)) / R_3 = (E_1 R_2) / (R_1 R_2 + R_1 R_3 + R_2 R_3) $
 
 Simmetricamente, passivando $E_1$ (cortocircuito) e lasciando attivo $E_2$, si ha $R_(p 2) = R_1 R_3 \/ (R_1 + R_3)$ in serie a $R_2$:
 
-$ V_3^((E_2)) = E_2 R_(p 2) / (R_2 + R_(p 2)) ==> I_3'' = V_3^((E_2)) / R_3 = (E_2 R_1) / (R_1 R_2 + R_1 R_3 + R_2 R_3) $
+$ V_3^((E_2)) = E_2 R_(p 2) / (R_2 + R_(p 2)) ==> I''_3 = V_3^((E_2)) / R_3 = (E_2 R_1) / (R_1 R_2 + R_1 R_3 + R_2 R_3) $
 
 Sommando i due contributi si ritrova la soluzione esatta:
 
-$ I_3 = I_3' + I_3'' = (E_1 R_2 + E_2 R_1) / (R_1 R_2 + R_1 R_3 + R_2 R_3) $
+$ I_3 = I'_3 + I''_3 = (E_1 R_2 + E_2 R_1) / (R_1 R_2 + R_1 R_3 + R_2 R_3) $
 
 Ogni sottocircuito ha un'unica sorgente attiva e si risolve con riduzioni serie-parallelo e partitori; per contro, occorre risolvere tanti sottocircuiti quanti sono i generatori.
 
 === Sovrapposizione e potenza
 
-La potenza elettrica è una grandezza *quadratica* nelle variabili di rete ($P = V I = R I^2 = V^2 \/ R$) e quindi _non lineare_. Di conseguenza il teorema di sovrapposizione non può essere applicato direttamente alle potenze. Sul resistore $R_3$, dove la corrente totale è $I_3 = I_3' + I_3''$, la potenza effettivamente assorbita vale:
+La potenza elettrica è una grandezza *quadratica* nelle variabili di rete ($P = V I = R I^2 = V^2 \/ R$) e quindi _non lineare_. Di conseguenza il teorema di sovrapposizione non può essere applicato direttamente alle potenze. Sul resistore $R_3$, dove la corrente totale è $I_3 = I'_3 + I''_3$, la potenza effettivamente assorbita vale:
 
-$ P_(R 3) = R_3 I_3^2 = R_3 (I_3' + I_3'')^2 = R_3 (I_3')^2 + R_3 (I_3'')^2 + 2 R_3 I_3' I_3'' $
+$ P_(R 3) = R_3 I_3^2 = R_3 (I'_3 + I''_3)^2 = R_3 (I'_3)^2 + R_3 (I''_3)^2 + 2 R_3 I'_3 I''_3 $
 
-Il termine misto $2 R_3 I_3' I_3''$, in generale diverso da zero, rende $P_(R 3) != P_(R 3)' + P_(R 3)''$.
+Il termine misto $2 R_3 I'_3 I''_3$, in generale diverso da zero, rende $P_(R 3) != P'_(R 3) + P''_(R 3)$.
 
 #nota-attenzione(titolo: "Attenzione — La potenza non si sovrappone")[
   Per calcolare la potenza assorbita o erogata da un bipolo mediante sovrapposizione degli effetti, si sommano prima i contributi parziali di tensione e corrente fino a ottenere le grandezze totali $V$ e $I$, e solo alla fine si calcola $P = V I$ (oppure $R I^2$). Sommare le potenze calcolate nei singoli sottocircuiti trascura il doppio prodotto ed è sempre errato.
+]
+
+#esempio-esame[Sovrapposizione degli effetti in una rete resistiva][
+  #grid(
+    columns: (1.1fr, 0.9fr),
+    column-gutter: 1.2em,
+    align: (left + horizon, center + horizon),
+    [
+      Nel circuito in figura sono assegnati $E_1 = 15 #u("V")$, $A_1 = 2 #u("A")$, $A_2 = 5 #u("A")$, $R_1 = 45 #u("Ω")$, $R_2 = 15 #u("Ω")$, $R_3 = 18 #u("Ω")$ e $R_4 = 12 #u("Ω")$. Calcolare la corrente $I_2$ mediante sovrapposizione degli effetti, la tensione $V_1$ ai capi di $R_1$ e la potenza erogata dal generatore $A_1$.
+    ],
+    [
+      #fig-safe(include "../../figs/slide-c2-p2-04.typ") /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
+    ],
+  )
+
+  *Calcolo di $I_2$ per sovrapposizione.* Scriviamo $I_2 = I'_2 + I''_2 + I'''_2$ attivando un generatore alla volta:
+  - _contributo di $A_1$_ ($E_1$ cortocircuito, $A_2$ circuito aperto): il cortocircuito al posto di $E_1$ chiude a massa il nodo centrale, cortocircuitando $R_3$ ed $R_4$ e ponendo $R_1$ ed $R_2$ in parallelo rispetto ad $A_1$; per il partitore di corrente $I'_2 = A_1 R_1 \/ (R_1 + R_2) = 2 dot 45 \/ (45 + 15) = 1.5 #u("A")$;
+  - _contributo di $E_1$_ ($A_1$ e $A_2$ circuiti aperti): nella maglia sinistra $R_1$ ed $R_2$ sono in serie ai capi di $E_1$, che spinge corrente verso sinistra (opposta a $I_2$), quindi $I''_2 = - E_1 \/ (R_1 + R_2) = - 15 \/ (45 + 15) = - 0.25 #u("A")$;
+  - _contributo di $A_2$_ ($E_1$ cortocircuito, $A_1$ circuito aperto): il cortocircuito centrale cortocircuita la sottorete sinistra ($R_1$, $R_2$), quindi $I'''_2 = 0 #u("A")$.
+
+  Sommando i tre contributi:
+
+  $ I_2 = I'_2 + I''_2 + I'''_2 = 1.5 - 0.25 + 0 = 1.25 #u("A") $
+
+  *Calcolo di $V_1$ e della potenza erogata da $A_1$.* Dalla LKT alla maglia formata da $R_1$, $R_2$ ed $E_1$:
+
+  $ V_1 = E_1 + R_2 I_2 = 15 + 15 dot 1.25 = 33.75 #u("V") $
+
+  Poiché $A_1$ è in parallelo a $R_1$ con la corrente uscente dal morsetto positivo di $V_1$ (convenzione dei generatori), la potenza erogata da $A_1$ vale:
+
+  $ P_(A 1) = V_1 A_1 = 33.75 dot 2 = 67.5 #u("W") $
 ]
 
 #domanda-esame(numero: 9)[Equivalenti di Thevenin e di Norton: come si calcolano $E_"th"$, $R_"th"$ e $A_"no"$.]
@@ -110,10 +141,8 @@ La *formula di Millman* (corollario di Millman) fornisce in forma chiusa la tens
 Esprimiamo la corrente di ciascun ramo in funzione di $V_(A B)$ tramite LKT e relazioni costitutive:
 
 $
-  I_1 &= (E_1 - V_(A B)) / R_1 \
-  I_2 &= (E_2 + V_(A B)) / R_2 \
-  I_3 &= A_3 \
-  I_4 &= V_(A B) / R_4
+  I_1 &= (E_1 - V_(A B)) / R_1, &quad I_2 &= (E_2 + V_(A B)) / R_2 \
+  I_3 &= A_3, &quad I_4 &= V_(A B) / R_4
 $
 
 Imponendo la LKC al nodo $A$, $I_1 - I_2 + I_3 - I_4 = 0$, si ottiene:
@@ -131,33 +160,6 @@ Nota $V_(A B)$, le correnti di tutti i rami seguono immediatamente dalle relazio
   Un resistore in serie a un generatore ideale di corrente non compare al denominatore della formula di Millman perché la corrente del ramo è imposta dal generatore indipendentemente da $V_(A B)$ (e passivando il generatore il ramo diventa un circuito aperto). La formula di Millman è inoltre il metodo più rapido per calcolare $E_"th" = V_(A B)$ quando la rete a vuoto ha due soli nodi.
 ]
 
-=== Esempio d'esame: Sovrapposizione degli effetti in una rete resistiva
-
-#grid(
-  columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
-  [
-    Nel circuito in figura sono assegnati $E_1 = 15 "V"$, $A_1 = 2 "A"$, $A_2 = 5 "A"$, $R_1 = 45 Omega$, $R_2 = 15 Omega$, $R_3 = 18 Omega$ e $R_4 = 12 Omega$. Calcolare la corrente $I_2$ mediante sovrapposizione degli effetti, la tensione $V_1$ ai capi di $R_1$ e la potenza erogata dal generatore $A_1$.
-  ],
-  [
-    #fig-safe(include "../../figs/slide-c2-p2-04.typ") /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
-  ],
-)
-
-*Calcolo di $I_2$ per sovrapposizione.* Scriviamo $I_2 = I_2' + I_2'' + I_2'''$ attivando un generatore alla volta:
-- _contributo di $A_1$_ ($E_1$ cortocircuito, $A_2$ circuito aperto): il cortocircuito al posto di $E_1$ chiude a massa il nodo centrale, cortocircuitando $R_3$ ed $R_4$ e ponendo $R_1$ ed $R_2$ in parallelo rispetto ad $A_1$; per il partitore di corrente $I_2' = A_1 R_1 \/ (R_1 + R_2) = 2 dot 45 \/ (45 + 15) = 1.5 "A"$;
-- _contributo di $E_1$_ ($A_1$ e $A_2$ circuiti aperti): nella maglia sinistra $R_1$ ed $R_2$ sono in serie ai capi di $E_1$, che spinge corrente verso sinistra (opposta a $I_2$), quindi $I_2'' = - E_1 \/ (R_1 + R_2) = - 15 \/ (45 + 15) = - 0.25 "A"$;
-- _contributo di $A_2$_ ($E_1$ cortocircuito, $A_1$ circuito aperto): il cortocircuito centrale cortocircuita la sottorete sinistra ($R_1$, $R_2$), quindi $I_2''' = 0 "A"$.
-
-Sommando i tre contributi:
-
-$ I_2 = I_2' + I_2'' + I_2''' = 1.5 - 0.25 + 0 = 1.25 "A" $
-
-*Calcolo di $V_1$ e della potenza erogata da $A_1$.* Dalla LKT alla maglia formata da $R_1$, $R_2$ ed $E_1$:
-
-$ V_1 = E_1 + R_2 I_2 = 15 + 15 dot 1.25 = 33.75 "V" $
-
-Poiché $A_1$ è in parallelo a $R_1$ con la corrente uscente dal morsetto positivo di $V_1$ (convenzione dei generatori), la potenza erogata da $A_1$ vale:
-
-$ P_(A 1) = V_1 A_1 = 33.75 dot 2 = 67.5 "W" $
+#nota-attenzione(titolo: "Attenzione — Ramo con generatore ideale di tensione senza resistenza in serie")[
+  Se tra i nodi $A$ e $B$ compare un ramo contenente un generatore ideale di tensione privo di resistenza in serie ($R = 0$), la formula di Millman non si applica (comparirebbe $1 \/ 0$): la tensione $V_(A B)$ è infatti già imposta direttamente dal generatore ideale.
+]

@@ -12,13 +12,13 @@ Un *bipolo* è un componente a due morsetti descritto dalla tensione $v (t)$ e d
 
 Il *resistore* modella la dissipazione per effetto Joule tramite la *prima legge di Ohm*. In convenzione degli utilizzatori, per un #ipotesi[resistore lineare tempo-invariante (LTI)] di *resistenza* costante $R > 0$ (in ohm, $Omega$):
 
-$ v (t) = R i (t) , quad i (t) = G v (t) $
+$ v (t) = R i (t), wide i (t) = G v (t) $
 
 dove $G = 1 \/ R$ è la *conduttanza* (in siemens, $"S"$). Per un conduttore rettilineo omogeneo di lunghezza $l$, sezione $S$ e resistività $rho$ vale $R = rho l \/ S$. La caratteristica esterna è una retta per l'origine con pendenza $tan alpha = R$; se $R = R (i)$ il resistore è non lineare, ma per passività la curva passa comunque per l'origine ($i = 0 ==> v = 0$). La potenza istantanea assorbita e l'energia dissipata in $[t_1, t_2]$ sono:
 
-$ p (t) = v (t) i (t) = R i (t)^2 = (v (t)^2) / R gt.eq 0 , quad w (t_1, t_2) = integral_(t_1)^(t_2) R i (t)^2 dif t $
+$ p (t) = v (t) i (t) = R i (t)^2 = (v (t)^2) / R gt.eq 0, wide w (t_1, t_2) = integral_(t_1)^(t_2) R i (t)^2 dif t $
 
-Poiché $R > 0$, il resistore dissipa sempre potenza e non può mai erogarla.
+In convenzione dei generatori si ha invece $v (t) = -R i (t)$ e $p (t) = -R i (t)^2 lt.eq 0$: il segno negativo conferma che, poiché $R > 0$, il resistore dissipa sempre potenza e non può mai erogarla.
 
 #domanda-esame(numero: 3)[Condensatore e induttore: corrente con una tensione a rampa o costante ai morsetti, ed energia immagazzinata.]
 == Condensatore e induttore
@@ -27,9 +27,9 @@ Condensatore e induttore sono bipoli passivi conservativi governati da equazioni
 
 === Condensatore
 
-Il *condensatore* immagazzina energia nel campo elettrico tra due armature isolate, accumulando carica $Q (t) = C v (t)$, con *capacità* $C$ in farad ($"F"$). Nell'ipotesi di #ipotesi[capacità $C$ costante], in convenzione degli utilizzatori l'equazione costitutiva e la sua forma integrale sono:
+Il *condensatore* immagazzina energia nel campo elettrico tra due armature isolate, accumulando carica $Q (t) = C v (t)$, con *capacità* $C$ in farad ($"F"$); per un condensatore piano di superficie $S$, distanza $d$ e permittività $varepsilon$ vale $C = varepsilon S \/ d$. Nell'ipotesi di #ipotesi[capacità $C$ costante], in convenzione degli utilizzatori l'equazione costitutiva e la sua forma integrale da un istante $t_0$ sono:
 
-$ i (t) = (dif Q) / (dif t) = C (dif v) / (dif t) , quad v (t) = 1 / C integral_(-infinity)^t i (t') dif t' $
+$ i (t) = (dif Q) / (dif t) = C (dif v) / (dif t), wide v (t) = v (t_0) + 1 / C integral_(t_0)^t i (t') dif t' $
 
 #grid(
   columns: (1.1fr, 0.9fr),
@@ -37,7 +37,7 @@ $ i (t) = (dif Q) / (dif t) = C (dif v) / (dif t) , quad v (t) = 1 / C integral_
   align: (left + horizon, center + horizon),
   [
     La corrente è proporzionale alla derivata della tensione ai morsetti:
-    - con tensione _costante_, $(dif v) \/ (dif t) = 0 ==> i (t) = 0$ (il condensatore si comporta come un _circuito aperto_);
+    - con tensione _costante_, $dif v \/ dif t = 0 ==> i (t) = 0$ (il condensatore si comporta come un _circuito aperto_);
     - con tensione _a rampa_ da $v_1$ a $v_2$ in $[t_1, t_2]$, la corrente è _costante_, $i (t) = C (v_2 - v_1) \/ (t_2 - t_1)$, la potenza cresce linearmente e l'energia parabolicamente.
   ],
   [
@@ -45,25 +45,27 @@ $ i (t) = (dif Q) / (dif t) = C (dif v) / (dif t) , quad v (t) = 1 / C integral_
   ],
 )
 
-La potenza istantanea $p (t) = C v (t) (dif v) \/ (dif t)$ è positiva in carica (assorbita) e negativa in scarica (ceduta). Poiché $dif w = C v dif v$, integrando da tensione nulla si ottiene l'energia immagazzinata:
+La potenza istantanea $p (t) = C v (t) dif v \/ dif t$ è positiva in carica (assorbita) e negativa in scarica (ceduta). Poiché $dif w = C v dif v$, integrando da tensione nulla si ottiene l'energia immagazzinata e, tra due stati generici con tensioni $v_1$ e $v_2$, la variazione di energia scambiata:
 
-$ w_C (t) = integral_0^(v (t)) C v' dif v' = 1 / 2 C v (t)^2 $
+$ w_C (t) = integral_0^(v (t)) C v' dif v' = 1 / 2 C v (t)^2, wide Delta W_C = 1 / 2 C (v_2^2 - v_1^2) $
+
+Se il condensatore parte già carico ($v_1 != 0$), $Delta W_C > 0$ indica energia assorbita e $Delta W_C < 0$ energia ceduta al circuito.
 
 Una variazione istantanea a gradino di $v (t)$ richiederebbe corrente e potenza infinite, fisicamente impossibili: la tensione $v_C (t)$ è quindi _continua_ nel tempo ed è la *variabile di stato* del condensatore.
 
 === Induttore
 
-L'*induttore* immagazzina energia nel campo magnetico di un avvolgimento con flusso concatenato $lambda (t) = L i (t)$, dove $L$ è l'*induttanza* in henry ($"H"$). Per #ipotesi[induttanza $L$ costante] e in convenzione degli utilizzatori, dalla legge dell'induzione seguono l'equazione costitutiva e la forma integrale:
+L'*induttore* immagazzina energia nel campo magnetico di un avvolgimento con flusso concatenato $lambda (t) = L i (t)$, dove $L$ è l'*induttanza* in henry ($"H"$); in presenza di nucleo ferromagnetico saturabile l'induttore è non lineare, con $L = L (i)$. Per #ipotesi[induttanza $L$ costante] e in convenzione degli utilizzatori, dalla legge dell'induzione seguono l'equazione costitutiva e la sua forma integrale:
 
-$ v (t) = (dif lambda) / (dif t) = L (dif i) / (dif t) , quad i (t) = i (t_0) + 1 / L integral_(t_0)^t v (t') dif t' $
+$ v (t) = (dif lambda) / (dif t) = L (dif i) / (dif t), wide i (t) = i (t_0) + 1 / L integral_(t_0)^t v (t') dif t' $
 
 Dalla relazione integrale si ricava la corrente in risposta alla tensione ai morsetti:
 - con tensione _costante_ $v (t) = V$ per $t gt.eq t_0$, la corrente cresce _a rampa_, $i (t) = i (t_0) + (V \/ L) (t - t_0)$ (dualmente, con corrente costante si ha $v = 0$, cioè un _cortocircuito_);
 - con tensione _a rampa_ $v (t) = k t$, la corrente cresce in modo _parabolico_, $i (t) = i (0) + k t^2 \/ (2 L)$.
 
-La potenza istantanea vale $p (t) = L i (t) (dif i) \/ (dif t)$, e da $dif w = L i dif i$ l'energia immagazzinata nel campo magnetico risulta:
+La potenza istantanea vale $p (t) = L i (t) dif i \/ dif t$, e da $dif w = L i dif i$ l'energia immagazzinata e la variazione tra due stati generici con correnti $i_1$ e $i_2$ risultano:
 
-$ w_L (t) = integral_0^(i (t)) L i' dif i' = 1 / 2 L i (t)^2 $
+$ w_L (t) = integral_0^(i (t)) L i' dif i' = 1 / 2 L i (t)^2, wide Delta W_L = 1 / 2 L (i_2^2 - i_1^2) $
 
 Per le stesse ragioni energetiche, la corrente $i_L (t)$ è _continua_ nel tempo ed è la *variabile di stato* dell'induttore.
 
@@ -92,13 +94,9 @@ Il *generatore ideale di corrente* impone $i (t) = a (t)$ indipendentemente dal 
 
 In convenzione dei generatori la potenza erogata è $p (t) = v (t) i (t)$: è positiva se tensione e corrente sono concordi (il generatore _eroga_ potenza) e negativa se il resto della rete forza la grandezza non imposta in verso opposto (il generatore _assorbe_ potenza, come una batteria in ricarica).
 
-I collegamenti ammessi tra generatori ideali e i relativi *bipoli equivalenti* sono:
-- *generatori di tensione in serie*: sempre ammessi, equivalenti a $E_"eq" = sum_k E_k$ (somma algebrica);
-- *generatori di tensione in parallelo*: ammessi solo se $E_1 = E_2$ (equivalenti a un solo generatore $E_1$), vietati per $E_1 != E_2$;
-- *generatori di corrente in parallelo*: sempre ammessi, equivalenti a $A_"eq" = sum_k A_k$ (somma algebrica);
-- *generatori di corrente in serie*: ammessi solo se $A_1 = A_2$ (equivalenti a un solo generatore $A_1$), vietati per $A_1 != A_2$.
+I collegamenti ammessi tra generatori ideali in serie o in parallelo e i relativi bipoli equivalenti discendono direttamente dalle leggi di Kirchhoff (con la condizione di polarità o verso concorde nei casi vincolati) e sono riassunti nella Sezione *Serie e parallelo di generatori*.
 
-_Nota: un generatore di tensione $E$ in parallelo a qualsiasi bipolo fissa comunque $v = E$ ai morsetti; un generatore di corrente $A$ in serie a qualsiasi bipolo fissa comunque $i = A$ sul ramo._
+_Nota: un generatore di tensione $E$ in parallelo a qualsiasi bipolo compatibile fissa comunque $v = E$ ai morsetti; un generatore di corrente $A$ in serie a qualsiasi bipolo compatibile fissa comunque $i = A$ sul ramo._
 
 === Componenti reali e limiti ai morsetti
 
