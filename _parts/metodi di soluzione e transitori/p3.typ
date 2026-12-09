@@ -107,19 +107,9 @@ $ W_d = integral_0^(+infinity) R i^2 (t) dif t = integral_0^(+infinity) V_0^2 / 
 Nel circuito $R C$ serie alimentato da $E$ (con $v_C (0^+) = 0$), si ha $v_C (t) = E (1 - e^(-t \/ (R C)))$ e $i_C (t) = (E \/ R) e^(-t \/ (R C))$. Il generatore eroga $W_"gen" = integral_0^(+infinity) E i_C (t) dif t = C E^2$, mentre il condensatore accumula $W_C = 1 / 2 C E^2$ (l'altra metà si dissipa su $R$); il *rendimento di carica* è quindi $eta = W_C \/ W_"gen" = 1 / 2 = 50%$, indipendente da $R$ e $C$.
 
 #esempio-esame[Transitorio di una rete $R C$ con due condensatori][
-  Applichiamo la procedura del primo ordine a una rete $R C$ che all'apertura dell'interruttore si separa in due maglie indipendenti.
+  Applichiamo la procedura del primo ordine a una rete $R C$ che all'apertura dell'interruttore si separa in due maglie indipendenti. Nel circuito in figura sono assegnati $E = 12 #u("V")$, $R_1 = R_2 = 270 #u("kΩ")$ e $C_1 = C_2 = 330 #u("nF")$. L'interruttore si apre a $t = 0 #u("s")$ da condizioni stazionarie. Calcolare: l'energia totale $W_C$ nei due condensatori prima dell'apertura; la potenza $p_1 (t)$ dissipata da $R_1$ e la tensione $v_S (t)$ sull'interruttore durante il transitorio.
 
-  #grid(
-    columns: (1.1fr, 0.9fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
-    [
-      Nel circuito in figura sono assegnati $E = 12 #u("V")$, $R_1 = R_2 = 270 #u("kΩ")$ e $C_1 = C_2 = 330 #u("nF")$. L'interruttore si apre a $t = 0 #u("s")$ da condizioni stazionarie. Calcolare: l'energia totale $W_C$ nei due condensatori prima dell'apertura; la potenza $p_1 (t)$ dissipata da $R_1$ e la tensione $v_S (t)$ sull'interruttore durante il transitorio.
-    ],
-    [
-      #fig-safe(include "../../figs/slide-c2-p3-04.typ") /* figura slide-c2-p3-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
-    ],
-  )
+  #fig-safe(include "../../figs/slide-c2-p3-04.typ", max-h: 4.8cm) /* figura slide-c2-p3-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
 
   *Energia immagazzinata a $t = 0^-$.* A regime con interruttore chiuso $C_1$ e $C_2$ sono circuiti aperti in parallelo a $R_2$. Per partitore resistivo si ha $v_1 (0^-) = v_2 (0^-) = E R_2 \/ (R_1 + R_2) = E \/ 2 = 6 #u("V")$, da cui l'energia totale ($C_"eq" = C_1 + C_2 = 660 #u("nF")$):
 
@@ -145,6 +135,8 @@ Nel circuito $R C$ serie alimentato da $E$ (con $v_C (0^+) = 0$), si ha $v_C (t)
   $ v_S (t) = v_1 (t) - v_2 (t) = E - E / 2 e^(-t \/ tau) - E / 2 e^(-t \/ tau) = 12 (1 - e^(-t \/ tau)) #u("V") $
 ]
 
+#pagebreak(weak: true)
+
 #domanda-esame(numero: 13)[Generatore reale di tensione: caratteristica esterna, punto di lavoro e condizione di massimo trasferimento di potenza.]
 == Generatore reale di tensione e adattamento del carico
 
@@ -164,7 +156,7 @@ Un *generatore reale di tensione* è formato da un generatore ideale $E$ in seri
   ],
 )
 
-La potenza assorbita dal carico vale $P_u (R_u) = R_u I^2 = R_u (E \/ (R + R_u))^2$ e si annulla sia per $R_u = 0$ sia per $R_u arrow.r +infinity$. Imponendo $(dif P_u) / (dif R_u) = 0$ si ottiene la *condizione di massimo trasferimento di potenza* (_adattamento del carico_):
+La potenza assorbita dal carico vale $P_u (R_u) = R_u I^2 = R_u (E \/ (R + R_u))^2$ e si annulla sia per $R_u = 0$ sia per $R_u arrow.r +infinity$. Imponendo $dif P_u \/ dif R_u = 0$ si ottiene la *condizione di massimo trasferimento di potenza* (_adattamento del carico_):
 
 $ (dif P_u) / (dif R_u) = E^2 (R^2 - R_u^2) / (R + R_u)^4 = 0 ==> R_u = R $
 

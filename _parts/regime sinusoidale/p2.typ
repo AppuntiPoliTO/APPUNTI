@@ -144,17 +144,9 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
 )
 
 #esempio-esame[Analisi di una rete in regime sinusoidale][
-  #grid(
-    columns: (1fr, 1fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
-    [
-      Nel circuito in regime sinusoidale in figura sono dati $overline(V)_s = j 100 #u("V")$ (valore efficace), $R_1 = 10 #u("Ω")$, $j X_(C 1) = -j 5 #u("Ω")$, $R_2 = 5 #u("Ω")$, $j X_(L 1) = j 2 #u("Ω")$, $R_3 = 4 #u("Ω")$, $j X_(C 2) = -j 2 #u("Ω")$, $R_4 = 8 #u("Ω")$ e $j X_(L 2) = j 5 #u("Ω")$. Si chiede di calcolare: (a) il fasore della corrente $overline(I)_3$ in $R_3$; (b) la potenza attiva $P_4$ assorbita da $R_4$; (c) la potenza attiva $P_s$ erogata da $overline(V)_s$.
-    ],
-    [
-      #fig-safe(include "../../figs/slide-c3-p2-03.typ") /* figura slide-c3-p2-03, pagina 1: Circuito dell'esercizio d'esame (pag. 1 di 03-2 appunti esame) pulito, senza riquadri colo */
-    ],
-  )
+  Nel circuito in regime sinusoidale in figura sono dati $overline(V)_s = j 100 #u("V")$ (valore efficace), $R_1 = 10 #u("Ω")$, $j X_(C 1) = -j 5 #u("Ω")$, $R_2 = 5 #u("Ω")$, $j X_(L 1) = j 2 #u("Ω")$, $R_3 = 4 #u("Ω")$, $j X_(C 2) = -j 2 #u("Ω")$, $R_4 = 8 #u("Ω")$ e $j X_(L 2) = j 5 #u("Ω")$. Si chiede di calcolare: (a) il fasore della corrente $overline(I)_3$ in $R_3$; (b) la potenza attiva $P_4$ assorbita da $R_4$; (c) la potenza attiva $P_s$ erogata da $overline(V)_s$.
+
+  #fig-safe(include "../../figs/slide-c3-p2-03.typ", max-h: 4.8cm) /* figura slide-c3-p2-03, pagina 1: Circuito dell'esercizio d'esame (pag. 1 di 03-2 appunti esame) pulito, senza riquadri colo */
 
   Riduciamo la rete da destra verso sinistra calcolando le impedenze equivalenti parziali:
 

@@ -46,7 +46,7 @@ Valgono quindi $V = V_M \/ sqrt(2)$ e $I = I_M \/ sqrt(2)$, e la sinusoide si sc
 
 #nota-attenzione(titolo: "Attenzione — Valore efficace di onde non sinusoidali")[La relazione $A = A_M \/ sqrt(2)$ vale solo per sinusoidi pure; per forme d'onda periodiche generiche (quadre, triangolari o a gradini) occorre calcolare $A$ dalla definizione integrale sul periodo $T$.]
 
-#esempio(titolo: "Calcolo su un'onda rettangolare periodica")[
+#esempio(titolo: "Calcolo su un’onda rettangolare periodica")[
   Per un'onda periodica di periodo $T$ che vale $4 #u("V")$ su $[0, T \/ 4)$ e $0 #u("V")$ su $[T \/ 4, T)$, il valor medio e il valore efficace si ricavano direttamente per aree elementari:
   $ a_"ave" = 1 / T (4 dot T / 4) = 1 #u("V"), wide A = sqrt(1 / T (4^2 dot T / 4)) = 2 #u("V") != 4 / sqrt(2) approx 2.83 #u("V") $
 ]

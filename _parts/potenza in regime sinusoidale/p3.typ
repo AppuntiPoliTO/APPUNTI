@@ -65,20 +65,12 @@ $ W_Q lt.eq W_P / 3 ==> tan overline(phi) lt.eq 1 / 3 ==> cos overline(phi) appr
 In nessun caso è ammessa l'immissione di potenza reattiva capacitiva in rete ($Q' gt.eq 0$).
 
 #esempio-esame[Rifasamento di due carichi in parallelo][
-  #grid(
-    columns: (1.15fr, 0.85fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
-    [
-      In regime sinusoidale sono noti $V = 230 #u("V")$, $overline(Z) = (100 + j 150) #u("mΩ")$, $P_1 = 3 #u("kW")$, $cos phi_1 = 0.4$ (induttivo), $P_2 = 5 #u("kW")$, $Q_2 = 6 #u("kvar")$ e $f = 50 #u("Hz")$. Calcolare:
-      - (a) il modulo di $overline(I)_T$ prima del rifasamento;
-      - (b) la capacità $C$ per rifasare i due carichi a $cos phi' = 0.95$;
-      - (c) il modulo di $overline(E)$ con il condensatore inserito.
-    ],
-    [
-      #fig-safe(include "../../figs/slide-c4-p3-02.typ") /* figura slide-c4-p3-02, pagina 1: Circuito d'esame (pag. 1, senza note a mano): ingresso $overline(E)$ a sinistra, impedenza */
-    ],
-  )
+  In regime sinusoidale sono noti $V = 230 #u("V")$, $overline(Z) = (100 + j 150) #u("mΩ")$, $P_1 = 3 #u("kW")$, $cos phi_1 = 0.4$ (induttivo), $P_2 = 5 #u("kW")$, $Q_2 = 6 #u("kvar")$ e $f = 50 #u("Hz")$. Calcolare:
+  - (a) il modulo di $overline(I)_T$ prima del rifasamento;
+  - (b) la capacità $C$ per rifasare i due carichi a $cos phi' = 0.95$;
+  - (c) il modulo di $overline(E)$ con il condensatore inserito.
+
+  #fig-safe(include "../../figs/slide-c4-p3-02.typ", max-h: 4.8cm) /* figura slide-c4-p3-02, pagina 1: Circuito d'esame (pag. 1, senza note a mano): ingresso $overline(E)$ a sinistra, impedenza */
 
   *(a)* Essendo il carico 1 induttivo ($phi_1 > 0$), si ha $tan phi_1 = tan (arccos (0.4)) = 2.291$ e $Q_1 = P_1 tan phi_1 = 6.874 #u("kvar")$. Per Boucherot sui due carichi in parallelo:
 

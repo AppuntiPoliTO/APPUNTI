@@ -43,7 +43,7 @@ La tabella seguente riassume le relazioni costitutive e di potenza dei bipoli fo
 
 #block(breakable: false)[
   #table(
-    columns: (0.40fr, 0.95fr, 1.30fr, 1.85fr),
+    columns: (auto, 0.95fr, 1.30fr, 1.85fr),
     table.header([*Bipolo*], [*Sfasamento*], [*Relazione fasoriale*], [*Potenza complessa $overline(S) = overline(V) overline(I)^*$*]),
     [$R$], [$phi = 0$], [$overline(V) = R overline(I)$], [$R I^2 = V^2 \/ R = P gt.eq 0$, $Q = 0$],
     [$C$], [$phi = -pi \/ 2$], [$overline(V) = j X_C overline(I)$, $X_C = -1 \/ (omega C)$], [$j X_C I^2 = j V^2 \/ X_C = j Q_C$ ($Q_C lt.eq 0$, $P = 0$)],
@@ -84,20 +84,12 @@ Il teorema di Boucherot fornisce un efficace strumento di risoluzione circuitale
 ]
 
 #esempio-esame[Analisi di una rete con il metodo delle potenze][
-  #grid(
-    columns: (1.1fr, 0.9fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
-    [
-      Dato il circuito monofase in figura, con $V_"in" = 230 #u("V")$, $P_"in" = 5 #u("kW")$, $cos phi_"in" = 0.5$ (induttivo), $P_A = 3 #u("kW")$, $Q_A = 3 #u("kvar")$, $overline(Z)_L = (0.2 + j 0.25) #u("Ω")$ e $f = 50 #u("Hz")$, calcolare con il metodo delle potenze:
-      - il valore efficace della corrente $I_A$ assorbita dal carico $A$;
-      - la tensione $V_1$ ai morsetti del carico 1;
-      - il valore dell'induttanza $L_1$ del carico 1.
-    ],
-    [
-      #fig-safe(include "../../figs/slide-c4-p2-02.typ") /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
-    ],
-  )
+  Dato il circuito monofase in figura, con $V_"in" = 230 #u("V")$, $P_"in" = 5 #u("kW")$, $cos phi_"in" = 0.5$ (induttivo), $P_A = 3 #u("kW")$, $Q_A = 3 #u("kvar")$, $overline(Z)_L = (0.2 + j 0.25) #u("Ω")$ e $f = 50 #u("Hz")$, calcolare con il metodo delle potenze:
+  - il valore efficace della corrente $I_A$ assorbita dal carico $A$;
+  - la tensione $V_1$ ai morsetti del carico 1;
+  - il valore dell'induttanza $L_1$ del carico 1.
+
+  #fig-safe(include "../../figs/slide-c4-p2-02.typ", max-h: 4.8cm) /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
 
   *a) Corrente $I_A$ assorbita dal carico $A$.* Poiché il carico $A$ è collegato direttamente ai morsetti di ingresso alla tensione $V_"in"$, la corrente efficace si ricava dalla potenza apparente $S_A = sqrt(P_A^2 + Q_A^2)$:
 

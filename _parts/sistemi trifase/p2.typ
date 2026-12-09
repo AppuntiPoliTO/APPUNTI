@@ -104,17 +104,9 @@ Sostituendo ogni carico equilibrato a triangolo con la propria stella equivalent
 ]
 
 #esempio-esame[Carichi equilibrati in parallelo][
-  #grid(
-    columns: (1.15fr, 0.85fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
-    [
-      Nel circuito trifase simmetrico ed equilibrato in figura sono in parallelo un carico $1$ a stella ($overline(Z)_1 = (8 + j 6) #u("Ω")$) e un carico $2$ a triangolo con $P_2 = 14.4 #u("kW")$, $Q_2 = 6 #u("kvar")$ e corrente di fase $I_(f 2) = 20 #u("A")$. Calcolare: (a) l'impedenza $overline(Z)_2$; (b) le potenze $P_1$ e $Q_1$ del carico $1$; (c) la corrente in ingresso $I_"in"$.
-    ],
-    [
-      #fig-safe(include "../../figs/fig-c5-ex-par.typ")
-    ],
-  )
+  Nel circuito trifase simmetrico ed equilibrato in figura sono in parallelo un carico $1$ a stella ($overline(Z)_1 = (8 + j 6) #u("Ω")$) e un carico $2$ a triangolo con $P_2 = 14.4 #u("kW")$, $Q_2 = 6 #u("kvar")$ e corrente di fase $I_(f 2) = 20 #u("A")$. Calcolare: (a) l'impedenza $overline(Z)_2$; (b) le potenze $P_1$ e $Q_1$ del carico $1$; (c) la corrente in ingresso $I_"in"$.
+
+  #fig-safe(include "../../figs/fig-c5-ex-par.typ", max-h: 5.2cm)
 
   _(a) Impedenza $overline(Z)_2$._ Nel carico $2$ equilibrato ciascuna impedenza $overline(Z)_2 = R_2 + j X_2$ è percorsa da $I_(f 2)$, sicché $P_2 = 3 R_2 I_(f 2)^2$ e $Q_2 = 3 X_2 I_(f 2)^2$. Invertendo le relazioni si ottiene:
 

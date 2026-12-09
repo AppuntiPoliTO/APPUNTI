@@ -125,6 +125,8 @@ $ overline(Z)_Delta = 3 overline(Z)_Y quad <==> quad overline(Z)_Y = overline(Z)
 #esempio-esame[Resistenza equivalente, trasformazione $Delta$–$Y$ e partitori][
   Una rete a ponte tra i morsetti $A$ e $B$ è formata a sinistra dal triangolo $(A, C, D)$ con $R_1 = R_(A C) = 6 #u("Ω")$, $R_2 = R_(A D) = 6 #u("Ω")$ e $R_3 = R_(C D) = 6 #u("Ω")$, chiuso verso $B$ dai resistori $R_4 = 4 #u("Ω")$ (tra $C$ e $B$) e $R_5 = 10 #u("Ω")$ (tra $D$ e $B$). Alimentando la coppia $A$–$B$ con $V_(A B) = 18 #u("V")$, calcolare la resistenza equivalente $R_(A B)$, la corrente totale $I$, la tensione $V_(O B)$ al centro stella equivalente e le correnti $I_4$, $I_5$.
 
+  #fig-safe(include "../../figs/fig-c1-ex-ponte.typ", max-h: 4.5cm)
+
   *Trasformazione $Delta arrow.r Y$ e resistenza equivalente.* Poiché nessuno dei resistori è in serie o in parallelo rispetto ad $A$–$B$, trasformiamo il triangolo equilibrato $(A, C, D)$ nella stella equivalente di centro $O$:
 
   $ R_A = R_C = R_D = R_Delta / 3 = 6 / 3 = 2 #u("Ω") $

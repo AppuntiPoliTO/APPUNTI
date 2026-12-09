@@ -26,7 +26,7 @@ const ST_WIRE = { stroke: COL_MAIN, width: 1.0 };
 const ST_COMP = { stroke: COL_MAIN, width: 1.0, fill: "white" };
 const ST_NODE = { stroke: null, fill: COL_MAIN };
 const ST_TERM = { stroke: COL_MAIN, width: 0.85, fill: "white" };
-const ST_VOLT = { stroke: COL_VOLT, width: 0.9, head: "end", headSize: 0.13, headAngle: 25 };
+const ST_VOLT = { stroke: COL_VOLT, width: 0.9, head: "end", headSize: 0.16, headAngle: 25 };
 
 // --- Conduttori principali e centri stella ---
 for (const y of ys) {

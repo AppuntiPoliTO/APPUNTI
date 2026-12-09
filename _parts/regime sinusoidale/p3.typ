@@ -27,7 +27,11 @@ Il comportamento nei tre regimi caratteristici è:
 - per $omega = omega_0$: $|overline(H)| = 1 \/ sqrt(2)$ ($|overline(H)|_"dB" approx -3 #u("dB")$), $angle overline(H) = -pi \/ 4$;
 - per $omega >> omega_0$: $|overline(H)| approx omega_0 \/ omega$ ($|overline(H)|_"dB" approx -20 log_10 (omega \/ omega_0)$, pendenza $-20 #u("dB/decade")$), $angle overline(H) approx -pi \/ 2$.
 
-#fig-safe(include "../../figs/slide-c3-p3-01.typ") /* figura slide-c3-p3-01, pagina 9: Mostra i due diagrammi di Bode affiancati di modulo $|overline(H)|$ in dB (asse verticale  */
+#block(breakable: false)[
+  #fig-safe(include "../../figs/slide-c3-p3-01.typ") /* figura slide-c3-p3-01, pagina 9: Mostra i due diagrammi di Bode affiancati di modulo $|overline(H)|$ in dB (asse verticale  */
+  #v(-0.4em)
+  #dida[_Diagrammi di Bode — Filtro passa-basso $R C$_]
+]
 
 === Filtro passa-alto CR
 
@@ -41,7 +45,11 @@ Il comportamento è complementare al caso passa-basso:
 - per $omega = omega_0$: $|overline(H)| = 1 \/ sqrt(2)$ ($|overline(H)|_"dB" approx -3 #u("dB")$), $angle overline(H) = pi \/ 4$;
 - per $omega >> omega_0$: $|overline(H)| approx 1$ ($|overline(H)|_"dB" approx 0 #u("dB")$), $angle overline(H) approx 0$.
 
-#fig-safe(include "../../figs/fig-c3-bode-cr.typ")
+#block(breakable: false)[
+  #fig-safe(include "../../figs/fig-c3-bode-cr.typ")
+  #v(-0.4em)
+  #dida[_Diagrammi di Bode — Filtro passa-alto $C R$_]
+]
 
 #nota[
   In un circuito serie $R L C$ l'impedenza è $overline(Z) = R + j (omega L - 1 \/ (omega C))$. Per $omega < omega_0$ prevale la reattanza capacitiva ($X < 0$, comportamento ohmico-capacitivo), mentre per $omega > omega_0$ prevale quella induttiva ($X > 0$, comportamento ohmico-induttivo). Alla *pulsazione di risonanza* $omega_0 = 1 \/ sqrt(L C)$ le reattanze si compensano ($X = 0$): $|overline(Z)| = R$ è minima e $|overline(V)_R| \/ |overline(V)|$ presenta un massimo unitario, tendendo a zero per $omega << omega_0$ e per $omega >> omega_0$.

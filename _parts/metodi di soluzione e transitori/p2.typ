@@ -49,17 +49,9 @@ Il termine misto $2 R_3 I'_3 I''_3$, in generale diverso da zero, rende $P_(R 3)
 ]
 
 #esempio-esame[Sovrapposizione degli effetti in una rete resistiva][
-  #grid(
-    columns: (1.1fr, 0.9fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
-    [
-      Nel circuito in figura sono assegnati $E_1 = 15 #u("V")$, $A_1 = 2 #u("A")$, $A_2 = 5 #u("A")$, $R_1 = 45 #u("Ω")$, $R_2 = 15 #u("Ω")$, $R_3 = 18 #u("Ω")$ e $R_4 = 12 #u("Ω")$. Calcolare la corrente $I_2$ mediante sovrapposizione degli effetti, la tensione $V_1$ ai capi di $R_1$ e la potenza erogata dal generatore $A_1$.
-    ],
-    [
-      #fig-safe(include "../../figs/slide-c2-p2-04.typ") /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
-    ],
-  )
+  Nel circuito in figura sono assegnati $E_1 = 15 #u("V")$, $A_1 = 2 #u("A")$, $A_2 = 5 #u("A")$, $R_1 = 45 #u("Ω")$, $R_2 = 15 #u("Ω")$, $R_3 = 18 #u("Ω")$ e $R_4 = 12 #u("Ω")$. Calcolare la corrente $I_2$ mediante sovrapposizione degli effetti, la tensione $V_1$ ai capi di $R_1$ e la potenza erogata dal generatore $A_1$.
+
+  #fig-safe(include "../../figs/slide-c2-p2-04.typ", max-h: 4.8cm) /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
 
   *Calcolo di $I_2$ per sovrapposizione.* Scriviamo $I_2 = I'_2 + I''_2 + I'''_2$ attivando un generatore alla volta:
   - _contributo di $A_1$_ ($E_1$ cortocircuito, $A_2$ circuito aperto): il cortocircuito al posto di $E_1$ chiude a massa il nodo centrale, cortocircuitando $R_3$ ed $R_4$ e ponendo $R_1$ ed $R_2$ in parallelo rispetto ad $A_1$; per il partitore di corrente $I'_2 = A_1 R_1 \/ (R_1 + R_2) = 2 dot 45 \/ (45 + 15) = 1.5 #u("A")$;

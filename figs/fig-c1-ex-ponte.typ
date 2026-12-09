@@ -71,14 +71,16 @@ circle(pD2, rNode, ST_NODE);
 arrow([xA2 + 0.10, yMid + 0.26], [xA2 + 0.56, yMid + 0.26], ST_CURR);
 label("$I$", [xA2 + 0.33, yMid + 0.28], { anchor: "above", dy: 0.10, size: 8.5, color: COL_I });
 
-const pI4a = lerp(pC2, pB2, 0.15);
-const pI4b = lerp(pC2, pB2, 0.35);
-arrow(vadd(pI4a, [0.06, 0.14]), vadd(pI4b, [0.06, 0.14]), ST_CURR);
+const ptLerp = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];
+
+const pI4a = ptLerp(pC2, pB2, 0.12);
+const pI4b = ptLerp(pC2, pB2, 0.34);
+arrow(vadd(pI4a, [0.08, 0.14]), vadd(pI4b, [0.08, 0.14]), ST_CURR);
 label("$I_4$", mid(vadd(pI4a, [0.16, 0.28]), vadd(pI4b, [0.16, 0.28])), { anchor: "above-right", size: 8.5, color: COL_I });
 
-const pI5a = lerp(pD2, pB2, 0.15);
-const pI5b = lerp(pD2, pB2, 0.35);
-arrow(vadd(pI5a, [0.06, -0.14]), vadd(pI5b, [0.06, -0.14]), ST_CURR);
+const pI5a = ptLerp(pD2, pB2, 0.12);
+const pI5b = ptLerp(pD2, pB2, 0.34);
+arrow(vadd(pI5a, [0.08, -0.14]), vadd(pI5b, [0.08, -0.14]), ST_CURR);
 label("$I_5$", mid(vadd(pI5a, [0.16, -0.28]), vadd(pI5b, [0.16, -0.28])), { anchor: "below-right", size: 8.5, color: COL_I });
 
 label("$A$", pA2, { anchor: "left", dx: -0.15, size: 9 });
