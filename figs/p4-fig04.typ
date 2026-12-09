@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 0.7cm, ```js
 // --- Parametri e vertici ---
 const A = [-4.76, -2.84];
 const B = [-2.68,  2.07];
