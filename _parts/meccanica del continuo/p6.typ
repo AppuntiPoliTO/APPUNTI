@@ -19,8 +19,6 @@ Nella pratica ingegneristica assumono particolare rilievo due casi bidimensional
 === Stato di tensione piano
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Nello *stato di tensione piano* le sole componenti di tensione non nulle giacciono nel piano $x y$ ($sigma_(x x) != 0$, $sigma_(y y) != 0$, $tau_(x y) != 0$), mentre tutte le componenti agenti trasversalmente a tale piano sono nulle:
 
