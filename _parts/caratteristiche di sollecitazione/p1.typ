@@ -83,6 +83,8 @@ $
 
 Il taglio varia linearmente da $q l$ in $A$ a $0$ in $x = l$, mentre il momento flettente ha andamento parabolico negativo, da $-q l^2 \/ 2$ all'incastro fino a $0$ con tangente orizzontale all'estremità libera.
 
+#fig-safe(include "../../figs/materiale-c4-p1-04.typ", max-h: 6.2cm, caption: [Diagrammi di taglio $T$ e momento flettente $M_f$ (lato fibre tese) per la mensola con carico concentrato $P$ (a) e carico uniformemente distribuito $q$ (b).])
+
 #domanda-esame(numero: 4)[Ricavare le equazioni indefinite di equilibrio al taglio e al momento flettente per l'elemento trave (con opportuno disegno).]
 == Equazioni indefinite di equilibrio
 

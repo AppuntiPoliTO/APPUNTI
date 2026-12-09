@@ -88,3 +88,9 @@ Un sistema strutturale possiede *simmetria assiale* se, dividendolo in due metà
     #include "../../figs/materiale-c8-p2-02.typ" /* figura materiale-c8-p2-02, pagina 15: Mostrare in alto la trave doppiamente incastrata di luce $l$ con carico distribuito $q$ e  */
   ],
 )
+
+Applicando i casi notevoli della mensola di lunghezza $l \/ 2$ incastrata in $A$, la condizione di rotazione nulla nel doppio pendolo di simmetria ($x = l \/ 2$) fornisce direttamente l'incognita iperstatica in mezzeria:
+
+$ - (q (l \/ 2)^3) / (6 E I_z) + (M_(l \/ 2) (l \/ 2)) / (E I_z) = 0 quad ==> quad M_(l \/ 2) = (q l^2) / 24 $
+
+Dall'equilibrio alla rotazione della mezza trave si ricava immediatamente anche il momento d'incastro agli estremi $M_A = M_(l \/ 2) - q (l \/ 2)^2 \/ 2 = - q l^2 \/ 12$, ritrovando in due soli passaggi l'intera soluzione già ottenuta con il metodo delle forze.

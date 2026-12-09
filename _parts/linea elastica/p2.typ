@@ -135,6 +135,8 @@ $ v_1 = theta_(B, 1) dot a = (F_1 (2 a)^2) / (16 E I_z) a = (F_1 a^3) / (4 E I_z
 - inflessione propria dello sbalzo $B C$, assimilabile a una mensola di lunghezza $a$ incastrata in $B$ con carico $F_2$ all'estremità:
   $ v_3 = (F_2 a^3) / (3 E I_z) $
 
+#fig-safe(include "../../figs/materiale-c7-p2-03.typ", max-h: 4.8cm, caption: [Scomposizione della deformata nei tre contributi elementari: (1) solo $F_1$ con rotazione rigida dello sbalzo ($v_1$), (2) coppia di trasporto $M_B = F_2 a$ su $A B$ ($v_2$) e (3) inflessione a mensola dello sbalzo $B C$ ($v_3$).])
+
 *Sovrapposizione dei contributi.* Assumendo positivi gli spostamenti rivolti verso l'alto, la freccia risultante nell'estremità libera $C$ è la somma algebrica dei tre contributi:
 
 $ v_T = v_1 - v_2 - v_3 = (F_1 a^3) / (4 E I_z) - (2 F_2 a^3) / (3 E I_z) - (F_2 a^3) / (3 E I_z) = (F_1 a^3) / (4 E I_z) - (F_2 a^3) / (E I_z) $

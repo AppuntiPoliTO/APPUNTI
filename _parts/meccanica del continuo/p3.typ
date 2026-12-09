@@ -76,6 +76,10 @@ Il segno di $alpha$ coincide con il verso di percorrenza sul cerchio dal punto d
   + Riordinare $sigma_1 gt.eq sigma_2 gt.eq sigma_3$ e tracciare i tre cerchi per determinare $tau_"max" = (sigma_1 - sigma_3) \/ 2$.
 ]
 
+=== Esempio: costruzione inversa in stato di tensione piano
+
+Sia dato in un punto uno stato di tensione piano con $sigma_(x x) = 90 "MPa"$, $sigma_(y y) = 30 "MPa"$, $tau_(x y) = 40 "MPa"$ (concorde con il verso positivo $alpha$ sulla faccia $x$) e $sigma_(z z) = 0$. I punti delle facce nel piano $sigma tau$ sono $P_x (90, -40)$ e $P_y (30, +40)$; il centro e il raggio del cerchio nel piano $x y$ valgono $sigma_C = (90 + 30) \/ 2 = 60 "MPa"$ e $r = sqrt(30^2 + 40^2) = 50 "MPa"$. Le tensioni principali nel piano risultano $sigma_(p 2) = 60 + 50 = 110 "MPa"$ e $sigma_(p 3) = 60 - 50 = 10 "MPa"$, con $|tan 2 alpha| = 80 \/ 60 = 4 \/ 3$, cioè $2 alpha = +53.1 degree$ (rotazione antioraria da $P_x$ a $sigma_(p 2)$) e $alpha = +26.6 degree$. Includendo la direzione principale $z$ ($sigma_(p 1) = 0$) e riordinando ($sigma_1 = 110 "MPa"$, $sigma_2 = 10 "MPa"$, $sigma_3 = 0$), il cerchio esterno più grande è tra $sigma_1$ e $sigma_3 = 0$, per cui $tau_"max" = (110 - 0) \/ 2 = 55 "MPa" > r$.
+
 == Stati di tensione notevoli
 
 Applicando la costruzione inversa ai casi più frequenti nelle strutture si ottengono subito le tensioni principali:
