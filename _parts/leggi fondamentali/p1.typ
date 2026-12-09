@@ -20,7 +20,7 @@ con $overline(J)$ ($"A/m"^2$) densità di corrente e versi legati dalla *regola 
     Nel *toroide di raggio infinito* (solenoide lungo), la simmetria determina modulo, direzione e verso di $overline(H)$. Su un percorso rettangolare chiuso di lato interno $Delta ell$ parallelo all'asse, i tratti ortogonali danno contributo nullo e il campo esterno è trascurabile: $H Delta ell = Delta N I$, quindi $H = (Delta N \/ Delta ell) I = n I$ ($n$ spire al metro).
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c1-p1-01.typ") /* figura sorgenti-c1-p1-01, pagina 37: Sezione di solenoide molto lungo (toroide di raggio infinito) con correnti uscenti in alto */
+    #include "../../figs/sorgenti-c1-p1-01.typ"/* figura sorgenti-c1-p1-01, pagina 37: Sezione di solenoide molto lungo (toroide di raggio infinito) con correnti uscenti in alto */
   ],
 )
 
@@ -35,7 +35,7 @@ Il *flusso magnetico* attraverso una superficie $S$ di contorno chiuso $c$ è $P
     Le linee di induzione passanti per un contorno $c$ formano un *tubo di flusso* in cui il flusso si conserva ($B_1 S_1 = B_2 S_2$): al restringersi della sezione $B$ aumenta. Se una bobina di $N$ spire concatena l'intero tubo, il *flusso concatenato* vale $lambda = N Phi = N B S cos alpha$.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c1-p1-02.typ") /* figura sorgenti-c1-p1-02, pagina 48: Tubo di flusso chiuso con linea di induzione tratteggiata interna e due sezioni ortogonali */
+    #include "../../figs/sorgenti-c1-p1-02.typ" /* figura sorgenti-c1-p1-02, pagina 48: Tubo di flusso chiuso con linea di induzione tratteggiata interna e due sezioni ortogonali */
   ],
 )
 
