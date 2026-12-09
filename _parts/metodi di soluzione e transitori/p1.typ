@@ -19,7 +19,7 @@ Le equazioni costitutive possono essere scritte sia per singoli bipoli sia per *
     Consideriamo come esempio la rete resistiva con $n = 2$ nodi ($A$ e $B$) e $l = 3$ lati mostrata in figura. Le incognite sono $2 l = 6$ ($V_1, V_2, V_3, I_1, I_2, I_3$), determinate da $3$ equazioni costitutive di lato, $n - 1 = 1$ LKC al nodo $A$ e $l - n + 1 = 2$ LKT sulle maglie $1$ e $2$. Sostituendo le relazioni costitutive nelle LKT si ottiene un sistema lineare di $3$ equazioni nelle sole correnti di lato.
   ],
   [
-    #figure(include "../../figs/slide-c2-p1-01.typ") /* figura slide-c2-p1-01, pagina 10: Rete resistiva a 2 nodi e 3 lati con i due rami laterali composti da generatore di tension */
+    #include "../../figs/slide-c2-p1-01.typ" /* figura slide-c2-p1-01, pagina 10: Rete resistiva a 2 nodi e 3 lati con i due rami laterali composti da generatore di tension */
   ],
 )
 
