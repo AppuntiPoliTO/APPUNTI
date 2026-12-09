@@ -86,7 +86,7 @@ Se il carico è collegato a triangolo con impedenza di lato $overline(Z)_Delta$,
 
 Nel modello stella-stella equilibrato tutti i centri stella si trovano allo stesso potenziale e possono essere idealmente uniti, consentendo di studiare una sola fase tramite il *circuito equivalente monofase a L*.
 
-#fig-safe(include "../../figs/sorgenti-c4-p1-03.typ", caption: [Circuito equivalente monofase a L con impedenza di cortocircuito riferita al secondario.]) /* figura sorgenti-c4-p1-03, pagina 24: Circuito equivalente monofase a L del trasformatore trifase con impedenza di cortocircuito */
+#fig-saf(include "../../figs/sorgenti-c4-p1-03.typ", caption: [Circuito equivalente monofase a L con impedenza di cortocircuito riferita al secondario.]) /* figura sorgenti-c4-p1-03, pagina 24: Circuito equivalente monofase a L del trasformatore trifase con impedenza di cortocircuito */
 
 Nel circuito monofase compaiono le *tensioni stellate* ($V_(1 "fase") = V_1 \/ sqrt(3)$, $V_(2 0 "fase") = V_(2 0) \/ sqrt(3)$, $V_(2 "fase") = V_2 \/ sqrt(3)$) e le *correnti di linea* ($I_1$, $I_2$), mentre la potenza attiva, reattiva o apparente di ciascuna fase è un terzo della corrispondente potenza trifase. Dalla potenza apparente nominale trifase si ricavano le correnti nominali di linea:
 
