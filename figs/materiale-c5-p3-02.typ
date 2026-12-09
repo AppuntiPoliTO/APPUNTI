@@ -34,7 +34,7 @@ const rAlpha = 1.55;
 
 const HEAD = { headSize: 0.14, headAngle: 24 };
 const ST_AXIS = { stroke: "#000000", width: 0.9, ...HEAD };
-const ST_CIRCLE = { stroke: "#000000", width: 1.0 };
+const ST_CIRCLE = { stroke: "#1f4e8c", width: 1.05 };
 const ST_DIAM = { stroke: "#000000", width: 0.6 };
 const ST_PROJ = { stroke: "#666666", width: 0.5 };
 const ST_PRIN = { stroke: "#1f4e8c", width: 0.6, dash: "dashed", ...HEAD };
@@ -64,6 +64,8 @@ arcArrow(Peta[0], Peta[1], rAlpha, 0, alpha, ST_ARC);
 circle(Peta, 0.06, ST_DOT);
 circle(C, 0.06, ST_DOT);
 circle(Pzeta, 0.06, ST_DOT);
+circle(P1, 0.06, ST_DOT);
+circle(P2, 0.06, ST_DOT);
 
 // --- Etichette ---
 label("$I_i$", [xMax, 0], { anchor: "below", dy: -0.18, size: 9, color: "#000000" });
@@ -77,4 +79,6 @@ label("$I_z$", [Iz, 0], { anchor: "below", dy: -0.16, size: 9, color: "#000000" 
 label("$zeta$", zetaEnd, { anchor: "below-right", dx: 0.08, dy: -0.16, size: 9, color: "#1f4e8c" });
 label("$eta$", etaEnd, { anchor: "right", dx: 0.16, dy: -0.04, size: 9, color: "#1f4e8c" });
 label("$alpha$", polar(rAlpha, alpha / 2, Peta), { anchor: "right", dx: 0.16, size: 9, color: "#1f4e8c" });
+label("$P$", [P1[0] + 0.24, P1[1] + 0.20], { anchor: "center", size: 9.5, color: "#000000" });
+label("$Q$", [P2[0] - 0.26, P2[1] - 0.20], { anchor: "center", size: 9.5, color: "#000000" });
 ```)

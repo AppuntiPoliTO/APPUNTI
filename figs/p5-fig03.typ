@@ -36,7 +36,7 @@ circle([xC, 0], 0.055, { fill: "black", stroke: null });
 
 label("$y$", [xC + 0.20, yTop + 0.45], { anchor: "center", size: 9.8 });
 label("$z$", [xC - bf / 2 - 0.60, -0.24], { anchor: "center", size: 9.2, color: "#1f4e8c" });
-label("$G$", [xC - 0.22, -0.22], { anchor: "center", size: 9.0 });
+label("$G$", [xC - 0.48, -0.24], { anchor: "center", size: 9.0 });
 
 // Quote y'_max e y''_max sul lato sinistro
 const xQ = xC - bf / 2 - 0.32;

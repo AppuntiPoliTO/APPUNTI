@@ -58,7 +58,7 @@ const sp2 = sc + radM;
 line(ptX, ptY, ST_DIAM);
 line(ptX, [ptX[0], 0], ST_PROJ);
 line(ptY, [ptY[0], 0], ST_PROJ);
-arc(sc, 0, 0.48, -ang, 0, { stroke: "#2e6b3e", width: 0.9 });
+arcArrow(sc, 0, 0.48, -ang, 0, { stroke: "#2e6b3e", width: 0.95, headSize: 0.11, headAngle: 22 });
 
 circle(ptX, 0.05, { fill: "#8c3824", stroke: null });
 circle(ptY, 0.05, { fill: "#8c3824", stroke: null });

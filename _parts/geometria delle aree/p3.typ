@@ -49,7 +49,7 @@ $ alpha_1 = 1 / 2 arctan ( (2 I_(y z)) / (I_z - I_y) ), quad alpha_2 = alpha_1 +
 Sostituendo $alpha_1$ e $alpha_2$ nell'espressione di $I_a$ si ottengono i due *momenti principali d'inerzia* $I_(a 1)$ e $I_(a 2)$ (uno massimo e uno minimo). Confrontando la condizione di stazionarietà con la legge di trasformazione di $I_(a b)$ si ricava $I_(y z) = (I_z - I_y) \/ 2 dot tan 2 alpha$, da cui $I_(a b) = 0$: rispetto agli assi principali d'inerzia il momento centrifugo è sempre nullo. Se inoltre #ipotesi[l'origine del riferimento coincide con il baricentro $G$], gli assi trovati sono gli _assi centrali d'inerzia_ $zeta, eta$ e i relativi momenti $I_zeta, I_eta$ sono i *momenti centrali d'inerzia*.
 
 #nota-attenzione(titolo: "Attenzione — Assi baricentrici e assi centrali")[
-  Una coppia generica di assi baricentrici $y_G, z_G$ non è necessariamente principale: lo è soltanto se $I_(y z) = 0$. Ogni asse di simmetria della sezione passa per $G$ e annulla il momento centrifugo, quindi è sempre un asse centrale d'inerzia (e la sua perpendicolare per $G$ è il secondo asse centrale).
+  Una coppia generica di assi baricentrici $y_G, z_G$ non è necessariamente principale: lo è soltanto se $I_(y z) = 0$. Ogni asse di simmetria della sezione passa per $G$ e annulla il momento centrifugo, quindi è sempre un asse centrale d'inerzia (e la sua perpendicolare per $G$ è il secondo asse centrale). Al contrario, un asse di sola antisimmetria (simmetria centrale, come nella sezione a Z) è baricentrico ma ha in generale $I_(y z) != 0$, quindi gli assi baricentrici $y_G, z_G$ non sono principali d'inerzia.
 ]
 
 === Esempio: assi centrali della sezione a L

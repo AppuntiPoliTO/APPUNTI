@@ -200,7 +200,7 @@ label("$tau_(x y)$", [xDiag + 0.72, yCut + 0.22], {
   size: 11,
   color: COL_BLUE_TEXT
 });
-label('$tau_(x y, "max")$', [xDiag + 0.90, 0.36], {
+label('$tau_(x y, "max")$', [xDiag + 0.92, 0.50], {
   anchor: "center",
   size: 11,
   color: COL_BLUE_TEXT

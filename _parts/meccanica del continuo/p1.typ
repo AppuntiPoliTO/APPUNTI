@@ -119,6 +119,8 @@ $
   I_3 &= det (bold(sigma)) = sigma_(x x) sigma_(y y) sigma_(z z) + 2 tau_(x y) tau_(y z) tau_(x z) - sigma_(x x) tau_(y z)^2 - sigma_(y y) tau_(x z)^2 - sigma_(z z) tau_(x y)^2
 $
 
+_Nota mnemonica:_ $I_2 = "tr"(bold(C)_sigma)$ coincide con la somma dei tre determinanti dei minori principali $2 times 2$ del tensore $bold(sigma)$.
+
 #nota[
   Poiché il tensore $bold(sigma)$ è reale e simmetrico, il teorema spettrale garantisce che le tre radici $sigma_1, sigma_2, sigma_3$ (tensioni principali) siano sempre reali e che gli autovettori associati $bold(p)_1, bold(p)_2, bold(p)_3$ (direzioni principali) formino una terna ortonormale. Le tensioni principali includono i valori massimo e minimo assoluti della tensione normale al variare di tutte le giaciture passanti per $P$.
 ]

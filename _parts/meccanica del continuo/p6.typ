@@ -11,6 +11,8 @@ $
   epsilon_(x x) = 1 / E [sigma_(x x) - nu (sigma_(y y) + sigma_(z z))] + alpha Delta T = 0 quad ==> quad sigma_(x x) = - E alpha Delta T
 $
 
+Ad esempio, in una barra vincolata in acciaio ($E = 2 dot 10^5 "MPa"$, $alpha = 11.7 dot 10^(-6) degree "C"^(-1)$) soggetta a un incremento termico $Delta T = 50 degree "C"$, insorge una tensione di compressione $sigma_(x x) = - E alpha Delta T = -117 "MPa"$.
+
 #domanda-esame(numero: 25)[Stato di deformazione piano e stato di tensione piano: quando si verificano?]
 == Stati di tensione e di deformazione piani
 
