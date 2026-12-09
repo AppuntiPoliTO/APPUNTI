@@ -35,7 +35,7 @@ line([xC - bf / 2 - 0.25, 0], [xC + bf / 2 + 0.25, 0], { stroke: "#1f4e8c", widt
 circle([xC, 0], 0.055, { fill: "black", stroke: null });
 
 label("$y$", [xC + 0.20, yTop + 0.45], { anchor: "center", size: 9.8 });
-label("$z$ (a.n.)", [xC - bf / 2 - 0.65, 0.24], { anchor: "center", size: 8.8, color: "#1f4e8c" });
+label("$z$ (a.n.)", [xC - bf / 2 - 0.62, -0.32], { anchor: "center", size: 8.6, color: "#1f4e8c" });
 label("$G$", [xC - 0.22, -0.22], { anchor: "center", size: 9.0 });
 
 // Quote y'_max e y''_max sul lato sinistro
@@ -45,7 +45,7 @@ line([xC - bw / 2, 0], [xQ - 0.12, 0], ST_EXT);
 line([xC - bw / 2, yBot], [xQ - 0.12, yBot], ST_EXT);
 arrow([xQ, 0], [xQ, yTop], ST_DIM);
 arrow([xQ, yBot], [xQ, 0], ST_DIM);
-label("$|y'_\"max\"|$", [xQ - 0.52, yTop / 2], { anchor: "center", size: 8.8 });
+label("$|y'_\"max\"|$", [xQ - 0.54, yTop / 2 + 0.08], { anchor: "center", size: 8.8 });
 label("$|y''_\"max\"|$", [xQ - 0.56, yBot / 2], { anchor: "center", size: 8.8 });
 
 // Momento flettente M_fz

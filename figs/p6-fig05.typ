@@ -14,21 +14,22 @@ const ST_DIV  = { stroke: "#64748b", width: 0.7, dash: [3, 2.5] };
 // =========================================================================
 // PANNELLO (a): Sezione rettangolare (a > b)
 // =========================================================================
-const cxA = -3.15;
-const b = 1.65;
-const a = 3.20;
+const cxA = -3.35;
+const cyA = 0.25;
+const b = 1.45;
+const a = 2.65;
 const xL = cxA - b / 2, xR = cxA + b / 2;
-const yB = -a / 2, yT = a / 2;
+const yB = cyA - a / 2, yT = cyA + a / 2;
 
-rect(-6.15, -2.55, 5.75, 5.10, ST_BOX);
+rect(-6.20, -2.70, 5.90, 5.45, ST_BOX);
 rect(xL, yB, b, a, ST_WALL);
 
-// Linee di flusso chiuse (loop arrotondati concentrici)
-for (const k of [0.80, 0.56, 0.32]) {
+// Linee di flusso chiuse concentriche (due anelli ampi per lasciare spazio centrale leggibile)
+for (const k of [0.82, 0.56]) {
   const hw = (b / 2) * k;
   const hh = (a / 2) * k;
   const cr = Math.min(hw, hh) * 0.45;
-  const x0 = cxA - hw, x1 = cxA + hw, y0 = -hh, y1 = hh;
+  const x0 = cxA - hw, x1 = cxA + hw, y0 = cyA - hh, y1 = cyA + hh;
   path(ST_FLOW)
     .moveTo(x0 + cr, y0).lineTo(x1 - cr, y0)
     .curveTo(x1, y0, x1, y0, x1, y0 + cr).lineTo(x1, y1 - cr)
@@ -38,48 +39,50 @@ for (const k of [0.80, 0.56, 0.32]) {
 }
 
 // Frecce di verso sui lati lunghi (tau_max nei punti medi dei lati lunghi a)
-arrow([xR - 0.13, -0.38], [xR - 0.13, 0.42], ST_TAU);
-arrow([xL + 0.13, 0.42], [xL + 0.13, -0.38], ST_TAU);
-label("$tau_\"max\"$", [xR + 0.56, 0.0], { anchor: "center", size: 9.5, color: "#2e6b3e" });
-label("$tau_\"max\"$", [xL - 0.56, 0.0], { anchor: "center", size: 9.5, color: "#2e6b3e" });
+arrow([xR - 0.11, cyA - 0.36], [xR - 0.11, cyA + 0.36], ST_TAU);
+arrow([xL + 0.11, cyA + 0.36], [xL + 0.11, cyA - 0.36], ST_TAU);
+label("$tau_\"max\"$", [xR + 0.52, cyA + 0.20], { anchor: "center", size: 9.2, color: "#2e6b3e" });
+label("$tau_\"max\"$", [xL - 0.48, cyA + 0.20], { anchor: "center", size: 9.2, color: "#2e6b3e" });
 
 // Punti di tensione nulla (centro + spigoli)
-circle([cxA, 0], 0.055, { fill: "black", stroke: null });
-label("$tau = 0$", [cxA, -0.24], { anchor: "center", size: 8.2 });
+circle([cxA, cyA + 0.14], 0.052, { fill: "black", stroke: null });
+label("$tau = 0$", [cxA, cyA - 0.14], { anchor: "center", size: 8.2 });
 for (const [px, py] of [[xL, yT], [xR, yT], [xL, yB], [xR, yB]]) {
   circle([px, py], 0.045, { fill: "#2e6b3e", stroke: null });
 }
-label("$tau = 0$ (spigoli)", [xR + 0.92, yT - 0.04], { anchor: "center", size: 8.0, color: "#475569" });
+label("$tau = 0$", [xR + 0.72, yT - 0.02], { anchor: "center", size: 7.8, color: "#475569" });
+label("(spigoli)", [xR + 0.72, yT - 0.28], { anchor: "center", size: 7.8, color: "#475569" });
 
-// Momento torcente Mt
-arcArrow(cxA, 0, 0.42, 20, 290, ST_MT);
-label("$M_t$", [cxA + 0.34, 0.46], { anchor: "center", size: 9.5, color: "#8c3824" });
+// Momento torcente Mt sopra il rettangolo (nessuna sovrapposizione con le linee di flusso)
+arcArrow(cxA, yT + 0.52, 0.28, -20, 230, ST_MT);
+label("$M_t$", [cxA + 0.52, yT + 0.56], { anchor: "center", size: 9.5, color: "#8c3824" });
 
-// Quote a e b
+// Quote a e b ben distanziate dalle altre etichette
 line([xL, yB], [xL, yB - 0.42], ST_EXT);
 line([xR, yB], [xR, yB - 0.42], ST_EXT);
 arrow([xL, yB - 0.30], [xR, yB - 0.30], ST_DIM);
 label("$b$", [cxA, yB - 0.56], { anchor: "center", size: 9.5 });
 
-line([xL, yB], [xL - 0.95, yB], ST_EXT);
-line([xL, yT], [xL - 0.95, yT], ST_EXT);
-arrow([xL - 0.82, yB], [xL - 0.82, yT], ST_DIM);
-label("$a$", [xL - 1.06, 0], { anchor: "center", size: 9.5 });
+line([xL, yB], [xL - 1.05, yB], ST_EXT);
+line([xL, yT], [xL - 1.05, yT], ST_EXT);
+arrow([xL - 0.92, yB], [xL - 0.92, yT], ST_DIM);
+label("$a$", [xL - 1.15, cyA], { anchor: "center", size: 9.5 });
 
-label("(a) Sezione rettangolare ($a gt.eq b$)", [-3.28, -2.32], { anchor: "center", size: 8.8 });
+label("(a) Sezione rettangolare ($a gt.eq b$)", [-3.25, -2.42], { anchor: "center", size: 8.8 });
 
 // =========================================================================
 // PANNELLO (b): Sezione aperta a parete sottile (scomposizione in a_i x b_i)
 // =========================================================================
 const cxB = 3.15;
-rect(0.25, -2.55, 5.80, 5.10, ST_BOX);
+rect(0.25, -2.70, 5.80, 5.45, ST_BOX);
 
 const t = 0.44;
 const xW0 = cxB - 1.25;
 const xW1 = xW0 + t;
 const xFE = cxB + 1.45;
-const yOB = -1.55, yOT = 1.55;
+const yOB = -1.25, yOT = 1.75;
 const yIB = yOB + t, yIT = yOT - t;
+const cyB = (yOB + yOT) / 2;
 
 // Profilo a C aperto
 polygon([
@@ -129,8 +132,8 @@ arrow([xFE + 0.24, yIT], [xFE + 0.24, yOT], ST_DIM);
 label("$b_1$", [xFE + 0.52, (yIT + yOT) / 2], { anchor: "center", size: 9.2 });
 
 // Etichette tratti 2 e 3
-label("$a_2, b_2$", [xW0 - 0.62, 0.0], { anchor: "center", size: 9.0 });
-label("$a_3, b_3$", [(xW1 + xFE) / 2, yOB - 0.36], { anchor: "center", size: 9.0 });
+label("$a_2, b_2$", [xW0 - 0.62, cyB], { anchor: "center", size: 9.0 });
+label("$a_3, b_3$", [(xW1 + xFE) / 2, yOB - 0.34], { anchor: "center", size: 9.0 });
 
-label("(b) Sezione aperta ($I_t = sum_i 1/3 thin a_i b_i^3$)", [3.15, -2.32], { anchor: "center", size: 8.8 });
+label("(b) Sezione aperta ($I_t = sum_i 1/3 thin a_i b_i^3$)", [3.15, -2.42], { anchor: "center", size: 8.8 });
 ```)
