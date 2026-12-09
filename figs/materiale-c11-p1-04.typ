@@ -46,11 +46,11 @@ for (const idx of [0, 1]) {
   polyline(pts, ST_DEF);
 
   if (n === 1) {
-    label("(a) 1a forma ($n = 1, thin l_0 = L$)", [cx, -H / 2 + 0.24], { anchor: "center", size: 8.6 });
+    label("(a) $1^a$ forma ($n = 1, thin l_0 = L$)", [cx, -H / 2 + 0.24], { anchor: "center", size: 8.6 });
   } else {
     circle([cx, y0], 0.06, { fill: "#1f4e8c", stroke: null });
-    label("flesso", [cx + 0.28, y0 - 0.24], { anchor: "center", size: 7.6, color: "#1f4e8c" });
-    label("(b) 2a forma ($n = 2, thin l_0 = L\/2$)", [cx, -H / 2 + 0.24], { anchor: "center", size: 8.6 });
+    label("flesso", [cx + 0.48, y0 + 0.26], { anchor: "center", size: 7.6, color: "#1f4e8c" });
+    label("(b) $2^a$ forma ($n = 2, thin l_0 = L\/2$)", [cx, -H / 2 + 0.24], { anchor: "center", size: 8.6 });
   }
 }
 ```)

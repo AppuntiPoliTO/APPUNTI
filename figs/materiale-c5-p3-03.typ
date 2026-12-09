@@ -38,7 +38,7 @@ arrow(vmul(uE, -2.45), vmul(uE, 2.75), ST_CENT);
 
 // Baricentro G
 circle([0, 0], 0.06, { fill: "black", stroke: null });
-label("$G$", [0.22, -0.24], { anchor: "center", size: 9.2 });
+label("$G$", [0.34, 0.16], { anchor: "center", size: 9.2 });
 
 // Arco rotazione oraria alpha_1 = -36.99° da +z_G a zeta
 arcArrow(0, 0, 1.35, 180, thZ, ST_ARC);

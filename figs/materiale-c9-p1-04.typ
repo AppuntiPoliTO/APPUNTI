@@ -51,23 +51,23 @@ function compArrow(p0, dir, len, lbl, lblOffset) {
 }
 
 // 1) Faccia +z (superiore)
-const Cz = P3(0.50 * a, 0.50 * a, a);
+const Cz = P3(0.45 * a, 0.45 * a, a);
 circle(Cz, 0.04, { fill: "#2e6b3e", stroke: null });
-compArrow(Cz, UZ, 1.15, "$sigma_(z z)$", [0.38, -0.05]);
-compArrow(Cz, UX, 0.95, "$tau_(z x)$", [-0.36, 0.08]);
-compArrow(Cz, UY, 0.95, "$tau_(z y)$", [0.36, 0.08]);
+compArrow(Cz, UZ, 1.05, "$sigma_(z z)$", [0.36, -0.02]);
+compArrow(Cz, UX, 0.72, "$tau_(z x)$", [-0.28, 0.22]);
+compArrow(Cz, UY, 0.72, "$tau_(z y)$", [0.28, 0.22]);
 
 // 2) Faccia +x (anteriore sinistra)
-const Cx = P3(a, 0.50 * a, 0.50 * a);
+const Cx = P3(a, 0.42 * a, 0.52 * a);
 circle(Cx, 0.04, { fill: "#2e6b3e", stroke: null });
-compArrow(Cx, UX, 1.10, "$sigma_(x x)$", [-0.36, -0.10]);
-compArrow(Cx, UY, 0.90, "$tau_(x y)$", [0.18, -0.26]);
-compArrow(Cx, UZ, 0.90, "$tau_(x z)$", [-0.36, -0.05]);
+compArrow(Cx, UX, 1.02, "$sigma_(x x)$", [-0.34, -0.12]);
+compArrow(Cx, UY, 0.70, "$tau_(x y)$", [-0.36, -0.18]);
+compArrow(Cx, UZ, 0.78, "$tau_(x z)$", [-0.34, 0.00]);
 
 // 3) Faccia +y (anteriore destra)
-const Cy = P3(0.50 * a, a, 0.50 * a);
+const Cy = P3(0.42 * a, a, 0.52 * a);
 circle(Cy, 0.04, { fill: "#2e6b3e", stroke: null });
-compArrow(Cy, UY, 1.10, "$sigma_(y y)$", [0.36, -0.10]);
-compArrow(Cy, UX, 0.90, "$tau_(y x)$", [-0.18, -0.26]);
-compArrow(Cy, UZ, 0.90, "$tau_(y z)$", [0.36, -0.05]);
+compArrow(Cy, UY, 1.02, "$sigma_(y y)$", [0.34, -0.12]);
+compArrow(Cy, UX, 0.70, "$tau_(y x)$", [0.36, -0.18]);
+compArrow(Cy, UZ, 0.78, "$tau_(y z)$", [0.34, 0.00]);
 ```)
