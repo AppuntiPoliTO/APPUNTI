@@ -134,7 +134,6 @@ Nel circuito $R C$ serie alimentato da $E$ (con $v_C (0^+) = 0$), si ha $v_C (t)
   $ v_S (t) = v_1 (t) - v_2 (t) = E - E / 2 e^(-t \/ tau) - E / 2 e^(-t \/ tau) = 12 (1 - e^(-t \/ tau)) #u("V") $
 ]
 
-#pagebreak(weak: true)
 
 #domanda-esame(numero: 13)[Generatore reale di tensione: caratteristica esterna, punto di lavoro e condizione di massimo trasferimento di potenza.]
 == Generatore reale di tensione e adattamento del carico
