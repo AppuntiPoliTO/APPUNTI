@@ -79,7 +79,6 @@ I teoremi di Thevenin e di Norton estendono il concetto di equivalenza esterna a
 Consideriamo una #ipotesi[rete lineare alla sinistra dei morsetti $A$ e $B$, priva di accoppiamenti con il carico collegato ai morsetti stessi], senza alcuna ipotesi di linearità sul carico. Il *teorema di Thevenin* stabilisce che, rispetto al comportamento elettrico ai morsetti $A$ e $B$, l'intera rete lineare può essere sostituita da un generatore ideale di tensione $E_"th"$ in serie a un resistore $R_"th"$.
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
   [
     I due parametri del circuito equivalente di Thevenin si determinano sulla rete lineare isolata dal carico:
     - la *tensione di Thevenin* $E_"th"$ è la tensione a vuoto $V_(A B)$ misurata tra i morsetti $A$ e $B$ lasciati aperti (a carico rimosso, quando la corrente ai morsetti è nulla);
@@ -115,7 +114,6 @@ $ A_"no" = E_"th" / R_"th" quad <==> quad E_"th" = R_"th" A_"no" $
 La *formula di Millman* (corollario di Millman) fornisce in forma chiusa la tensione tra due nodi in funzione dei soli parametri della rete. Essa si applica a una #ipotesi[rete lineare costituita da un numero qualunque di lati connessi in parallelo tra due soli nodi $A$ e $B$].
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
   [
     Consideriamo la rete binodale in figura, con quattro rami in parallelo tra $A$ e $B$: un lato con $E_1$ (segno $+$ verso $A$) in serie a $R_1$, un lato con $E_2$ (segno $+$ verso $B$) in serie a $R_2$, un lato con generatore ideale di corrente $A_3$ (verso $A$) in serie a $R_3$ e un lato puramente resistivo $R_4$. Orientiamo la tensione incognita $V_(A B)$ da $B$ verso $A$.
   ],

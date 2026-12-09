@@ -67,7 +67,6 @@ Applichiamo il modello del primo ordine alla carica di $C$ e di $L$, all'evoluzi
 === Carica di un condensatore (circuito $R C$)
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
   [
     Consideriamo $R$ e $C$ in parallelo alimentati da un generatore di corrente costante $A$ tramite un tasto $S$ inizialmente chiuso che si apre a $t = 0$. Per $t < 0$ il tasto $S$ chiuso cortocircuita $A$, $R$ e $C$, per cui tutta la corrente scorre nel cortocircuito e $v (t) = 0$. Per continuità della variabile di stato risulta $v (0^+) = v (0^-) = 0$.
   ],
