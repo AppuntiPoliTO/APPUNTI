@@ -44,7 +44,7 @@ Scaricando il provino da un punto nel tratto elastico O-A, la deformazione si an
 Dal diagramma $sigma$-$epsilon$ e dalle misure geometriche sul provino si estraggono i parametri meccanici ed elastici fondamentali:
 
 - *modulo elastico* (o modulo di Young) $E = sigma \/ epsilon$, definito dalla pendenza del tratto lineare elastico O-A;
-- *limite di proporzionalità* $R_p$, tensione oltre la quale cessa la proporzionalità lineare, e *limite di elasticità*, tensione massima senza deformazioni residue; nei materiali privi di snervamento evidente ($R_(e H)$, $R_(e L)$) la normativa definisce $R_p$ convenzionalmente in corrispondenza di una piccola deformazione plastica residua $epsilon_"pl"$ prescritta;
+- *limite di proporzionalità* $R_p$, tensione oltre la quale cessa la proporzionalità lineare, e *limite di elasticità*, tensione massima senza deformazioni residue; nei materiali privi di snervamento evidente ($R_(e H)$, $R_(e L)$) la normativa definisce $R_p$ convenzionalmente in corrispondenza di una piccola deformazione plastica residua $epsilon_"pl"$ prescritta (ad esempio $R_"p0.2"$, determinata graficamente tracciando la retta parallela al tratto elastico O-A a partire da $epsilon_"pl" = 0.2%$ fino a intersecare la curva $sigma$--$epsilon$);
 - *tensione di rottura* $R_m = F_"max" \/ S_0$, rapporto tra la forza massima raggiunta nel punto $C$ e l'area iniziale $S_0$ della sezione retta;
 - *allungamento percentuale a rottura* $A$, che misura la deformazione plastica residua al cedimento finale (punto $D$):
 
@@ -52,7 +52,7 @@ Dal diagramma $sigma$-$epsilon$ e dalle misure geometriche sul provino si estrag
 
 _Integrazione (non presente nelle slide):_ Nel tratto elastico lineare si ricava anche il *coefficiente di Poisson* $nu$, definito come il rapporto cambiato di segno tra la deformazione trasversale di contrazione e quella longitudinale di allungamento, $nu = - epsilon_t \/ epsilon_l = - (Delta d \/ d) \/ (Delta l \/ L_0)$. Per un materiale _isotropo_, determinati $E$ e $nu$ dalla prova di trazione, il modulo di elasticità tangenziale segue dalla relazione $G = E \/ (2 (1 + nu))$.
 
-L'allungamento percentuale a rottura $A$ quantifica l'ampiezza del campo plastico e consente di classificare convenzionalmente i materiali rispetto alla soglia indicativa $A = 5%$: al di sotto di tale valore il comportamento si definisce *fragile* (come nelle ghise), mentre al di sopra si definisce *duttile* (come nella maggior parte dei metalli), con differenze evidenti anche nell'aspetto della superficie di frattura.
+L'allungamento percentuale a rottura $A$ quantifica l'ampiezza del campo plastico e consente di classificare convenzionalmente i materiali rispetto alla soglia indicativa $A = 5%$: al di sotto di tale valore il comportamento si definisce *fragile* (come nelle ghise), mentre al di sopra si definisce *duttile* (come nella maggior parte dei metalli), con differenze evidenti anche nell'aspetto della superficie di frattura: nei materiali *fragili* la rottura avviene per decoesione frontale lungo una superficie piatta ortogonale all'asse di trazione (governata da $sigma$), mentre nei materiali *duttili* avviene per scorrimento lungo piani inclinati a $45 degree$ con caratteristica frattura a *coppa-cono* (governata da $tau$).
 
 == Tensione e deformazione ingegneristiche e reali
 

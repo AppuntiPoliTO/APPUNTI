@@ -67,7 +67,7 @@ Trasportando $T_y$ da $G$ al CTT nasce il momento torcente $M_t = T_y d = 33.7 "
 
 $ tau_(x y, "max")^"torsione" = (M_t s) / I_t = (T_y d s) / I_t = 35.1 "MPa" $
 
-Sul bordo interno dell'anima sull'asse $z$ i due contributi hanno lo stesso verso e si sommano:
+In una sezione aperta il flusso torsionale circola chiuso nello spessore (sale su un bordo dell'anima e scende sull'altro): sul bordo interno dell'anima sull'asse $z$ (punto $P$) ha lo stesso verso del taglio $T_y$ e i due contributi si sommano (mentre sul bordo esterno si sottraggono):
 
 $ tau_(x y, "max") = tau_(x y, "max")^"taglio" + tau_(x y, "max")^"torsione" = 3.4 + 35.1 = 38.5 "MPa" $
 ]

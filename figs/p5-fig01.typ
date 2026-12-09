@@ -63,7 +63,7 @@ label("$z$", [-2.32, O[1] + 0.24], { anchor: "center", size: 11, color: "black" 
 
 label("$beta$", vadd(O, polar(0.98, 74)), { anchor: "center", size: 10.5, color: COL_RED });
 label("$theta$", vadd(O, polar(1.48, 44)), { anchor: "center", size: 10.5, color: COL_BLUE });
-label("$theta$", vadd(O, polar(rTheta * 0.90 + 0.36, -thetaDeg / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
+label("$theta$", vadd(O, polar(0.46, -thetaDeg / 2)), { anchor: "center", size: 10.5, color: COL_BLUE });
 
 label("$P$", [forceEnd[0] + 0.22, forceEnd[1] - 0.12], { anchor: "center", size: 11, color: COL_RED });
 label("asse neutro", [neuRight[0] + 0.85, neuRight[1] + 0.10], { anchor: "center", size: 10.5, color: COL_RED });
