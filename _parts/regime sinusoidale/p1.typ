@@ -27,7 +27,7 @@ In elettrotecnica si impiegano soprattutto *funzioni sinusoidali* della forma $a
     Il grafico confronta tre sinusoidi di ampiezza $A_M = 3$ e diversa fase $phi$. Ogni sinusoide è una _funzione alternata_: le semionde positiva e negativa hanno aree uguali e opposte, quindi $a_"ave" = 0$.
   ],
   [
-    #figure(include "../../figs/slide-c3-p1-01.typ") /* figura slide-c3-p1-01, pagina 6: Grafico pulito delle tre sinusoidi di ampiezza $A_M = 3$ su $omega t in [0, 2 pi]$ per $ph */
+    #figure(include "../../figs/regime-sinusoidale/slide-c3-p1-01.typ") /* figura slide-c3-p1-01, pagina 6: Grafico pulito delle tre sinusoidi di ampiezza $A_M = 3$ su $omega t in [0, 2 pi]$ per $ph */
   ],
 )
 
@@ -57,7 +57,7 @@ In una #ipotesi[rete lineare con $R$, $L$, $C$ costanti] alimentata da sorgenti 
     Consideriamo $s (t) = sqrt(2) sin (omega t)$ e $c (t) = sqrt(2) cos (omega t) = sqrt(2) sin (omega t + pi \/ 2)$, entrambe di valore efficace unitario. Applicando la prostaferesi alla somma $r (t) = s (t) + c (t)$, mostrata a lato, risulta $r (t) = 2 sin (omega t + pi \/ 4)$, sinusoide di pulsazione $omega$ e valore efficace $R = sqrt(2) != 1 + 1$.
   ],
   [
-    #figure(include "../../figs/slide-c3-p1-02.typ") /* figura slide-c3-p1-02, pagina 9: Grafico pulito su $omega t in [0, 2 pi]$ delle tre curve $s (t)$ (picco $sqrt(2)$ in $pi / */
+    #figure(include "../../figs/regime-sinusoidale/slide-c3-p1-02.typ") /* figura slide-c3-p1-02, pagina 9: Grafico pulito su $omega t in [0, 2 pi]$ delle tre curve $s (t)$ (picco $sqrt(2)$ in $pi / */
   ],
 )
 

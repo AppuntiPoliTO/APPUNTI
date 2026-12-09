@@ -38,7 +38,7 @@ $ i (t) = (dif Q) / (dif t) = C (dif v) / (dif t), wide v (t) = v (t_0) + 1 / C 
     - con tensione _a rampa_ da $v_1$ a $v_2$ in $[t_1, t_2]$, la corrente è _costante_, $i (t) = C (v_2 - v_1) \/ (t_2 - t_1)$, la potenza cresce linearmente e l'energia parabolicamente.
   ],
   [
-    #figure(include "../../figs/slide-c1-p2-01.typ") /* figura slide-c1-p2-01, pagina 24: Mantieni i quattro grafici impilati nel tempo di tensione $v$, corrente $i$, potenza $p$ e */
+    #figure(include "../../figs/metodo-circuitale/slide-c1-p2-01.typ") /* figura slide-c1-p2-01, pagina 24: Mantieni i quattro grafici impilati nel tempo di tensione $v$, corrente $i$, potenza $p$ e */
   ],
 )
 

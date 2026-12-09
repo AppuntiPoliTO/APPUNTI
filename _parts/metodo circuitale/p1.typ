@@ -48,7 +48,7 @@ Poiché i versi di riferimento di tensione e corrente sono arbitrari, il segno d
     - *convenzione dei generatori*: la corrente $i (t)$ esce dal morsetto assunto a potenziale positivo (freccia di $i (t)$ concorde con la freccia di $v (t)$); allora $p (t) > 0$ indica potenza *erogata* dal bipolo e $p (t) < 0$ potenza *assorbita*.
   ],
   [
-    #figure(include "../../figs/slide-c1-p1-01.typ") /* figura slide-c1-p1-01, pagina 24: Due bipoli verticali affiancati dalla pagina 24, eliminando tutte le annotazioni a mano in */
+    #figure(include "../../figs/metodo-circuitale/slide-c1-p1-01.typ") /* figura slide-c1-p1-01, pagina 24: Due bipoli verticali affiancati dalla pagina 24, eliminando tutte le annotazioni a mano in */
   ],
 )
 

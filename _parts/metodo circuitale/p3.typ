@@ -31,7 +31,7 @@ Essendo l'equazione lineare e omogenea, invertire la convenzione sui segni la la
     La *legge di Kirchhoff delle tensioni (LKT)* si applica alle maglie chiuse e stabilisce che, a ogni istante, la somma algebrica delle tensioni lungo la maglia è nulla. Fissato un verso di percorrenza (in figura, antiorario), si attribuisce segno positivo alle tensioni concordi e segno negativo a quelle discordi.
   ],
   [
-    #figure(include "../../figs/slide-c1-p3-01.typ") /* figura slide-c1-p3-01, pagina 9: Maglia chiusa con cinque bipoli rettangolari, frecce curve di tensione etichettate $v_1$,  */
+    #figure(include "../../figs/metodo-circuitale/slide-c1-p3-01.typ") /* figura slide-c1-p3-01, pagina 9: Maglia chiusa con cinque bipoli rettangolari, frecce curve di tensione etichettate $v_1$,  */
   ],
 )
 

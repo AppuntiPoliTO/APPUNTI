@@ -24,7 +24,7 @@ Le equazioni costitutive possono essere scritte sia per singoli bipoli sia per *
     *Esempio applicativo.* Consideriamo la rete resistiva in figura, formata da $n = 2$ nodi ($A$ e $B$) e $l = 3$ lati. Le $2 l = 6$ incognite ($V_1, V_2, V_3, I_1, I_2, I_3$) sono determinate da $3$ equazioni costitutive, $n - 1 = 1$ LKC al nodo $A$ e $l - n + 1 = 2$ LKT sulle maglie $1$ e $2$. Si osservi che i rami attivi $1$ e $2$ sono orientati con la convenzione dei generatori, mentre il ramo passivo $3$ con quella degli utilizzatori.
   ],
   [
-    #include "../../figs/slide-c2-p1-01.typ"
+    #include "../../figs/metodi-di-soluzione-e-transitori/slide-c2-p1-01.typ"
   ],
 )
 

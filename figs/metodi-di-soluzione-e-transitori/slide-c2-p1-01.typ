@@ -1,5 +1,5 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "_helpers.typ": circuit-draw
+#import "../_helpers.typ": circuit-draw
 #circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const COL_MAIN = "#000000";

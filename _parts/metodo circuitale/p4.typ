@@ -28,7 +28,7 @@ $ v_k = R_k / (sum_(j=1)^N R_j) v_(A B) $
       Consideriamo due resistori $R_1$ e $R_2$ in parallelo tra i morsetti $A$ e $B$. Per la LKT le tensioni coincidono, $v_(A B) = v_1 = v_2$, mentre la LKC al nodo superiore impone $i = i_1 + i_2$. Applicando la legge di Ohm a ciascun ramo si ricava la corrente totale in funzione di $v_(A B)$.
     ],
     [
-      #figure(include "../../figs/slide-c1-p4-01.typ")
+      #figure(include "../../figs/metodo-circuitale/slide-c1-p4-01.typ")
     ],
   )
 ]

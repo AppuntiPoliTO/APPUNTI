@@ -46,7 +46,7 @@ Per linearità delle leggi di Kirchhoff e dei resistori, questa espressione vale
 
 La durata del transitorio dipende da $tau$: partendo da $x_0 = 0$, la risposta raggiunge il $98%$ di $x_infinity$ a $t = tau ln 50 approx 4 tau$ e supera il $99%$ a $t = 5 tau$, per cui il regime si considera raggiunto in $4 tau div 5 tau$.
 
-#figure(include "../../figs/slide-c2-p3-01.typ") /* figura slide-c2-p3-01, pagina 6: Grafico della risposta esponenziale del primo ordine nel piano $(t, x)$: curva crescente d */
+#figure(include "../../figs/metodi-di-soluzione-e-transitori/slide-c2-p3-01.typ") /* figura slide-c2-p3-01, pagina 6: Grafico della risposta esponenziale del primo ordine nel piano $(t, x)$: curva crescente d */
 
 Per calcolare la *costante di tempo* $tau$, si applica Thevenin ai morsetti dell'elemento dinamico nella #ipotesi[rete passivata nella configurazione per $t > 0$], determinando la resistenza equivalente $R_"eq"$ vista da $C$ o da $L$:
 
@@ -148,7 +148,7 @@ Un *generatore reale di tensione* è formato da un generatore ideale $E$ in seri
     $ I = E / (R + R_u), wide V = E R_u / (R + R_u) $
   ],
   [
-    #figure(include "../../figs/slide-c2-p3-03.typ") /* figura slide-c2-p3-03, pagina 31: Piano cartesiano $(I, V)$ con caratteristica esterna del generatore reale di tensione $V = */
+    #figure(include "../../figs/metodi-di-soluzione-e-transitori/slide-c2-p3-03.typ") /* figura slide-c2-p3-03, pagina 31: Piano cartesiano $(I, V)$ con caratteristica esterna del generatore reale di tensione $V = */
   ],
 )
 

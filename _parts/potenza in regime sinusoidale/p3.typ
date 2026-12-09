@@ -19,7 +19,7 @@ A parità di #ipotesi[potenza attiva $P_"out"$ richiesta dal carico e di tension
 
 Per rifasare un carico induttivo che assorbe $P > 0$ e $Q > 0$ con sfasamento $phi > 0$, si collega un condensatore di capacità $C$ in parallelo al carico, mantenendo #ipotesi[invariata la tensione efficace $V$ ai morsetti del carico].
 
-#figure(include "../../figs/slide-c4-p3-01.typ") /* figura slide-c4-p3-01, pagina 12: Due pannelli affiancati: a sinistra triangolo delle potenze ($P$, $Q$, $S$, $phi$), segmen */
+#figure(include "../../figs/potenza-in-regime-sinusoidale/slide-c4-p3-01.typ") /* figura slide-c4-p3-01, pagina 12: Due pannelli affiancati: a sinistra triangolo delle potenze ($P$, $Q$, $S$, $phi$), segmen */
 
 #block(breakable: false)[
   #figrid(
@@ -33,7 +33,7 @@ Per rifasare un carico induttivo che assorbe $P > 0$ e $Q > 0$ con sfasamento $p
       - al nodo $overline(I)' = overline(I) + overline(I)_C$, la corrente $overline(I)_C$ (in anticipo di $90 degree$ su $overline(V)$) compensa la componente reattiva di $overline(I)$, riducendo la corrente di linea ($I' = S' \/ V < I$), le perdite $P'_"linea" = R_l I'^2 < P_"linea"$ e aumentando il rendimento.
     ],
     [
-      #figure(include "../../figs/fig-c4-rifas-fasori.typ")
+      #figure(include "../../figs/potenza-in-regime-sinusoidale/fig-c4-rifas-fasori.typ")
     ],
   )
 ]

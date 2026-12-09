@@ -47,7 +47,7 @@ Il componente elementare dei sistemi trifase è il *tripolo*, dotato di tre mors
     Un sistema trifase di generatori si realizza collegando tre generatori sinusoidali a un nodo comune $O$, detto *centro stella* (*connessione a stella*, indicata con Y). Le tensioni dei singoli generatori $overline(E)_1$, $overline(E)_2$ e $overline(E)_3$, riferite al centro stella, sono dette *tensioni di fase* (o *tensioni stellate*). Se il punto $O$ non è accessibile dall'esterno, le tensioni misurabili sono quelle tra coppie di morsetti $overline(V)_(1 2)$, $overline(V)_(2 3)$ e $overline(V)_(3 1)$, dette *tensioni concatenate* (o *tensioni di linea*).
   ],
   [
-    #figure(include "../../figs/slide-c5-p1-01.typ") /* figura slide-c5-p1-01, pagina 15: Mostrare lo schema completo dei tre generatori ideali di tensione collegati a stella con c */
+    #figure(include "../../figs/sistemi-trifase/slide-c5-p1-01.typ") /* figura slide-c5-p1-01, pagina 15: Mostrare lo schema completo dei tre generatori ideali di tensione collegati a stella con c */
   ],
 )
 

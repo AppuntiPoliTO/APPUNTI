@@ -17,7 +17,7 @@ $
 
 La *potenza istantanea* assorbita dal bipolo è $p (t) = v (t) i (t)$. Quando tensione e corrente sono sfasate, $p (t)$ diventa negativa negli intervalli in cui $v (t)$ e $i (t)$ hanno segni discordi: in tali intervalli il bipolo restituisce temporaneamente energia alla rete.
 
-#figure(include "../../figs/slide-c4-p1-01.typ") /* figura slide-c4-p1-01, pagina 4: Ridisegna il grafico delle forme d'onda su un periodo (asse orizzontale $t / T$ da $0$ a $ */
+#figure(include "../../figs/potenza-in-regime-sinusoidale/slide-c4-p1-01.typ") /* figura slide-c4-p1-01, pagina 4: Ridisegna il grafico delle forme d'onda su un periodo (asse orizzontale $t / T$ da $0$ a $ */
 
 Applicando la formula di Werner $sin alpha sin beta = (1 \/ 2) [cos (alpha - beta) - cos (alpha + beta)]$, si ricava:
 

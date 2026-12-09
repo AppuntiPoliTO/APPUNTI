@@ -45,7 +45,7 @@ Il collegamento a triangolo è preferito nella pratica perché richiede capacit�
 #esempio-esame[Rifasamento e tensione a inizio linea][
   Nel circuito trifase simmetrico ed equilibrato in figura ($V = 400 #u("V")$, $overline(Z)_l = (0.15 + j 0.05) #u("Ω")$, $overline(Z)_1 = (2 + j 3) #u("Ω")$, $f = 50 #u("Hz")$), calcolare: (a) il valore efficace $I_1$ della corrente assorbita dal carico $overline(Z)_1$; (b) la capacità $C_Delta$ di una terna di condensatori a triangolo che rifasa il carico $1$ a $cos phi' = 0.95$; (c) la tensione concatenata efficace $V_g$ a inizio linea con il carico rifasato.
 
-  #figure(include "../../figs/slide-c5-p3-01.typ") /* figura slide-c5-p3-01, pagina 1: Mostrare lo schema pulito del circuito trifase dell'esercizio d'esame: a sinistra i tre ge */
+  #figure(include "../../figs/sistemi-trifase/slide-c5-p3-01.typ") /* figura slide-c5-p3-01, pagina 1: Mostrare lo schema pulito del circuito trifase dell'esercizio d'esame: a sinistra i tre ge */
 
   _(a) Corrente $I_1$._ Sul carico equilibrato a stella agisce la tensione di fase $E_1 = V \/ sqrt(3)$, per cui:
 
