@@ -31,17 +31,15 @@ Il *condensatore* immagazzina energia nel campo elettrico tra due armature isola
 
 $ i (t) = (dif Q) / (dif t) = C (dif v) / (dif t), wide v (t) = v (t_0) + 1 / C integral_(t_0)^t i (t') dif t' $
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     La corrente è proporzionale alla derivata della tensione ai morsetti:
     - con tensione _costante_, $dif v \/ dif t = 0 ==> i (t) = 0$ (il condensatore si comporta come un _circuito aperto_);
     - con tensione _a rampa_ da $v_1$ a $v_2$ in $[t_1, t_2]$, la corrente è _costante_, $i (t) = C (v_2 - v_1) \/ (t_2 - t_1)$, la potenza cresce linearmente e l'energia parabolicamente.
   ],
   [
-    #fig-safe(include "../../figs/slide-c1-p2-01.typ") /* figura slide-c1-p2-01, pagina 24: Mantieni i quattro grafici impilati nel tempo di tensione $v$, corrente $i$, potenza $p$ e */
+    #figure(include "../../figs/slide-c1-p2-01.typ") /* figura slide-c1-p2-01, pagina 24: Mantieni i quattro grafici impilati nel tempo di tensione $v$, corrente $i$, potenza $p$ e */
   ],
 )
 
@@ -78,15 +76,13 @@ Per le stesse ragioni energetiche, la corrente $i_L (t)$ è _continua_ nel tempo
 
 Un *generatore ideale* può erogare in teoria potenza arbitraria; si adotta di norma la _convenzione dei generatori_ (corrente uscente dal morsetto positivo).
 
-#grid(
+#figrid(
   columns: (1.2fr, 0.8fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Il *generatore ideale di tensione* impone $v (t) = e (t)$ indipendentemente dal carico, mentre la corrente dipende dal circuito esterno. Per $e (t) = E$ la caratteristica nel piano $v$–$i$ è la retta orizzontale $v = E$; per $E = 0$ si riduce a un *cortocircuito* ($v = 0$, equivalente a $R = 0$).
   ],
   [
-    #fig-safe(include "../../figs/slide-c1-p2-02.typ") /* figura slide-c1-p2-02, pagina 33: Mantieni il simbolo del generatore ideale di tensione con cerchio attraversato dal filo ve */
+    #figure(include "../../figs/slide-c1-p2-02.typ") /* figura slide-c1-p2-02, pagina 33: Mantieni il simbolo del generatore ideale di tensione con cerchio attraversato dal filo ve */
   ],
 )
 

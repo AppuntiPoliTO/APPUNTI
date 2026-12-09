@@ -41,17 +41,15 @@ L'unità di misura è il joule ($1 #u("J") = 1 #u("W") dot 1 #u("s")$). Nei comp
 
 Poiché i versi di riferimento di tensione e corrente sono arbitrari, il segno di $p (t) = v (t) i (t)$ acquista significato fisico solo dopo avere fissato la relazione tra i due versi sul bipolo.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Si adottano due convenzioni di riferimento:
     - *convenzione degli utilizzatori*: la corrente $i (t)$ entra nel morsetto assunto a potenziale positivo (freccia di $i (t)$ discorde rispetto alla freccia di $v (t)$); allora $p (t) > 0$ indica potenza *assorbita* dal bipolo e $p (t) < 0$ potenza *erogata* (ceduta all'esterno);
     - *convenzione dei generatori*: la corrente $i (t)$ esce dal morsetto assunto a potenziale positivo (freccia di $i (t)$ concorde con la freccia di $v (t)$); allora $p (t) > 0$ indica potenza *erogata* dal bipolo e $p (t) < 0$ potenza *assorbita*.
   ],
   [
-    #fig-safe(include "../../figs/slide-c1-p1-01.typ") /* figura slide-c1-p1-01, pagina 24: Due bipoli verticali affiancati dalla pagina 24, eliminando tutte le annotazioni a mano in */
+    #figure(include "../../figs/slide-c1-p1-01.typ") /* figura slide-c1-p1-01, pagina 24: Due bipoli verticali affiancati dalla pagina 24, eliminando tutte le annotazioni a mano in */
   ],
 )
 
