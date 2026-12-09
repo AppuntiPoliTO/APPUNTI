@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.4cm, ```js
 // --- Parametri e stili condivisi ---
 const COL_BLK = "#000000";
 const COL_CUR = "#1f4e8c";
