@@ -46,7 +46,7 @@ Per linearità delle leggi di Kirchhoff e dei resistori, questa espressione vale
 
 La durata del transitorio dipende da $tau$: partendo da $x_0 = 0$, la risposta raggiunge il $98%$ di $x_infinity$ a $t = tau ln 50 approx 4 tau$ e supera il $99%$ a $t = 5 tau$, per cui il regime si considera raggiunto in $4 tau div 5 tau$.
 
-#fig-safe(include "../../figs/slide-c2-p3-01.typ") /* figura slide-c2-p3-01, pagina 6: Grafico della risposta esponenziale del primo ordine nel piano $(t, x)$: curva crescente d */
+#figure(include "../../figs/slide-c2-p3-01.typ") /* figura slide-c2-p3-01, pagina 6: Grafico della risposta esponenziale del primo ordine nel piano $(t, x)$: curva crescente d */
 
 Per calcolare la *costante di tempo* $tau$, si applica Thevenin ai morsetti dell'elemento dinamico nella #ipotesi[rete passivata nella configurazione per $t > 0$], determinando la resistenza equivalente $R_"eq"$ vista da $C$ o da $L$:
 
@@ -66,15 +66,13 @@ Applichiamo il modello del primo ordine alla carica di $C$ e di $L$, all'evoluzi
 
 === Carica di un condensatore (circuito $R C$)
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Consideriamo $R$ e $C$ in parallelo alimentati da un generatore di corrente costante $A$ tramite un tasto $S$ inizialmente chiuso che si apre a $t = 0$. Per $t < 0$ il tasto $S$ chiuso cortocircuita $A$, $R$ e $C$, per cui tutta la corrente scorre nel cortocircuito e $v (t) = 0$. Per continuità della variabile di stato risulta $v (0^+) = v (0^-) = 0$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c2-p3-02.typ") /* figura slide-c2-p3-02, pagina 8: Circuito R C parallelo con tasto: quattro rami verticali in parallelo, da sinistra a destr */
+    #figure(include "../../figs/slide-c2-p3-02.typ") /* figura slide-c2-p3-02, pagina 8: Circuito R C parallelo con tasto: quattro rami verticali in parallelo, da sinistra a destr */
   ],
 )
 
@@ -111,7 +109,7 @@ Nel circuito $R C$ serie alimentato da $E$ (con $v_C (0^+) = 0$), si ha $v_C (t)
 #esempio-esame[Transitorio di una rete $R C$ con due condensatori][
   Applichiamo la procedura del primo ordine a una rete $R C$ che all'apertura dell'interruttore si separa in due maglie indipendenti. Nel circuito in figura sono assegnati $E = 12 #u("V")$, $R_1 = R_2 = 270 #u("kΩ")$ e $C_1 = C_2 = 330 #u("nF")$. L'interruttore si apre a $t = 0 #u("s")$ da condizioni stazionarie. Calcolare: l'energia totale $W_C$ nei due condensatori prima dell'apertura; la potenza $p_1 (t)$ dissipata da $R_1$ e la tensione $v_S (t)$ sull'interruttore durante il transitorio.
 
-  #fig-safe(include "../../figs/slide-c2-p3-04.typ", max-h: 4.8cm) /* figura slide-c2-p3-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
+  #figure(include "../../figs/slide-c2-p3-04.typ") /* figura slide-c2-p3-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
 
   *Energia immagazzinata a $t = 0^-$.* A regime con interruttore chiuso $C_1$ e $C_2$ sono circuiti aperti in parallelo a $R_2$. Per partitore resistivo si ha $v_1 (0^-) = v_2 (0^-) = E R_2 \/ (R_1 + R_2) = E \/ 2 = 6 #u("V")$, da cui l'energia totale ($C_"eq" = C_1 + C_2 = 660 #u("nF")$):
 
@@ -144,17 +142,15 @@ Nel circuito $R C$ serie alimentato da $E$ (con $v_C (0^+) = 0$), si ha $v_C (t)
 
 Un *generatore reale di tensione* è formato da un generatore ideale $E$ in serie a una resistenza interna $R$. In convenzione dei generatori ai morsetti $A$ e $B$, la LKT fornisce la *caratteristica esterna* $V = E - R I$, una retta nel piano $(I, V)$ tra il funzionamento a *circuito aperto* ($I = 0$, $V = E$) e quello in *cortocircuito* ($V = 0$, $I = I_"cc" = E \/ R$).
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Collegando un carico resistivo $R_u$ ($V = R_u I$), il *punto di lavoro* è l'intersezione tra le due caratteristiche:
 
     $ I = E / (R + R_u), wide V = E R_u / (R + R_u) $
   ],
   [
-    #fig-safe(include "../../figs/slide-c2-p3-03.typ") /* figura slide-c2-p3-03, pagina 31: Piano cartesiano $(I, V)$ con caratteristica esterna del generatore reale di tensione $V = */
+    #figure(include "../../figs/slide-c2-p3-03.typ") /* figura slide-c2-p3-03, pagina 31: Piano cartesiano $(I, V)$ con caratteristica esterna del generatore reale di tensione $V = */
   ],
 )
 

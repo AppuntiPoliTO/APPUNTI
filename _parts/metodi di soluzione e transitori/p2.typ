@@ -6,17 +6,15 @@
 
 Il *teorema di sovrapposizione degli effetti* traduce in forma circuitale la proprietà di linearità di una rete. Per una #ipotesi[rete lineare contenente $N_g$ generatori indipendenti], ogni tensione e ogni corrente di lato è uguale alla somma algebrica di $N_g$ contributi parziali, ciascuno calcolato risolvendo la rete in cui agisce un solo generatore alla volta mentre tutti gli altri sono _passivati_.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     *Passivare* un generatore significa annullarne l'effetto sulla rete imponendo un valore nullo alla sola grandezza da esso fissata, come illustrato in figura:
     - un generatore ideale di tensione $e (t)$ viene portato a $e (t) = 0$, quindi sostituito da un *cortocircuito* (tensione nulla tra i morsetti, corrente libera);
     - un generatore ideale di corrente $a (t)$ viene portato a $a (t) = 0$, quindi sostituito da un *circuito aperto* (corrente nulla nel ramo, tensione libera).
   ],
   [
-    #fig-safe(include "../../figs/slide-c2-p2-01.typ") /* figura slide-c2-p2-01, pagina 3: Schema di passivazione delle sorgenti ideali su due righe: in alto generatore ideale di te */
+    #figure(include "../../figs/slide-c2-p2-01.typ") /* figura slide-c2-p2-01, pagina 3: Schema di passivazione delle sorgenti ideali su due righe: in alto generatore ideale di te */
   ],
 )
 
@@ -51,7 +49,7 @@ Il termine misto $2 R_3 I'_3 I''_3$, in generale diverso da zero, rende $P_(R 3)
 #esempio-esame[Sovrapposizione degli effetti in una rete resistiva][
   Nel circuito in figura sono assegnati $E_1 = 15 #u("V")$, $A_1 = 2 #u("A")$, $A_2 = 5 #u("A")$, $R_1 = 45 #u("Ω")$, $R_2 = 15 #u("Ω")$, $R_3 = 18 #u("Ω")$ e $R_4 = 12 #u("Ω")$. Calcolare la corrente $I_2$ mediante sovrapposizione degli effetti, la tensione $V_1$ ai capi di $R_1$ e la potenza erogata dal generatore $A_1$.
 
-  #fig-safe(include "../../figs/slide-c2-p2-04.typ", max-h: 4.8cm) /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
+  #figure(include "../../figs/slide-c2-p2-04.typ") /* figura slide-c2-p2-04, pagina 1: Circuito dell'esercizio d'esame da pagina 1 degli appunti: due conduttori orizzontali con  */
 
   *Calcolo di $I_2$ per sovrapposizione.* Scriviamo $I_2 = I'_2 + I''_2 + I'''_2$ attivando un generatore alla volta:
   - _contributo di $A_1$_ ($E_1$ cortocircuito, $A_2$ circuito aperto): il cortocircuito al posto di $E_1$ chiude a massa il nodo centrale, cortocircuitando $R_3$ ed $R_4$ e ponendo $R_1$ ed $R_2$ in parallelo rispetto ad $A_1$; per il partitore di corrente $I'_2 = A_1 R_1 \/ (R_1 + R_2) = 2 dot 45 \/ (45 + 15) = 1.5 #u("A")$;
@@ -80,17 +78,15 @@ I teoremi di Thevenin e di Norton estendono il concetto di equivalenza esterna a
 
 Consideriamo una #ipotesi[rete lineare alla sinistra dei morsetti $A$ e $B$, priva di accoppiamenti con il carico collegato ai morsetti stessi], senza alcuna ipotesi di linearità sul carico. Il *teorema di Thevenin* stabilisce che, rispetto al comportamento elettrico ai morsetti $A$ e $B$, l'intera rete lineare può essere sostituita da un generatore ideale di tensione $E_"th"$ in serie a un resistore $R_"th"$.
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     I due parametri del circuito equivalente di Thevenin si determinano sulla rete lineare isolata dal carico:
     - la *tensione di Thevenin* $E_"th"$ è la tensione a vuoto $V_(A B)$ misurata tra i morsetti $A$ e $B$ lasciati aperti (a carico rimosso, quando la corrente ai morsetti è nulla);
     - la *resistenza equivalente di Thevenin* $R_"th"$ è la resistenza misurata ai morsetti $A$ e $B$ della rete lineare resa _passiva_, cioè dopo aver passivato tutti i generatori indipendenti al suo interno.
   ],
   [
-    #fig-safe(include "../../figs/slide-c2-p2-02.typ") /* figura slide-c2-p2-02, pagina 9: Equivalenza di Thevenin: a sinistra blocco «Rete lineare» collegato tramite i morsetti $A$ */
+    #figure(include "../../figs/slide-c2-p2-02.typ") /* figura slide-c2-p2-02, pagina 9: Equivalenza di Thevenin: a sinistra blocco «Rete lineare» collegato tramite i morsetti $A$ */
   ],
 )
 
@@ -118,15 +114,13 @@ $ A_"no" = E_"th" / R_"th" quad <==> quad E_"th" = R_"th" A_"no" $
 
 La *formula di Millman* (corollario di Millman) fornisce in forma chiusa la tensione tra due nodi in funzione dei soli parametri della rete. Essa si applica a una #ipotesi[rete lineare costituita da un numero qualunque di lati connessi in parallelo tra due soli nodi $A$ e $B$].
 
-#grid(
+#figrid(
   columns: (1.1fr, 0.9fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Consideriamo la rete binodale in figura, con quattro rami in parallelo tra $A$ e $B$: un lato con $E_1$ (segno $+$ verso $A$) in serie a $R_1$, un lato con $E_2$ (segno $+$ verso $B$) in serie a $R_2$, un lato con generatore ideale di corrente $A_3$ (verso $A$) in serie a $R_3$ e un lato puramente resistivo $R_4$. Orientiamo la tensione incognita $V_(A B)$ da $B$ verso $A$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c2-p2-03.typ") /* figura slide-c2-p2-03, pagina 15: Rete a due nodi $A$ e $B$ per la formula di Millman con quattro rami in parallelo da sinis */
+    #figure(include "../../figs/slide-c2-p2-03.typ") /* figura slide-c2-p2-03, pagina 15: Rete a due nodi $A$ e $B$ per la formula di Millman con quattro rami in parallelo da sinis */
   ],
 )
 

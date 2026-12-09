@@ -28,7 +28,7 @@ $ v_k = R_k / (sum_(j=1)^N R_j) v_(A B) $
       Consideriamo due resistori $R_1$ e $R_2$ in parallelo tra i morsetti $A$ e $B$. Per la LKT le tensioni coincidono, $v_(A B) = v_1 = v_2$, mentre la LKC al nodo superiore impone $i = i_1 + i_2$. Applicando la legge di Ohm a ciascun ramo si ricava la corrente totale in funzione di $v_(A B)$.
     ],
     [
-      #fig-safe(include "../../figs/slide-c1-p4-01.typ") 
+      #figure(include "../../figs/slide-c1-p4-01.typ")
     ],
   )
 ]
@@ -75,15 +75,12 @@ Per calcolare $R_"eq"$ vista dai morsetti $A$–$B$, si individuano prima i nodi
 
 Le reti non riducibili con sole serie e paralleli (come i ponti) si semplificano estendendo l'equivalenza esterna a sottoreti a tre morsetti $A, B, C$, trasformando una *stella* ($Y$) in un *triangolo* ($Delta$) o viceversa senza alterare tensioni tra morsetti e correnti entranti nel resto del circuito.
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+#figrid(
   [
     Nella connessione a stella tre resistori $R_A$, $R_B$ e $R_C$ convergono nel centro stella $O$; nella connessione a triangolo tre resistori $R_(A B)$, $R_(B C)$ e $R_(C A)$ collegano a due a due i morsetti esterni $A$, $B$ e $C$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c1-p4-02.typ") /* figura slide-c1-p4-02, pagina 16: Mostrare fianco a fianco lo schema pulito della stella a sinistra (morsetti $A$, $B$, $C$, */
+    #figure(include "../../figs/slide-c1-p4-02.typ") /* figura slide-c1-p4-02, pagina 16: Mostrare fianco a fianco lo schema pulito della stella a sinistra (morsetti $A$, $B$, $C$, */
   ],
 )
 
@@ -122,7 +119,7 @@ $ overline(Z)_Delta = 3 overline(Z)_Y quad <==> quad overline(Z)_Y = overline(Z)
 #esempio-esame[Resistenza equivalente, trasformazione $Delta$–$Y$ e partitori][
   Una rete a ponte tra i morsetti $A$ e $B$ è formata a sinistra dal triangolo $(A, C, D)$ con $R_1 = R_(A C) = 6 #u("Ω")$, $R_2 = R_(A D) = 6 #u("Ω")$ e $R_3 = R_(C D) = 6 #u("Ω")$, chiuso verso $B$ dai resistori $R_4 = 4 #u("Ω")$ (tra $C$ e $B$) e $R_5 = 10 #u("Ω")$ (tra $D$ e $B$). Alimentando la coppia $A$–$B$ con $V_(A B) = 18 #u("V")$, calcolare la resistenza equivalente $R_(A B)$, la corrente totale $I$, la tensione $V_(O B)$ al centro stella equivalente e le correnti $I_4$, $I_5$.
 
-  #fig-safe(include "../../figs/fig-c1-ex-ponte.typ", max-h: 4.5cm)
+  #figure(include "../../figs/fig-c1-ex-ponte.typ")
 
   *Trasformazione $Delta arrow.r Y$ e resistenza equivalente.* Poiché nessuno dei resistori è in serie o in parallelo rispetto ad $A$–$B$, trasformiamo il triangolo equilibrato $(A, C, D)$ nella stella equivalente di centro $O$:
 

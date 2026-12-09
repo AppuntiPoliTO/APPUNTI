@@ -19,13 +19,11 @@ A parità di #ipotesi[potenza attiva $P_"out"$ richiesta dal carico e di tension
 
 Per rifasare un carico induttivo che assorbe $P > 0$ e $Q > 0$ con sfasamento $phi > 0$, si collega un condensatore di capacità $C$ in parallelo al carico, mantenendo #ipotesi[invariata la tensione efficace $V$ ai morsetti del carico].
 
-#fig-safe(include "../../figs/slide-c4-p3-01.typ", max-h: 4.6cm) /* figura slide-c4-p3-01, pagina 12: Due pannelli affiancati: a sinistra triangolo delle potenze ($P$, $Q$, $S$, $phi$), segmen */
+#figure(include "../../figs/slide-c4-p3-01.typ") /* figura slide-c4-p3-01, pagina 12: Due pannelli affiancati: a sinistra triangolo delle potenze ($P$, $Q$, $S$, $phi$), segmen */
 
 #block(breakable: false)[
-  #grid(
+  #figrid(
     columns: (1.25fr, 0.75fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
     [
       Il confronto tra le grandezze a valle e a monte del condensatore mostra cosa resta invariato e cosa cambia:
       - sul carico (a valle) restano invariati la tensione $overline(V)$, la corrente $overline(I)$, la potenza attiva $P$ e la potenza reattiva $Q$;
@@ -35,7 +33,7 @@ Per rifasare un carico induttivo che assorbe $P > 0$ e $Q > 0$ con sfasamento $p
       - al nodo $overline(I)' = overline(I) + overline(I)_C$, la corrente $overline(I)_C$ (in anticipo di $90 degree$ su $overline(V)$) compensa la componente reattiva di $overline(I)$, riducendo la corrente di linea ($I' = S' \/ V < I$), le perdite $P'_"linea" = R_l I'^2 < P_"linea"$ e aumentando il rendimento.
     ],
     [
-      #fig-safe(include "../../figs/fig-c4-rifas-fasori.typ")
+      #figure(include "../../figs/fig-c4-rifas-fasori.typ")
     ],
   )
 ]
@@ -72,7 +70,7 @@ $ C = (- Q_C) / (omega V^2) = (P (tan phi - tan phi')) / (omega V^2) $
   - (b) la capacità $C$ per rifasare i due carichi a $cos phi' = 0.95$;
   - (c) il modulo di $overline(E)$ con il condensatore inserito.
 
-  #fig-safe(include "../../figs/slide-c4-p3-02.typ", max-h: 4.8cm) /* figura slide-c4-p3-02, pagina 1: Circuito d'esame (pag. 1, senza note a mano): ingresso $overline(E)$ a sinistra, impedenza */
+  #figure(include "../../figs/slide-c4-p3-02.typ") /* figura slide-c4-p3-02, pagina 1: Circuito d'esame (pag. 1, senza note a mano): ingresso $overline(E)$ a sinistra, impedenza */
 
   *(a)* Essendo il carico 1 induttivo ($phi_1 > 0$), si ha $tan phi_1 = tan (arccos (0.4)) = 2.291$ e $Q_1 = P_1 tan phi_1 = 6.874 #u("kvar")$. Per Boucherot sui due carichi in parallelo:
 

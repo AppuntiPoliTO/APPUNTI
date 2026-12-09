@@ -12,15 +12,13 @@ Definiamo *potenza complessa* il numero complesso $overline(S) = P + j Q$, la cu
 
 $ S = |overline(S)| = V I = sqrt(P^2 + Q^2) $
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Nel piano complesso, $P$, $Q$ ed $S$ formano i lati del *triangolo delle potenze*. L'angolo $phi$ compreso tra il cateto $P$ e l'ipotenusa $S$ coincide con lo sfasamento $phi_V - phi_I$ tra i fasori di tensione e corrente, per cui valgono $P = S cos phi$, $Q = S sin phi$ e $phi = arctan (Q \/ P)$. Il rapporto $cos phi = P \/ S$ prende il nome di *fattore di potenza* del bipolo.
   ],
   [
-    #fig-safe(include "../../figs/slide-c4-p2-01.typ") /* figura slide-c4-p2-01, pagina 3: Triangolo rettangolo delle potenze con cateto orizzontale $P$, cateto verticale $Q$, ipote */
+    #figure(include "../../figs/slide-c4-p2-01.typ") /* figura slide-c4-p2-01, pagina 3: Triangolo rettangolo delle potenze con cateto orizzontale $P$, cateto verticale $Q$, ipote */
   ],
 )
 
@@ -89,7 +87,7 @@ Il teorema di Boucherot fornisce un efficace strumento di risoluzione circuitale
   - la tensione $V_1$ ai morsetti del carico 1;
   - il valore dell'induttanza $L_1$ del carico 1.
 
-  #fig-safe(include "../../figs/slide-c4-p2-02.typ", max-h: 4.8cm) /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
+  #figure(include "../../figs/slide-c4-p2-02.typ") /* figura slide-c4-p2-02, pagina 1: Circuito monofase dagli appunti d'esame (pag. 1), omettendo le annotazioni blu scritte a m */
 
   *a) Corrente $I_A$ assorbita dal carico $A$.* Poiché il carico $A$ è collegato direttamente ai morsetti di ingresso alla tensione $V_"in"$, la corrente efficace si ricava dalla potenza apparente $S_A = sqrt(P_A^2 + Q_A^2)$:
 

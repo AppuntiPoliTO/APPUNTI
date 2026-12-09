@@ -10,17 +10,15 @@ I carichi trifase si realizzano collegando tre impedenze secondo due configurazi
 
 Un carico trifase si dice *equilibrato* quando le tre impedenze sono uguali in modulo e fase ($overline(Z)_1 = overline(Z)_2 = overline(Z)_3 = overline(Z)$); in caso contrario è *squilibrato*.
 
-#fig-safe(include "../../figs/slide-c5-p2-03.typ") /* figura slide-c5-p2-03, pagina 17: Schemi delle connessioni a stella (Y) e a triangolo (Delta) dei carichi trifase */
+#figure(include "../../figs/slide-c5-p2-03.typ") /* figura slide-c5-p2-03, pagina 17: Schemi delle connessioni a stella (Y) e a triangolo (Delta) dei carichi trifase */
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Collegando una terna di generatori a stella (centro stella $O$) a un carico a stella (centro stella $O'$) si ottiene il *circuito Y-Y*. La rete consiste in tre rami di fase in parallelo tra $O$ e $O'$, ciascuno con generatore $overline(E)_k$ e impedenza $overline(Z)_k$ ($k = 1, 2, 3$). In generale, per un carico squilibrato o una terna dissimmetrica, tra i due centri stella insiste una tensione $overline(V)_(O' O) != 0$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c5-p2-01.typ") /* figura slide-c5-p2-01, pagina 3: Mostrare lo schema del circuito trifase Y-Y con i generatori $overline(E)_1$, $overline(E) */
+    #figure(include "../../figs/slide-c5-p2-01.typ") /* figura slide-c5-p2-01, pagina 3: Mostrare lo schema del circuito trifase Y-Y con i generatori $overline(E)_1$, $overline(E) */
   ],
 )
 
@@ -43,15 +41,13 @@ Nell'ipotesi di #ipotesi[terna simmetrica di generatori e carico a stella equili
 
 $ overline(V)_(O' O) = ((overline(E)_1 + overline(E)_2 + overline(E)_3) / overline(Z)_Y) / (3 / overline(Z)_Y) = (overline(E)_1 + overline(E)_2 + overline(E)_3) / 3 = 0 $
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Poiché $overline(V)_(O' O) = 0$, ogni centro stella $O'$ di carico equilibrato è equipotenziale con $O$ ($O' equiv O$): su ciascuna impedenza agisce la tensione del rispettivo generatore ($overline(E)'_k = overline(E)_k$) e le tre fasi sono elettricamente disaccoppiate. Ciascuna fase si studia tramite il *circuito monofase equivalente*, formato dal generatore $overline(E)_1$ chiuso su $overline(Z)_Y$ (e l'eventuale impedenza di linea $overline(Z)_l$) tra il morsetto $1$ e il riferimento $O equiv O'$.
   ],
   [
-    #fig-safe(include "../../figs/fig-c5-monofase-eq.typ")
+    #figure(include "../../figs/fig-c5-monofase-eq.typ")
   ],
 )
 
@@ -65,15 +61,13 @@ Esse formano una terna simmetrica diretta sfasata di $-phi$ rispetto alle tensio
 
 Consideriamo ora una terna simmetrica di generatori a stella collegata a un carico a triangolo.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Nel *circuito Y-$Delta$*, ogni impedenza del carico è sottoposta alla tensione concatenata ($overline(V)_(1 2)$, $overline(V)_(2 3)$, $overline(V)_(3 1)$). Le correnti nei lati del triangolo sono le *correnti di fase* ($overline(I)_(1 2)$, $overline(I)_(2 3)$, $overline(I)_(3 1)$), distinte dalle *correnti di linea* ($overline(I)_1$, $overline(I)_2$, $overline(I)_3$) sui conduttori di alimentazione.
   ],
   [
-    #fig-safe(include "../../figs/slide-c5-p2-02.typ") /* figura slide-c5-p2-02, pagina 12: Mostrare lo schema del circuito trifase Y-$Delta$ con i generatori $overline(E)_1$, $overl */
+    #figure(include "../../figs/slide-c5-p2-02.typ") /* figura slide-c5-p2-02, pagina 12: Mostrare lo schema del circuito trifase Y-$Delta$ con i generatori $overline(E)_1$, $overl */
   ],
 )
 
@@ -106,7 +100,7 @@ Sostituendo ogni carico equilibrato a triangolo con la propria stella equivalent
 #esempio-esame[Carichi equilibrati in parallelo][
   Nel circuito trifase simmetrico ed equilibrato in figura sono in parallelo un carico $1$ a stella ($overline(Z)_1 = (8 + j 6) #u("Ω")$) e un carico $2$ a triangolo con $P_2 = 14.4 #u("kW")$, $Q_2 = 6 #u("kvar")$ e corrente di fase $I_(f 2) = 20 #u("A")$. Calcolare: (a) l'impedenza $overline(Z)_2$; (b) le potenze $P_1$ e $Q_1$ del carico $1$; (c) la corrente in ingresso $I_"in"$.
 
-  #fig-safe(include "../../figs/fig-c5-ex-par.typ", max-h: 5.2cm)
+  #figure(include "../../figs/fig-c5-ex-par.typ")
 
   _(a) Impedenza $overline(Z)_2$._ Nel carico $2$ equilibrato ciascuna impedenza $overline(Z)_2 = R_2 + j X_2$ è percorsa da $I_(f 2)$, sicché $P_2 = 3 R_2 I_(f 2)^2$ e $Q_2 = 3 X_2 I_(f 2)^2$. Invertendo le relazioni si ottiene:
 

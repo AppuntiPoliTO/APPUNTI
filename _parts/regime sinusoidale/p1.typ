@@ -22,15 +22,12 @@ Poiché $a (t)^2 gt.eq 0$, il valore efficace è sempre positivo per segnali non
 
 In elettrotecnica si impiegano soprattutto *funzioni sinusoidali* della forma $a (t) = A_M sin (omega t + phi)$ (le funzioni coseno vi si riconducono tramite $cos (alpha) = sin (alpha + pi \/ 2)$), dove $A_M$ è l'*ampiezza* (valore di picco), $omega = 2 pi f = 2 pi \/ T$ la *pulsazione* (in $"rad/s"$) e $phi$ l'*angolo di fase*.
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+#figrid(
   [
     Il grafico confronta tre sinusoidi di ampiezza $A_M = 3$ e diversa fase $phi$. Ogni sinusoide è una _funzione alternata_: le semionde positiva e negativa hanno aree uguali e opposte, quindi $a_"ave" = 0$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c3-p1-01.typ") /* figura slide-c3-p1-01, pagina 6: Grafico pulito delle tre sinusoidi di ampiezza $A_M = 3$ su $omega t in [0, 2 pi]$ per $ph */
+    #figure(include "../../figs/slide-c3-p1-01.typ") /* figura slide-c3-p1-01, pagina 6: Grafico pulito delle tre sinusoidi di ampiezza $A_M = 3$ su $omega t in [0, 2 pi]$ per $ph */
   ],
 )
 
@@ -55,15 +52,12 @@ Valgono quindi $V = V_M \/ sqrt(2)$ e $I = I_M \/ sqrt(2)$, e la sinusoide si sc
 
 In una #ipotesi[rete lineare con $R$, $L$, $C$ costanti] alimentata da sorgenti sinusoidali di pulsazione $omega$, tutte le grandezze a regime sono sinusoidali di uguale pulsazione $omega$. L'analisi richiede quindi somme algebriche e derivate temporali di sinusoidi isofrequenziali.
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+#figrid(
   [
     Consideriamo $s (t) = sqrt(2) sin (omega t)$ e $c (t) = sqrt(2) cos (omega t) = sqrt(2) sin (omega t + pi \/ 2)$, entrambe di valore efficace unitario. Applicando la prostaferesi alla somma $r (t) = s (t) + c (t)$, mostrata a lato, risulta $r (t) = 2 sin (omega t + pi \/ 4)$, sinusoide di pulsazione $omega$ e valore efficace $R = sqrt(2) != 1 + 1$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c3-p1-02.typ") /* figura slide-c3-p1-02, pagina 9: Grafico pulito su $omega t in [0, 2 pi]$ delle tre curve $s (t)$ (picco $sqrt(2)$ in $pi / */
+    #figure(include "../../figs/slide-c3-p1-02.typ") /* figura slide-c3-p1-02, pagina 9: Grafico pulito su $omega t in [0, 2 pi]$ delle tre curve $s (t)$ (picco $sqrt(2)$ in $pi / */
   ],
 )
 

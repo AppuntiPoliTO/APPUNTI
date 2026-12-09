@@ -17,7 +17,7 @@ $
 
 La *potenza istantanea* assorbita dal bipolo è $p (t) = v (t) i (t)$. Quando tensione e corrente sono sfasate, $p (t)$ diventa negativa negli intervalli in cui $v (t)$ e $i (t)$ hanno segni discordi: in tali intervalli il bipolo restituisce temporaneamente energia alla rete.
 
-#fig-safe(include "../../figs/slide-c4-p1-01.typ") /* figura slide-c4-p1-01, pagina 4: Ridisegna il grafico delle forme d'onda su un periodo (asse orizzontale $t / T$ da $0$ a $ */
+#figure(include "../../figs/slide-c4-p1-01.typ") /* figura slide-c4-p1-01, pagina 4: Ridisegna il grafico delle forme d'onda su un periodo (asse orizzontale $t / T$ da $0$ a $ */
 
 Applicando la formula di Werner $sin alpha sin beta = (1 \/ 2) [cos (alpha - beta) - cos (alpha + beta)]$, si ricava:
 
@@ -38,7 +38,7 @@ La potenza istantanea è quindi somma di due contributi, $p (t) = p_a (t) + p_r 
 
 Per un'impedenza passiva con $phi != 0$ entrambe le componenti sono presenti: poiché $p_a (t)$ si annulla periodicamente mentre $p_r (t)$ cambia segno, la potenza $p (t)$ risulta negativa in due intervalli per periodo.
 
-#fig-safe(include "../../figs/slide-c4-p1-02.typ") /* figura slide-c4-p1-02, pagina 16: Ridisegna il grafico delle tre curve $p (t)$, $p_a (t)$ e $p_r (t)$ sull'intervallo $[0, 2 */
+#figure(include "../../figs/slide-c4-p1-02.typ") /* figura slide-c4-p1-02, pagina 16: Ridisegna il grafico delle tre curve $p (t)$, $p_a (t)$ e $p_r (t)$ sull'intervallo $[0, 2 */
 
 #nota-attenzione(titolo: "Attenzione — Frequenza e segno della potenza istantanea")[
   In regime sinusoidale alla frequenza $f$, la potenza istantanea $p (t)$ oscilla a frequenza doppia $2 f$ attorno al valor medio $V I cos phi$. Anche per un'impedenza passiva, $p (t)$ è negativa negli intervalli in cui tensione e corrente hanno segno opposto, cioè sempre tranne nel caso puramente resistivo ($phi = 0$).

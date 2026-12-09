@@ -14,15 +14,12 @@ Il *metodo algebrico* consente di impostare un sistema di $2 l$ equazioni linear
 
 Le equazioni costitutive possono essere scritte sia per singoli bipoli sia per *lati composti* che raggruppano più elementi tra due nodi. In particolare, adottando sul lato la convenzione dei generatori (corrente $I_k$ uscente dal morsetto a potenziale più alto di $V_k$), per un generatore ideale di tensione $E_k$ in serie a un resistore $R_k$ vale $V_k = E_k - R_k I_k$, mentre per un generatore ideale di corrente $A_k$ in parallelo a un resistore $R_k$ si ha $V_k = R_k A_k - R_k I_k$ (con $A_k$ orientato verso il morsetto positivo di $V_k$, concorde a $I_k$).
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
+#figrid(
   [
     Consideriamo come esempio la rete resistiva con $n = 2$ nodi ($A$ e $B$) e $l = 3$ lati mostrata in figura. Le incognite sono $2 l = 6$ ($V_1, V_2, V_3, I_1, I_2, I_3$), determinate da $3$ equazioni costitutive di lato, $n - 1 = 1$ LKC al nodo $A$ e $l - n + 1 = 2$ LKT sulle maglie $1$ e $2$. Sostituendo le relazioni costitutive nelle LKT si ottiene un sistema lineare di $3$ equazioni nelle sole correnti di lato.
   ],
   [
-    #fig-safe(include "../../figs/slide-c2-p1-01.typ") /* figura slide-c2-p1-01, pagina 10: Rete resistiva a 2 nodi e 3 lati con i due rami laterali composti da generatore di tension */
+    #figure(include "../../figs/slide-c2-p1-01.typ") /* figura slide-c2-p1-01, pagina 10: Rete resistiva a 2 nodi e 3 lati con i due rami laterali composti da generatore di tension */
   ],
 )
 

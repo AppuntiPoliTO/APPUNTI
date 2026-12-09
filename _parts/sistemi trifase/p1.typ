@@ -41,15 +41,13 @@ _Nota: nella rete elettrica reale, l'energia è generata in forma trifase simmet
 
 Il componente elementare dei sistemi trifase è il *tripolo*, dotato di tre morsetti esterni numerati $1$, $2$ e $3$. Ciascun conduttore collegato a un morsetto è detto *fase* (o *circuito di fase*) ed è percorso dalla rispettiva *corrente di linea* $overline(I)_1$, $overline(I)_2$, $overline(I)_3$.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Un sistema trifase di generatori si realizza collegando tre generatori sinusoidali a un nodo comune $O$, detto *centro stella* (*connessione a stella*, indicata con Y). Le tensioni dei singoli generatori $overline(E)_1$, $overline(E)_2$ e $overline(E)_3$, riferite al centro stella, sono dette *tensioni di fase* (o *tensioni stellate*). Se il punto $O$ non è accessibile dall'esterno, le tensioni misurabili sono quelle tra coppie di morsetti $overline(V)_(1 2)$, $overline(V)_(2 3)$ e $overline(V)_(3 1)$, dette *tensioni concatenate* (o *tensioni di linea*).
   ],
   [
-    #fig-safe(include "../../figs/slide-c5-p1-01.typ") /* figura slide-c5-p1-01, pagina 15: Mostrare lo schema completo dei tre generatori ideali di tensione collegati a stella con c */
+    #figure(include "../../figs/slide-c5-p1-01.typ") /* figura slide-c5-p1-01, pagina 15: Mostrare lo schema completo dei tre generatori ideali di tensione collegati a stella con c */
   ],
 )
 
@@ -63,15 +61,13 @@ $
 
 Sommando membro a membro le tre relazioni si osserva che $overline(V)_(1 2) + overline(V)_(2 3) + overline(V)_(3 1) = 0$ identicamente, indipendentemente dalla simmetria dei generatori.
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Nel piano complesso, i fasori delle tensioni concatenate congiungono gli estremi dei fasori delle tensioni di fase, formando un triangolo chiuso. Nell'ipotesi di #ipotesi[terna simmetrica diretta di tensioni di fase], i fasori $overline(E)_1$, $overline(E)_2$ e $overline(E)_3$ hanno uguale modulo $E$ e angoli di $120 degree$ tra loro, sicché il triangolo delle tensioni concatenate risulta equilatero.
   ],
   [
-    #fig-safe(include "../../figs/slide-c5-p1-02.typ") /* figura slide-c5-p1-02, pagina 16: Mostrare il diagramma vettoriale della terna simmetrica diretta delle tensioni di fase $ov */
+    #figure(include "../../figs/slide-c5-p1-02.typ") /* figura slide-c5-p1-02, pagina 16: Mostrare il diagramma vettoriale della terna simmetrica diretta delle tensioni di fase $ov */
   ],
 )
 

@@ -113,15 +113,13 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
   $ overline(I) = overline(E) / (R + j omega L) ==> I = E / sqrt(R^2 + (omega L)^2), quad phi_I = -arctan ((omega L) / R) < 0 $
 ]
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Le tensioni ai capi dei due bipoli sono $overline(V)_R = R overline(I)$ (in fase con $overline(I)$) e $overline(V)_L = j omega L overline(I)$ (in anticipo di $pi \/ 2$ rispetto a $overline(I)$). Nel diagramma vettoriale a lato i due fasori ortogonali si sommano secondo la LKT $overline(E) = overline(V)_R + overline(V)_L$, evidenziando che la corrente $overline(I)$ è in ritardo di $|phi_I|$ rispetto alla tensione $overline(E)$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c3-p2-01.typ") /* figura slide-c3-p2-01, pagina 44: Diagramma vettoriale pulito del circuito RL serie: fasore orizzontale $overline(E)$, fasor */
+    #figure(include "../../figs/slide-c3-p2-01.typ") /* figura slide-c3-p2-01, pagina 44: Diagramma vettoriale pulito del circuito RL serie: fasore orizzontale $overline(E)$, fasor */
   ],
 )
 
@@ -131,22 +129,20 @@ Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si 
   $ overline(I) = overline(E) / (R - j \/ (omega C)) ==> I = E / sqrt(R^2 + (1 \/ (omega C))^2), quad phi_I = arctan (1 / (omega R C)) > 0 $
 ]
 
-#grid(
+#figrid(
   columns: (1.15fr, 0.85fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
   [
     Le tensioni parziali sono $overline(V)_R = R overline(I)$ (in fase con $overline(I)$) e $overline(V)_C = -j \/ (omega C) overline(I)$ (in ritardo di $pi \/ 2$ rispetto a $overline(I)$). Il triangolo rettangolo chiuso da $overline(E) = overline(V)_R + overline(V)_C$ mostra che nel circuito ohmico-capacitivo la corrente $overline(I)$ è in anticipo di $phi_I$ rispetto alla tensione $overline(E)$.
   ],
   [
-    #fig-safe(include "../../figs/slide-c3-p2-02.typ") /* figura slide-c3-p2-02, pagina 46: Diagramma vettoriale pulito del circuito RC serie: fasore orizzontale $overline(E)$, fasor */
+    #figure(include "../../figs/slide-c3-p2-02.typ") /* figura slide-c3-p2-02, pagina 46: Diagramma vettoriale pulito del circuito RC serie: fasore orizzontale $overline(E)$, fasor */
   ],
 )
 
 #esempio-esame[Analisi di una rete in regime sinusoidale][
   Nel circuito in regime sinusoidale in figura sono dati $overline(V)_s = j 100 #u("V")$ (valore efficace), $R_1 = 10 #u("Ω")$, $j X_(C 1) = -j 5 #u("Ω")$, $R_2 = 5 #u("Ω")$, $j X_(L 1) = j 2 #u("Ω")$, $R_3 = 4 #u("Ω")$, $j X_(C 2) = -j 2 #u("Ω")$, $R_4 = 8 #u("Ω")$ e $j X_(L 2) = j 5 #u("Ω")$. Si chiede di calcolare: (a) il fasore della corrente $overline(I)_3$ in $R_3$; (b) la potenza attiva $P_4$ assorbita da $R_4$; (c) la potenza attiva $P_s$ erogata da $overline(V)_s$.
 
-  #fig-safe(include "../../figs/slide-c3-p2-03.typ", max-h: 4.8cm) /* figura slide-c3-p2-03, pagina 1: Circuito dell'esercizio d'esame (pag. 1 di 03-2 appunti esame) pulito, senza riquadri colo */
+  #figure(include "../../figs/slide-c3-p2-03.typ") /* figura slide-c3-p2-03, pagina 1: Circuito dell'esercizio d'esame (pag. 1 di 03-2 appunti esame) pulito, senza riquadri colo */
 
   Riduciamo la rete da destra verso sinistra calcolando le impedenze equivalenti parziali:
 
