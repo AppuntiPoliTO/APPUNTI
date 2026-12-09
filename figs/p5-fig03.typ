@@ -35,7 +35,7 @@ line([xC - bf / 2 - 0.25, 0], [xC + bf / 2 + 0.25, 0], { stroke: "#1f4e8c", widt
 circle([xC, 0], 0.055, { fill: "black", stroke: null });
 
 label("$y$", [xC + 0.20, yTop + 0.45], { anchor: "center", size: 9.8 });
-label("$z$ (a.n.)", [xC - bf / 2 - 0.62, -0.32], { anchor: "center", size: 8.6, color: "#1f4e8c" });
+label("$z$", [xC - bf / 2 - 0.60, -0.24], { anchor: "center", size: 9.2, color: "#1f4e8c" });
 label("$G$", [xC - 0.22, -0.22], { anchor: "center", size: 9.0 });
 
 // Quote y'_max e y''_max sul lato sinistro
@@ -85,4 +85,5 @@ circle([x0 + 0.56, yBot + 0.46], 0.13, { stroke: "#2e6b3e", width: 0.75, fill: "
 label("$+$", [x0 + 0.56, yBot + 0.46], { anchor: "center", size: 8.5, color: "#2e6b3e" });
 label("$sigma'_\"max\"$", [xTopSig - 0.42, yTop + 0.24], { anchor: "center", size: 9.5, color: "#8c3824" });
 label("$sigma''_\"max\"$", [xBotSig + 0.48, yBot - 0.24], { anchor: "center", size: 9.5, color: "#2e6b3e" });
+label("a.n.", [x0 + 0.48, -0.22], { anchor: "center", size: 8.2, color: "#1f4e8c" });
 ```)
