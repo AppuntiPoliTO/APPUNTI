@@ -13,7 +13,6 @@ Un carico trifase si dice *equilibrato* quando le tre impedenze sono uguali in m
 #figure(include "../../figs/slide-c5-p2-03.typ") /* figura slide-c5-p2-03, pagina 17: Schemi delle connessioni a stella (Y) e a triangolo (Delta) dei carichi trifase */
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
   [
     Collegando una terna di generatori a stella (centro stella $O$) a un carico a stella (centro stella $O'$) si ottiene il *circuito Y-Y*. La rete consiste in tre rami di fase in parallelo tra $O$ e $O'$, ciascuno con generatore $overline(E)_k$ e impedenza $overline(Z)_k$ ($k = 1, 2, 3$). In generale, per un carico squilibrato o una terna dissimmetrica, tra i due centri stella insiste una tensione $overline(V)_(O' O) != 0$.
   ],
@@ -42,7 +41,6 @@ Nell'ipotesi di #ipotesi[terna simmetrica di generatori e carico a stella equili
 $ overline(V)_(O' O) = ((overline(E)_1 + overline(E)_2 + overline(E)_3) / overline(Z)_Y) / (3 / overline(Z)_Y) = (overline(E)_1 + overline(E)_2 + overline(E)_3) / 3 = 0 $
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
   [
     Poiché $overline(V)_(O' O) = 0$, ogni centro stella $O'$ di carico equilibrato è equipotenziale con $O$ ($O' equiv O$): su ciascuna impedenza agisce la tensione del rispettivo generatore ($overline(E)'_k = overline(E)_k$) e le tre fasi sono elettricamente disaccoppiate. Ciascuna fase si studia tramite il *circuito monofase equivalente*, formato dal generatore $overline(E)_1$ chiuso su $overline(Z)_Y$ (e l'eventuale impedenza di linea $overline(Z)_l$) tra il morsetto $1$ e il riferimento $O equiv O'$.
   ],
