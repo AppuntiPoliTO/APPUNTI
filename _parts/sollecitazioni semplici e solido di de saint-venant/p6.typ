@@ -75,8 +75,6 @@ La tensione tangenziale massima assoluta si manifesta quindi nel tratto di spess
 Consideriamo una trave con sezione chiusa a parete sottile di forma generica e spessore $s$ (costante o variabile) piccolo rispetto alle dimensioni della sezione. La trattazione si fonda sulle ipotesi di #ipotesi[parete sottile]:
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     - la tensione tangenziale $tau$ è uniforme lungo lo spessore $s$ e pari al valor medio $tau_m$ sulla linea mediana;
     - la tensione $tau$ è ovunque tangente alla linea mediana tra bordo interno ed esterno;
@@ -90,8 +88,6 @@ Consideriamo una trave con sezione chiusa a parete sottile di forma generica e s
 Su un tratto elementare di parete di lunghezza $dif l$ e area $dif A = s dif l$ agisce la forza tangenziale infinitesima $dif F = tau dif A = tau s dif l = q dif l$, tangente alla linea mediana.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
   [
     Detto $delta$ il braccio di $dif F$ rispetto al baricentro della sezione (distanza dal baricentro alla retta tangente alla linea mediana), il triangolo elementare di base $dif l$ e altezza $delta$ ha area $dif Omega = (1 \/ 2) delta dif l$, da cui $dif l dot delta = 2 dif Omega$.
   ],
