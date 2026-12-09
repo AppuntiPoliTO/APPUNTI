@@ -69,8 +69,6 @@ La derivazione precedente si riferisce al caso fondamentale di asta appoggiata-c
 $ P_"cr" = (pi^2 E I_z) / l_0^2 $
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     I quattro schemi di vincolo fondamentali per un'asta di lunghezza $l$ compressa da $P_"cr"$ presentano le seguenti lunghezze libere:
     - appoggio e cerniera: $l_0 = l$, $P_"cr" = (pi^2 E I_z) / l^2$;
