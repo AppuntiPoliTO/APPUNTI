@@ -67,8 +67,7 @@ _Nota: $I'_2$ è sempre minore o uguale a zero e si annulla soltanto in uno stat
 I *piani ottaedrici* sono gli otto piani passanti per il punto $P$ le cui normali formano angoli uguali con i tre assi principali $p_1, p_2, p_3$, ossia hanno coseni direttori uguali in valore assoluto.
 
 #figrid(
-  columns: (1.15fr, 0.85fr),
-  gutter: 1.2em,
+
   [
     Nel riferimento principale $p_1 p_2 p_3$, le otto giaciture ottaedriche definiscono le facce di un ottaedro regolare i cui vertici giacciono sugli assi principali. Considerando la faccia nel primo ottante, la normale unitaria che individua il piano ottaedrico è:
 

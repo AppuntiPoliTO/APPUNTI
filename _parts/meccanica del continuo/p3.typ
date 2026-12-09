@@ -55,8 +55,6 @@ Sia $z$ la direzione principale nota (priva di tensioni tangenziali sulla relati
 $ bold(sigma) = mat(sigma_(x x), tau_(y x), 0; tau_(x y), sigma_(y y), 0; 0, 0, sigma_(z z)) $
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     Fissato il verso positivo di $alpha$ attorno a $z$ con la regola della mano destra, si posizionano nel piano $sigma tau$ i punti delle facce $x$ e $y$: se $tau_(i j)$ genera una coppia concorde con $alpha$, il punto sta nel *semipiano negativo* ($tau < 0$); se discorde, nel *semipiano positivo* ($tau > 0$).
   ],

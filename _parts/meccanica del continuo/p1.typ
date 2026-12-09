@@ -133,8 +133,6 @@ $ bold(sigma)_(1 2 3) = bold(P)^T bold(sigma)_(x y z) bold(P) = mat(sigma_1, 0, 
 _Integrazione (non presente nelle slide):_ per garantire l'equilibrio statico in ogni punto interno del continuo al variare spaziale del campo di tensione, imponiamo l'equilibrio alla traslazione di un parallelepipedo elementare infinitesimo di spigoli $dif x, dif y, dif z$ centrato in $P$. Poiché le componenti di tensione variano con continuità nello spazio, tra due facce opposte distanti $dif x, dif y, dif z$ ciascuna componente subisce un incremento del primo ordine espresso dallo sviluppo di Taylor arrestato alla derivata prima.
 
 #figrid(
-  columns: (1.1fr, 0.9fr),
-  gutter: 1.2em,
   [
     Considerando la direzione $x$, sulle due facce di area $dif y dif z$ agiscono $-sigma_(x x)$ e $sigma_(x x) + (partial sigma_(x x)) / (partial x) dif x$; sulle due facce di area $dif x dif z$ agiscono $-tau_(y x)$ e $tau_(y x) + (partial tau_(y x)) / (partial y) dif y$; sulle due facce di area $dif x dif y$ agiscono $-tau_(z x)$ e $tau_(z x) + (partial tau_(z x)) / (partial z) dif z$. A tali forze superficiali si somma la componente $Phi_(V x) dif x dif y dif z$ della forza di volume agente sul volume elementare.
   ],
