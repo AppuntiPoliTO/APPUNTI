@@ -67,10 +67,8 @@ $ I_t = sum_(i = 1)^n 1 / 3 a_i b_i^3 quad quad tau_("max", i) = M_t / I_t b_i $
 
 La tensione tangenziale massima assoluta si manifesta quindi nel tratto di spessore maggiore.
 
-#fig-safe(
-  include "../../figs/p6-fig05.typ",
-  max-h: 5.2cm,
-  caption: [Analogia idrodinamica per la torsione: (a) linee di flusso e valori estremi di $tau$ nella sezione rettangolare; (b) flussi chiusi nei singoli tratti di una sezione aperta a parete sottile.],
+#figure(
+  include "../../figs/p6-fig05.typ"
 )
 
 #nota-attenzione(titolo: "Attenzione — Sezioni non circolari")[Nelle sezioni rettangolari e aperte sottili non si può usare $I_p$ al posto di $I_t$: a causa dell'ingobbamento $I_t$ è molto minore di $I_p$ (scala con $b_i^3$), rendendo i profili aperti scarsamente rigidi a torsione.]

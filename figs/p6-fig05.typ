@@ -1,6 +1,6 @@
 // Disegno creato con Studio di LocalTypst
 #import "@local/jsdraw:0.3.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.3cm, ```js
 // Analogia idrodinamica: (a) sezione rettangolare a x b; (b) sezione aperta a parete sottile
 const ST_WALL      = { stroke: "#1e293b", width: 1.35, fill: "#f4f5f7", join: "miter" };
 const ST_FLOW      = { stroke: "#1d5b8a", width: 0.95, fill: null };
