@@ -23,15 +23,12 @@ $ v_k = R_k / (sum_(j=1)^N R_j) v_(A B) $
 
   Due o più bipoli sono in *parallelo* se fanno capo alla stessa coppia di nodi, risultando sottoposti alla medesima tensione.
 
-  #grid(
-    columns: (1.15fr, 0.85fr),
-    column-gutter: 1.2em,
-    align: (left + horizon, center + horizon),
+  #figrid(
     [
       Consideriamo due resistori $R_1$ e $R_2$ in parallelo tra i morsetti $A$ e $B$. Per la LKT le tensioni coincidono, $v_(A B) = v_1 = v_2$, mentre la LKC al nodo superiore impone $i = i_1 + i_2$. Applicando la legge di Ohm a ciascun ramo si ricava la corrente totale in funzione di $v_(A B)$.
     ],
     [
-      #fig-safe(include "../../figs/slide-c1-p4-01.typ") /* figura slide-c1-p4-01, pagina 8: Mostrare lo schema pulito dei due resistori $R_1$ e $R_2$ in parallelo tra i morsetti $A$  */
+      #fig-safe(include "../../figs/slide-c1-p4-01.typ") 
     ],
   )
 ]
