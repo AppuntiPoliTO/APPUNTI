@@ -25,7 +25,7 @@ Nell'ipotesi #ipotesi[di caduta di f.m.m. nel ferro trascurabile] ($H_"fe" l_"fe
 $ H_t approx (N_e I_e) / l_t , quad B_t = mu_0 H_t approx mu_0 (N_e I_e) / l_t $
 Le linee di campo attraversano il traferro ortogonalmente alle superfici ferromagnetiche: $B_t (alpha)$ è pressoché costante sotto i poli (positiva sotto N, negativa sotto S) e *si annulla in corrispondenza dell'asse neutro*.
 
-#fig-safe(include "../../figs/sorgenti-c5-p1-02.typ", caption: [Distribuzione spaziale dell'induzione al traferro $B_t (alpha)$ lungo un giro meccanico ($p = 1$).]) /* figura sorgenti-c5-p1-02, pagina 15: Grafico della distribuzione spaziale dell'induzione al traferro B_t in funzione di alpha d */
+#figure(include "../../figs/sorgenti-c5-p1-02.typ") /* figura sorgenti-c5-p1-02, pagina 15: Grafico della distribuzione spaziale dell'induzione al traferro B_t in funzione di alpha d */
 
 Un singolo conduttore attivo di lunghezza assiale $l$, posto sul rotore a raggio $r$ e in rotazione a velocità angolare $omega$ ($v = r omega$), è sempre ortogonale a $B_t (alpha)$ ed è sede per la legge di Lorentz della f.e.m. mozionale:
 $ e (t) = B_t (alpha) l v = B_t (alpha) l r omega $
