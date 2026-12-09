@@ -59,6 +59,6 @@ circle([s1b, 0], 0.045, { fill: "black", stroke: null });
 label("$sigma_3 = 0$", [s3b - 0.52, -0.24], { anchor: "center", size: 8.8 });
 label("$sigma_2$", [s2b + 0.22, -0.34], { anchor: "center", size: 9 });
 label("$sigma_1$", [s1b + 0.20, -0.24], { anchor: "center", size: 9 });
-label("$tau_\"max\"$", [cBigB + 0.34, rBigB * 0.55], { anchor: "center", size: 9, color: "#8c3824" });
+label("$tau_\"max\"$", [cBigB + 0.42, rBigB * 0.78], { anchor: "center", size: 9, color: "#8c3824" });
 label("(b) Stato piano ($sigma_1, sigma_2 > 0$)", [cx2 + 1.25, -1.95], { anchor: "center", size: 9.2 });
 ```)

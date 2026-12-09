@@ -50,8 +50,11 @@ dove $d_G$ è la distanza tra $G$ e la linea media dell'anima e $h$ la distanza 
 
 #nota-attenzione(titolo: "Attenzione — Taglio passante per il baricentro")[Quando il CTT non coincide con $G$, un taglio la cui retta d'azione passa per il baricentro produce un momento torcente $M_t = T_y d$. Nelle sezioni aperte sottili, a causa della bassa rigidezza torsionale, le tensioni tangenziali da torsione possono superare di un ordine di grandezza quelle dovute al taglio.]
 
+#v(-0.4em)
 === Esempio: sezione sottile a C
 
+#[
+#show math.equation.where(block: true): set block(above: 0.65em, below: 0.65em)
 Consideriamo una mensola con sezione a C ($b = 50 "mm"$, $s = 4 "mm"$, $h = 80 "mm"$, $d_G = 14 "mm"$, $I_z = 812480 "mm"^4$) caricata all'estremità da $T_y = 1000 "N"$ passante per $G$. Sull'ala superiore si ha $S_z (xi) = xi s h \/ 2$ e $tau_(x z) (xi) = T_y h xi \/ (2 I_z)$; integrando lungo $b$ si ottengono $T_z$ e la posizione del CTT:
 
 $ T_z = integral_0^b tau_(x z) s dif xi = (T_y h s b^2) / (4 I_z) = 246.2 "N" quad ==> quad d = d_G + T_z / T_y h = 33.7 "mm" $
@@ -67,3 +70,4 @@ $ tau_(x y, "max")^"torsione" = (M_t s) / I_t = (T_y d s) / I_t = 35.1 "MPa" $
 Sul bordo interno dell'anima sull'asse $z$ i due contributi hanno lo stesso verso e si sommano:
 
 $ tau_(x y, "max") = tau_(x y, "max")^"taglio" + tau_(x y, "max")^"torsione" = 3.4 + 35.1 = 38.5 "MPa" $
+]

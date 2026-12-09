@@ -31,18 +31,13 @@ Ricavando la costante $k = N \/ (E A)$ e sostituendola nell'espressione di $sigm
 
 $ sigma_(x x) = N / A $
 
-#figrid(
-  [
-    Per verificare la coerenza della soluzione con le rimanenti caratteristiche di sollecitazione nulle, imponiamo le equazioni di equivalenza dei momenti flettenti $M_(f z) = 0$ e $M_(f y) = 0$:
+Per verificare la coerenza della soluzione con le rimanenti caratteristiche di sollecitazione nulle, imponiamo le equazioni di equivalenza dei momenti flettenti $M_(f z) = 0$ e $M_(f y) = 0$:
 
-    $ - integral_A sigma_(x x) y dif A = - N / A S_z = 0, quad integral_A sigma_(x x) z dif A = N / A S_y = 0 $
+$ - integral_A sigma_(x x) y dif A = - N / A S_z = 0, quad integral_A sigma_(x x) z dif A = N / A S_y = 0 $
 
-    Poiché $sigma_(x x) != 0$, le due uguaglianze sono soddisfatte solo se i momenti statici $S_z = integral_A y dif A$ e $S_y = integral_A z dif A$ si annullano, ossia se gli assi $y$ e $z$ sono baricentrici.
-  ],
-  [
-    #include "../../figs/p4-fig01.typ" /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
-  ],
-)
+Poiché $sigma_(x x) != 0$, le due uguaglianze sono soddisfatte solo se i momenti statici $S_z = integral_A y dif A$ e $S_y = integral_A z dif A$ si annullano, ossia se gli assi $y$ e $z$ sono baricentrici.
+
+#fig-safe(include "../../figs/p4-fig01.typ", max-h: 5.5cm) /* figura materiale-c6-p4-01, pagina 6: Mostrare il concio di trave con terna destrorsa $x$, $y$, $z$ (asse $z$ uscente), freccia  */
 
 Lo sforzo normale semplice deve pertanto avere retta d'azione passante per il baricentro della sezione trasversale; in caso contrario nascerebbe un momento flettente associato all'eccentricità del carico.
 
@@ -102,17 +97,11 @@ dove $I_z = integral_A y^2 dif A$ è il momento d'inerzia della sezione rispetto
 
 $ sigma_(x x) = - M_(f z) / I_z y $
 
-#figrid(
-  [
-    La tensione normale varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, sul quale si annulla, e raggiunge i valori estremi sulle fibre più lontane da esso. Un momento $M_(f z) > 0$ comprime le fibre con $y > 0$ ($sigma_(x x) < 0$) e tende le fibre con $y < 0$ ($sigma_(x x) > 0$). Nel caso analogo di flessione retta nel piano $x z$ con il solo momento $M_(f y) != 0$, lo stesso sviluppo conduce a:
+La tensione normale varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, sul quale si annulla, e raggiunge i valori estremi sulle fibre più lontane da esso. Un momento $M_(f z) > 0$ comprime le fibre con $y > 0$ ($sigma_(x x) < 0$) e tende le fibre con $y < 0$ ($sigma_(x x) > 0$). Nel caso analogo di flessione retta nel piano $x z$ con il solo momento $M_(f y) != 0$, lo stesso sviluppo conduce a:
 
-   
-  ],
-  [
-    #include "../../figs/p4-fig02.typ" /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
-  ],
-)
- $ sigma_(x x) = M_(f y) / I_y z $
+$ sigma_(x x) = M_(f y) / I_y z $
 
-    con asse neutro coincidente con l'asse baricentrico $y$.
+con asse neutro coincidente con l'asse baricentrico $y$.
+
+#fig-safe(include "../../figs/p4-fig02.typ", max-h: 5.5cm) /* figura materiale-c6-p4-03, pagina 19: Mostrare il concio di trave con terna $x$, $y$, $z$ (asse $z$ uscente), freccia curva del  */
 #nota-attenzione(titolo: "Attenzione — Segni nella formula di Navier")[Nella terna destrorsa $(x, y, z)$ un momento positivo $M_(f z)$ genera compressione nel semipiano $y > 0$ (segno meno in $sigma_(x x) = - (M_(f z) \/ I_z) y$), mentre un momento positivo $M_(f y)$ genera trazione nel semipiano $z > 0$ (segno più in $sigma_(x x) = (M_(f y) \/ I_y) z$). Verificare sempre il verso delle fibre tese e compresse dal senso fisico di inflessione.]

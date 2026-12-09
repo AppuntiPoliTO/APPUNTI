@@ -88,13 +88,8 @@ $ N / A - M_(f z) / I_z y_n = 0 ==> y_n = (N I_z) / (A M_(f z)) = (N rho_z^2) / 
 
 dove $rho_z = sqrt(I_z \/ A)$ è il *raggio d'inerzia* della sezione rispetto all'asse baricentrico $z$.
 
-#figrid(
-  [
-    Consideriamo una flessione retta con $M_(f z) > 0$ (fibre superiori compresse per $y > 0$, fibre inferiori tese per $y < 0$) a cui si aggiunge uno sforzo normale di compressione $N < 0$. Risulta $y_n < 0$: l'asse neutro resta parallelo all'asse $z$, ma *trasla* dal baricentro $G$ verso la zona tesa. La zona compressa si amplia ($y > y_n$) con un incremento in modulo della tensione massima di compressione, mentre la zona tesa si riduce ($y < y_n$) con una diminuzione della tensione massima di trazione. Se il carico di compressione è sufficientemente elevato da rendere $abs(y_n) gt.eq abs(y''_"max")$, l'asse neutro esce dalla sezione e l'intera sezione lavora a compressione.
-  ],
-  [
-    #include "../../figs/p5-fig02.typ"
-  ],
-)
+Consideriamo una flessione retta con $M_(f z) > 0$ (fibre superiori compresse per $y > 0$, fibre inferiori tese per $y < 0$) a cui si aggiunge uno sforzo normale di compressione $N < 0$. Risulta $y_n < 0$: l'asse neutro resta parallelo all'asse $z$, ma *trasla* dal baricentro $G$ verso la zona tesa. La zona compressa si amplia ($y > y_n$) con un incremento in modulo della tensione massima di compressione, mentre la zona tesa si riduce ($y < y_n$) con una diminuzione della tensione massima di trazione. Se il carico di compressione è sufficientemente elevato da rendere $abs(y_n) gt.eq abs(y''_"max")$, l'asse neutro esce dalla sezione e l'intera sezione lavora a compressione.
+
+#fig-safe(include "../../figs/p5-fig02.typ", max-h: 6.2cm)
 
 #nota-attenzione(titolo: "Attenzione — Asse neutro in presenza di sforzo normale")[L'asse neutro passa per il baricentro $G$ della sezione soltanto in assenza di sforzo normale ($N = 0$, flessione pura o semplice). In presenza di uno sforzo normale $N != 0$ l'asse neutro trasla parallelamente a sé stesso verso le fibre di segno opposto a $N$ e non è più baricentrico.]

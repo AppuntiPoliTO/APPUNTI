@@ -68,18 +68,9 @@ La derivazione precedente si riferisce al caso fondamentale di asta appoggiata-c
 
 $ P_"cr" = (pi^2 E I_z) / l_0^2 $
 
-#figrid(
-  [
-    I quattro schemi di vincolo fondamentali per un'asta di lunghezza $l$ compressa da $P_"cr"$ presentano le seguenti lunghezze libere:
-    - appoggio e cerniera: $l_0 = l$, $P_"cr" = (pi^2 E I_z) / l^2$;
-    - incastro ed estremo libero: $l_0 = 2 l$, $P_"cr" = (pi^2 E I_z) / (4 l^2)$;
-    - appoggio e incastro: $l_0 = l \/ sqrt(2)$, $P_"cr" = (2 pi^2 E I_z) / l^2$;
-    - doppio pendolo e incastro: $l_0 = l \/ 2$, $P_"cr" = (4 pi^2 E I_z) / l^2$.
-  ],
-  [
-    #include "../../figs/materiale-c11-p1-02.typ" /* figura materiale-c11-p1-02, pagina 9: Quattro schemi di vincolo dell'asta compressa di lunghezza $l$ con carico assiale $P_cr$:  */
-  ],
-)
+Fisicamente, $l_0$ rappresenta la distanza tra due *punti di flesso* consecutivi della deformata elastica (sezioni a curvatura e momento flettente nulli, $M_f = 0$), ossia la lunghezza della semionda sinusoidale equivalente dell'asta incernierata agli estremi. Nella figura seguente sono riportati i quattro schemi di vincolo fondamentali con la rispettiva deformata elastica tratteggiata e i punti di flesso evidenziati.
+
+#fig-safe(include "../../figs/materiale-c11-p1-02.typ", max-h: 9.2cm, caption: [I quattro schemi di vincolo fondamentali dell'asta di Eulero con deformata elastica tratteggiata, lunghezza libera d'inflessione $l_0$ e carico critico $P_"cr"$.]) /* figura materiale-c11-p1-02: Quattro schemi di vincolo 2x2 con deformate tratteggiate */
 
 _Nota: lo studio è stato impostato nel piano $x y$, ma nella realtà l'inflessione avviene sempre nel piano di minore rigidezza flessionale, ossia rispetto all'asse principale d'inerzia della sezione con momento d'inerzia minimo._
 

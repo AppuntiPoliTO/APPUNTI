@@ -196,7 +196,7 @@ label("$z$", [xCs - R_sec - 0.68, -0.16], { anchor: "center", size: 10.5 });
 label("$theta$", [xCs - 0.72, -0.40], { anchor: "center", size: 9.5 });
 label("$B_0$", [P_B0[0] - 0.34, P_B0[1] - 0.16], { anchor: "center", size: 9.5 });
 label("$B$", [P_B[0] - 0.36, P_B[1] - 0.14], { anchor: "center", size: 9.5 });
-label("$r_1$", [mid(C, P_B, 0.46)[0] - 0.24, mid(C, P_B, 0.46)[1] + 0.14], { anchor: "center", size: 9.5 });
+label("$r_1$", [mid(C, P_B, 0.56)[0] - 0.28, mid(C, P_B, 0.56)[1] + 0.08], { anchor: "center", size: 9.5 });
 label("$d A_1$", [P_B[0] + 0.48, P_B[1] + 0.16], { anchor: "center", size: 9.5 });
 label("$d F_1$", [F1_end[0] + 0.26, F1_end[1] - 0.30], { anchor: "center", size: 9.5 });
 label("$r_2$", mid(C, P_2, 0.52), { anchor: "above", dy: 0.09, size: 9.5 });
