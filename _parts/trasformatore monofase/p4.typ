@@ -18,7 +18,7 @@ La *prova a vuoto* determina i parametri trasversali $R_"fe"$ (perdite nel ferro
     Variando $V_(1 "prova")$ si rilevano gli andamenti di $I_(1 0)$ e $P_0$. A tensione nominale risultano tipicamente $I_(0 \%) = 2\%$–$5\%$ di $I_(1 N)$ e $P_(0 \%) = 1\%$–$3\%$ di $S_N$. Superando $V_(1 N)$ il nucleo magnetico satura: la permeabilità $mu$ cala più che linearmente, la riluttanza $cal(R)$ aumenta, $L_m$ crolla e la corrente magnetizzante $I_m = V_1 \/ (omega L_m)$ cresce bruscamente con forte distorsione armonica (terza e quinta armonica), rischiando di superare i limiti termici anche a vuoto.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c3-p4-01.typ") /* figura sorgenti-c3-p4-01, pagina 11: Grafico cartesiano dei risultati della prova a vuoto: in ascissa V_(1 prova) [V] con tacca */
+    #include "../../figs/sorgenti-c3-p4-01.typ" /* figura sorgenti-c3-p4-01, pagina 11: Grafico cartesiano dei risultati della prova a vuoto: in ascissa V_(1 prova) [V] con tacca */
   ],
 )
 
@@ -63,7 +63,7 @@ Essa non coincide quindi con il modulo del fasore caduta $Delta overline(V) = ov
     $ Delta V approx I_2 (R_"cc"'' cos phi_2 + X_"cc"'' sin phi_2) $
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c3-p4-02.typ") /* figura sorgenti-c3-p4-02, pagina 32: Diagramma fasoriale per il calcolo approssimato della caduta di tensione da vuoto a carico */
+    #include "../../figs/sorgenti-c3-p4-02.typ"/* figura sorgenti-c3-p4-02, pagina 32: Diagramma fasoriale per il calcolo approssimato della caduta di tensione da vuoto a carico */
   ],
 )
 

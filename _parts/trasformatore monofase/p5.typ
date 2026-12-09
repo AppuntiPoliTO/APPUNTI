@@ -23,7 +23,7 @@ Due trasformatori A e B sono in *parallelo* quando condividono rete primaria e c
     Nel circuito a L ridotto al secondario i rami trasversali sono indipendenti dal carico; restano i generatori $overline(V)_(2 0 A)$ e $overline(V)_(2 0 B)$ in serie a $overline(Z)''_("cc" A)$ e $overline(Z)''_("cc" B)$, in parallelo sul carico $overline(Z)_c$.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c3-p5-01.typ") /* figura sorgenti-c3-p5-01, pagina 18: Conservare solo lo schema inferiore al secondario: due generatori overline(V)_(2 0 A) e ov */
+    #include "../../figs/sorgenti-c3-p5-01.typ"/* figura sorgenti-c3-p5-01, pagina 18: Conservare solo lo schema inferiore al secondario: due generatori overline(V)_(2 0 A) e ov */
   ],
 )
 

@@ -7,7 +7,7 @@ In regime sinusoidale permanente il trasformatore reale si analizza nel dominio 
 $ overline(E)_2 = overline(V)_2 + (R_2 + j X_2) overline(I)_2 = overline(V)_2 + Delta overline(V)_2 $
 Il trasformatore ideale non introduce sfasamenti: $overline(E)_1 = t overline(E)_2$ e $overline(I)_2' = overline(I)_2 \/ t$. Per Faraday $overline(Phi)$ è in quadratura in ritardo su $overline(E)_1$; con $overline(I)_m = overline(E)_1 \/ (j X_m)$ in fase con $overline(Phi)$ e $overline(I)_"fe" = overline(E)_1 \/ R_"fe"$ in fase con $overline(E)_1$ si ha $overline(I)_(1 0) = overline(I)_m + overline(I)_"fe"$, quindi $overline(I)_1 = overline(I)_2' + overline(I)_(1 0)$ e $overline(V)_1 = overline(E)_1 + (R_1 + j X_1) overline(I)_1 = overline(E)_1 + Delta overline(V)_1$.
 
-#fig-safe(include "../../figs/sorgenti-c3-p3-01.typ", caption: [Diagramma fasoriale del trasformatore reale con carico $R$-$L$ e scomposizione di $overline(I)_(1 0)$.]) /* figura sorgenti-c3-p3-01, pagina 4: Tenere il diagramma fasoriale del trasformatore reale con carico R-L a sinistra e il detta */
+#figure(include "../../figs/sorgenti-c3-p3-01.typ", caption: [Diagramma fasoriale del trasformatore reale con carico $R$-$L$ e scomposizione di $overline(I)_(1 0)$.]) /* figura sorgenti-c3-p3-01, pagina 4: Tenere il diagramma fasoriale del trasformatore reale con carico R-L a sinistra e il detta */
 
 Poiché i parametri parassiti sono resistivo-induttivi, risulta $phi_1 > phi_2$; nei trasformatori reali le cadute di tensione (1%–2% di $V_N$) e $I_(1 0)$ (2%–5% di $I_(1 N)$) sono molto minori che nel diagramma.
 
