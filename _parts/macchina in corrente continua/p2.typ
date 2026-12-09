@@ -19,7 +19,7 @@ $ v_a (t) = e (t) + R_a i_a (t) + L_a (dif i_a) / (dif t) $
 Nel #ipotesi[funzionamento a regime stazionario] ($I_a = "cost"$), risulta $(dif i_a) \/ (dif t) = 0$: l'*induttanza di armatura $L_a$ è ininfluente a regime* e l'equazione si riduce a:
 $ V_a = E + R_a I_a $
 
-#fig-safe(include "../../figs/sorgenti-c5-p2-01.typ", caption: [Circuito equivalente d'armatura: simbolo, modello dinamico e modello a regime ($I_a = "cost"$).]) /* figura sorgenti-c5-p2-01, pagina 19: Tre schemi affiancati da sinistra a destra: simbolo dell'armatura con spazzole, tensione V */
+#figure(include "../../figs/sorgenti-c5-p2-01.typ") /* figura sorgenti-c5-p2-01, pagina 19: Tre schemi affiancati da sinistra a destra: simbolo dell'armatura con spazzole, tensione V */
 
 Dalle equazioni di f.e.m. e coppia segue l'identità di conversione elettromeccanica ideale:
 $ P_"em" = E I_a = K Phi_u I_a omega = C omega $
@@ -40,9 +40,8 @@ Nelle macchine ad eccitazione avvolta, il circuito di campo segue $v_e (t) = R_e
     La *caratteristica di eccitazione* $Phi_u (I_e)$ è non lineare per la saturazione del ferro. Il *punto nominale* $(I_(e N), Phi_(u N))$ si colloca vicino al ginocchio: oltre tale punto aumentano fortemente $I_e$ e le perdite Joule; al di sotto si opera il *deflussaggio*. In assenza della curva completa si adotta l'#ipotesi[ipotesi di linearità magnetica] $Phi_u = M_n I_e$ con $M_n = Phi_(u N) \/ I_(e N)$.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c5-p2-02.typ") /* figura sorgenti-c5-p2-02, pagina 25: Grafico della caratteristica di eccitazione Phi_u in funzione di I_e con curva blu saturan */
-  ],
-  columns: (1.15fr, 0.85fr),
+    #include "../../figs/sorgenti-c5-p2-02.typ" /* figura sorgenti-c5-p2-02, pagina 25: Grafico della caratteristica di eccitazione Phi_u in funzione di I_e con curva blu saturan */
+  ]
 )
 
 Le principali architetture di eccitazione sono:

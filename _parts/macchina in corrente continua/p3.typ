@@ -16,9 +16,9 @@ $
     - *a vuoto ideale* ($C = 0$, $I_a = 0$, $E = V_a$): il motore raggiunge la *velocità a vuoto* $omega_0 = V_a \/ (K Phi_u)$.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c5-p3-01.typ") /* figura sorgenti-c5-p3-01, pagina 5: Caratteristiche lineari C (omega) (rosso) e I_a (omega) (blu) nel piano (omega, C e I_a),  */
+    #include "../../figs/sorgenti-c5-p3-01.typ" /* figura sorgenti-c5-p3-01, pagina 5: Caratteristiche lineari C (omega) (rosso) e I_a (omega) (blu) nel piano (omega, C e I_a),  */
   ],
-  columns: (1.05fr, 0.95fr),
+
 )
 
 Con un carico di coppia resistente $C_r (omega)$ e inerzia $J$, la dinamica dell'albero segue:
@@ -40,8 +40,8 @@ $ omega = V_a / (K Phi_u) - (R_a C) / (K Phi_u)^2 $
 - *Regolazione della tensione di armatura*: variando $V_a$ a flusso costante, la pendenza resta invariata e $C (omega)$ subisce una *traslazione parallela*; $omega_0$, $I_(a,"sp")$ e $C_"sp"$ variano proporzionalmente a $V_a$.
 - *Regolazione di campo (deflussaggio)*: variando $V_e$ a $V_a$ costante si varia $Phi_u$. Riducendo il flusso ($Phi_1 < Phi_2$), $omega_0 = V_a \/ (K Phi_u)$ cresce, $C_"sp"$ diminuisce e la pendenza si riduce, mentre $I_(a,"sp") = V_a \/ R_a$ non cambia. La regolazione di campo provoca quindi la *roto-traslazione della caratteristica di coppia* $C (omega)$ e la *rotazione della caratteristica di corrente* $I_a (omega)$ attorno al punto fisso $(0, I_(a,"sp"))$. Nei motori a magneti permanenti non è attuabile.
 
-figure(
- #include "../../figs/sorgenti-c5-p3-02.typ" 
+#figure(
+ include "../../figs/sorgenti-c5-p3-02.typ" 
 ) /* figura sorgenti-c5-p3-02, pagina 14: Due grafici affiancati per regolazione di campo a V_a costante (Phi_1 < Phi_2, rosso per P */
 
 Negli *azionamenti elettrici*, motore, due convertitori DC/DC (armatura ed eccitazione), sensori e microcontrollore operano in *anello chiuso* in due regimi successivi a corrente limite fissata $I_a^*$ (vincolo termico):
