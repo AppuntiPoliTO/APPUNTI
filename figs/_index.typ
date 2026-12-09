@@ -24,4 +24,12 @@
   "sorgenti-c4-p1-01": (type: "typ", path: "sorgenti-c4-p1-01.typ"),
   "sorgenti-c4-p1-02": (type: "typ", path: "sorgenti-c4-p1-02.typ"),
   "sorgenti-c4-p1-03": (type: "typ", path: "sorgenti-c4-p1-03.typ"),
+  "sorgenti-c5-p1-01": (type: "typ", path: "sorgenti-c5-p1-01.typ"),
+  "sorgenti-c5-p1-02": (type: "typ", path: "sorgenti-c5-p1-02.typ"),
+  "sorgenti-c5-p2-01": (type: "typ", path: "sorgenti-c5-p2-01.typ"),
+  "sorgenti-c5-p2-02": (type: "typ", path: "sorgenti-c5-p2-02.typ"),
+  "sorgenti-c5-p3-01": (type: "typ", path: "sorgenti-c5-p3-01.typ"),
+  "sorgenti-c5-p3-02": (type: "typ", path: "sorgenti-c5-p3-02.typ"),
+  "sorgenti-c5-p3-03": (type: "typ", path: "sorgenti-c5-p3-03.typ"),
+  "sorgenti-c5-p4-01": (type: "typ", path: "sorgenti-c5-p4-01.typ"),
 )
