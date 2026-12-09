@@ -36,7 +36,7 @@ In corrente continua ($dif Phi_p \/ dif t = 0$) non si induce alcuna f.e.m. e no
     Il flusso $Phi_p$ induce nelle $N_2$ spire del secondario la f.e.m. $v_2 = e_2 = N_2 (dif Phi_p \/ dif t)$. Il senso di avvolgimento stabilisce la polarità relativa di $e_2$ rispetto a $e_1$: i morsetti con la stessa polarità istantanea sono detti *morsetti omologhi* e si indicano con il segno $+$ o con un pallino.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c3-p1-01.typ") /* figura sorgenti-c3-p1-01, pagina 24: Schema del trasformatore monofase con nucleo magnetico rettangolare a due colonne, avvolgi */
+    #figure(include "../../figs/sorgenti-c3-p1-01.typ") /* figura sorgenti-c3-p1-01, pagina 24: Schema del trasformatore monofase con nucleo magnetico rettangolare a due colonne, avvolgi */
   ],
 )
 
@@ -54,7 +54,7 @@ $ N_1 i_1 - N_2 i_2 = cal(R)_p Phi_p = 0 quad arrow.r.double quad i_1 / i_2 = I_
     Nel simbolo circuitale del trasformatore ideale i morsetti omologhi indicano tensioni in fase. Dal prodotto delle relazioni di tensione e corrente segue la conservazione della potenza istantanea $p_1 = v_1 i_1 = v_2 i_2 = p_2$ (rendimento unitario): al lato a tensione maggiore corrisponde sempre la corrente minore in proporzione inversa.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c3-p1-02.typ") /* figura sorgenti-c3-p1-02, pagina 29: Simbolo circuitale del trasformatore monofase ideale con due cerchi intersecati al centro  */
+    #figure(include "../../figs/sorgenti-c3-p1-02.typ") /* figura sorgenti-c3-p1-02, pagina 29: Simbolo circuitale del trasformatore monofase ideale con due cerchi intersecati al centro  */
   ],
 )
 
