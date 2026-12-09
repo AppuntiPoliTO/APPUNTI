@@ -34,6 +34,7 @@ const y1 = 5.20;
 
 const COL_MAIN = "#000000";
 const COL_LOAD = "#8c3824";
+const COL_REAC = "#1f4e8c";
 
 const HEAD_SIZE = 0.13;
 const HEAD_ANGLE = 22;
@@ -45,6 +46,7 @@ const ST_HATCH = { stroke: COL_MAIN, width: 0.5 };
 const ST_DIM = { stroke: COL_MAIN, width: 0.5, head: "both", headSize: HEAD_SIZE, headAngle: HEAD_ANGLE };
 const ST_LOAD_LINE = { stroke: COL_LOAD, width: 0.9 };
 const ST_LOAD_ARROW = { stroke: COL_LOAD, width: 0.9, head: "end", headSize: HEAD_SIZE, headAngle: HEAD_ANGLE };
+const ST_REAC_ARROW = { stroke: COL_REAC, width: 0.95, head: "end", headSize: HEAD_SIZE, headAngle: HEAD_ANGLE };
 
 // --- Helper geometrici ---
 function drawGround(cx, yG) {
@@ -112,14 +114,14 @@ label("$+$", [xMid, yPlus1], { anchor: "center", size: 11, color: COL_MAIN });
 
 // --- Schema centrale: momento antiorario M_A ---
 drawBeamScheme(y2);
-arcArrow(xA, y2, rM, mStartDeg, mEndDeg, ST_LOAD_ARROW);
-label("$M_A$", [xA + rM, y2 + 0.44], { anchor: "right", dx: 0.16, size: 9, color: COL_LOAD });
+arcArrow(xA, y2, rM, mStartDeg, mEndDeg, ST_REAC_ARROW);
+label("$M_A$", [xA + rM, y2 + 0.44], { anchor: "right", dx: 0.16, size: 9, color: COL_REAC });
 
 // --- Segno + inferiore ---
 label("$+$", [xMid, yPlus2], { anchor: "center", size: 11, color: COL_MAIN });
 
 // --- Schema inferiore: momento antiorario M_B ---
 drawBeamScheme(y3);
-arcArrow(xB, y3, rM, mStartDeg, mEndDeg, ST_LOAD_ARROW);
-label("$M_B$", [xB + rM, y3 - 0.44], { anchor: "right", dx: 0.16, size: 9, color: COL_LOAD });
+arcArrow(xB, y3, rM, mStartDeg, mEndDeg, ST_REAC_ARROW);
+label("$M_B$", [xB + rM, y3 - 0.44], { anchor: "right", dx: 0.16, size: 9, color: COL_REAC });
 ```)

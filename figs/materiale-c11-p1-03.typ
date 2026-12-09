@@ -11,7 +11,7 @@ const X = (v) => v * sx;
 const Y = (v) => v * sy;
 
 const C_BLACK = "#000000";
-const C_CURVE = "#2e6b3e";
+const C_CURVE = "#1f4e8c";
 const C_AUX = "#666666";
 
 const ST_AXIS = { stroke: C_BLACK, width: 0.9, cap: "square" };

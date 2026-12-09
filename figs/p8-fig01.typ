@@ -84,19 +84,34 @@ blockArrow([xWebMid, 1.48], [xWebMid, -1.52], { fill: C_RED });
 blockArrow([2.98, hHalf], [-0.02, hHalf], { fill: C_PURPLE });
 blockArrow([0.08, -hHalf], [3.08, -hHalf], { fill: C_PURPLE });
 
-// --- Centro di taglio (CTT) ---
+// --- Centro di taglio (CTT) e punto critico P (bordo interno anima su z) ---
 circle(xCTT, 0, 0.085, { fill: "black", stroke: null });
+circle(xWebIn, 0, 0.08, { fill: C_PURPLE, stroke: null });
 
-// --- Quote ---
+// --- Quote (h, b, s, d_G, d) e coordinata xi ---
 arrow([xH, -hHalf], [xH, hHalf], ST_DIM);
 arrow([xWebMid + 0.06, yDG], [xG, yDG], ST_DIM);
 arrow([xCTT, yD], [xG, yD], ST_DIM);
+
+// Quota b (ala dal bordo interno dell'anima al bordo libero)
+const yBdim = yOut + 1.05;
+line([xWebIn, yOut], [xWebIn, yBdim + 0.12], { stroke: "black", width: 0.55 });
+line([xFlangeEnd, yOut], [xFlangeEnd, yBdim + 0.12], { stroke: "black", width: 0.55 });
+arrow([xWebIn, yBdim], [xFlangeEnd, yBdim], ST_DIM);
+
+// Coordinata xi sull'ala superiore dal bordo libero destro
+arrow([xFlangeEnd, yOut + 0.30], [xFlangeEnd - 1.15, yOut + 0.30], { stroke: C_BLUE, width: 0.85, headSize: 0.14, headAngle: 22 });
+
+// Quota spessore s sull'anima inferiore
+arrow([xWebOut - 0.36, -1.82], [xWebOut, -1.82], { stroke: "black", width: 0.7, headSize: 0.12, headAngle: 22 });
+arrow([xWebIn + 0.36, -1.82], [xWebIn, -1.82], { stroke: "black", width: 0.7, headSize: 0.12, headAngle: 22 });
 
 // --- Etichette ---
 label("$y$", [xG, yAxisTop - 0.08], { anchor: "left", dx: -0.16, size: 11.5 });
 label("$z$", [xAxisLeft + 0.34, 0], { anchor: "below", dy: -0.14, size: 11.5 });
 label("G", [xG, 0], { anchor: "above-right", dx: 0.14, dy: 0.10, size: 11 });
 label("CTT", [xCTT, 0], { anchor: "above", dx: 0.08, dy: 0.18, size: 11 });
+label("$P$", [xWebIn + 0.24, -0.32], { anchor: "center", size: 10.5, color: C_PURPLE });
 
 label("$T_y$", [xCTT, -1.55], { anchor: "left", dx: -0.22, size: 12.5, color: C_BLUE });
 label("$T_y$", [xWebOut, -0.55], { anchor: "left", dx: -0.16, size: 12.5, color: C_RED });
@@ -104,6 +119,9 @@ label("$T_z$", [1.75, yOut], { anchor: "above", dy: 0.12, size: 12.5, color: C_P
 label("$T_z$", [1.75, -yOut], { anchor: "below", dy: -0.12, size: 12.5, color: C_PURPLE });
 
 label("$h$", [xH, 0], { anchor: "right", dx: 0.14, size: 11.5 });
+label("$b$", [(xWebIn + xFlangeEnd) / 2, yBdim + 0.24], { anchor: "center", size: 11 });
+label("$xi$", [xFlangeEnd - 0.58, yOut + 0.54], { anchor: "center", size: 10.5, color: C_BLUE });
+label("$s$", [xWebIn + 0.52, -1.82], { anchor: "center", size: 10.5 });
 label('$d_"G"$', [(xWebMid + xG) / 2, yDG], { anchor: "above", dy: 0.12, size: 11 });
 label("$d$", [-1.90, yD], { anchor: "above", dy: 0.12, size: 12.5 });
 ```)

@@ -98,6 +98,15 @@ $ tau_(x y, "max") = (T_y dot 2 / 3 R^3) / ((pi R^4) / 4 dot 2 R) = 4 / 3 T_y / 
 
 Nelle sezioni a doppio T a parete sottile ($s << b$), le componenti $tau_(x z)$ lungo le ali non sono trascurabili rispetto alle $tau_(x y)$ nell'anima. Per l'analogia idrodinamica, nel nodo in cui convergono i tratti sottili si conserva il flusso delle tensioni tangenziali:
 
-$ (tau b)_"in" = (tau b)_"out" $
+#figrid(
+  columns: (1.15fr, 0.85fr),
+  gutter: 1.2em,
+  [
+    $ (tau b)_"in" = (tau b)_"out" $
 
-Assumendo positive le tensioni uscenti dal nodo e negative quelle entranti, la condizione di continuità del flusso si scrive $tau_1 b_1 + tau_2 b_2 + tau_3 b_3 = 0$. Poiché il flusso nell'anima è concorde con $T_y$ (uscente dal nodo superiore), per simmetria i flussi nelle due semiali convergono verso il nodo e alimentano l'anima verticale.
+    Assumendo positive le tensioni uscenti dal nodo e negative quelle entranti, la condizione di continuità del flusso si scrive $tau_1 b_1 + tau_2 b_2 + tau_3 b_3 = 0$. Poiché il flusso nell'anima è concorde con $T_y$ (uscente dal nodo superiore), per simmetria i flussi nelle due semiali convergono verso il nodo e alimentano l'anima verticale.
+  ],
+  [
+    #include "../../figs/p7-fig03.typ"
+  ],
+)

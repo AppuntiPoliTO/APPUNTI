@@ -41,10 +41,10 @@ const xZTip = xL + 0.16;
 
 // --- Stili condivisi ---
 const ST_PROFILE = { stroke: "black", width: 1.15, fill: "white", join: "miter" };
-const ST_DIAG_FILL = { stroke: null, fill: "#bfbfbf" };
-const ST_DIAG_OUTLINE = { stroke: "#111111", width: 0.85, fill: null, join: "miter" };
-const ST_DIAG_LINE = { stroke: "#1a1a1a", width: 0.55 };
-const ST_PROJ = { stroke: "#4a7ebb", width: 0.55, dash: [3.2, 2.4] };
+const ST_DIAG_FILL = { stroke: null, fill: "#e6f4ea" };
+const ST_DIAG_OUTLINE = { stroke: "#2e6b3e", width: 0.95, fill: null, join: "miter" };
+const ST_DIAG_LINE = { stroke: "#2e6b3e", width: 0.55 };
+const ST_PROJ = { stroke: "#64748b", width: 0.55, dash: [3.2, 2.4] };
 const ST_AXIS = { stroke: "black", width: 0.7, headSize: 0.12, headAngle: 24 };
 const ST_DIM = { stroke: "black", width: 0.6 };
 const ST_DIM_ARROW = { stroke: "black", width: 0.65, headSize: 0.12, headAngle: 24 };
@@ -157,6 +157,10 @@ arrow([xWebL - 0.32, 0], [xWebL, 0], ST_DIM_ARROW);
 arrow([xWebR + 0.38, 0], [xWebR, 0], ST_DIM_ARROW);
 rect(xWebR + 0.34, -0.14, 0.24, 0.28, { fill: "white", stroke: null });
 
+// Coordinata xi sull'ala superiore dal bordo libero destro
+line(xR, yWebTop, xR, yWebTop - 0.24, ST_DIM);
+arrow([xR, yWebTop - 0.16], [xR - 0.85, yWebTop - 0.16], { stroke: "#1f4e8c", width: 0.8, headSize: 0.12, headAngle: 22 });
+
 // --- Livello 5: Frecce di richiamo per i valori delle tensioni ---
 const pCallTopEnd = [xC + 0.65, yTriTopPeak];
 arrow([xC + 0.03, yTriTopPeak], pCallTopEnd, ST_CALLOUT);
@@ -178,7 +182,9 @@ label("200", xC, yDimBot, { anchor: "center", size: 9.5 });
 label("15", xDimTf, (yBot + yWebBot) / 2, { anchor: "right", dx: 0.14, size: 9.5 });
 label("9", xWebR + 0.38, 0, { anchor: "right", dx: 0.04, size: 9.5 });
 
-label('$tau_(x z) = 16.8 " MPa"$', pCallTopEnd, { anchor: "right", dx: 0.10, size: 9.5 });
-label('$tau_(x y, b) = 55.9 " MPa"$', pCallWebBEnd, { anchor: "right", dx: 0.08, size: 9.5 });
-label('$tau_(x y, c) = 62.5 " MPa"$', pCallWebCEnd, { anchor: "right", dx: 0.08, size: 9.5 });
+label("$xi$", [xR - 0.42, yWebTop - 0.36], { anchor: "center", size: 9.5, color: "#1f4e8c" });
+
+label('$tau_(x z) = 16.8 " MPa"$', pCallTopEnd, { anchor: "right", dx: 0.10, size: 9.5, color: "#2e6b3e" });
+label('$tau_(x y, b) = 55.9 " MPa"$', pCallWebBEnd, { anchor: "right", dx: 0.08, size: 9.5, color: "#2e6b3e" });
+label('$tau_(x y, c) = 62.5 " MPa"$', pCallWebCEnd, { anchor: "right", dx: 0.08, size: 9.5, color: "#2e6b3e" });
 ```)

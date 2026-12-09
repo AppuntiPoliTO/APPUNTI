@@ -28,7 +28,7 @@ const yDimLDef = -2.31;
 // --- Stili ---
 const ST_BODY = { stroke: "black", width: 1.35, fill: null };
 const ST_DEF = { stroke: "black", width: 0.85, dash: [7, 4.5], fill: null };
-const ST_STRESS = { stroke: "black", width: 0.7, head: "end", headSize: 0.22, headAngle: 20 };
+const ST_STRESS = { stroke: "#2e6b3e", width: 0.9, head: "end", headSize: 0.22, headAngle: 20 };
 const ST_DIM = { stroke: "#111111", width: 0.55, head: "both", headSize: 0.21, headAngle: 18 };
 const ST_EXT = { stroke: "#222222", width: 0.45 };
 
@@ -61,8 +61,8 @@ line(xRDef, yBDef - extGap, xRDef, yDimLDef - extOver, ST_EXT);
 arrow(xLDef, yDimLDef, xRDef, yDimLDef, ST_DIM);
 
 // --- Etichette ---
-label('$sigma_("xx")$', [xL - arrLen, yT], { anchor: "above", dy: 0.14, size: 11 });
-label('$sigma_("xx")$', [xR + arrLen, yT], { anchor: "above", dy: 0.14, size: 11 });
+label('$sigma_("xx")$', [xL - arrLen, yT], { anchor: "above", dy: 0.14, size: 11, color: "#2e6b3e" });
+label('$sigma_("xx")$', [xR + arrLen, yT], { anchor: "above", dy: 0.14, size: 11, color: "#2e6b3e" });
 
 label("$a$", [xDimA - 0.26, cy], { anchor: "center", angle: 90, size: 10.5 });
 label("$a - Delta a$", [xDimADef - 0.26, cy], { anchor: "center", angle: 90, size: 10.5 });

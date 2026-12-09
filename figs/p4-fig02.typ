@@ -7,8 +7,9 @@ const yTop = 2.60;
 const yNA = 0.95;
 
 const ST_MAIN = { stroke: "black", width: 0.75, fill: null };
+const ST_DIAG_BOX = { stroke: "#2e6b3e", width: 0.85, fill: null };
 const ST_AXIS = { stroke: "black", width: 0.55, fill: null };
-const ST_HATCH = { stroke: "black", width: 0.45, fill: null };
+const ST_HATCH = { stroke: "#2e6b3e", width: 0.45, fill: null };
 const HATCH_STEP = 0.055;
 
 // --- Helper campitura orizzontale su poligono ---
@@ -92,13 +93,13 @@ const triBotL = [
 
 hatchHorizontalPoly(triTopL, HATCH_STEP, ST_HATCH);
 hatchHorizontalPoly(triBotL, HATCH_STEP, ST_HATCH);
-polygon(triTopL, ST_MAIN);
-polygon(triBotL, ST_MAIN);
+polygon(triTopL, ST_DIAG_BOX);
+polygon(triBotL, ST_DIAG_BOX);
 
 // --- 3. Momento flettente M_z ---
 arcArrow(-0.80, 1.32, 0.55, -72, 80, {
-  width: 0.70,
-  stroke: "black",
+  width: 0.90,
+  stroke: "#8c3824",
   headSize: 0.17,
   headAngle: 22
 });
@@ -136,22 +137,22 @@ const triBotR = [B, Dpt, O];
 
 hatchHorizontalPoly(triTopR, HATCH_STEP, ST_HATCH);
 hatchHorizontalPoly(triBotR, HATCH_STEP, ST_HATCH);
-polygon(triTopR, ST_MAIN);
-polygon(triBotR, ST_MAIN);
+polygon(triTopR, ST_DIAG_BOX);
+polygon(triBotR, ST_DIAG_BOX);
 
 // Rette tangenti all'ellisse a 45°
-line(T1, A, ST_MAIN);
-line(T2, Dpt, ST_MAIN);
+line(T1, A, { stroke: "#64748b", width: 0.65, dash: [3, 2] });
+line(T2, Dpt, { stroke: "#64748b", width: 0.65, dash: [3, 2] });
 
 // --- 6. Etichette ---
 label("$y$", [-4.46, 1.74], { anchor: "center", size: 11.5 });
 label("$x$", [-3.26, 0.68], { anchor: "center", size: 11.5 });
 label("$z$", [-4.60, 0.58], { anchor: "center", size: 11.5 });
 
-label("$sigma_(x x) = - M_z / I_z dot y$", [0.22, 2.52], { anchor: "center", size: 12.5 });
-label("$M_z$", [-0.58, 1.30], { anchor: "center", size: 11.5 });
+label("$sigma_(x x) = - M_z / I_z dot y$", [0.22, 2.52], { anchor: "center", size: 12.5, color: "#2e6b3e" });
+label("$M_z$", [-0.58, 1.30], { anchor: "center", size: 11.5, color: "#8c3824" });
 
 label("$y$", [cx - 0.22, 2.68], { anchor: "center", size: 11.5 });
 label("$z$", [2.06, cy + 0.16], { anchor: "center", size: 11.5 });
-label("$sigma_(x x)$", [3.28, -1.92], { anchor: "center", size: 12 });
+label("$sigma_(x x)$", [3.28, -1.92], { anchor: "center", size: 12, color: "#2e6b3e" });
 ```)

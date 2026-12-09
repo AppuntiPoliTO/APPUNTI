@@ -5,7 +5,7 @@ const ST_AX = { stroke: "black", width: 0.75, headSize: 0.14, headAngle: 22 };
 const ST_BACK = { stroke: "#94a3b8", width: 0.65, dash: [3.5, 2.5] };
 const ST_EDGE = { stroke: "#334155", width: 0.95 };
 const ST_OCT = { stroke: "#1f4e8c", width: 1.15, fill: "#d0e1f9" };
-const ST_NORM = { stroke: "#8c3824", width: 1.3, headSize: 0.17, headAngle: 22 };
+const ST_NORM = { stroke: "#1f4e8c", width: 1.3, headSize: 0.17, headAngle: 22 };
 
 // Proiezione isometrica assi principali (p1 avanti-sx, p2 dx, p3 alto)
 const O = [0, 0];
@@ -45,11 +45,11 @@ arrow(P3p, [0, 2.45], ST_AX);
 // Versore normale n uscente dal baricentro della faccia nel primo ottante
 const Gface = [(P1p[0] + P2p[0] + P3p[0]) / 3, (P1p[1] + P2p[1] + P3p[1]) / 3];
 const nEnd = [Gface[0] + 0.78, Gface[1] + 0.62];
-circle(Gface, 0.045, { fill: "#8c3824", stroke: null });
+circle(Gface, 0.045, { fill: "#1f4e8c", stroke: null });
 arrow(Gface, nEnd, ST_NORM);
 
 label("$p_1$", [-2.18, -1.35], { anchor: "center", size: 10.5 });
 label("$p_2$", [2.62, -0.58], { anchor: "center", size: 10.5 });
 label("$p_3$", [0.22, 2.38], { anchor: "center", size: 10.5 });
-label("$bold(n)$", [nEnd[0] + 0.24, nEnd[1] + 0.20], { anchor: "center", size: 10.5, color: "#8c3824" });
+label("$bold(n)$", [nEnd[0] + 0.24, nEnd[1] + 0.20], { anchor: "center", size: 10.5, color: "#1f4e8c" });
 ```)

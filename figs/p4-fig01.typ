@@ -3,10 +3,11 @@
 #jsdraw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const ST_MAIN = { stroke: "black", width: 1.05, fill: null, join: "round", cap: "round" };
+const ST_STRESS_BOX = { stroke: "#2e6b3e", width: 1.05, fill: null, join: "round", cap: "round" };
 const ST_AXIS = { stroke: "black", width: 0.95, cap: "round" };
-const ST_HATCH = { stroke: "black", width: 0.72, cap: "butt" };
-const ST_HATCH_DASH = { stroke: "black", width: 0.72, dash: [2.4, 1.5], cap: "butt" };
-const ST_PROJ = { stroke: "black", width: 0.85, dash: [2.6, 2.2], cap: "round" };
+const ST_HATCH = { stroke: "#2e6b3e", width: 0.72, cap: "butt" };
+const ST_HATCH_DASH = { stroke: "#2e6b3e", width: 0.72, dash: [2.4, 1.5], cap: "butt" };
+const ST_PROJ = { stroke: "#64748b", width: 0.85, dash: [2.6, 2.2], cap: "round" };
 
 // Quote condivise (1 unita = 1 cm)
 const yTop = 1.20;
@@ -110,14 +111,14 @@ circle(triadO, rZ, { stroke: "black", width: 1.0, fill: "white" });
 circle(triadO, 0.052, { stroke: null, fill: "black" });
 
 // --- 2. Forza assiale N ---
-arrow([-2.46, 0.0], [-1.76, 0.0], { stroke: "black", width: 1.15, headSize: 0.18, headAngle: 24 });
+arrow([-2.46, 0.0], [-1.76, 0.0], { stroke: "#8c3824", width: 1.25, headSize: 0.18, headAngle: 24 });
 
 // --- 3. Diagramma verticale uniforme di sigma_xx ---
 for (let i = 1; i < nStrips; i++) {
   const y = lerp(yBot, yTop, i / nStrips);
   line([xDiagL, y], [xDiagR, y], ST_HATCH);
 }
-rect(xDiagL, yBot, xDiagR - xDiagL, yTop - yBot, ST_MAIN);
+rect(xDiagL, yBot, xDiagR - xDiagL, yTop - yBot, ST_STRESS_BOX);
 
 // --- 4. Sezione trasversale (destra) e assi y, z ---
 parametric(eggPoint, 0, 2 * Math.PI, { samples: 240, closed: true, stroke: "black", width: 1.05, fill: "white" });
@@ -139,22 +140,22 @@ for (let i = 1; i < nOblique; i++) {
   const v = lerp(vMin, vMax, i / nOblique);
   line(obliquePt(uOuter, v), obliquePt(uInner, v), ST_HATCH_DASH);
 }
-polygon([cInTop, cInBot, cOutBot, cOutTop], ST_MAIN);
+polygon([cInTop, cInBot, cOutBot, cOutTop], ST_STRESS_BOX);
 
 // Segno "+" cerchiato sul diagramma obliquo
 const plusC = obliquePt(uInner - diagThick / 2, lerp(vMin, vMax, 0.34));
-circle(plusC, 0.175, { stroke: "black", width: 0.95, fill: "white" });
-label("$+$", plusC, { anchor: "center", size: 9.5 });
+circle(plusC, 0.175, { stroke: "#2e6b3e", width: 0.95, fill: "white" });
+label("$+$", plusC, { anchor: "center", size: 9.5, color: "#2e6b3e" });
 
 // --- 6. Etichette ---
 label("$y$", [triadO[0], 0.72], { anchor: "left", dx: -0.10, size: 9.5 });
 label("$x$", [-3.45, triadO[1]], { anchor: "below", dy: -0.14, size: 9.5 });
 label("$z$", [triadO[0] - rZ, triadO[1] - rZ], { anchor: "below-left", dx: -0.02, dy: -0.02, size: 9.5 });
 
-label("$N$", [-2.30, 0.0], { anchor: "above", dy: 0.14, size: 10.0 });
-label("$display(sigma_(x x) = N / A)$", [-0.46, 1.24], { anchor: "right", size: 10.5 });
+label("$N$", [-2.30, 0.0], { anchor: "above", dy: 0.14, size: 10.0, color: "#8c3824" });
+label("$display(sigma_(x x) = N / A)$", [-0.46, 1.24], { anchor: "right", size: 10.5, color: "#2e6b3e" });
 
 label("$y$", [secC[0], 1.56], { anchor: "left", dx: -0.08, size: 9.5 });
 label("$z$", [2.18, secC[1]], { anchor: "above", dy: 0.07, size: 9.5 });
-label("$sigma_(x x)$", [cOutBot[0] + 0.42, cOutBot[1] + 0.10], { anchor: "right", size: 10.5 });
+label("$sigma_(x x)$", [cOutBot[0] + 0.42, cOutBot[1] + 0.10], { anchor: "right", size: 10.5, color: "#2e6b3e" });
 ```)

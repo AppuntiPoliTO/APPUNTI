@@ -20,7 +20,7 @@ const yLeg2 = L - 0.12;
 const ST_AXIS = { stroke: "#000000", width: 0.75, headSize: 0.15 };
 const ST_TRESCA = { stroke: "#000000", width: 1.0, fill: null };
 const ST_MISES = { stroke: "#1f4e8c", width: 1.0, dash: [4, 2.5], fill: null };
-const ST_EXT = { stroke: "#c0392b", width: 0.5, dash: [5, 3] };
+const ST_EXT = { stroke: "#8c3824", width: 0.5, dash: [5, 3] };
 
 // --- Reti di costruzione (prolungamenti lati Tresca) ---
 line(-ext, L, L + ext, L, ST_EXT);

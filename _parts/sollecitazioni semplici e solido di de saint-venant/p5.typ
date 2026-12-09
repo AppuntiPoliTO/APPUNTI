@@ -7,9 +7,18 @@ Consideriamo una sezione trasversale generica riferita agli assi centrali princi
 
 $ sigma_(x x) = - M_(f z) / I_z y $
 
-La tensione $sigma_(x x)$ varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, pertanto i punti più sollecitati sono quelli più distanti da esso. In una sezione non simmetrica rispetto all'asse $z$, la distanza massima nella zona compressa $y'_"max"$ e quella nella zona tesa $y''_"max"$ sono diverse tra loro; le corrispondenti tensioni normali massime in valore assoluto risultano:
+#figrid(
+  columns: (1.1fr, 0.9fr),
+  gutter: 1.2em,
+  [
+    La tensione $sigma_(x x)$ varia linearmente con la distanza $y$ dall'asse neutro baricentrico $z$, pertanto i punti più sollecitati sono quelli più distanti da esso. In una sezione non simmetrica rispetto all'asse $z$, la distanza massima nella zona compressa $y'_"max"$ e quella nella zona tesa $y''_"max"$ sono diverse tra loro; le corrispondenti tensioni normali massime in valore assoluto risultano:
 
-$ sigma'_"max" = abs((M_(f z) y'_"max") / I_z), quad sigma''_"max" = abs((M_(f z) y''_"max") / I_z) $
+    $ sigma'_"max" = abs((M_(f z) y'_"max") / I_z), quad sigma''_"max" = abs((M_(f z) y''_"max") / I_z) $
+  ],
+  [
+    #include "../../figs/p5-fig03.typ"
+  ],
+)
 
 Definendo i due *moduli di resistenza a flessione* della sezione trasversale:
 

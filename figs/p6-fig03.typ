@@ -29,9 +29,9 @@ const lineEnd = vadd(H, vmul(tHat, 1.55));
 
 // --- Stili condivisi ---
 const ST_WALL = { stroke: "black", width: 1.0, fill: null, join: "round" };
-const ST_AREA = { stroke: "black", width: 0.75, fill: "#c8c8c8", join: "round" };
+const ST_AREA = { stroke: "black", width: 0.75, fill: "#d0e1f9", join: "round" };
 const ST_LINE = { stroke: "black", width: 0.75 };
-const ST_FORCE = { stroke: "black", width: 2.1, head: "end", headSize: 0.28, headAngle: 22 };
+const ST_FORCE = { stroke: "#2e6b3e", width: 2.1, head: "end", headSize: 0.28, headAngle: 22 };
 const ST_DELTA = { stroke: "black", width: 1.25, dash: [5.5, 3.0], cap: "butt" };
 const ST_DIM = { stroke: "black", width: 0.9, headSize: 0.19, headAngle: 24 };
 const ST_EXT = { stroke: "#222222", width: 0.55 };
@@ -83,5 +83,5 @@ label("$d l$", polar(R_dl + 0.30, thetaMid, C), { anchor: "left", size: 11 });
 label("$s$", polar(R_out + 1.30, theta2 - 4.5, C), { anchor: "above-right", dx: 0.05, dy: 0.05, size: 11 });
 label("$delta$", perp(H, P_O, 0.36, 0.42), { anchor: "above-right", size: 11 });
 label("$d Omega$", [0.22, -1.06], { anchor: "center", size: 11 });
-label("$d F$", perp(dF_start, dF_end, 0.30, 0.80), { anchor: "right", dx: 0.06, size: 11 });
+label("$d F$", perp(dF_start, dF_end, 0.30, 0.80), { anchor: "right", dx: 0.06, size: 11, color: "#2e6b3e" });
 ```)

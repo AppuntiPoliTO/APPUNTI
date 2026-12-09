@@ -17,22 +17,26 @@ const hMTop = 1.10;
 const hMBot = hMTop / 2;
 
 const C_MAIN = "#000000";
-const C_DIAG = "#2e6b3e";
-const C_FILL = "#d0e1f9";
+const C_DIAG_T = "#2e6b3e";
+const C_FILL_T = "#e6f4ea";
+const C_DIAG_M = "#1f4e8c";
+const C_FILL_M = "#d0e1f9";
 const C_REAC = "#1f4e8c";
 
 const ST_BEAM = { stroke: C_MAIN, width: 1.5, cap: "butt" };
-const ST_DIAG = { stroke: C_DIAG, width: 0.9, join: "round" };
-const ST_FILL = { fill: C_FILL, stroke: null };
+const ST_DIAG_T = { stroke: C_DIAG_T, width: 0.95, join: "round" };
+const ST_FILL_T = { fill: C_FILL_T, stroke: null };
+const ST_DIAG_M = { stroke: C_DIAG_M, width: 0.95, join: "round" };
+const ST_FILL_M = { fill: C_FILL_M, stroke: null };
 const ST_REAC = { stroke: C_REAC, width: 0.9, head: "end", headSize: 0.11, headAngle: 22 };
 const ST_DIM = { stroke: C_MAIN, width: 0.5, head: "both", headSize: 0.11, headAngle: 22 };
 const ST_LEAD = { stroke: C_MAIN, width: 0.5, head: "end", headSize: 0.11, headAngle: 22 };
 const ST_CIRC = { stroke: C_MAIN, width: 0.6, fill: "white" };
 
 // --- Diagramma del taglio T ---
-polygon([[x0, yT], [x0, yT + hT], [xMid, yT]], ST_FILL);
-polygon([[xMid, yT], [x1, yT - hT], [x1, yT]], ST_FILL);
-line(x0, yT + hT, x1, yT - hT, ST_DIAG);
+polygon([[x0, yT], [x0, yT + hT], [xMid, yT]], ST_FILL_T);
+polygon([[xMid, yT], [x1, yT - hT], [x1, yT]], ST_FILL_T);
+line(x0, yT + hT, x1, yT - hT, ST_DIAG_T);
 line(x0, yT, x1, yT, ST_BEAM);
 
 // Quota luce l
@@ -62,8 +66,8 @@ for (const u of linspace(0, 1, 100)) {
 }
 mPts.push([x1, yM]);
 
-polygon(mPts, ST_FILL);
-polyline(mPts, ST_DIAG);
+polygon(mPts, ST_FILL_M);
+polyline(mPts, ST_DIAG_M);
 line(x0, yM, x1, yM, ST_BEAM);
 
 // Momenti di incastro agli estremi

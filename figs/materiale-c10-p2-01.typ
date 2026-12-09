@@ -19,10 +19,10 @@ const xLimMax = 7.15;
 const xDim = 6.75;
 const xAxisMax = 7.55;
 
-const ST_CIRCLE = { stroke: "#000000", width: 1.0, fill: null };
+const ST_CIRCLE = { stroke: "#1f4e8c", width: 1.05, fill: null };
 const ST_AXIS = { stroke: "#000000", width: 0.75, headSize: 0.15 };
-const ST_LIMIT = { stroke: "#c0392b", width: 0.9 };
-const ST_HATCH_RED = { stroke: "#c0392b", width: 0.5 };
+const ST_LIMIT = { stroke: "#8c3824", width: 0.9 };
+const ST_HATCH_RED = { stroke: "#8c3824", width: 0.5 };
 const ST_DIM = { stroke: "#000000", width: 0.5 };
 
 // --- Rette limite di Tresca ---
@@ -46,7 +46,7 @@ circle(c23, 0, r23, ST_CIRCLE);
 circle(c12, 0, r12, ST_CIRCLE);
 
 // --- Raggio massimo tau_max ---
-line([c13, 0], [c13, r13], { stroke: "#000000", width: 0.9 });
+line([c13, 0], [c13, r13], { stroke: "#2e6b3e", width: 0.95 });
 
 // --- Quote limiti +- R_eH / 2 ---
 circle(xDim, 0, 0.055, { fill: "#000000", stroke: null });
@@ -65,7 +65,7 @@ label("$sigma_3$", [s3, 0], { anchor: "below-left", dx: -0.12, dy: -0.15, size: 
 label("$sigma_2$", [s2, 0], { anchor: "below-left", dx: -0.15, dy: -0.15, size: 9 });
 label("$sigma_1$", [s1, 0], { anchor: "below-right", dx: 0.12, dy: -0.15, size: 9 });
 
-label('$tau_"max"$', [c13, r13 - 0.30], { anchor: "right", dx: 0.15, size: 9 });
+label('$tau_"max"$', [c13, r13 - 0.30], { anchor: "right", dx: 0.15, size: 9, color: "#2e6b3e" });
 label('$R_"eH" / 2$', [xDim, 1.34], { anchor: "center", size: 9 });
 label('$-R_"eH" / 2$', [xDim, -1.34], { anchor: "center", size: 9 });
 ```)
