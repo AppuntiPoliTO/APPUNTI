@@ -30,7 +30,7 @@ Per definire lo scorrimento si considerano due segmenti inizialmente ortogonali 
     Siano $O P$ e $O Q$ due segmenti ortogonali di lunghezze $l$ e $h$. Durante la deformazione i punti $O, P, Q$ si portano in $o, p, q$ e i segmenti ruotano degli angoli $alpha$ e $beta$ rispetto alle direzioni originarie. Nell'ipotesi di #ipotesi[piccoli spostamenti], gli angoli si approssimano con $alpha approx v \/ l$ e $beta approx u \/ h$.
   ],
   [
-    #image("../../figs/materiale-c9-p4-01.jpg") /* figura materiale-c9-p4-01, pagina 10: Schema dello scorrimento: a sinistra i segmenti ortogonali O P (lunghezza $l$) e O Q (lung */
+    #include "../../figs/p4-fig05.typ" /* figura materiale-c9-p4-01, pagina 10: Schema dello scorrimento: a sinistra i segmenti ortogonali O P (lunghezza $l$) e O Q (lung */
   ],
 )
 
@@ -53,7 +53,7 @@ Consideriamo nel riferimento cartesiano $x y z$ un segmento vettore infinitesimo
     Dalla chiusura del poligono vettoriale mostrato in figura vale $bold(U) + dif bold(x) = dif bold(X) + bold(U) + dif bold(U)$, da cui segue $dif bold(x) = dif bold(X) + dif bold(U)$. Semplificare il vettore $bold(U)$ comune ai due estremi equivale a depurare il moto dalla traslazione rigida, ininfluente sulla deformazione; in $dif bold(U)$ restano attivi la rotazione rigida, la dilatazione e lo scorrimento.
   ],
   [
-    #image("../../figs/materiale-c9-p4-02.jpg") /* figura materiale-c9-p4-02, pagina 12: Poligono vettoriale del segmento infinitesimo prima e dopo lo spostamento: vettore inferio */
+    #include "../../figs/p4-fig04.typ" /* figura materiale-c9-p4-02, pagina 12: Poligono vettoriale del segmento infinitesimo prima e dopo lo spostamento: vettore inferio */
   ],
 )
 
