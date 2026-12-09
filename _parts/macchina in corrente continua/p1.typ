@@ -15,7 +15,7 @@ La macchina è composta da tre parti: lo *statore* (induttore), formato da giogo
     $ H_"fe" l_"fe" + 2 H_t l_t = 2 N_e I_e $
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c5-p1-01.typ") /* figura sorgenti-c5-p1-01, pagina 13: Sezione di macchina DC bipolare con statore, rotore cilindrico, espansioni polari N e S, b */
+    #figure(include "../../figs/sorgenti-c5-p1-01.typ") /* figura sorgenti-c5-p1-01, pagina 13: Sezione di macchina DC bipolare con statore, rotore cilindrico, espansioni polari N e S, b */
   ],
 )
 
