@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0.0;
 const yTop = 2.8;
@@ -11,7 +11,7 @@ const x2 = 2.5;
 const x3 = 5.6;
 const x4 = 7.9;
 
-const rSrc = 0.40;
+const rSrc = 0.36;
 const r1W = 0.95;
 const r1H = 0.34;
 const r2W = 0.34;
@@ -23,12 +23,6 @@ const xR1 = (x1 + x2) / 2;
 const xSwL = 3.60;
 const xSwR = 4.50;
 const xSwMid = (xSwL + xSwR) / 2;
-
-const ST_WIRE = { stroke: "#000000", width: 1.0 };
-const ST_COMP = { stroke: "#000000", width: 1.0, fill: "white" };
-const ST_NODE = { fill: "#000000", stroke: null };
-const ST_VOLT = { stroke: "#8c3824", width: 0.9, headSize: 0.14 };
-const ST_SW_ARR = { stroke: "#000000", width: 0.5, headSize: 0.14 };
 
 // --- Conduttore inferiore comune ---
 line(x1, yBot, x4, yBot, ST_WIRE);
@@ -48,11 +42,8 @@ circle(xSwR, yTop, 0.045, ST_NODE);
 arcArrow(xSwL, yTop, 0.58, 6, 44, ST_SW_ARR);
 
 // --- Ramo 1: generatore ideale di tensione E ---
-line(x1, yBot, x1, yMid - rSrc, ST_WIRE);
-line(x1, yMid + rSrc, x1, yTop, ST_WIRE);
-circle(x1, yMid, rSrc, ST_COMP);
-label("$+$", [x1, yMid + 0.17], { anchor: "center", size: 8 });
-label("$-$", [x1, yMid - 0.17], { anchor: "center", size: 8 });
+line(x1, yBot, x1, yTop, ST_WIRE);
+vsource(x1, yMid, rSrc, true);
 
 // --- Ramo 2: condensatore C1 ---
 line(x2, yBot, x2, yMid - cG / 2, ST_WIRE);
@@ -83,7 +74,7 @@ const v1Cy = yMid - 0.1;
 const v1R = 2.2;
 arcArrow(v1Cx, v1Cy, v1R, -22, 22, ST_VOLT);
 
-arrow([xSwR + 0.04, yTop - 0.34], [xSwL - 0.04, yTop - 0.34], ST_VOLT);
+arrow([xSwR + 0.04, yTop - 0.34], [xSwL - 0.04, yTop - 0.34], { stroke: COL_V, width: 0.95, headSize: 0.17, headAngle: 25 });
 
 const v2Cx = x3 - 1.6;
 const v2R = 2.2;

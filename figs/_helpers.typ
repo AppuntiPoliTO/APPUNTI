@@ -1,5 +1,43 @@
 // Helper per figure sicure e flag automatici (installato in figs/_helpers.typ)
 #import "_index.typ": fig-registry
+#import "@local/jsdraw:0.2.0": jsdraw
+
+#let elec-prelude = ```js
+const COL_NET  = "#000000";
+const COL_I    = "#1f4e8c";
+const COL_V    = "#8c3824";
+const COL_WAVE = "#2e6b3e";
+const COL_AUX  = "#666666";
+
+const ST_WIRE   = { stroke: COL_NET, width: 1.0 };
+const ST_COMP   = { stroke: COL_NET, width: 1.0, fill: "white" };
+const ST_NODE   = { fill: COL_NET, stroke: null };
+const ST_CURR   = { stroke: COL_I, width: 0.9, headSize: 0.16, headAngle: 25 };
+const ST_VOLT   = { stroke: COL_V, width: 0.9, headSize: 0.16, headAngle: 25 };
+const ST_SW_ARR = { stroke: COL_NET, width: 0.55, headSize: 0.14 };
+
+// Generatore ideale di tensione (stile italiano uniforme, verticale)
+function vsource(cx, cy, r = 0.36, plusTop = true) {
+  circle(cx, cy, r, ST_COMP);
+  line([cx, cy - r], [cx, cy + r], ST_WIRE);
+  const py = plusTop ? cy + r + 0.16 : cy - r - 0.16;
+  label("*+*", [cx - 0.24, py], { anchor: "center", size: 9, color: COL_V });
+}
+
+// Generatore ideale di corrente (stile italiano uniforme, verticale)
+function isource(cx, cy, r = 0.36, up = true) {
+  circle(cx, cy, r, ST_COMP);
+  line([cx - r, cy], [cx + r, cy], ST_WIRE);
+  const y1 = up ? cy + r + 0.08 : cy - r - 0.08;
+  const y2 = up ? cy + r + 0.50 : cy - r - 0.50;
+  arrow([cx, y1], [cx, y2], ST_CURR);
+}
+```.text
+
+#let circuit-draw(unit: 1cm, code) = jsdraw(
+  unit: unit,
+  raw(elec-prelude + "\n" + code.text, lang: "js"),
+)
 
 #let fig-safe(body, max-h: 6cm, caption: none) = layout(size => {
   let m = measure(body)

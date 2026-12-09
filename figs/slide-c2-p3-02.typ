@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0;
 const yTop = 3.2;
@@ -11,7 +11,7 @@ const x2 = 1.8;
 const x3 = 4.1;
 const x4 = 6.1;
 
-const rSrc = 0.42;
+const rSrc = 0.36;
 const rw = 0.36;
 const rh = 1.05;
 const cw = 0.72;
@@ -20,23 +20,13 @@ const cg = 0.24;
 const ySwBot = 1.15;
 const ySwTop = 1.95;
 
-const ST_WIRE = { stroke: "#000000", width: 1.0 };
-const ST_COMP = { stroke: "#000000", width: 1.0, fill: "white" };
-const ST_NODE = { fill: "#000000", stroke: null };
-const ST_CURR = { stroke: "#1f4e8c", width: 0.9, headSize: 0.14 };
-const ST_VOLT = { stroke: "#8c3824", width: 0.9, headSize: 0.14 };
-const ST_SRC_ARR = { stroke: "#000000", width: 0.9, headSize: 0.14 };
-const ST_SW_ARR = { stroke: "#000000", width: 0.5, headSize: 0.14 };
-
 // --- Conduttori principali (binari superiore e inferiore) ---
 line(x1, yTop, x4, yTop, ST_WIRE);
 line(x1, yBot, x4, yBot, ST_WIRE);
 
 // --- Ramo 1: generatore ideale di corrente A ---
-line(x1, yBot, x1, yMid - rSrc, ST_WIRE);
-line(x1, yMid + rSrc, x1, yTop, ST_WIRE);
-circle(x1, yMid, rSrc, ST_COMP);
-arrow([x1, yMid - 0.24], [x1, yMid + 0.24], ST_SRC_ARR);
+line(x1, yBot, x1, yTop, ST_WIRE);
+isource(x1, yMid, rSrc, true);
 
 // --- Ramo 2: interruttore S (si apre a t = 0) ---
 line(x2, yBot, x2, ySwBot, ST_WIRE);

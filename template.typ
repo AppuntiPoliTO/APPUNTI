@@ -54,6 +54,7 @@
 #let intinf     = $underline(integral)$
 #let Re         = $op("Re")$
 #let Im         = $op("Im")$
+#let u(s)       = $thin #s$
 
 #let fit-box(body) = layout(size => {
   let m = measure(body)
@@ -118,6 +119,29 @@
     #body
   ],
 )
+
+#let ex-esame-counter = counter("esempio-esame")
+#let esempio-esame(titolo, breakable: true, body) = {
+  ex-esame-counter.step()
+  block(
+    above: 1.25em,
+    below: 1.15em,
+    width: 100%,
+    fill: rgb("#f8fafc"),
+    stroke: (left: 2.2pt + c-primario),
+    inset: (x: 11pt, y: 10pt),
+    radius: (right: 3pt),
+    breakable: breakable,
+    [
+      #block(width: 100%, above: 0pt, below: 0.72em, sticky: true)[
+        #text(size: 10.5pt, weight: "bold", fill: c-primario)[
+          Esempio d'esame #context ex-esame-counter.display() — #titolo
+        ]
+      ]
+      #body
+    ],
+  )
+}
 
 // Box ardesia: dimostrazioni rigorose (con QED finale e tag opzionale anti-orfano)
 #let dimostrazione(titolo: "Dimostrazione", breakable: true, tag: none, body) = block(
@@ -306,7 +330,7 @@
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un risultato.
       - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota_; #swatch(c-teorema, [*ardesia*]) = _Procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_.
       - *Codice cromatico delle figure:* #swatch(c-comp, [reti e componenti]) · #swatch(c-corr, [correnti]) · #swatch(c-tens, [tensioni]) · #swatch(c-fasore, [fasori e forme d'onda]) · #swatch(c-aux, [costruzioni]).
-      - *Convenzioni di notazione:* minuscole $v (t)$, $i (t)$ grandezze istantanee; maiuscole $V$, $I$ valori efficaci; $overline(V)$, $overline(I)$ fasori (in valore efficace); $overline(Z) = R + j X$; $overline(S) = overline(V) overline(I)^*$; $E$ e $A$ generatori ideali di tensione e di corrente; convenzione degli utilizzatori salvo avviso; nel trifase $E$ tensione di fase, $V$ concatenata, $I$ di linea.
+      - *Convenzioni di notazione:* minuscole $v (t)$, $i (t)$ grandezze istantanee; maiuscole $V$, $I$ valori costanti (DC) o efficaci (AC); $overline(V)$, $overline(I)$ fasori (in valore efficace); $overline(Z) = R + j X$; $overline(S) = overline(V) overline(I)^*$; $E$ e $A$ generatori ideali di tensione e di corrente; convenzione degli utilizzatori salvo avviso; nel trifase $E$ tensione di fase, $V$ concatenata, $I$ di linea.
     ],
   )
 }

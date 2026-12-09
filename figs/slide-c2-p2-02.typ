@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#import "_helpers.typ": circuit-draw
+#circuit-draw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const yBot = 0.00;
 const yTop = 2.00;
@@ -32,10 +32,8 @@ const hLoad = 0.90;
 const rTerm = 0.055;
 const HEAD = 0.16;
 
-const ST_WIRE = { stroke: "#000000", width: 1.0 };
-const ST_BOX = { stroke: "#000000", width: 1.0, fill: "#e6e6e6" };
-const ST_COMP = { stroke: "#000000", width: 1.0, fill: "white" };
-const ST_ARR = { stroke: "#000000", width: 1.0, headSize: HEAD };
+const ST_BOX = { stroke: COL_NET, width: 1.0, fill: "#e6e6e6" };
+const ST_ARR = { stroke: COL_NET, width: 1.0, headSize: HEAD };
 
 // --- Rete lineare e carico (sinistra) ---
 rect(xBox0, yMid - hBox / 2, wBox, hBox, ST_BOX);
@@ -52,8 +50,7 @@ arrow([xArr0, yMid], [xArr1, yMid], ST_ARR);
 // --- Circuito equivalente di Thevenin (destra) ---
 polyline([[xSrc, yBot], [xSrc, yTop], [xLoadR, yTop], [xLoadR, yBot], [xSrc, yBot]], ST_WIRE);
 
-circle(xSrc, yMid, R, ST_COMP);
-line([xSrc, yMid - R], [xSrc, yMid + R], ST_WIRE);
+vsource(xSrc, yMid, R, true);
 
 rect(xRes - wRes / 2, yTop - hRes / 2, wRes, hRes, ST_COMP);
 rect(xLoadR - wLoad / 2, yMid - hLoad / 2, wLoad, hLoad, ST_BOX);
@@ -66,9 +63,8 @@ label("#align(center)[Rete \\ lineare]", [xBox0 + wBox / 2, yMid], { anchor: "ce
 label("$A$", [xTermL, yTop], { anchor: "above", dy: 0.16, size: 9 });
 label("$B$", [xTermL, yBot], { anchor: "below", dy: -0.16, size: 9 });
 
-label("*+*", [xSrc - 0.24, yMid + R + 0.16], { anchor: "center", size: 9, color: "#8c3824" });
-label('$E_("th")$', [xSrc - R, yMid], { anchor: "left", dx: -0.16, size: 9 });
-label('$R_("th")$', [xRes, yTop + hRes / 2], { anchor: "above", dy: 0.16, size: 9 });
+label('$E_"th"$', [xSrc - R, yMid], { anchor: "left", dx: -0.16, size: 9 });
+label('$R_"th"$', [xRes, yTop + hRes / 2], { anchor: "above", dy: 0.16, size: 9 });
 label("$A$", [xTermR, yTop], { anchor: "above", dy: 0.16, size: 9 });
 label("$B$", [xTermR, yBot], { anchor: "below", dy: -0.16, size: 9 });
 ```)
