@@ -18,7 +18,7 @@ Nell'ipotesi di #ipotesi[alimentazione simmetrica e carico equilibrato], i tre f
     Nel nucleo planare a tre colonne i due gioghi orizzontali collegano le tre colonne verticali, ciascuna avvolta da una bobina primaria ($N_1$) e una secondaria ($N_2$) concentriche. La bobina di bassa tensione ($N_2$, conduttore di sezione maggiore) è posta all'interno, vicino al nucleo a potenziale di terra, così da ridurre gli spessori di isolamento; quella di alta tensione ($N_1$, più spire di sezione minore) è all'esterno. La colonna centrale presenta un percorso magnetico leggermente più breve rispetto alle laterali, ma la dissimmetria è trascurabile.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c4-p1-01.typ") /* figura sorgenti-c4-p1-01, pagina 9: Sezione frontale del nucleo planare a tre colonne con giogo superiore, giogo inferiore, bo */
+    #include "../../figs/sorgenti-c4-p1-01.typ" /* figura sorgenti-c4-p1-01, pagina 9: Sezione frontale del nucleo planare a tre colonne con giogo superiore, giogo inferiore, bo */
   ],
 )
 
@@ -56,7 +56,7 @@ dove $beta$ è l'angolo di cui la terna delle tensioni concatenate lato bassa te
     Nel gruppo *Dy11* il primario è collegato a triangolo e il secondario a stella: la concatenata primaria coincide con una tensione di bobina ($overline(V)'_(1 2) = overline(E)'_1$), mentre la concatenata secondaria è la differenza $overline(V)''_(1 2) = overline(E)''_1 - overline(E)''_2$, in anticipo di $30 degree$ rispetto a $overline(E)''_1$. Misurando il ritardo in senso orario da $overline(V)'_(1 2)$ a $overline(V)''_(1 2)$ si ottiene $beta = 330 degree$, da cui $n = 330 degree \/ 30 degree = 11$. Invertendo il senso di chiusura del triangolo primario si ottiene invece il gruppo *Dy5*, con tensioni concatenate lato bassa tensione in ritardo di $beta = 150 degree$ ($n = 5$).
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c4-p1-02.typ") /* figura sorgenti-c4-p1-02, pagina 19: Diagramma fasoriale del gruppo Dy11: vettore verticale blu $overline(V)'_(1 2)$ verso l'al */
+    #figure(include "../../figs/sorgenti-c4-p1-02.typ") /* figura sorgenti-c4-p1-02, pagina 19: Diagramma fasoriale del gruppo Dy11: vettore verticale blu $overline(V)'_(1 2)$ verso l'al */
   ],
 )
 
