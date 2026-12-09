@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "_helpers.typ": circuit-draw
-#circuit-draw(unit: 1cm, ```js
+#circuit-draw(unit: 1.2cm, ```js
 const xL = 0.0;
 const xGen = 1.55;
 const xI1 = 3.25;
