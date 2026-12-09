@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 0.8cm, ```js
 // --- Parametri e stili ---
 const W = 6.4;
 const H = 5.6;
