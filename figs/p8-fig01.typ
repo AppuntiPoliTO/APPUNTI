@@ -31,15 +31,15 @@ const C_RED = "#8c3824";
 const C_PURPLE = "#2e6b3e";
 
 const ST_PROFILE = { stroke: "black", width: 2.1, fill: "white", join: "miter" };
-const ST_AXIS = { stroke: "black", width: 0.9, headSize: 0.18, headAngle: 24 };
+const ST_AXIS = { stroke: "black", width: 0.9, headSize: 0.15, headAngle: 24 };
 const ST_DASH = { stroke: "black", width: 0.85, dash: [5.0, 3.0] };
-const ST_DIM = { stroke: "black", width: 0.75, head: "both", headSize: 0.16, headAngle: 24 };
+const ST_DIM = { stroke: "black", width: 0.75, head: "both", headSize: 0.135, headAngle: 24 };
 
 // --- Helper: freccia a blocco ---
 function blockArrow(p1, p2, opts) {
-  const shaftW = opts.shaftW ?? 0.15;
-  const headW = opts.headW ?? 0.44;
-  const headL = opts.headL ?? 0.42;
+  const shaftW = opts.shaftW ?? 0.125;
+  const headW = opts.headW ?? 0.35;
+  const headL = opts.headL ?? 0.35;
   const d = vsub(p2, p1);
   const L = vlen(d);
   const u = vmul(d, 1 / L);
@@ -100,11 +100,11 @@ line([xFlangeEnd, yOut], [xFlangeEnd, yBdim + 0.12], { stroke: "black", width: 0
 arrow([xWebIn, yBdim], [xFlangeEnd, yBdim], ST_DIM);
 
 // Coordinata xi sull'ala superiore dal bordo libero destro
-arrow([xFlangeEnd, yOut + 0.30], [xFlangeEnd - 1.15, yOut + 0.30], { stroke: C_BLUE, width: 0.85, headSize: 0.14, headAngle: 22 });
+arrow([xFlangeEnd, yOut + 0.30], [xFlangeEnd - 1.15, yOut + 0.30], { stroke: C_BLUE, width: 0.85, headSize: 0.12, headAngle: 22 });
 
 // Quota spessore s sull'anima inferiore
-arrow([xWebOut - 0.36, -1.82], [xWebOut, -1.82], { stroke: "black", width: 0.7, headSize: 0.12, headAngle: 22 });
-arrow([xWebIn + 0.36, -1.82], [xWebIn, -1.82], { stroke: "black", width: 0.7, headSize: 0.12, headAngle: 22 });
+arrow([xWebOut - 0.36, -1.82], [xWebOut, -1.82], { stroke: "black", width: 0.7, headSize: 0.105, headAngle: 22 });
+arrow([xWebIn + 0.36, -1.82], [xWebIn, -1.82], { stroke: "black", width: 0.7, headSize: 0.105, headAngle: 22 });
 
 // --- Etichette ---
 label("$y$", [xG, yAxisTop - 0.08], { anchor: "left", dx: -0.16, size: 11.5 });
