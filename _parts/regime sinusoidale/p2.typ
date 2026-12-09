@@ -21,9 +21,9 @@ il cui modulo coincide con il _valore efficace_ $F$ e il cui argomento coincide 
 
 #nota-attenzione(titolo: "Attenzione — Modulo del fasore in valore efficace")[Il modulo del fasore è il valore efficace $F = F_M \/ sqrt(2)$ e non l'ampiezza massima $F_M$. Nel passaggio inverso dal dominio fasoriale al tempo da $overline(F) = F e^(j phi)$ occorre quindi reinserire il fattore $sqrt(2)$: $f (t) = sqrt(2) F sin (omega t + phi)$.]
 
-La corrispondenza si estende alla derivata temporale, poiché $(dif e^(j omega t)) \/ (dif t) = j omega e^(j omega t)$ e $j = e^(j pi \/ 2)$:
+La corrispondenza si estende alla derivata temporale, poiché $dif e^(j omega t) \/ dif t = j omega e^(j omega t)$ e $j = e^(j pi \/ 2)$:
 
-$ (dif f (t)) / (dif t) = Im [sqrt(2) (j omega overline(F)) e^(j omega t)] arrow.r.double overline(F)' = j omega overline(F) = omega F e^(j (phi + pi \/ 2)) $
+$ (dif f (t)) / (dif t) = Im [sqrt(2) (j omega overline(F)) e^(j omega t)] ==> overline(F)' = j omega overline(F) = omega F e^(j (phi + pi \/ 2)) $
 
 Derivare una grandezza sinusoidale rispetto al tempo equivale dunque, nel dominio fasoriale, a moltiplicare il suo fasore per $j omega$ (moltiplicando il modulo per $omega$ e anticipando la fase di $pi \/ 2$).
 
@@ -34,16 +34,18 @@ Per la linearità dell'operatore $Im [dot]$, le leggi di Kirchhoff nel dominio d
 Applicando la regola di derivazione alle equazioni costitutive dei bipoli passivi lineari tempo-invarianti (con la convenzione degli utilizzatori), si ricavano le relazioni fasoriali fondamentali:
 
 - *Resistore*: da $v (t) = R i (t)$ segue $overline(V) = R overline(I)$, quindi $V = R I$ e $phi_V = phi_I$; tensione e corrente sono _in fase_;
-- *Induttore*: da $v (t) = L (dif i) \/ (dif t)$ segue $overline(V) = j omega L overline(I) = omega L I e^(j (phi_I + pi \/ 2))$, quindi $V = omega L I$ e $phi_V = phi_I + pi \/ 2$; la corrente è _in ritardo_ di $pi \/ 2$ rispetto alla tensione;
-- *Condensatore*: da $i (t) = C (dif v) \/ (dif t)$ segue $overline(I) = j omega C overline(V)$, cioè $overline(V) = overline(I) \/ (j omega C) = -j \/ (omega C) overline(I)$, quindi $I = omega C V$ e $phi_I = phi_V + pi \/ 2$; la corrente è _in anticipo_ di $pi \/ 2$ rispetto alla tensione.
+- *Induttore*: da $v (t) = L dif i \/ dif t$ segue $overline(V) = j omega L overline(I) = omega L I e^(j (phi_I + pi \/ 2))$, quindi $V = omega L I$ e $phi_V = phi_I + pi \/ 2$; la corrente è _in ritardo_ di $pi \/ 2$ rispetto alla tensione;
+- *Condensatore*: da $i (t) = C dif v \/ dif t$ segue $overline(I) = j omega C overline(V)$, cioè $overline(V) = overline(I) \/ (j omega C) = -j \/ (omega C) overline(I)$, quindi $I = omega C V$ e $phi_I = phi_V + pi \/ 2$; la corrente è _in anticipo_ di $pi \/ 2$ rispetto alla tensione.
 
-#table(
-  columns: (1fr, 1.1fr, 1.2fr, 0.9fr, 1.1fr),
-  [*Componente*], [*Nel tempo*], [*Forma fasoriale*], [*Impedenza* $overline(Z)$], [*Sfasamento* $theta$],
-  [Resistore $R$], [$v = R i$], [$overline(V) = R overline(I)$], [$R$], [$0$ (in fase)],
-  [Induttore $L$], [$v = L (dif i) \/ (dif t)$], [$overline(V) = j omega L overline(I)$], [$j omega L$], [$+pi \/ 2$ ($overline(I)$ in ritardo)],
-  [Condensatore $C$], [$i = C (dif v) \/ (dif t)$], [$overline(V) = -j \/ (omega C) overline(I)$], [$-j \/ (omega C)$], [$-pi \/ 2$ ($overline(I)$ in anticipo)],
-)
+#block(breakable: false)[
+  #table(
+    columns: (0.95fr, 1.0fr, 1.25fr, 0.9fr, 1.35fr),
+    [*Componente*], [*Nel tempo*], [*Forma fasoriale*], [*Impedenza* $overline(Z)$], [*Sfasamento* $theta$],
+    [Resistore $R$], [$v = R i$], [$overline(V) = R overline(I)$], [$R$], [$0$ (in fase)],
+    [Induttore $L$], [$v = L dif i \/ dif t$], [$overline(V) = j omega L overline(I)$], [$j omega L$], [$+pi \/ 2$ ($overline(I)$ in ritardo)],
+    [Condensatore $C$], [$i = C dif v \/ dif t$], [$overline(V) = display(- j / (omega C)) overline(I)$], [$-j \/ (omega C)$], [$-pi \/ 2$ ($overline(I)$ in anticipo)],
+  )
+]
 
 #domanda-esame(numero: 15)[Impedenza in forma cartesiana e polare: sfasamento tra tensione e corrente e carattere ohmico-induttivo o ohmico-capacitivo.]
 == Impedenza e ammettenza
@@ -58,7 +60,7 @@ $ overline(Z) = R + j X = Z e^(j theta) $
 
 dove la parte reale $R = Re [overline(Z)] = Z cos theta$ è la *resistenza* e la parte immaginaria $X = Im [overline(Z)] = Z sin theta$ è la *reattanza* ($X_L = omega L > 0$ per l'induttore, $X_C = -1 \/ (omega C) < 0$ per il condensatore). Confrontando le forme polari di $overline(V) = V e^(j phi_V)$ e $overline(I) = I e^(j phi_I)$ si ottiene:
 
-$ overline(Z) = overline(V) / overline(I) = V / I e^(j (phi_V - phi_I)) arrow.r.double Z = |overline(Z)| = V / I = sqrt(R^2 + X^2), quad theta = phi_V - phi_I = arctan (X / R) $
+$ overline(Z) = overline(V) / overline(I) = V / I e^(j (phi_V - phi_I)) ==> Z = |overline(Z)| = V / I = sqrt(R^2 + X^2), quad theta = phi_V - phi_I = arctan (X / R) $
 
 Per un #ipotesi[bipolo passivo] ($R gt.eq 0$) l'angolo di sfasamento $theta = phi_V - phi_I$ è compreso in $[-pi \/ 2, pi \/ 2]$ e individua il carattere del carico:
 
@@ -68,9 +70,9 @@ Per un #ipotesi[bipolo passivo] ($R gt.eq 0$) l'angolo di sfasamento $theta = ph
 
 Si definisce inoltre l'*ammettenza* $overline(Y)$ (in $"S"$) come il reciproco dell'impedenza:
 
-$ overline(Y) = 1 / overline(Z) = G + j B arrow.r.double overline(I) = overline(Y) overline(V) $
+$ overline(Y) = 1 / overline(Z) = G + j B ==> overline(I) = overline(Y) overline(V) $
 
-con $G$ *conduttanza* e $B$ *suscettanza*.
+con $G$ *conduttanza* e $B$ *suscettanza* (attenzione: se $R, X != 0$ non vale $G = 1 \/ R$ né $B = 1 \/ X$, bensì $G = R \/ (R^2 + X^2)$ e $B = -X \/ (R^2 + X^2)$).
 
 #nota[L'impedenza $overline(Z)$ e l'ammettenza $overline(Y)$ sono operatori complessi, non fasori: non rappresentano grandezze sinusoidali nel tempo, ma il rapporto tra i fasori di tensione e corrente.]
 
@@ -105,9 +107,11 @@ con i segni al numeratore coerenti col verso di $overline(V)_(A B)$ ed escludend
 
 Poiché i fasori sono vettori nel piano complesso, le equazioni di Kirchhoff si visualizzano mediante *diagrammi vettoriali* che mostrano immediatamente moduli e sfasamenti relativi.
 
-Consideriamo un *circuito RL serie* alimentato da un generatore sinusoidale assunto a fase nulla, $overline(E) = E e^(j 0)$. L'impedenza serie vale $overline(Z) = R + j omega L$ e la corrente di maglia è:
+#block(breakable: false)[
+  Consideriamo un *circuito RL serie* alimentato da un generatore sinusoidale assunto a fase nulla, $overline(E) = E e^(j 0)$. L'impedenza serie vale $overline(Z) = R + j omega L$ e la corrente di maglia è:
 
-$ overline(I) = overline(E) / (R + j omega L) arrow.r.double I = E / sqrt(R^2 + (omega L)^2), quad phi_I = -arctan ((omega L) / R) < 0 $
+  $ overline(I) = overline(E) / (R + j omega L) ==> I = E / sqrt(R^2 + (omega L)^2), quad phi_I = -arctan ((omega L) / R) < 0 $
+]
 
 #grid(
   columns: (1.15fr, 0.85fr),
@@ -121,9 +125,11 @@ $ overline(I) = overline(E) / (R + j omega L) arrow.r.double I = E / sqrt(R^2 + 
   ],
 )
 
-Consideriamo analogamente un *circuito RC serie* alimentato da $overline(E) = E e^(j 0)$. L'impedenza serie vale $overline(Z) = R - j \/ (omega C)$ e la corrente risulta:
+#block(breakable: false)[
+  Consideriamo analogamente un *circuito RC serie* alimentato da $overline(E) = E e^(j 0)$. L'impedenza serie vale $overline(Z) = R - j \/ (omega C)$ e la corrente risulta:
 
-$ overline(I) = overline(E) / (R - j \/ (omega C)) arrow.r.double I = E / sqrt(R^2 + (1 \/ (omega C))^2), quad phi_I = arctan (1 / (omega R C)) > 0 $
+  $ overline(I) = overline(E) / (R - j \/ (omega C)) ==> I = E / sqrt(R^2 + (1 \/ (omega C))^2), quad phi_I = arctan (1 / (omega R C)) > 0 $
+]
 
 #grid(
   columns: (1.15fr, 0.85fr),
@@ -137,40 +143,40 @@ $ overline(I) = overline(E) / (R - j \/ (omega C)) arrow.r.double I = E / sqrt(R
   ],
 )
 
-=== Esempio d'esame: analisi di una rete in regime sinusoidale
+#esempio-esame[Analisi di una rete in regime sinusoidale][
+  #grid(
+    columns: (1fr, 1fr),
+    column-gutter: 1.2em,
+    align: (left + horizon, center + horizon),
+    [
+      Nel circuito in regime sinusoidale in figura sono dati $overline(V)_s = j 100 #u("V")$ (valore efficace), $R_1 = 10 #u("Ω")$, $j X_(C 1) = -j 5 #u("Ω")$, $R_2 = 5 #u("Ω")$, $j X_(L 1) = j 2 #u("Ω")$, $R_3 = 4 #u("Ω")$, $j X_(C 2) = -j 2 #u("Ω")$, $R_4 = 8 #u("Ω")$ e $j X_(L 2) = j 5 #u("Ω")$. Si chiede di calcolare: (a) il fasore della corrente $overline(I)_3$ in $R_3$; (b) la potenza attiva $P_4$ assorbita da $R_4$; (c) la potenza attiva $P_s$ erogata da $overline(V)_s$.
+    ],
+    [
+      #fig-safe(include "../../figs/slide-c3-p2-03.typ") /* figura slide-c3-p2-03, pagina 1: Circuito dell'esercizio d'esame (pag. 1 di 03-2 appunti esame) pulito, senza riquadri colo */
+    ],
+  )
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1.2em,
-  align: (left + horizon, center + horizon),
-  [
-    Nel circuito in regime sinusoidale in figura sono dati $overline(V)_s = j 100 "V"$ (valore efficace), $R_1 = 10 Omega$, $j X_(C 1) = -j 5 Omega$, $R_2 = 5 Omega$, $j X_(L 1) = j 2 Omega$, $R_3 = 4 Omega$, $j X_(C 2) = -j 2 Omega$, $R_4 = 8 Omega$ e $j X_(L 2) = j 5 Omega$. Si chiede di calcolare: (a) il fasore della corrente $overline(I)_3$ in $R_3$; (b) la potenza attiva $P_4$ assorbita da $R_4$; (c) la potenza attiva $P_s$ erogata da $overline(V)_s$.
-  ],
-  [
-    #fig-safe(include "../../figs/slide-c3-p2-03.typ") /* figura slide-c3-p2-03, pagina 1: Circuito dell'esercizio d'esame (pag. 1 di 03-2 appunti esame) pulito, senza riquadri colo */
-  ],
-)
+  Riduciamo la rete da destra verso sinistra calcolando le impedenze equivalenti parziali:
 
-Riduciamo la rete da destra verso sinistra calcolando le impedenze equivalenti parziali:
+  $
+    overline(Z)_1 &= R_4 + j X_(C 2) + j X_(L 2) = (8 + j 3) #u("Ω") \
+    overline(Z)_2 &= R_3 parallel overline(Z)_1 = (4 (8 + j 3)) / (12 + j 3) = (2.745 + j 0.314) #u("Ω") \
+    overline(Z)_3 &= R_2 + j X_(L 1) + overline(Z)_2 = (7.745 + j 2.314) #u("Ω") \
+    overline(Z)_(A B) &= R_1 + (j X_(C 1) parallel overline(Z)_3) = (12.881 - j 4.001) #u("Ω")
+  $
 
-$
-  overline(Z)_1 &= R_4 + j X_(C 2) + j X_(L 2) = 8 + j 3 Omega \
-  overline(Z)_2 &= R_3 parallel overline(Z)_1 = (4 (8 + j 3)) / (12 + j 3) = 2.745 + j 0.314 Omega \
-  overline(Z)_3 &= R_2 + j X_(L 1) + overline(Z)_2 = 7.745 + j 2.314 Omega \
-  overline(Z)_(A B) &= R_1 + (j X_(C 1) parallel overline(Z)_3) = 12.881 - j 4.001 Omega
-$
+  Determiniamo la corrente erogata dal generatore tramite la legge di Ohm simbolica e applichiamo due partitori di corrente successivi per ricavare $overline(I)_2$ e $overline(I)_3$:
 
-Determiniamo la corrente erogata dal generatore tramite la legge di Ohm simbolica e applichiamo due partitori di corrente successivi per ricavare $overline(I)_2$ e $overline(I)_3$:
+  $
+    overline(I)_s &= overline(V)_s / overline(Z)_(A B) = (j 100) / (12.881 - j 4.001) = (-2.199 + j 7.080) #u("A") = 7.414 angle 107.3 degree #u("A") \
+    overline(I)_2 &= (j X_(C 1)) / (j X_(C 1) + overline(Z)_3) overline(I)_s = (3.641 + j 2.682) #u("A") = 4.522 angle 36.4 degree #u("A") \
+    overline(I)_3 &= overline(Z)_1 / (overline(Z)_1 + R_3) overline(I)_2 = (2.288 + j 2.126) #u("A") = 3.124 angle 42.9 degree #u("A")
+  $
 
-$
-  overline(I)_s &= overline(V)_s / overline(Z)_(A B) = (j 100) / (12.881 - j 4.001) = -2.199 + j 7.080 "A" = 7.414 angle 107.3 degree "A" \
-  overline(I)_2 &= (j X_(C 1)) / (j X_(C 1) + overline(Z)_3) overline(I)_s = 3.641 + j 2.682 "A" = 4.522 angle 36.4 degree "A" \
-  overline(I)_3 &= overline(Z)_1 / (overline(Z)_1 + R_3) overline(I)_2 = 2.288 + j 2.126 "A" = 3.124 angle 42.9 degree "A"
-$
+  Per la LKC al nodo superiore di $R_3$ si ottiene la corrente nel ramo di $R_4$, $overline(I)_4 = overline(I)_2 - overline(I)_3 = (1.353 + j 0.556) #u("A") = 1.462 angle 22.3 degree #u("A")$, da cui la potenza attiva dissipata in $R_4$ e la potenza attiva erogata dal generatore in convenzione dei generatori (v. Sez. 3.4):
 
-Per la LKC al nodo superiore di $R_3$ si ottiene la corrente nel ramo di $R_4$, $overline(I)_4 = overline(I)_2 - overline(I)_3 = 1.353 + j 0.556 "A" = 1.462 angle 22.3 degree "A"$, da cui la potenza attiva dissipata in $R_4$ e la potenza attiva erogata dal generatore (in convenzione dei generatori):
-
-$
-  P_4 &= R_4 I_4^2 = 17.107 "W" \
-  P_s &= Re [overline(V)_s overline(I)_s^*] = 708.03 "W"
-$
+  $
+    P_4 &= R_4 I_4^2 = 17.107 #u("W") \
+    P_s &= Re [overline(V)_s overline(I)_s^*] = 708.03 #u("W")
+  $
+]

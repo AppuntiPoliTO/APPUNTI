@@ -3,7 +3,7 @@
 
 = Regime sinusoidale
 
-A differenza delle reti stazionarie, in cui $i_C = C (dif v) \/ (dif t) = 0$ e $v_L = L (dif i) \/ (dif t) = 0$, nei regimi variabili nel tempo induttori e condensatori intervengono attivamente. Tra le evoluzioni temporali rivestono importanza centrale le _grandezze periodiche_ e quelle _sinusoidali_.
+A differenza delle reti stazionarie, in cui $i_C = C dif v \/ dif t = 0$ e $v_L = L dif i \/ dif t = 0$, nei regimi variabili nel tempo induttori e condensatori intervengono attivamente. Tra le evoluzioni temporali rivestono importanza centrale le _grandezze periodiche_ e quelle _sinusoidali_.
 
 #domanda-esame(numero: 14)[Da una forma d'onda periodica: periodo, frequenza, valor medio e valore efficace.]
 == Grandezze periodiche nel tempo
@@ -20,7 +20,7 @@ Poiché $a (t)^2 gt.eq 0$, il valore efficace è sempre positivo per segnali non
 
 == Funzioni sinusoidali e valore efficace
 
-In elettrotecnica si impiegano soprattutto *funzioni sinusoidali* della forma $a (t) = A_M sin (omega t + phi)$ (le funzioni coseno vi si riconducono tramite $cos (alpha) = sin (alpha + pi \/ 2)$), dove $A_M$ è l'*ampiezza* (valore di picco), $omega = 2 pi f = 2 pi \/ T$ la *pulsazione* (in $"rad" \/ "s"$) e $phi$ l'*angolo di fase*.
+In elettrotecnica si impiegano soprattutto *funzioni sinusoidali* della forma $a (t) = A_M sin (omega t + phi)$ (le funzioni coseno vi si riconducono tramite $cos (alpha) = sin (alpha + pi \/ 2)$), dove $A_M$ è l'*ampiezza* (valore di picco), $omega = 2 pi f = 2 pi \/ T$ la *pulsazione* (in $"rad/s"$) e $phi$ l'*angolo di fase*.
 
 #grid(
   columns: (1fr, 1fr),
@@ -46,6 +46,11 @@ Valgono quindi $V = V_M \/ sqrt(2)$ e $I = I_M \/ sqrt(2)$, e la sinusoide si sc
 
 #nota-attenzione(titolo: "Attenzione — Valore efficace di onde non sinusoidali")[La relazione $A = A_M \/ sqrt(2)$ vale solo per sinusoidi pure; per forme d'onda periodiche generiche (quadre, triangolari o a gradini) occorre calcolare $A$ dalla definizione integrale sul periodo $T$.]
 
+#esempio(titolo: "Calcolo su un'onda rettangolare periodica")[
+  Per un'onda periodica di periodo $T$ che vale $4 #u("V")$ su $[0, T \/ 4)$ e $0 #u("V")$ su $[T \/ 4, T)$, il valor medio e il valore efficace si ricavano direttamente per aree elementari:
+  $ a_"ave" = 1 / T (4 dot T / 4) = 1 #u("V"), wide A = sqrt(1 / T (4^2 dot T / 4)) = 2 #u("V") != 4 / sqrt(2) approx 2.83 #u("V") $
+]
+
 == Operazioni sulle sinusoidi
 
 In una #ipotesi[rete lineare con $R$, $L$, $C$ costanti] alimentata da sorgenti sinusoidali di pulsazione $omega$, tutte le grandezze a regime sono sinusoidali di uguale pulsazione $omega$. L'analisi richiede quindi somme algebriche e derivate temporali di sinusoidi isofrequenziali.
@@ -62,8 +67,10 @@ In una #ipotesi[rete lineare con $R$, $L$, $C$ costanti] alimentata da sorgenti 
   ],
 )
 
-Analogamente, la derivata temporale di $s (t) = sqrt(2) S sin (omega t)$ (che compare nelle relazioni costitutive di $L$ e $C$) vale:
+#block(breakable: false)[
+  Analogamente, la derivata temporale di $s (t) = sqrt(2) S sin (omega t)$ (che compare nelle relazioni costitutive di $L$ e $C$) vale:
 
-$ (dif s) / (dif t) = omega sqrt(2) S cos (omega t) = omega sqrt(2) S sin (omega t + pi / 2) $
+  $ (dif s) / (dif t) = omega sqrt(2) S cos (omega t) = omega sqrt(2) S sin (omega t + pi / 2) $
+]
 
 Sia la somma sia la derivata conservano la pulsazione $omega$ (la derivata moltiplica l'ampiezza per $omega$ e anticipa la fase di $pi \/ 2$). Per evitare il laborioso calcolo trigonometrico diretto, le sinusoidi si rappresentano con vettori rotanti (_metodo simbolico_ di Steinmetz), trasformando le equazioni differenziali in relazioni algebriche complesse.
