@@ -122,6 +122,12 @@ $
   P_"cr,2" &= (2^2 pi^2 E I_z) / L^2 = (4 dot pi^2 dot 200 thin 000 dot 33 thin 333) / 2000^2 approx 65 thin 797 "N"
 $
 
+#fig-safe(
+  include "../../figs/materiale-c11-p1-04.typ",
+  max-h: 3.6cm,
+  caption: [Prima ($n = 1$) e seconda ($n = 2$) forma di inflessione per l'asta appoggiata-cernierata dell'esempio.],
+)
+
 === Esempio: Dimensionamento di una trave incastrata compressa
 
 Si vuole dimensionare la sezione di una trave incastrata a un estremo e libera all'altro, di lunghezza $L = 1 "m"$, compressa da un carico assiale $F = 23.5 "kN"$ e realizzata in acciaio S235JR ($E = 200 thin 000 "MPa"$, $R_"p0.2" = 235 "MPa"$), imponendo un coefficiente di sicurezza a cedimento duttile $s_S = 2$ e un coefficiente di sicurezza a instabilità elastica $s_"inst el" = 3$.

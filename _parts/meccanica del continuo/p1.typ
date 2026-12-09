@@ -61,6 +61,12 @@ $ bold(t) = bold(sigma) bold(n) quad arrow.r.l.double quad vec(t_x, t_y, t_z) = 
 
 La matrice $bold(sigma)$ è il *tensore delle tensioni* (o *tensore degli sforzi*) nel punto $P$: le sue nove componenti cartesiane descrivono integralmente lo stato tensionale in $P$ e consentono di determinare il vettore tensione su qualunque giacitura $bold(n)$.
 
+#fig-safe(
+  include "../../figs/materiale-c9-p1-04.typ",
+  max-h: 4.8cm,
+  caption: [Cubetto elementare 3D nel punto $P$: tutte le nove componenti cartesiane del tensore $bold(sigma)$ sulle tre facce positive $+x, +y, +z$.],
+)
+
 #nota-attenzione(titolo: "Attenzione — Convenzione degli indici")[
   Nelle componenti $tau_(i j)$ il primo indice $i$ individua la normale alla faccia su cui agisce la tensione, mentre il secondo indice $j$ indica la direzione della tensione stessa. Una componente è positiva se agisce su una faccia con normale concorde all'asse coordinato ed è diretta nel verso positivo dell'asse corrispondente (oppure entrambi concordi ai versi negativi).
 ]

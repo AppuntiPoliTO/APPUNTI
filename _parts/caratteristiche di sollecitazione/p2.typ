@@ -42,6 +42,12 @@ Quindi $H_B$ è diretta verso sinistra, $V_B$ verso l'alto e il carrello in $A$ 
 
   $ M_(f, B) = -F_1 a = -F_2 a = -800 thin 000 "N mm" = -800 "N m" $
 
+#fig-safe(
+  include "../../figs/materiale-c4-p2-05.typ",
+  max-h: 5.0cm,
+  caption: [Diagrammi finali di sforzo normale $N$, taglio $T$ e momento flettente $M_f$ (lato fibre tese) per la trave appoggiata con sbalzo.],
+)
+
 == Portale con vincoli interni
 
 Consideriamo un portale piano isostatico formato da due sottostrutture collegate da una cerniera interna in $C$.
