@@ -73,6 +73,11 @@
       "name": "ECM Colori _copia_ _copia_"
     },
     {
+      "at": 1796827389,
+      "deleted": true,
+      "name": "macchine elettriche"
+    },
+    {
       "at": 1796642415,
       "deleted": true,
       "name": "Meccanica dei fluidi finale"
@@ -96,6 +101,7 @@
     "ECM Colori _copia_ _copia_",
     "Analisi_1",
     "_ALDOMORO_ fms",
-    "Elettrotecnica"
+    "Elettrotecnica",
+    "Macchine_Elettriche"
   ]
 }
