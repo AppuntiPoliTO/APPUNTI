@@ -221,10 +221,91 @@ Le proprietà di invertibilità di $f : A -> B$ dipendono dal numero di controim
 2. $f$ è *suriettiva* se $f(A) = B$ (ogni $y in B$ ha *almeno una* controimmagine in $A$);
 3. $f$ è *biiettiva* se è iniettiva e suriettiva (ogni $y in B$ ha *esattamente una* controimmagine in $A$).
 
-Data $f : A -> B$, si usano tre operazioni fondamentali:
-- *restrizione:* se $I subset.eq A$, $f|_I : I -> B$ è definita da $f|_I (x) = f(x)$ per ogni $x in I$;
-- *composizione:* se $f : A -> B$ e $g : C -> D$ verificano $f(A) subset.eq C$, la funzione composta $g compose f : A -> D$ è definita da $(g compose f)(x) = g(f(x))$;
-- *funzione inversa:* se $f : A -> B$ è *iniettiva*, si definisce l'*inversa* $f^(-1) : f(A) -> A$ ponendo $f^(-1)(y) = x <==> f(x) = y$ (soddisfa $f^(-1) compose f = op("id")_A$, dove $op("id")_A (x) = x$ è l'identità su $A$).
+Data $f : A -> B$, si usano quattro operazioni fondamentali:
+- *restrizione e prolungamento:* se $I subset.eq A$, la *restrizione* $f|_I : I -> B$ è definita da $f|_I (x) = f(x)$ per ogni $x in I$; viceversa, se $A subset.eq tilde(A)$, una funzione $tilde(f) : tilde(A) -> B$ tale che $tilde(f)|_A = f$ si dice *prolungamento* (o estensione) di $f$ ad $tilde(A)$;
+- *composizione:* date $f : A -> B$ e $g : C -> D$, la funzione composta $g compose f$ è definita sul *massimo dominio di composizione* $dom(g compose f) = {x in A : f(x) in C} = A inter f^(-1)(C)$ tramite $(g compose f)(x) = g(f(x))$ (se $f(A) subset.eq C$, allora $dom(g compose f) = A$);
+- *funzione inversa:* se $f : A -> B$ è *iniettiva*, si definisce l'*inversa* $f^(-1) : f(A) -> A$ ponendo $f^(-1)(y) = x <==> f(x) = y$ (soddisfa $f^(-1) compose f = op("id")_A$, dove $op("id")_A (x) = x$ è l'identità su $A$). Se sia $f : A -> B$ sia $g : B -> C$ sono biiettive, anche $g compose f$ è biiettiva e l'inversa inverte l'ordine: $(g compose f)^(-1) = f^(-1) compose g^(-1)$.
+
+=== Funzioni notevoli e inverse elementari
+
+Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi d'esame ricorrono tre funzioni reali definite a tratti:
+- *segno:* $sgn(x) = 1$ se $x > 0$, $sgn(0) = 0$, $sgn(x) = -1$ se $x < 0$ (immagine ${-1, 0, 1}$);
+- *parte intera:* $[x]$ (o equivalentemente $floor(x)$) indica il più grande intero $<= x$, ad es. $[2","7] = 2$ e $[-1","3] = -2$ (immagine $ZZ$);
+- *mantissa (o parte frazionaria):* $M(x) = x - [x] = x - floor(x)$, compresa in $[0, 1)$ per ogni $x in RR$ e $1$-periodica (immagine $[0, 1)$).
+
+#block(breakable: false)[
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    column-gutter: 0.8em,
+    align: center,
+    [
+      #cetz.canvas(length: 0.65cm, {
+        import cetz.draw: *
+        line((-2.2, 0), (2.2, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -1.5), (0, 1.5), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((-2.0, -1), (0, -1), stroke: 1.4pt + c-norm)
+        line((0, 1), (2.0, 1), stroke: 1.4pt + c-norm)
+        circle((0, -1), radius: 0.08, fill: white, stroke: 0.9pt + c-norm)
+        circle((0, 1), radius: 0.08, fill: white, stroke: 0.9pt + c-norm)
+        circle((0, 0), radius: 0.08, fill: c-norm, stroke: 0.9pt + c-norm)
+        content((0.35, 1.2), text(size: 7.5pt)[$1$])
+        content((-0.48, -1.2), text(size: 7.5pt)[$-1$])
+      })
+      #v(2pt)
+      #text(size: 8.5pt)[*$sgn(x)$*]
+    ],
+    [
+      #cetz.canvas(length: 0.62cm, {
+        import cetz.draw: *
+        line((-2.3, 0), (2.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -2.2), (0, 2.3), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        for k in (-2, -1, 0, 1) {
+          line((k, k), (k + 1, k), stroke: 1.35pt + c-norm)
+          circle((k, k), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
+          circle((k + 1, k), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
+        }
+        content((1, -0.34), text(size: 7pt)[$1$])
+        content((-0.3, 1), text(size: 7pt)[$1$])
+      })
+      #v(2pt)
+      #text(size: 8.5pt)[*$[x] = floor(x)$*]
+    ],
+    [
+      #cetz.canvas(length: 0.65cm, {
+        import cetz.draw: *
+        line((-2.3, 0), (2.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -0.5), (0, 1.5), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((-2.0, 1), (2.2, 1), stroke: (paint: c-aux, dash: "dotted", thickness: 0.6pt))
+        for k in (-2, -1, 0, 1) {
+          line((k, 0), (k + 1, 1), stroke: 1.3pt + c-norm)
+          circle((k, 0), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
+          circle((k + 1, 1), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
+        }
+        content((-0.28, 1.15), text(size: 7pt)[$1$])
+      })
+      #v(2pt)
+      #text(size: 8.5pt)[*$M(x) = x - [x]$*]
+    ],
+  )
+]
+
+Per definire le inverse delle funzioni elementari non iniettive su tutto il dominio naturale, si restringe il dominio a un intervallo di stretta monotonia:
+
+#align(center)[
+  #table(
+    columns: (auto, auto, auto, 1fr),
+    fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+    text(fill: c-tabella-head-text, weight: "bold")[Funzione],
+    text(fill: c-tabella-head-text, weight: "bold")[Dominio],
+    text(fill: c-tabella-head-text, weight: "bold")[Immagine],
+    text(fill: c-tabella-head-text, weight: "bold")[Restrizione invertita e proprietà chiave],
+    [$sqrt(x)$], [$[0, +infinity)$], [$[0, +infinity)$], [Inversa di $x^2$ su $[0, +infinity)$; strettamente crescente.],
+    [$log x$], [$(0, +infinity)$], [$RR$], [Inversa di $e^x$; strettamente crescente, $log(1) = 0$.],
+    [$arcsin x$], [$[-1, 1]$], [$[-pi/2, pi/2]$], [Inversa di $sin$ su $[-pi/2, pi/2]$; dispari, strett. crescente.],
+    [$arccos x$], [$[-1, 1]$], [$[0, pi]$], [Inversa di $cos$ su $[0, pi]$; strett. decrescente, $arccos x + arcsin x = pi/2$.],
+    [$arctan x$], [$RR$], [$(-pi/2, pi/2)$], [Inversa di $tan$ su $(-pi/2, pi/2)$; dispari, strett. crescente, limitata.],
+  )
+]
 
 // ============================================================
 == Funzioni reali: dominio naturale, limitatezza, monotonia e simmetrie
@@ -233,7 +314,136 @@ Data $f : A -> B$, si usano tre operazioni fondamentali:
 Una funzione si dice *reale di variabile reale* quando $A subset.eq RR$ e $B subset.eq RR$ (o *di $n$ variabili reali* se $A subset.eq RR^n$). Quando una funzione è assegnata mediante una formula analitica senza specificarne il dominio (ad es. $f(x) = (3x^2 + 5) / (x - 5)$, definita per $x != 5$, oppure $g(x) = log_2 sqrt(x + 1)$, definita per $x > -1$), si sottintende il *dominio naturale*, ossia il più grande sottoinsieme di $RR$ in cui l'espressione ha significato.
 
 Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
-- *limitatezza ed estremi:* si pongono $sup_I f = sup f(I)$, $inf_I f = inf f(I)$, $max_I f = max f(I)$ e $min_I f = min f(I)$ (scrivendo semplicemente $sup f, inf f, dots$ quando $I = A$). Pertanto $f$ è limitata superiormente $<==> sup f < +infinity$, limitata inferiormente $<==> inf f > -infinity$, e *limitata* se valgono entrambe;
-- *monotonia:* su $I subset.eq A$, $f$ è *crescente* se $x <= x' ==> f(x) <= f(x')$, *strettamente crescente* se $x < x' ==> f(x) < f(x')$, *decrescente* se $x <= x' ==> f(x) >= f(x')$, *strettamente decrescente* se $x < x' ==> f(x) > f(x')$; si dice *(strettamente) monotona* se verifica uno dei due andamenti;
-- *parità e disparità:* se $A$ è simmetrico rispetto all'origine ($x in A ==> -x in A$), $f$ è *pari* se $f(-x) = f(x)$ (grafico simmetrico rispetto all'asse $y$) e *dispari* se $f(-x) = -f(x)$ (simmetrico rispetto all'origine);
-- *periodicità:* dato $T > 0$, $f$ è *$T$-periodica* su $A$ se per ogni $x in A$ si ha $x plus.minus T in A$ e $f(x + T) = f(x)$. Il più piccolo $T > 0$ per cui ciò vale, se esiste, è detto *periodo minimo* (o *fondamentale*) di $f$.
+- *limitatezza ed estremi:* si pongono $sup_I f = sup f(I)$, $inf_I f = inf f(I)$, $max_I f = max f(I)$ e $min_I f = min f(I)$ (scrivendo semplicemente $sup f, inf f, dots$ quando $I = A$). Dalla caratterizzazione di $sup$ e $inf$ segue che $M = sup_I f in RR <==> (forall x in I, space f(x) <= M) and (forall epsilon > 0, space exists x in I : f(x) > M - epsilon)$, e simmetricamente $m = inf_I f in RR <==> (forall x in I, space f(x) >= m) and (forall epsilon > 0, space exists x in I : f(x) < m + epsilon)$. Inoltre $f$ è limitata superiormente $<==> sup f < +infinity$, limitata inferiormente $<==> inf f > -infinity$, e *limitata* se valgono entrambe;
+- *monotonia:* su $I subset.eq A$, $f$ è *crescente* se $x <= x' ==> f(x) <= f(x')$, *strettamente crescente* se $x < x' ==> f(x) < f(x')$, *decrescente* se $x <= x' ==> f(x) >= f(x')$, *strettamente decrescente* se $x < x' ==> f(x) > f(x')$; si dice *(strettamente) monotona* se verifica uno dei due andamenti.
+
+*Proposizione 0.5.1 (Stretta monotonia e iniettività).* _Ogni funzione $f : I -> RR$ strettamente monotona è iniettiva._
+
+#dimostrazione(titolo: "Dimostrazione (e controesempi al viceversa)")[
+  Siano $x_1, x_2 in I$ con $x_1 != x_2$; a meno di scambiarne i nomi, possiamo supporre $x_1 < x_2$. Se $f$ è strettamente crescente risulta $f(x_1) < f(x_2)$, mentre se è strettamente decrescente risulta $f(x_1) > f(x_2)$: in entrambi i casi $f(x_1) != f(x_2)$, dunque $f$ è iniettiva.
+
+  Il *viceversa è falso in generale* quando il dominio non è un intervallo oppure quando $f$ non è continua:
+  1. $f(x) = 1/x$ su $RR without {0}$ è iniettiva, ma non è monotona sull'intero dominio (infatti $-1 < 1$ e $f(-1) = -1 < 1 = f(1)$, mentre su $(0, +infinity)$ decresce);
+  2. la funzione $f : RR -> RR$ definita ponendo $f(x) = x$ se $x in QQ$ e $f(x) = -x$ se $x in RR without QQ$ è biiettiva su tutto $RR$, ma non è monotona su alcun intervallo aperto!
+]
+
+- *parità e disparità:* se $A$ è simmetrico rispetto all'origine ($x in A ==> -x in A$), $f$ è *pari* se $f(-x) = f(x)$ (grafico simmetrico rispetto all'asse $y$) e *dispari* se $f(-x) = -f(x)$ (simmetrico rispetto all'origine). In particolare, se $f$ è *dispari e definita in $0$*, vale necessariamente $f(0) = -f(0) ==> f(0) = 0$.
+  - *Algebra:* somma, differenza e combinazione lineare di funzioni pari sono pari (di dispari sono dispari); prodotto e quoziente di due funzioni con la *stessa* parità sono pari, mentre con parità *opposta* sono dispari.
+  - *Composizione:* supposto $op("Im") f subset.eq dom g$ (con domini simmetrici rispetto a $0$), se $f$ è *pari* allora $g compose f$ è *sempre pari* (qualunque sia $g$, poiché $g(f(-x)) = g(f(x))$); se invece $f$ è *dispari*, allora $g compose f$ è pari se $g$ è pari, ed è dispari se $g$ è dispari (nulla si può dire se $g$ non ha simmetrie, es. $e^x$).
+- *periodicità:* dato $T > 0$, $f$ è *$T$-periodica* su $A$ se per ogni $x in A$ si ha $x plus.minus T in A$ e $f(x + T) = f(x)$. Il più piccolo $T > 0$ per cui ciò vale, se esiste, è detto *periodo minimo* (o *fondamentale*) di $f$ (la funzione costante o la funzione di Dirichlet non possiedono periodo minimo).
+
+*Proposizione 0.5.2 (Periodi multipli e riscalamento).* _Se $f : A -> RR$ è $T$-periodica, allora $f$ è anche $(k T)$-periodica per ogni $k in NN_+$. Inoltre, per ogni $alpha != 0$, la funzione $g(x) = f(alpha x)$ definita su $A / alpha = {x in RR : alpha x in A}$ è periodica di periodo $T / |alpha|$._
+
+#dimostrazione(titolo: "Dimostrazione", breakable: false)[
+  La proprietà $f(x + k T) = f(x)$ segue immediatamente per induzione su $k >= 1$ ($f(x + (k+1)T) = f((x + k T) + T) = f(x + k T) = f(x)$). Posto poi $T' = T / |alpha| > 0$, per ogni $x in A / alpha$ si ha $alpha x in A$, quindi $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (ossia $x plus.minus T' in A / alpha$) e $g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x)$.
+]
+
+// ============================================================
+== Trasformazioni elementari di grafici
+// ============================================================
+
+A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A = dom f$), le operazioni algebriche sull'argomento $x$ o sul valore $f(x)$ producono trasformazioni geometriche dirette del grafico $Gamma(f)$:
+
+#block(breakable: false)[
+  #table(
+    columns: (auto, auto, 1fr, auto),
+    align: (left, left, left, center + horizon),
+    fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+    text(fill: c-tabella-head-text, weight: "bold")[Espressione],
+    text(fill: c-tabella-head-text, weight: "bold")[Dominio],
+    text(fill: c-tabella-head-text, weight: "bold")[Effetto geometrico su $Gamma(f)$],
+    text(fill: c-tabella-head-text, weight: "bold")[Schema],
+    [$f(x) + k$], [$A$], [Traslazione verticale di $+k$ (alto se $k > 0$, basso se $k < 0$).],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
+      line((0, -0.7), (0, 1.5), stroke: 0.5pt + c-geo)
+      bezier((-1.1, 0.2), (1.1, 0.2), (0, -0.5), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      bezier((-1.1, 0.9), (1.1, 0.9), (0, 0.2), stroke: 1.1pt + c-vel)
+    })],
+    [$f(x + k)$], [$A - k$], [Traslazione orizzontale di $-k$ (sinistra se $k > 0$, destra se $k < 0$).],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.6, 0), (1.6, 0), stroke: 0.5pt + c-geo)
+      line((0, -0.5), (0, 1.4), stroke: 0.5pt + c-geo)
+      bezier((-0.6, 0.9), (1.2, 0.9), (0.3, -0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      bezier((-1.3, 0.9), (0.5, 0.9), (-0.4, -0.3), stroke: 1.1pt + c-vel)
+    })],
+    [$k f(x)$ ($k > 0$)], [$A$], [Dilatazione ($k > 1$) o contrazione ($0 < k < 1$) verticale.],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
+      line((0, -0.5), (0, 1.5), stroke: 0.5pt + c-geo)
+      bezier((-1.1, 0.6), (1.1, 0.6), (0, -0.2), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      bezier((-1.1, 1.3), (1.1, 1.3), (0, -0.2), stroke: 1.1pt + c-vel)
+    })],
+    [$f(k x)$ ($k > 0$)], [$A / k$], [Contrazione ($k > 1$) o dilatazione ($0 < k < 1$) orizzontale.],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
+      line((0, -0.5), (0, 1.4), stroke: 0.5pt + c-geo)
+      bezier((-1.3, 1.1), (1.3, 1.1), (0, -0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      bezier((-0.7, 1.1), (0.7, 1.1), (0, -0.3), stroke: 1.1pt + c-vel)
+    })],
+    [$-f(x)$], [$A$], [Simmetria rispetto all'asse $x$ (ribaltamento alto-basso).],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
+      line((0, -1.2), (0, 1.2), stroke: 0.5pt + c-geo)
+      line((-1.1, 0.2), (1.1, 1.0), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      line((-1.1, -0.2), (1.1, -1.0), stroke: 1.1pt + c-vel)
+    })],
+    [$f(-x)$], [$-A$], [Simmetria rispetto all'asse $y$ (ribaltamento destra-sinistra).],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
+      line((0, -0.6), (0, 1.3), stroke: 0.5pt + c-geo)
+      line((-0.4, 0.2), (1.2, 1.1), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      line((0.4, 0.2), (-1.2, 1.1), stroke: 1.1pt + c-vel)
+    })],
+    [$-f(-x)$], [$-A$], [Simmetria centrale rispetto all'origine $(0, 0)$.],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
+      line((0, -1.2), (0, 1.2), stroke: 0.5pt + c-geo)
+      line((-0.2, 0.2), (1.1, 1.0), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      line((0.2, -0.2), (-1.1, -1.0), stroke: 1.1pt + c-vel)
+    })],
+    [$|f(x)|$], [$A$], [Mantiene la parte $f >= 0$; ribalta rispetto all'asse $x$ la parte $f < 0$.],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
+      line((0, -1.0), (0, 1.2), stroke: 0.5pt + c-geo)
+      line((-1.2, -0.7), (0.1, 0.8), (1.2, -0.4), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      line((-1.2, 0.7), (-0.56, 0), (0.1, 0.8), (0.83, 0), (1.2, 0.4), stroke: 1.1pt + c-vel)
+    })],
+    [$f(|x|)$], [$A^+ union (-A^+)$], [Posto $A^+ = A inter [0, +infinity)$, conserva $f$ su $A^+$ e la riflette su $-A^+$.],
+    [#cetz.canvas(length: 0.36cm, {
+      import cetz.draw: *
+      line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
+      line((0, -0.7), (0, 1.3), stroke: 0.5pt + c-geo)
+      line((-1.1, -0.4), (0, 0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      line((-1.1, 1.1), (0, 0.3), (1.1, 1.1), stroke: 1.1pt + c-vel)
+    })],
+  )
+]
+
+*Simmetrie rispetto a rette e punti traslati:* generalizzando parità e disparità rispetto all'origine, $f$ è *simmetrica rispetto alla retta verticale $x = k$* se e solo se (con dominio simmetrico rispetto a $k$) soddisfa $f(2k - x) = f(x)$ (equivalentemente $f(k + h) = f(k - h)$), mentre è *simmetrica rispetto al punto $(k, 0)$* se e solo se soddisfa $f(2k - x) = -f(x)$ (equivalentemente $f(k + h) = -f(k - h)$).
+
+#nota-attenzione(titolo: "Attenzione — Ordine delle trasformazioni su asse x")[
+  Per ottenere $f(a x + b)$ con $a > 0$ da $f(x)$, conviene prima fattorizzare $f(a(x + b/a))$: una traslazione seguita da un riscalamento *non* coincide con il riscalamento seguito dalla stessa traslazione. Ad esempio $f(2x - 4) = f(2(x - 2))$ contrae di $1/2$ e poi trasla a destra di $2$ (non di $4$!).
+]
+
+#esempio(titolo: "Esempio guidato: grafico di una funzione razionale con modulo e composizione")[
+  Tracciamo il grafico di $g(x) = abs((2x + 1)/(x - 2))$ per $x != 2$ e discutiamone la composizione con $h(y) = arctan y$.
+  1. *Divisione polinomiale:* riscriviamo l'argomento interno come funzione omografica centrata:
+     $
+       (2x + 1)/(x - 2) = (2(x - 2) + 5)/(x - 2) = 2 + 5 / (x - 2).
+     $
+  2. *Catena di trasformazioni da $1/x$:*
+     - partiamo dall'iperbole equilatera $y = 1/x$;
+     - dilatiamo verticalmente di un fattore $5$ ottenendo $5/x$;
+     - trasliamo a destra di $2$ e in alto di $2$ ottenendo $f(x) = 2 + 5/(x - 2)$ (asintoto verticale $x = 2$, asintoto orizzontale $y = 2$, zero in $x = -1/2$ e intersezione con l'asse $y$ in $(0, -1/2)$);
+     - applichiamo il modulo $|f(x)|$: per $x in (-1/2, 2)$ la funzione è negativa e viene ribaltata sopra l'asse $x$ (formando una cuspide verso l'alto in $(-1/2, 0)$ e passando per $(0, 1/2)$), mentre resta invariata su $(-infinity, -1/2]$ e $(2, +infinity)$.
+  3. *Composizione con $arctan$:* poiché $op("Im")(g) = [0, +infinity) subset.eq dom(arctan) = RR$ e $arctan$ è strettamente crescente su $[0, +infinity)$ con valori in $[0, pi/2)$, la composta $(arctan compose g)(x) = arctan abs((2x + 1)/(x - 2))$ mantiene gli stessi intervalli di monotonia e lo zero angoloso in $-1/2$, tende a $pi/2$ per $x -> 2$ e ad $arctan 2$ per $x -> plus.minus infinity$.
+]

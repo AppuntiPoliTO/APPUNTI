@@ -289,4 +289,4 @@ Concludiamo illustrando come la conoscenza simultanea dei segni di $f'$ e $f''$ 
    $
      f''(x) = frac(2 x (x^2 - 3), (1 + x^2)^3).
    $
-   Il segno del numeratore cambia in $x = -sqrt(3)$, $x = 0$ e $x = sqrt(3)$: su $(0, sqrt(3))$ la curva è *concava* (scende verso l'asse passando per il massimo in $1$), poi in $x = sqrt(3)$ cambia concavità diventando *convessa* su $(sqrt(3), +infinity)$ per adagiarsi dall'alto sull'asintoto orizzontale $y = 0$; per disparità lo stesso accordo avviene a sinistra passando per il flesso di simmetria $x = 0$ (con retta tangente $y = x$) e $x = -sqrt(3)$.
+   Il segno del numeratore cambia in $x = -sqrt(3)$, $x = 0$ e $x = sqrt(3)$: su $(0, sqrt(3))$ la curva è *concava* (scende verso l'asse passando per il massimo in $1$), poi in $x = sqrt(3)$ cambia concavità diventando *convessa* su $(sqrt(3), +infinity)$ per adagiarsi dall'alto sull'asintoto orizzontale $y = 0$; per disparità lo stesso raccordo avviene a sinistra passando per il flesso di simmetria $x = 0$ (con retta tangente $y = x$) e $x = -sqrt(3)$.

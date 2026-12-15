@@ -325,11 +325,12 @@ dove ogni fattore quadratico ha $Delta = p_i^2 - 4 q_i < 0$ e $sum h_i + 2 sum k
 *(d) Radici coniugate:* se $P_n (x)$ ha coefficienti reali e $z = a + i b$ ($b != 0$) è radice di molteplicità $k$, anche $overline(z) = a - i b$ è radice di molteplicità $k$.
 
 #dimostrazione(titolo: [Dimostrazione (Punti (c) e (d) a partire da (a))])[
-  1. *Simmetria delle radici coniugate `(d)`:* sia $P_n (x) = sum_(j=0)^n a_j x^j$ con coefficienti reali $a_j in RR$ (dunque $overline(a_j) = a_j$). Per le proprietà del coniugio rispetto a somma e prodotto vale $overline(P_n (z)) = P_n (overline(z))$; pertanto se $z_k = a + i b$ ($b != 0$) è radice di molteplicità $m$, anche $overline(z_k)$ è radice della stessa molteplicità $m$.
-  2. *Costruzione dei fattori quadratici reali `(c)`:* accoppiando i due fattori lineari complessi coniugati corrispondenti a $z_k$ e $overline(z_k)$ si ottiene un polinomio reale irriducibile (con $Delta/4 = -b^2 < 0$):
+  1. *Simmetria delle radici coniugate `(d)`:* sia $P_n (x) = sum_(j=0)^n a_j x^j$ con coefficienti reali $a_j in RR$ (dunque $overline(a_j) = a_j$). Per le proprietà del coniugio rispetto a somma e prodotto vale $overline(P_n (z)) = P_n (overline(z))$; pertanto se $z_k = a + i b$ ($b != 0$) è radice ($P_n (z_k) = 0$), anche $overline(z_k)$ è radice.
+  2. *Costruzione dei fattori quadratici reali `(c)` e uguaglianza delle molteplicità:* accoppiando i due fattori lineari complessi coniugati corrispondenti a $z_k$ e $overline(z_k)$ si ottiene un polinomio reale irriducibile (con $Delta/4 = -b^2 < 0$):
      $
-       (x - z_k)(x - overline(z_k)) = x^2 - 2 a x + (a^2 + b^2).
+       Q_2 (x) = (x - z_k)(x - overline(z_k)) = x^2 - 2 a x + (a^2 + b^2) in RR[x].
      $
+     Dividendo $P_n (x)$ per $Q_2 (x)$, il quoziente $R_(n-2)(x)$ ha anch'esso coefficienti reali: iterando il ragionamento per induzione su $R_(n-2)$ si deduce che ogni fattore $Q_2 (x)$ compare con la stessa potenza $m$, sicché $z_k$ e $overline(z_k)$ hanno la medesima molteplicità $m$.
 
   Raggruppando tutte le coppie coniugate e lasciando lineari le radici reali si ottiene la fattorizzazione su $RR$.
 ]

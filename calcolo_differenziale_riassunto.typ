@@ -251,6 +251,10 @@ $
 $
 Se invece $f'(x_0) = 0$, la tangente a $f$ è orizzontale e, per simmetria rispetto a $y = x$, $f^(-1)$ ha tangente verticale in $y_0$ (non è derivabile).
 
+*Teorema 2.3.3 (Invertibilità locale).* _Sia $f$ derivabile in un intorno $B(x_0)$, con $f'$ #ipotesi[continua in $x_0$] e $f'(x_0) != 0$. Allora esistono un intorno $B_delta (x_0) subset.eq B(x_0)$ e un intorno $J = f(B_delta (x_0))$ di $y_0 = f(x_0)$ tali che $f$ è strettamente monotona (quindi invertibile) su $B_delta (x_0)$, e la sua inversa locale $f^(-1) : J -> B_delta (x_0)$ è derivabile in $y_0$ con $(f^(-1))'(y_0) = 1 / f'(x_0)$._
+
+_(Dimostrazione immediata: supponendo $f'(x_0) > 0$, per continuità di $f'$ e permanenza del segno esiste $B_delta (x_0)$ su cui $f'(x) > 0$; pertanto $f$ è strettamente crescente — dunque continua e invertibile — su $B_delta (x_0)$, e si applica il Teorema 2.3.2. Analogo per $f'(x_0) < 0$.)_
+
 #align(center)[
   #include "figs/calcolo_differenziale_riassunto/calcolo_differenziale_riassunto-fig05.typ"
 ]
@@ -601,6 +605,12 @@ Come applicazione diretta di de l'Hôpital al rapporto incrementale $(f(x) - f(x
      $
 
   Ne seguono tutti i casi dell'enunciato. _(Conseguenza con il Teorema di Darboux: una funzione derivata $f'$ non può mai avere discontinuità eliminabili o di salto.)_
+]
+
+*Proposizione 2.7.3 (Discontinuità di $f'$).* _Sia $f$ derivabile su un intorno completo $B(x_0)$. Se $f'$ è discontinua in $x_0$, allora almeno uno dei due limiti laterali $lim_(x -> x_0^-) f'(x)$ o $lim_(x -> x_0^+) f'(x)$ *non esiste* (esclusi anche $plus.minus infinity$)._
+
+#dimostrazione(titolo: "Dimostrazione", breakable: false)[
+  Se per assurdo esistessero entrambi i limiti laterali $ell_1, ell_2 in Rbar$, per il Teorema del tappabuchi varrebbero $f'_-(x_0) = ell_1$ e $f'_+(x_0) = ell_2$. Ma $f$ è *derivabile* in $x_0$ (quindi $f'_-(x_0) = f'_+(x_0) = f'(x_0) in RR$), da cui seguirebbe $ell_1 = ell_2 = f'(x_0)$, rendendo $f'$ continua in $x_0$: contraddizione.
 ]
 
 #domanda-esame(numero: 22)[Data la funzione $f(x) = (e^x tan x) dot |x - pi|$, stabilire se $f$ è derivabile in $x_0 = pi$ e se $x_0 = pi$ è un punto di estremo locale (massimo o minimo), motivando rigorosamente la risposta.]

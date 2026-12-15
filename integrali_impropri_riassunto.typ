@@ -71,7 +71,7 @@ Calcolando la primitiva $1/(1 - alpha) x^(1 - alpha)$ per $alpha != 1$ si verifi
 $
   integral_1^(+infinity) 1/x^alpha dif x = cases(
     display("converge a " 1/(alpha - 1)) & "se" alpha > 1,
-    "diverge positivamente" & "se" 0 < alpha <= 1.
+    "diverge positivamente" & "se" alpha <= 1.
   )
 $
 L'esponente $alpha = 1$ funge da spartiacque esatto: una regione illimitata di lunghezza infinita può avere area finita solo se l'altezza $1/x^alpha$ scende più rapidamente di $1/x$.

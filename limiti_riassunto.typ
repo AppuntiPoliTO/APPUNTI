@@ -13,7 +13,11 @@ Lo studio del comportamento locale e globale delle funzioni reali poggia su tre 
 == Intorni e Topologia di base
 // ============================================================
 
-Per parlare in modo preciso di «punti vicini» a un numero reale o all'infinito, introduciamo il linguaggio degli intorni sulla retta reale estesa $Rbar$. Geometricamente, un intorno di un punto finito è semplicemente un piccolo intervallo aperto centrato in quel punto; agli estremi infiniti della retta reale, invece, la vicinanza si esprime mediante semirette illimitate.
+La nozione di «vicinanza» tra due punti $x, y$ in un insieme $A$ si formalizza mediante uno *spazio metrico* $(A, d)$, ossia una coppia formata da un insieme $A$ e da una funzione *distanza* $d : A times A -> [0, +infinity)$ tale che per ogni $x, y, z in A$: (1) $d(x, y) = 0 <==> x = y$; (2) $d(x, y) = d(y, x)$ (simmetria); (3) $d(x, z) <= d(x, y) + d(y, z)$ (disuguaglianza triangolare). Su $RR^n$ la metrica standard è la *distanza euclidea*:
+$
+  d(x, y) = sqrt((x_1 - y_1)^2 + dots.c + (x_n - y_n)^2),
+$
+che in dimensione $n = 1$ si riduce al valore assoluto $d(x, y) = |x - y|$. Per estendere il linguaggio della vicinanza anche agli estremi infiniti, introduciamo gli intorni sulla retta reale estesa $Rbar$. Geometricamente, un intorno di un punto finito è un piccolo intervallo aperto centrato nel punto, mentre agli estremi infiniti la vicinanza si esprime mediante semirette illimitate.
 
 *Definizione 1.1.1 (Intorno).* Si chiama *intorno* di centro $xbar in RR$ e raggio $r > 0$ l'intervallo aperto $B_r (xbar) = (xbar - r, xbar + r)$. Infatti:
 $
@@ -44,11 +48,34 @@ Dato un insieme $A subset.eq RR$ e un punto $xbar in Rbar$, la relazione geometr
     forall B(xbar), quad B(xbar) inter A without {xbar} != emptyset.
   $
   In questo caso esistono punti di $A$ arbitrariamente vicini a $xbar$, ma $xbar$ può non appartenere ad $A$. Analogamente, $xbar$ è *punto di accumulazione da destra* (risp. *da sinistra*) se ogni intorno destro $B_delta^+ (xbar)$ (risp. sinistro $B_delta^- (xbar)$) contiene punti di $A$ diversi da $xbar$.
-- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$, ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$.
+- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$, ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$ (o equivalentemente $partial A$).
 
-Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione è $[0, 1]$ (si noti che $0 in.not A$ ma $0$ è comunque punto di accumulazione da destra di $A$). Per l'insieme $QQ$, invece, ogni numero reale è di accumulazione e ogni punto di $RR$ è anche di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali.
+Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione finiti è $[0, 1]$ (si noti che $0 in.not A$ ma $0$ è comunque punto di accumulazione da destra di $A$). Per l'insieme $QQ$, invece, ogni numero reale è di accumulazione e ogni punto di $RR$ è anche di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali.
 
 Conviene cogliere subito i legami logici tra queste quattro famiglie di punti: ogni punto interno appartiene necessariamente ad $A$ ed è automaticamente anche punto di accumulazione (ogni intorno contiene infatti un intero intervallo di punti di $A$), mentre un punto isolato appartiene sempre sia ad $A$ sia a $Fr(A)$ — giacché un suo intorno interseca $A$ in sé stesso e il complementare nei punti vicini — ma *non* è mai di accumulazione. Al contrario, i punti di accumulazione che non sono interni appartengono sempre alla frontiera e possono perfino trovarsi *fuori* dal dominio $A$ (come $0$ per $(0, 1]$ oppure $+infinity$): è proprio la situazione tipica delle singolarità e degli asintoti, dove vogliamo studiare il comportamento di $f(x)$ avvicinandoci a un punto in cui $f$ non è definita.
+
+=== Insiemi aperti, chiusi, chiusura, compatti e insiemi localmente finiti
+
+Le nozioni puntuali appena introdotte permettono di classificare i sottoinsiemi $A subset.eq RR$:
+- *Insieme aperto:* $A$ è *aperto* se ogni suo punto è interno, ovvero $A = intA(A)$ (equivalente a $A inter Fr(A) = emptyset$). Sono aperti gli intervalli aperti $(a, b)$, $(-infinity, a)$, $(a, +infinity)$, $RR$ e $emptyset$; unioni arbitrarie e intersezioni *finite* di aperti sono ancora aperte.
+- *Insieme chiuso:* $A$ è *chiuso* se il suo complementare $RR without A$ è aperto (equivalente a contenere tutta la propria frontiera, $Fr(A) subset.eq A$, oppure tutti i propri punti di accumulazione finiti, $D(A) subset.eq A$, dove $D(A)$ è l'*insieme derivato* dei punti di accumulazione in $RR$). Sono chiusi $[a, b]$, $[a, +infinity)$, $(-infinity, a]$, i singoletti ${x_0}$, $ZZ$, $RR$ e $emptyset$ ($RR$ ed $emptyset$ sono gli unici sottoinsiemi contemporaneamente aperti e chiusi in $RR$; esistono però insiemi né aperti né chiusi, come $(0, 1]$ e $QQ$).
+- *Chiusura e densità:* si chiama *chiusura* di $A$ il più piccolo chiuso contenente $A$, dato da:
+  $
+    overline(A) = A union Fr(A) = A union D(A).
+  $
+  Un insieme $A subset.eq RR$ è *denso* in $RR$ se $overline(A) = RR$ (cioè ogni intorno aperto di qualunque reale contiene punti di $A$: per il Teorema 0.2.2, sia $QQ$ sia $RR without QQ$ sono densi in $RR$).
+- *Insieme compatto:* in $RR$ (Teorema di Heine-Borel) un insieme $K subset.eq RR$ è *compatto* se e solo se è *chiuso e limitato* (il prototipo è l'intervallo chiuso e limitato $[a, b]$).
+- *Insieme localmente finito:* un insieme $S subset.eq RR$ si dice *localmente finito* se ogni $x in RR$ possiede un intorno $B(x)$ tale che $S inter B(x)$ è finito (equivalentemente, $S$ non possiede alcun punto di accumulazione al finito, ossia $D(S) = emptyset$). Ogni insieme finito è localmente finito, così come $ZZ$; al contrario ${1/n : n in NN_+}$ non è localmente finito perché $0$ è di accumulazione.
+
+*Proposizione 1.1.2 (Punti di accumulazione e cardinalità).* _Se $A subset.eq RR$ possiede almeno un punto di accumulazione $xbar in Rbar$, allora $A$ è un insieme infinito._
+
+#dimostrazione(titolo: "Dimostrazione", breakable: false)[
+  Se per assurdo $A = {a_1, dots, a_m}$ fosse finito (e supponendo $xbar in RR$; analogo per $plus.minus infinity$), posto $r = min { |xbar - a_k| : a_k != xbar } > 0$ (oppure $r = 1$ se $A without {xbar} = emptyset$), l'intorno $B_r (xbar)$ non conterrebbe alcun elemento di $A$ diverso da $xbar$, contraddicendo che $xbar$ sia di accumulazione. _(In realtà il procedimento fornisce una successione infinita di punti distinti in $A$ convergenti a $xbar$.)_
+]
+
+#esempio(titolo: [Analisi topologica completa di $A = {1 / n : n in NN_+}$])[
+  Sia $A = {1, 1/2, 1/3, dots} subset.eq RR$. Tutti i punti di $A$ sono *isolati* (per ogni $n >= 1$, l'intorno di raggio $r = 1/n - 1/(n+1)$ attorno a $1/n$ contiene solo $1/n$), quindi $intA(A) = emptyset$ ($A$ non è aperto). Inoltre $0 in.not A$ è l'unico punto di accumulazione di $A$ ($D(A) = {0}$), poiché ogni intorno $(-delta, delta)$ contiene $1/n$ per $n > 1/delta$ (proprietà archimedea). Pertanto $A$ *non è chiuso*, $Fr(A) = A union {0}$ e la chiusura è $overline(A) = A union {0}$, che è invece un insieme *compatto* (chiuso e limitato in $[0, 1]$).
+]
 
 // ============================================================
 == Limiti di funzioni e teoremi generali
@@ -279,8 +306,8 @@ Nel calcolo dei limiti tramite cambio di variabile $y = f(x)$, è naturale chied
 Se $g$ presenta una discontinuità eliminabile in $y_0$ (cioè $lim_(y -> y_0) g(y) != g(y_0)$) e $f(x)$ assume infinite volte esattamente il valore $y_0$ vicino a $xbar$ (come $f(x) = x sin(1/x)$ attorno a $0$, o una funzione costante), allora $g(f(x))$ potrebbe valere $g(y_0)$ invece che $lim_(y -> y_0) g(y)$. A escludere questo inghippo serve l'ipotesi tecnica del punto 3 seguente.
 
 *Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$, $g : dom g -> RR$ con $op("Im") f subset.eq dom g$, e sia $xbar$ punto di accumulazione di $dom(g compose f)$. Supponiamo che:
-1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$ (con $y_0$ punto di accumulazione di $dom g$);
-2. $exists lim_(y -> y_0) g(y) = ell in Rbar$;
+1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$ (con $y_0$ punto di accumulazione di $dom g$, *oppure* $y_0 in dom g$ e $g$ continua in $y_0$);
+2. $exists lim_(y -> y_0) g(y) = ell in Rbar$ (dove, se $g$ è continua in $y_0 in dom g$ ed esso è isolato in $dom g$, si intende $ell = g(y_0)$);
 3. #ipotesi[*Ipotesi tecnica:* o $g$ è continua in $y_0$, *oppure* esiste un intorno $B(xbar)$ tale che $f(x) != y_0$ per ogni $x in B(xbar) inter dom(g compose f) without {xbar}$].
 
 Allora:
@@ -424,7 +451,7 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
      -|x| <= x sin(1/x) <= |x| quad (forall x in RR without {0}).
    $
    Poiché $lim_(x -> 0) (-|x|) = lim_(x -> 0) |x| = 0$, il Teorema 1.6.2 garantisce subito che esiste il limite centrale e vale $0$.
-2. *Limite notevole trigonometrico ($lim_(x -> 0) (sin x)/x = 1$):* sulla circonferenza goniometrica, per ogni arco $x in (0, pi/2)$, il settore circolare di raggio $1$ e ampiezza $x$ è compreso tra la corda e la tangente ($sin x < x < tan x$). Dividendo per $sin x > 0$ e passando ai reciproci si ottiene la stima bilaterale (valida per parità anche su $(-pi/2, 0)$):
+2. *Limite notevole trigonometrico ($lim_(x -> 0) (sin x)/x = 1$):* sulla circonferenza goniometrica, per ogni arco $x in (0, pi/2)$, confrontando le aree del triangolo inscritto $O A P$, del settore circolare di raggio $1$ e ampiezza $x$, e del triangolo rettangolo circoscritto $O A T$ si ottiene $1/2 sin x < 1/2 x < 1/2 tan x$ (ossia la catena di lunghezze $sin x < x < tan x$). Dividendo per $sin x > 0$ e passando ai reciproci si ottiene la stima bilaterale (valida per parità anche su $(-pi/2, 0)$):
    $
      cos x <= (sin x) / x <= 1 quad (0 < |x| < pi / 2).
    $
@@ -570,6 +597,8 @@ Per una funzione $f : A -> RR$ monotona su un semintorno bucato $U without {x_0}
 - *da destra o a $-infinity$ ($x -> x_0^+$ oppure $x -> -infinity$):* vale $inf_(x in U without {x_0}) f(x)$ se $f$ è crescente, e $sup_(x in U without {x_0}) f(x)$ se $f$ è decrescente.
 
 Inoltre, passando al limite, le disuguaglianze deboli restano valide ma le disuguaglianze strette possono indebolirsi nell'uguaglianza, e i valori all'interno dell'intervallo vincolano i possibili limiti infiniti agli estremi.
+
+*Corollario (Limite di funzione monotona da una sola successione).* _Se $f$ è monotona in un intorno laterale di $xbar$ ed esiste una successione $(x_n)$ convergente a $xbar$ da quel lato ($x_n != xbar$) tale che $lim_(n -> +infinity) f(x_n) = ell in Rbar$, allora $lim_(x -> xbar^plus.minus) f(x) = ell$._ _(Infatti il limite laterale di $f$ esiste a priori per monotonia, e per il teorema ponte deve coincidere con il limite lungo $(x_n)$.)_
 
 #dimostrazione(titolo: "Dimostrazione e controesempi")[
   1. *Funzione crescente su $(0, 1]$:* poiché $f$ è crescente, esiste certamente $lim_(x -> 1^-) f(x) in Rbar$; inoltre per ogni $x in (0, 1)$ vale la maggiorazione $f(x) <= f(1)$. Passando al limite per $x -> 1^-$ (corollario della permanenza del segno / confronto) si ottiene:
@@ -1053,6 +1082,7 @@ Tutti e tre i quesiti combinano i teoremi globali sulle funzioni continue (Valor
 === Funzioni continue e funzioni inverse
 Sappiamo in generale che una funzione iniettiva su un insieme sconnesso può non essere monotona (ad esempio $1/x$ su $RR without {0}$). Quando però il dominio è un intervallo e la funzione è continua, il Teorema dei valori intermedi forza la monotonia stretta e assicura la continuità dell'inversa:
 - Una funzione continua e iniettiva su un intervallo $I$ è necessariamente *strettamente monotona* su $I$.
+- *Caratterizzazione della continuità per funzioni strettamente monotone:* se $f : I -> RR$ è strettamente monotona su un intervallo $I$, allora *$f$ è continua su $I$ se e solo se $f(I)$ è un intervallo* (l'eventuale discontinuità di salto di una funzione monotona apre necessariamente un «buco» nell'immagine).
 - *Continuità della funzione inversa:* se $f : I -> RR$ è continua e strettamente monotona su un intervallo $I$, allora la sua inversa
   $
     f^(-1) : f(I) -> I
