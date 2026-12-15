@@ -457,6 +457,54 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
    $
    Poiché per continuità $lim_(x -> 0) cos x = 1 = lim_(x -> 0) 1$, entrambi i «carabinieri» convergono a $1$, fissando $(sin x)/x -> 1$.
 
+#block(breakable: false)[
+  #align(center)[
+    #cetz.canvas(length: 2.2cm, {
+      import cetz.draw: *
+      let ang = 38deg
+      let cx = calc.cos(ang)
+      let sy = calc.sin(ang)
+      let ty = calc.tan(ang)
+
+      line((0, 0), (1, 0), (1, ty), close: true, fill: rgb("#f1f5f9"), stroke: none)
+      arc((1, 0), start: 0deg, stop: ang, radius: 1, mode: "PIE", fill: c-fluido, stroke: none)
+      line((0, 0), (1, 0), (cx, sy), close: true, fill: rgb("#b8d4f2"), stroke: none)
+
+      line((-0.25, 0), (1.35, 0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      line((0, -0.2), (0, 1.25), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      content((1.42, 0), text(size: 8.5pt)[$x$])
+      content((0, 1.33), text(size: 8.5pt)[$y$])
+
+      arc((1, 0), start: 0deg, stop: 90deg, radius: 1, stroke: 1.0pt + c-norm)
+      arc((1, 0), start: 0deg, stop: ang, radius: 1, stroke: 1.8pt + c-norm)
+
+      line((0, 0), (1, ty), stroke: 0.85pt + c-geo)
+      line((1, 0), (cx, sy), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+
+      line((cx, 0), (cx, sy), stroke: 1.5pt + c-forza)
+      line((1, 0), (1, ty), stroke: 1.5pt + c-vel)
+
+      arc((0.28, 0), start: 0deg, stop: ang, radius: 0.28, stroke: 0.75pt + c-geo)
+      content((0.38, 0.13), text(size: 8pt)[$x$])
+
+      for pt in ((0, 0), (1, 0), (cx, sy), (cx, 0), (1, ty)) {
+        circle(pt, radius: 0.025, fill: c-geo, stroke: none)
+      }
+
+      content((-0.11, -0.10), text(size: 8pt)[$O$])
+      content((1.03, -0.11), text(size: 8pt)[$A(1,0)$])
+      content((cx, -0.10), text(size: 8pt)[$H$])
+      content((cx - 0.07, sy + 0.10), text(size: 8pt)[$P$])
+      content((1.09, ty + 0.06), text(size: 8pt)[$T$])
+
+      content((cx - 0.16, sy * 0.45), text(size: 8pt, fill: c-forza)[$sin x$])
+      content((1.18, ty * 0.50), text(size: 8pt, fill: c-vel)[$tan x$])
+      content((0.91, 0.34), text(size: 8pt, fill: c-norm)[$x$])
+    })
+  ]
+  #dida[Confronto geometrico sulla circonferenza goniometrica per $x in (0, pi/2)$: $"Area"(O A P) < "Area"("settore" O A P) < "Area"(O A T)$, da cui $sin x < x < tan x$.]
+]
+
 #domanda-esame(numero: 3)[Siano $f, g$ definite in un intorno bucato di $xbar in Rbar$ con $f$ limitata e $lim_(x -> xbar) g(x) = +infinity$. Cosa si può affermare sui limiti di $f + g$, $f dot g$ e $f / g$? Dimostrare inoltre con i teoremi del confronto che se $lim_(x -> +infinity) h(x) = 0$ allora $lim_(x -> +infinity) h(x) M(x) = 0$, e se $lim_(x -> +infinity) h(x) = +infinity$ allora $lim_(x -> +infinity) (h(x) + M(x)) = +infinity$, dove $M$ è la mantissa.]
 
 Poiché $f$ è limitata, esiste $K > 0$ tale che $-K <= f(x) <= K$ nell'intorno bucato considerato. Non possiamo applicare l'algebra dei limiti perché $f$ non ha necessariamente limite, ma i teoremi del confronto danno subito risposte nette:
