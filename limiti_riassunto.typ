@@ -533,7 +533,7 @@ _(Se $ell = 1$ il criterio non dà informazioni: ad es. $a_n = n$ e $b_n = 1/n$ 
       0 < a_(n+1) < q^(n - n_0 + 1) a_(n_0).
     $
     Poiché $0 < q < 1$, si ha $q^(n - n_0 + 1) -> 0$ per $n -> +infinity$; per i due carabinieri $lim_(n -> +infinity) a_n = 0$.
-  - *Caso $ell > 1$:* scegliendo $epsilon > 0$ tale che $q = ell - epsilon > 1$, si ottiene definitivamente $a_(n+1) > q a_n$, ossia:
+  - *Caso $ell > 1$:* se $ell in RR$, scegliamo $epsilon > 0$ tale che $q = ell - epsilon > 1$; se $ell = +infinity$, fissiamo direttamente un qualunque $q > 1$ (per definizione di limite $+infinity$). In entrambi i casi esiste $n_0$ tale che per ogni $n >= n_0$ vale $a_(n+1) > q a_n$, ossia:
     $
       a_(n+1) > q^(n - n_0 + 1) a_(n_0) --> +infinity quad (n -> +infinity).
     $
@@ -556,7 +556,7 @@ Allora:
       0 <= a_n < q^n --> 0 quad (n -> +infinity),
     $
     e per i due carabinieri risulta $a_n -> 0$.
-  - *Caso $ell > 1$:* scegliamo $epsilon > 0$ tale che $q = ell - epsilon > 1$. Definitivamente vale $root(n, a_n) > q$, da cui $a_n > q^n -> +infinity$.
+  - *Caso $ell > 1$:* se $ell in RR$, scegliamo $epsilon > 0$ tale che $q = ell - epsilon > 1$; se $ell = +infinity$, fissiamo direttamente un qualunque $q > 1$ (per definizione di limite $+infinity$). Definitivamente vale $root(n, a_n) > q$, da cui $a_n > q^n -> +infinity$.
 
   Ciò completa la dimostrazione del criterio.
 ]
@@ -632,10 +632,11 @@ $
   come volevasi dimostrare.
 ]
 
-Più in generale, negli esercizi compaiono continuamente forme $1^infinity$ del tipo $(1 + k / x)^(c x + d)$ per $x -> plus.minus infinity$ (con $k, c, d in RR$). Conviene capire subito perché la traslazione additiva $d$ all'esponente non alteri il risultato mentre $k$ e $c$ si moltiplicano: per $x -> plus.minus infinity$, riscrivendo
+Più in generale, negli esercizi compaiono continuamente forme $1^infinity$ del tipo $(1 + k / x)^(c x + d)$ per $x -> plus.minus infinity$ (con $k, c, d in RR$). Conviene capire subito perché la traslazione additiva $d$ all'esponente non alteri il risultato mentre $k$ e $c$ si moltiplicano: per $k != 0$ e $x -> plus.minus infinity$, riscrivendo
 $
-  (1 + k / x)^(c x + d) = [(1 + 1 / (x / k))^(x / k)]^(c k) dot underbrace((1 + k / x)^d, -> 1^d = 1) --> e^(c k).
+  (1 + k / x)^(c x + d) = [(1 + 1 / (x / k))^(x / k)]^(c k) dot underbrace((1 + k / x)^d, -> 1^d = 1) --> e^(c k)
 $
+_(per $k = 0$ il limite vale banalmente $1 = e^0$)_.
 Analogamente, tutta la colonna destra della tavola seguente discende dalla linearizzazione locale attorno a $x = 0$: affermare che $sin(x)/x -> 1$, $(e^x - 1)/x -> 1$ oppure $log(1 + x)/x -> 1$ significa geometricamente che in $(0, f(0))$ le tre curve $sin x$, $e^x - 1$ e $log(1 + x)$ sono tutte tangenti alla bisettrice $y = x$, mentre $1 - cos x tilde x^2 / 2$ si appiattisce tangenzialmente sull'asse $x$ in modo quadratico.
 
 #block(breakable: false)[

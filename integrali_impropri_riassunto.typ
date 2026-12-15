@@ -410,7 +410,7 @@ Tutte le proposizioni della sezione 7.2, il criterio del confronto e la converge
 *Teorema 7.6.2 (Confronto asintotico su $[a, b)$, illimitata in $b$).* Siano $f, g$ loc. integrabili su $[a, b)$ e illimitate in $b$:
 1. se $f, g >= 0$ e $f(x) asymp g(x)$ per $x -> b^-$, $integral_a^b f$ e $integral_a^b g$ hanno lo stesso comportamento;
 2. se $lim_(x -> b^-) |f(x)| = +infinity$:
-   - se $f$ ha *ordine di infinito $>= 1$* rispetto a $1/(|x - b|)$ per $x -> b^-$, allora $integral_a^b f$ *diverge*;
+   - se $f$ ha *ordine di infinito $>= 1$* rispetto a $1/(|x - b|)$ per $x -> b^-$ #ipotesi[e ha segno costante in un intorno sinistro di $b$] (es. $f >= 0$, oppure $f$ continua vicino a $b^-$), allora $integral_a^b f$ *diverge*;
    - se esiste $beta < 1$ (in particolare $beta in [0, 1)$) tale che $f(x) in cal(O)(1/(|x - b|^beta))$ per $x -> b^-$, allora $integral_a^b f$ *converge* (assolutamente).
 _(Regole identiche valgono su $(a, b]$ per $x -> a^+$ confrontando con $1/(|x - a|)$.)_
 

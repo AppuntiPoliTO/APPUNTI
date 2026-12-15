@@ -373,7 +373,10 @@ Diciamo che $f in C^1 ([a, b])$ se ammette un prolungamento $tilde(f) in C^1 (I)
 
 #esempio(titolo: "Esempio — Sostituzione definita")[
   Calcoliamo $display(integral_0^2 x / sqrt(2 + x) dif x)$. Ponendo $t = sqrt(2 + x)$, da cui $x = t^2 - 2$ e $dif x = 2t dif t$, per $x = 0$ si ha $t = sqrt(2)$ e per $x = 2$ si ha $t = 2$:
-  $ integral_0^2 x / sqrt(2 + x) dif x = integral_sqrt(2)^2 (t^2 - 2) / t dot 2t dif t = 2 [t^3 / 3 - 2t]_sqrt(2)^2 = -8 / 3 + (2 sqrt(2)) / 3. $
+  $
+    integral_0^2 x / sqrt(2 + x) dif x &= integral_sqrt(2)^2 (t^2 - 2) / t dot 2t dif t = 2 [t^3 / 3 - 2t]_sqrt(2)^2 \
+    &= 2 [(8 / 3 - 4) - ((2 sqrt(2)) / 3 - 2 sqrt(2))] = 2 (-4 / 3 + (4 sqrt(2)) / 3) = (8 (sqrt(2) - 1)) / 3.
+  $
 ]
 
 Si apprezza subito il vantaggio operativo della sostituzione negli integrali definiti: aggiornando immediatamente gli estremi di integrazione ($alpha |-> phi.alt(alpha)$ e $beta |-> phi.alt(beta)$), si può calcolare la primitiva direttamente nella nuova variabile senza mai doverla riconvertire nella variabile iniziale. Inoltre, nella formula $integral_alpha^beta f(phi.alt(x)) phi.alt'(x) dif x = integral_(phi.alt(alpha))^(phi.alt(beta)) f(y) dif y$ *non* è necessario richiedere l'invertibilità di $phi.alt$: anche se la sostituzione non è monotona sull'intero intervallo, il Teorema Fondamentale e la regola della catena garantiscono $G(phi.alt(beta)) - G(phi.alt(alpha)) = [G(phi.alt(x))]_alpha^beta$.

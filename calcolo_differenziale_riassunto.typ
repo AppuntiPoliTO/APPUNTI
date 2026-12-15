@@ -525,9 +525,9 @@ Su un #ipotesi[*intervallo* $I$], il Teorema di Lagrange collega direttamente il
 1. Se $f$ è crescente (risp. decrescente) su un intervallo aperto $I$, allora $f'(x) >= 0$ (risp. $f'(x) <= 0$) per ogni $x in I$. Si noti che una funzione strettamente crescente può comunque avere punti isolati in cui $f'(x_0) = 0$, come $f(x) = x^3$ in $x_0 = 0$.
 2. Viceversa (*test di monotonia*, esteso a finiti punti di non derivabilità): sia $f$ *continua su un intervallo $I$* e derivabile su $I_0 = I without {x_1, dots, x_n}$ (togliendo al più finiti punti, ad esempio angoli, cuspidi o gli estremi di $[a, b]$):
    - $f'(x) >= 0$ su $I_0$ $==>$ $f$ è *crescente* su $I$;
-   - $f'(x) > 0$ su $I_0$ (anche con zeri isolati di $f'$) $==>$ $f$ è *strettamente crescente* su $I$;
+   - $f'(x) >= 0$ su $I_0$, con $f'(x) > 0$ tranne al più su un insieme localmente finito di punti $==>$ $f$ è *strettamente crescente* su $I$;
    - $f'(x) <= 0$ su $I_0$ $==>$ $f$ è *decrescente* su $I$;
-   - $f'(x) < 0$ su $I_0$ (anche con zeri isolati di $f'$) $==>$ $f$ è *strettamente decrescente* su $I$ (e $f'(x) = 0$ su $I_0 ==> f$ costante su $I$).
+   - $f'(x) <= 0$ su $I_0$, con $f'(x) < 0$ tranne al più su un insieme localmente finito di punti $==>$ $f$ è *strettamente decrescente* su $I$ (e $f'(x) = 0$ su $I_0 ==> f$ costante su $I$).
 
 *Criterio della derivata prima per gli estremi locali:* sia $f$ *continua* in $x_0$ e derivabile in un intorno bucato $B_delta (x_0) without {x_0}$:
 - se $f'(x) <= 0$ su $(x_0 - delta, x_0)$ e $f'(x) >= 0$ su $(x_0, x_0 + delta)$ $==>$ $x_0$ è *minimo locale*;
