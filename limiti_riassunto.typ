@@ -461,7 +461,7 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
   #align(center)[
     #cetz.canvas(length: 2.2cm, {
       import cetz.draw: *
-      let ang = 38deg
+      let ang = 44deg
       let cx = calc.cos(ang)
       let sy = calc.sin(ang)
       let ty = calc.tan(ang)
@@ -470,36 +470,37 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
       arc((1, 0), start: 0deg, stop: ang, radius: 1, mode: "PIE", fill: c-fluido, stroke: none)
       line((0, 0), (1, 0), (cx, sy), close: true, fill: rgb("#b8d4f2"), stroke: none)
 
-      line((-0.25, 0), (1.35, 0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      line((0, -0.2), (0, 1.25), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      content((1.42, 0), text(size: 8.5pt)[$x$])
+      line((-0.25, 0), (1.38, 0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      line((0, -0.22), (0, 1.25), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      content((1.45, 0), text(size: 8.5pt)[$x$])
       content((0, 1.33), text(size: 8.5pt)[$y$])
 
       arc((1, 0), start: 0deg, stop: 90deg, radius: 1, stroke: 1.0pt + c-norm)
-      arc((1, 0), start: 0deg, stop: ang, radius: 1, stroke: 1.8pt + c-norm)
+      arc((1, 0), start: 0deg, stop: ang, radius: 1, stroke: 1.9pt + c-norm)
 
       line((0, 0), (1, ty), stroke: 0.85pt + c-geo)
-      line((1, 0), (cx, sy), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
+      line((1, 0), (cx, sy), stroke: 1.0pt + c-norm)
 
-      line((cx, 0), (cx, sy), stroke: 1.5pt + c-forza)
+      line((cx - 0.06, 0), (cx - 0.06, 0.06), (cx, 0.06), stroke: 0.55pt + c-forza)
+      line((cx, 0), (cx, sy), stroke: (paint: c-forza, dash: "dashed", thickness: 1.35pt))
       line((1, 0), (1, ty), stroke: 1.5pt + c-vel)
 
-      arc((0.28, 0), start: 0deg, stop: ang, radius: 0.28, stroke: 0.75pt + c-geo)
-      content((0.38, 0.13), text(size: 8pt)[$x$])
+      arc((0.26, 0), start: 0deg, stop: ang, radius: 0.26, stroke: 0.75pt + c-geo)
+      content((0.35, 0.14), text(size: 8pt)[$x$])
 
       for pt in ((0, 0), (1, 0), (cx, sy), (cx, 0), (1, ty)) {
         circle(pt, radius: 0.025, fill: c-geo, stroke: none)
       }
 
-      content((-0.11, -0.10), text(size: 8pt)[$O$])
-      content((1.03, -0.11), text(size: 8pt)[$A(1,0)$])
-      content((cx, -0.10), text(size: 8pt)[$H$])
+      content((-0.11, -0.11), text(size: 8pt)[$O$])
+      content((cx - 0.05, -0.11), text(size: 8pt)[$H$])
+      content((1.09, -0.11), text(size: 8pt)[$A(1,0)$])
       content((cx - 0.07, sy + 0.10), text(size: 8pt)[$P$])
       content((1.09, ty + 0.06), text(size: 8pt)[$T$])
 
       content((cx - 0.16, sy * 0.45), text(size: 8pt, fill: c-forza)[$sin x$])
-      content((1.18, ty * 0.50), text(size: 8pt, fill: c-vel)[$tan x$])
-      content((0.91, 0.34), text(size: 8pt, fill: c-norm)[$x$])
+      content((1.19, ty * 0.50), text(size: 8pt, fill: c-vel)[$tan x$])
+      content((0.91, 0.56), text(size: 8pt, fill: c-norm)[$x$])
     })
   ]
   #dida[Confronto geometrico sulla circonferenza goniometrica per $x in (0, pi/2)$: $"Area"(O A P) < "Area"("settore" O A P) < "Area"(O A T)$, da cui $sin x < x < tan x$.]

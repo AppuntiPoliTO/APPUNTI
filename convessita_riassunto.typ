@@ -303,7 +303,7 @@ Concludiamo illustrando come la conoscenza simultanea dei segni di $f'$ e $f''$ 
       content((0.18, 1.78), text(size: 8.5pt)[$y$])
 
       line((-0.65, -0.65 * sy), (0.65, 0.65 * sy), stroke: (paint: c-vel, dash: "dashed", thickness: 0.85pt))
-      content((0.35, 1.56), text(size: 7.5pt, fill: c-vel)[$y = x$])
+      content((0.30, 1.42), text(size: 7.5pt, fill: c-vel)[$y = x$])
 
       let pts = range(0, 161).map(i => { let x = -4.2 + i * 8.4 / 160; (x, sy * x / (1 + x * x)) })
       line(..pts, stroke: 1.5pt + c-norm)
@@ -322,8 +322,8 @@ Concludiamo illustrando come la conoscenza simultanea dei segni di $f'$ e $f''$ 
       content((r3, -0.24), text(size: 7.5pt, fill: c-forza)[$sqrt(3)$])
       content((-r3, 0.24), text(size: 7.5pt, fill: c-forza)[$-sqrt(3)$])
 
-      content((1.22, sy * 0.5 + 0.24), text(size: 7.5pt, fill: c-vel)[$"Max" (1, 1/2)$])
-      content((-1.32, -sy * 0.5 - 0.24), text(size: 7.5pt, fill: c-vel)[$"Min" (-1, -1/2)$])
+      content((1.25, sy * 0.5 + 0.26), text(size: 7.5pt, fill: c-vel)[$"Max" (1, 1/2)$])
+      content((-1.62, -sy * 0.5 - 0.25), text(size: 7.5pt, fill: c-vel)[$"Min" (-1, -1/2)$])
       content((r3 + 0.62, sy * f3 + 0.16), text(size: 7pt, fill: c-forza)[flesso])
       content((-r3 - 0.62, -sy * f3 - 0.18), text(size: 7pt, fill: c-forza)[flesso])
     })

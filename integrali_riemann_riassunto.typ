@@ -456,7 +456,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
       G''(x) = -2 x e^(-x^2)(x^2 - 1) + 2 x e^(-x^2) = 2 x e^(-x^2)(2 - x^2).
     $
     Studiando il segno di $x(2 - x^2)$, $G$ è *strettamente convessa* su $(-infinity, -sqrt(2))$, $(0, sqrt(2))$ e *strettamente concava* su $(-sqrt(2), 0)$, $(sqrt(2), +infinity)$, con tre punti di flesso alle ascisse $x = -sqrt(2), 0, sqrt(2)$.
-  - *Comportamento all'infinito:* poiché $e^(-t^2)(t^2 - 1) in o(1/t^2)$ per $t -> plus.minus infinity$, entrambi i limiti $ell_(plus.minus) = lim_(x -> plus.minus infinity) G(x)$ esistono finiti (integrali impropri convergenti, Cap. 7), dotando $G$ di due asintoti orizzontali simmetrici $y = ell$ e $y = -ell$.
+  - *Comportamento all'infinito:* poiché $e^(-t^2)(t^2 - 1) in o(1/t^2)$ per $t -> plus.minus infinity$, entrambi i limiti $ell_(plus.minus) = lim_(x -> plus.minus infinity) G(x)$ esistono finiti (integrali impropri convergenti, Cap. 7), con $ell_- = +ell > 0$ (per $x -> -infinity$) ed $ell_+ = -ell < 0$ (per $x -> +infinity$, ove $ell = sqrt(pi)/4$), dotando $G$ di due asintoti orizzontali simmetrici $y = ell$ (a sinistra) e $y = -ell$ (a destra).
 ]
 
 #block(breakable: false)[
@@ -500,8 +500,8 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
       for (xv, yv) in ((-r2, g(-r2)), (0, -1), (r2, g(r2))) {
         circle((xv, y-top + sy1 * yv), radius: 0.055, fill: c-forza, stroke: none)
       }
-      content((-1.18, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
-      content((1.18, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$1$])
+      content((-1.25, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
+      content((1.21, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$1$])
       content((r2 + 0.34, y-top + sy1 * g(r2) + 0.2), text(size: 7pt, fill: c-forza)[$sqrt(2)$])
       content((-r2 - 0.42, y-top + sy1 * g(-r2) + 0.2), text(size: 7pt, fill: c-forza)[$-sqrt(2)$])
 

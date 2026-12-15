@@ -462,18 +462,18 @@ A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A
       #cetz.canvas(length: 0.48cm, {
         import cetz.draw: *
         line((-4.2, 0), (6.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
-        line((0, -2.5), (0, 6.2), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
+        line((0, -2.6), (0, 6.2), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
         content((6.7, -0.35), text(size: 7.5pt)[$x$])
 
-        line((2, -2.3), (2, 6.0), stroke: (paint: c-vel, dash: "dashed", thickness: 0.75pt))
+        line((2, -2.4), (2, 6.0), stroke: (paint: c-vel, dash: "dashed", thickness: 0.75pt))
         line((-4.0, 2), (6.2, 2), stroke: (paint: c-vel, dash: "dashed", thickness: 0.75pt))
         content((2.35, -0.45), text(size: 7.5pt, fill: c-vel)[$2$])
         content((-0.45, 2.3), text(size: 7.5pt, fill: c-vel)[$2$])
 
         let pts-l = range(0, 36).map(i => { let x = -4.0 + i * 3.5 / 35; (x, 2 + 5 / (x - 2)) })
         line(..pts-l, stroke: 1.35pt + c-norm)
-        let pts-neg = range(0, 28).map(i => { let x = -0.5 + i * 1.35 / 27; (x, 2 + 5 / (x - 2)) })
-        line(..pts-neg, stroke: (paint: c-aux, dash: "dotted", thickness: 0.8pt))
+        let pts-neg = range(0, 28).map(i => { let x = -0.5 + i * 1.38 / 27; (x, 2 + 5 / (x - 2)) })
+        line(..pts-neg, stroke: (paint: c-aux, dash: "dashed", thickness: 1.05pt))
         let pts-m = range(0, 36).map(i => { let x = -0.5 + i * 1.86 / 35; (x, calc.abs(2 + 5 / (x - 2))) })
         line(..pts-m, stroke: 1.35pt + c-norm)
         let pts-r = range(0, 36).map(i => { let x = 3.28 + i * 2.92 / 35; (x, 2 + 5 / (x - 2)) })
@@ -481,7 +481,7 @@ A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A
 
         circle((-0.5, 0), radius: 0.11, fill: c-vel, stroke: none)
         circle((0, 0.5), radius: 0.09, fill: c-norm, stroke: none)
-        content((-0.85, -0.55), text(size: 7pt)[$-1/2$])
+        content((-0.92, -0.58), text(size: 7pt)[$-1/2$])
         content((0.55, 0.65), text(size: 7pt)[$1/2$])
       })
       #v(2pt)
@@ -495,7 +495,7 @@ A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A
         let at2 = calc.atan(2).rad()
 
         line((-4.2, 0), (6.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
-        line((0, -0.7), (0, 5.2), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
+        line((0, -0.95), (0, 5.2), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
         content((6.7, -0.35), text(size: 7.5pt)[$x$])
 
         line((-4.0, sy * at2), (6.2, sy * at2), stroke: (paint: c-vel, dash: "dashed", thickness: 0.75pt))
@@ -514,11 +514,11 @@ A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A
 
         circle((-0.5, 0), radius: 0.11, fill: c-vel, stroke: none)
         circle((2, sy * pi2), radius: 0.12, fill: white, stroke: 1.1pt + c-norm)
-        content((-0.85, -0.52), text(size: 7pt)[$-1/2$])
+        content((-0.68, -0.68), text(size: 7pt)[$-1/2$])
       })
       #v(2pt)
       #text(size: 8.5pt)[$(arctan compose g)(x)$]
     ],
   )
-  #dida[Costruzione di $g(x) = abs((2x+1)/(x-2))$ per ribaltamento del ramo negativo (punteggiato) e sua composizione con $arctan$.]
+  #dida[Costruzione di $g(x) = abs((2x+1)/(x-2))$ per ribaltamento del ramo negativo (tratteggiato) e sua composizione con $arctan$.]
 ]
