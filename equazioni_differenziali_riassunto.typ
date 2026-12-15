@@ -179,7 +179,7 @@ Prima di dividere per $g(y)$ occorre sempre cercare eventuali zeri di $g$: se in
 
 #nota-attenzione(titolo: "Attenzione — Soluzioni costanti e intervallo massimale")[
   1. Non dividere mai per $g(y)$ senza avere prima elencato le soluzioni costanti $g(k) = 0$.
-  2. La soluzione di un Problema di Cauchy è sempre definita su un *intervallo*: scegli *solo* il componente connesso che contiene $t_0$ (es. $(-sqrt(2), sqrt(2))$ per $t_0 = 0$, mai $RR without {plus.minus sqrt(2)}$!).
+  2. La soluzione di un Problema di Cauchy è sempre definita su un *intervallo*: scegli *solo* la componente connessa che contiene $t_0$ (es. $(-sqrt(2), sqrt(2))$ per $t_0 = 0$, mai $RR without {plus.minus sqrt(2)}$!).
 ]
 
 È fondamentale insistere su questa seconda precauzione, perché nelle equazioni non lineari accade spesso che una soluzione diverga all'infinito in un *tempo finito* (esplosione in tempo finito), fenomeno impossibile nelle equazioni lineari a coefficienti continui.
@@ -207,7 +207,7 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
     $
       y(t) = - 2 / (t^2 - 2) quad "con asintoti verticali in " t = plus.minus sqrt(2),
     $
-    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unico componente connesso $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito!).
+    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unica componente connessa $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito!).
 ]
 
 #esempio(titolo: [Esempio 2: $y' = y(1 - y)$ (curve integrali che non si intersecano)], breakable: true)[
@@ -404,7 +404,7 @@ In base al segno di $Delta$ si presentano tre casi:
    $
 
 #nota[
-  *Estensione alle EDO lineari di ordine $n$.* Per un'equazione lineare omogenea di ordine $n$ ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$) a coefficienti costanti, lo spazio delle soluzioni ha dimensione $n$ ed è generato dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ciascuna radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ciascuna coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
+  *Estensione alle EDO lineari di ordine $n$.* Per $y^((n)) + a_1(t) y^((n-1)) + dots.c + a_n(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $n$ condizioni $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale della completa è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ soluzioni linearmente indipendenti dell'omogenea. Nel caso *a coefficienti costanti* ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$), tale base è generata dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ogni radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
 ]
 
 #dimostrazione(titolo: [Verifica del Caso 2 ($Delta = 0$): $phi.alt_2(t) = t e^(z_1 t)$ è soluzione], breakable: false)[

@@ -166,6 +166,11 @@ Dato $x in RR$, il *valore assoluto* (o modulo) è $|x| = x$ se $x >= 0$, e $|x|
 4. *disuguaglianza triangolare:* $|x + y| <= |x| + |y|$;
 5. *disuguaglianza triangolare inversa:* $abs(|x| - |y|) <= |x + y|$ (e quindi anche $abs(|x| - |y|) <= |x - y|$).
 
+Per ogni $a > 0$ e $x_0 in RR$, le disequazioni con valore assoluto traducono direttamente l'appartenenza a intervalli o semirette:
+$
+  |x| <= a <==> x in [-a, a], quad |x| >= a <==> x in (-infinity, -a] union [a, +infinity), quad |x - x_0| <= a <==> x in [x_0 - a, x_0 + a].
+$
+
 // ============================================================
 == Potenze, fattoriale, binomio di Newton, radici e logaritmi
 // ============================================================
@@ -332,10 +337,10 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
   - *Composizione:* supposto $op("Im") f subset.eq dom g$ (con domini simmetrici rispetto a $0$), se $f$ è *pari* allora $g compose f$ è *sempre pari* (qualunque sia $g$, poiché $g(f(-x)) = g(f(x))$); se invece $f$ è *dispari*, allora $g compose f$ è pari se $g$ è pari, ed è dispari se $g$ è dispari (nulla si può dire se $g$ non ha simmetrie, es. $e^x$).
 - *periodicità:* dato $T > 0$, $f$ è *$T$-periodica* su $A$ se per ogni $x in A$ si ha $x plus.minus T in A$ e $f(x + T) = f(x)$. Il più piccolo $T > 0$ per cui ciò vale, se esiste, è detto *periodo minimo* (o *fondamentale*) di $f$ (la funzione costante o la funzione di Dirichlet non possiedono periodo minimo).
 
-*Proposizione 0.5.2 (Periodi multipli e riscalamento).* _Se $f : A -> RR$ è $T$-periodica, allora $f$ è anche $(k T)$-periodica per ogni $k in NN_+$. Inoltre, per ogni $alpha != 0$, la funzione $g(x) = f(alpha x)$ definita su $A / alpha = {x in RR : alpha x in A}$ è periodica di periodo $T / |alpha|$._
+*Proposizione 0.5.2 (Periodi multipli e riscalamento).* _Se $f : A -> RR$ è $T$-periodica, allora $f$ è anche $(k T)$-periodica per ogni $k in NN_+$. Inoltre, per ogni $alpha != 0$, la funzione $g(x) = f(alpha x)$ definita su $A / alpha = {x in RR : alpha x in A}$ è periodica di periodo $T / abs(alpha)$ (e, se $T$ è il periodo minimo di $f$, allora $T / abs(alpha)$ è il periodo minimo di $g$)._
 
 #dimostrazione(titolo: "Dimostrazione", breakable: false)[
-  La proprietà $f(x + k T) = f(x)$ segue immediatamente per induzione su $k >= 1$ ($f(x + (k+1)T) = f((x + k T) + T) = f(x + k T) = f(x)$). Posto poi $T' = T / |alpha| > 0$, per ogni $x in A / alpha$ si ha $alpha x in A$, quindi $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (ossia $x plus.minus T' in A / alpha$) e $g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x)$.
+  La proprietà $f(x + k T) = f(x)$ segue immediatamente per induzione su $k >= 1$ ($f(x + (k+1)T) = f((x + k T) + T) = f(x + k T) = f(x)$). Posto poi $T' = T / abs(alpha) > 0$, per ogni $x in A / alpha$ si ha $alpha x in A$, quindi $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (ossia $x plus.minus T' in A / alpha$) e $g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x)$. Se poi $g$ ammettesse un periodo $0 < tilde(T) < T'$, la stessa proprietà applicata a $f(y) = g(y / alpha)$ darebbe per $f$ il periodo $abs(alpha) tilde(T) < T$, impossibile quando $T$ è minimo.
 ]
 
 // ============================================================
@@ -430,7 +435,7 @@ A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A
 
 *Simmetrie rispetto a rette e punti traslati:* generalizzando parità e disparità rispetto all'origine, $f$ è *simmetrica rispetto alla retta verticale $x = k$* se e solo se (con dominio simmetrico rispetto a $k$) soddisfa $f(2k - x) = f(x)$ (equivalentemente $f(k + h) = f(k - h)$), mentre è *simmetrica rispetto al punto $(k, 0)$* se e solo se soddisfa $f(2k - x) = -f(x)$ (equivalentemente $f(k + h) = -f(k - h)$).
 
-#nota-attenzione(titolo: "Attenzione — Ordine delle trasformazioni su asse x")[
+#nota-attenzione(titolo: [Attenzione — Ordine delle trasformazioni su asse $x$])[
   Per ottenere $f(a x + b)$ con $a > 0$ da $f(x)$, conviene prima fattorizzare $f(a(x + b/a))$: una traslazione seguita da un riscalamento *non* coincide con il riscalamento seguito dalla stessa traslazione. Ad esempio $f(2x - 4) = f(2(x - 2))$ contrae di $1/2$ e poi trasla a destra di $2$ (non di $4$!).
 ]
 
@@ -444,6 +449,6 @@ A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A
      - partiamo dall'iperbole equilatera $y = 1/x$;
      - dilatiamo verticalmente di un fattore $5$ ottenendo $5/x$;
      - trasliamo a destra di $2$ e in alto di $2$ ottenendo $f(x) = 2 + 5/(x - 2)$ (asintoto verticale $x = 2$, asintoto orizzontale $y = 2$, zero in $x = -1/2$ e intersezione con l'asse $y$ in $(0, -1/2)$);
-     - applichiamo il modulo $|f(x)|$: per $x in (-1/2, 2)$ la funzione è negativa e viene ribaltata sopra l'asse $x$ (formando una cuspide verso l'alto in $(-1/2, 0)$ e passando per $(0, 1/2)$), mentre resta invariata su $(-infinity, -1/2]$ e $(2, +infinity)$.
+     - applichiamo il modulo $|f(x)|$: per $x in (-1/2, 2)$ la funzione è negativa e viene ribaltata sopra l'asse $x$ (formando un *punto angoloso* in $(-1/2, 0)$, con vertice verso il basso e pendenze laterali $minus.plus 4/5$, e passando per $(0, 1/2)$), mentre resta invariata su $(-infinity, -1/2]$ e $(2, +infinity)$.
   3. *Composizione con $arctan$:* poiché $op("Im")(g) = [0, +infinity) subset.eq dom(arctan) = RR$ e $arctan$ è strettamente crescente su $[0, +infinity)$ con valori in $[0, pi/2)$, la composta $(arctan compose g)(x) = arctan abs((2x + 1)/(x - 2))$ mantiene gli stessi intervalli di monotonia e lo zero angoloso in $-1/2$, tende a $pi/2$ per $x -> 2$ e ad $arctan 2$ per $x -> plus.minus infinity$.
 ]

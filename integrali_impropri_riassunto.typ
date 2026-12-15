@@ -282,7 +282,7 @@ In pratica conviene sostituire espressioni complicate con la loro *parte princip
   Restano così provati tutti e tre i punti del criterio del confronto asintotico.
 ]
 
-*Corollario 7.4.2 (Criterio in notazione $cal(O)$ grande).* _Sia $f$ localmente integrabile su $[a, +infinity)$. Se esiste $alpha > 1$ tale che $f(x) in cal(O)(1 / x^alpha)$ per $x -> +infinity$ (ossia $|f(x)| <= M / x^alpha$ definitivamente per un'opportuna costante $M > 0$), allora $integral_a^(+infinity) f(x) dif x$ converge assolutamente. Analogamente, in un intorno destro (risp. sinistro) di una singolarità finita $c$, se esiste $alpha < 1$ tale che $f(x) in cal(O)(1 / |x - c|^alpha)$ per $x -> c$, allora l'integrale di seconda specie converge assolutamente._
+*Corollario 7.4.2 (Criterio in notazione $cal(O)$ grande).* _Sia $f$ localmente integrabile su $[a, +infinity)$. Se esiste $alpha > 1$ tale che $f(x) in cal(O)(1 / x^alpha)$ per $x -> +infinity$ (ossia $|f(x)| <= M / x^alpha$ definitivamente per un'opportuna costante $M > 0$), allora $integral_a^(+infinity) f(x) dif x$ converge assolutamente. Analogamente, in un intorno destro (risp. sinistro) di una singolarità finita $c$, se esiste $alpha < 1$ tale che $f(x) in cal(O)(1 / abs(x - c)^alpha)$ per $x -> c$, allora l'integrale di seconda specie converge assolutamente._
 
 Quando l'integranda si annulla proprio come $1/x$ moltiplicata per una potenza di $log x$, il confronto con $1/x^beta$ non conclude perché $1/(x log x)$ sta strettamente tra $1/x$ e $1/x^(1+epsilon)$: il calcolo diretto della primitiva fornisce la scala logaritmica di riferimento.
 

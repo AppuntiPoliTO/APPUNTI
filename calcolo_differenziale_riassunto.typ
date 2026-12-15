@@ -610,7 +610,7 @@ Come applicazione diretta di de l'Hôpital al rapporto incrementale $(f(x) - f(x
 *Proposizione 2.7.3 (Discontinuità di $f'$).* _Sia $f$ derivabile su un intorno completo $B(x_0)$. Se $f'$ è discontinua in $x_0$, allora almeno uno dei due limiti laterali $lim_(x -> x_0^-) f'(x)$ o $lim_(x -> x_0^+) f'(x)$ *non esiste* (esclusi anche $plus.minus infinity$)._
 
 #dimostrazione(titolo: "Dimostrazione", breakable: false)[
-  Se per assurdo esistessero entrambi i limiti laterali $ell_1, ell_2 in Rbar$, per il Teorema del tappabuchi varrebbero $f'_-(x_0) = ell_1$ e $f'_+(x_0) = ell_2$. Ma $f$ è *derivabile* in $x_0$ (quindi $f'_-(x_0) = f'_+(x_0) = f'(x_0) in RR$), da cui seguirebbe $ell_1 = ell_2 = f'(x_0)$, rendendo $f'$ continua in $x_0$: contraddizione.
+  Se per assurdo esistessero entrambi i limiti laterali $ell_1, ell_2 in Rbar$, per il Teorema del tappabuchi i limiti sinistro e destro del rapporto incrementale in $x_0$ varrebbero rispettivamente $ell_1$ e $ell_2$. Poiché $f$ è *derivabile* in $x_0$, tali limiti devono essere finiti e coincidere con $f'(x_0) in RR$, da cui seguirebbe $ell_1 = ell_2 = f'(x_0)$, rendendo $f'$ continua in $x_0$: contraddizione.
 ]
 
 #domanda-esame(numero: 22)[Data la funzione $f(x) = (e^x tan x) dot |x - pi|$, stabilire se $f$ è derivabile in $x_0 = pi$ e se $x_0 = pi$ è un punto di estremo locale (massimo o minimo), motivando rigorosamente la risposta.]

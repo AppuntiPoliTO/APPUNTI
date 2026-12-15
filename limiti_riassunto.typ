@@ -48,7 +48,7 @@ Dato un insieme $A subset.eq RR$ e un punto $xbar in Rbar$, la relazione geometr
     forall B(xbar), quad B(xbar) inter A without {xbar} != emptyset.
   $
   In questo caso esistono punti di $A$ arbitrariamente vicini a $xbar$, ma $xbar$ può non appartenere ad $A$. Analogamente, $xbar$ è *punto di accumulazione da destra* (risp. *da sinistra*) se ogni intorno destro $B_delta^+ (xbar)$ (risp. sinistro $B_delta^- (xbar)$) contiene punti di $A$ diversi da $xbar$.
-- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$, ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$ (o equivalentemente $partial A$).
+- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$ (o $A^c$), ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$ (o equivalentemente $partial A$).
 
 Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione finiti è $[0, 1]$ (si noti che $0 in.not A$ ma $0$ è comunque punto di accumulazione da destra di $A$). Per l'insieme $QQ$, invece, ogni numero reale è di accumulazione e ogni punto di $RR$ è anche di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali.
 
@@ -65,7 +65,7 @@ Le nozioni puntuali appena introdotte permettono di classificare i sottoinsiemi 
   $
   Un insieme $A subset.eq RR$ è *denso* in $RR$ se $overline(A) = RR$ (cioè ogni intorno aperto di qualunque reale contiene punti di $A$: per il Teorema 0.2.2, sia $QQ$ sia $RR without QQ$ sono densi in $RR$).
 - *Insieme compatto:* in $RR$ (Teorema di Heine-Borel) un insieme $K subset.eq RR$ è *compatto* se e solo se è *chiuso e limitato* (il prototipo è l'intervallo chiuso e limitato $[a, b]$).
-- *Insieme localmente finito:* un insieme $S subset.eq RR$ si dice *localmente finito* se ogni $x in RR$ possiede un intorno $B(x)$ tale che $S inter B(x)$ è finito (equivalentemente, $S$ non possiede alcun punto di accumulazione al finito, ossia $D(S) = emptyset$). Ogni insieme finito è localmente finito, così come $ZZ$; al contrario ${1/n : n in NN_+}$ non è localmente finito perché $0$ è di accumulazione.
+- *Insieme localmente finito:* un insieme $S subset.eq RR$ si dice *localmente finito* se ogni $x in RR$ possiede un intorno $B(x)$ tale che $S inter B(x)$ è finito (equivalentemente, $S inter [a, b]$ è finito per ogni intervallo chiuso e limitato $[a, b]$, ossia $S$ non possiede punti di accumulazione al finito, $D(S) = emptyset$). Ogni insieme finito è localmente finito, così come $ZZ$; al contrario ${1/n : n in NN_+}$ non è localmente finito perché $0$ è di accumulazione.
 
 *Proposizione 1.1.2 (Punti di accumulazione e cardinalità).* _Se $A subset.eq RR$ possiede almeno un punto di accumulazione $xbar in Rbar$, allora $A$ è un insieme infinito._
 
@@ -495,7 +495,7 @@ Poiché $f$ è limitata, esiste $K > 0$ tale che $-K <= f(x) <= K$ nell'intorno 
 Una *successione* è una funzione $a : NN -> RR$ (o definita su ${n in NN : n >= n_0}$), indicata con $a_n$. L'unico punto di accumulazione di $NN$ in $Rbar$ è $+infinity$, quindi per le successioni ha senso studiare esclusivamente $lim_(n -> +infinity) a_n$. Tutte le definizioni di limite e i teoremi generali già visti valgono immutati scegliendo intorni $B(+infinity) = (M, +infinity)$.
 
 - *Proprietà definitiva e frequente:* una successione soddisfa una proprietà *definitivamente* se esiste $N in NN$ tale che la proprietà vale per ogni $n > N$ (i primi finiti termini non alterano mai il limite); la soddisfa *frequentemente* se per ogni $N in NN$ esiste almeno un indice $n > N$ in cui essa vale.
-- *Limitatezza e sottosuccessioni:* ogni successione *convergente* è necessariamente *limitata*. Una *sottosuccessione* $a_(n_k)$ è estratta tramite una successione strettamente crescente di indici $n_1 < n_2 < dots$: se $a_n -> ell in Rbar$, ogni sua sottosuccessione converge a $ell$; inoltre *ogni successione reale ammette almeno una sottosuccessione monotona*.
+- *Limitatezza e sottosuccessioni:* ogni successione *convergente* è necessariamente *limitata*. Una *sottosuccessione* $a_(n_k)$ è estratta tramite una successione strettamente crescente di indici $n_1 < n_2 < dots$: se $a_n -> ell in Rbar$, ogni sua sottosuccessione converge a $ell$; inoltre *ogni successione reale ammette almeno una sottosuccessione monotona*. Vale in particolare il *criterio pari/dispari*: $exists lim_(n -> +infinity) a_n = ell <==> lim_(k -> +infinity) a_(2k) = lim_(k -> +infinity) a_(2k+1) = ell$ (chiave per $(-1)^n$ e $q^n$ con $q <= -1$).
 - *Teorema di Bolzano-Weierstrass:* ogni successione *limitata* ammette almeno una sottosuccessione convergente. (Questo risultato sostituisce, sui numeri reali, l'assenza di limite quando una successione oscilla dentro un intervallo chiuso e limitato, ed è la chiave della dimostrazione di Weierstrass.)
 - *Successioni e funzioni monotone:* una successione monotona $(a_n)$ ammette sempre limite in $Rbar$ (uguale a $sup_(n in NN) a_n$ se crescente, a $inf_(n in NN) a_n$ se decrescente); in particolare, ogni successione (definitivamente) monotona e limitata converge.
 
@@ -831,7 +831,7 @@ Sia $f : A -> RR$:
   $
     m = lim_(x -> +infinity) f(x) / x in RR without {0} quad "e" quad q = lim_(x -> +infinity) (f(x) - m x) in RR
   $
-  (e analogamente per $x -> -infinity$). Si noti che l'asintoto orizzontale e l'asintoto obliquo per $x -> +infinity$ si escludono a vicenda.
+  (e analogamente per $x -> -infinity$). Si noti che l'asintoto orizzontale e l'asintoto obliquo per $x -> +infinity$ si escludono a vicenda. Come *condizione necessaria*, se $f$ ammette asintoto obliquo per $x -> plus.minus infinity$ allora $f$ ha ordine di infinito $1$ rispetto a $x$; il *viceversa è falso* (ad es. $f(x) = x + log x$ ha ordine $1$ rispetto a $x$, ma $f(x) - x = log x -> +infinity$, quindi non possiede asintoto obliquo).
 
 #esempio(titolo: "Esempio: ricerca dell'asintoto obliquo")[
   Studiamo gli asintoti di $f(x) = sqrt(x^2 + 2x)$ per $x -> +infinity$ e $x -> -infinity$. Per $x -> +infinity$ si ha $f(x) -> +infinity$, quindi cerchiamo un eventuale asintoto obliquo:
@@ -954,7 +954,7 @@ La dimostrazione per bisezione non è soltanto teorica, ma fornisce anche un alg
 
 Negli esercizi d'esame, il Teorema degli zeri si applica spesso anche su intervalli *illimitati* come $RR$ o $(0, +infinity)$: se $f : RR -> RR$ è continua e soddisfa $lim_(x -> -infinity) f(x) < 0$ e $lim_(x -> +infinity) f(x) > 0$, esistono due numeri reali $a < b$ tali che $f(a) < 0$ e $f(b) > 0$, sicché il teorema applicato a $[a, b]$ assicura almeno uno zero su $RR$.
 
-Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo (ad es. $f'(x) > 0$ ovunque), che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) e $f'(x) = e^x + 1 > 0$, sicché lo zero $c in (-1, 0)$ è *unico*.
+Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo (ad es. $f'(x) > 0$ ovunque), che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) e $f'(x) = e^x + 1 > 0$, sicché lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
 
 #dimostrazione(titolo: "Dimostrazione (metodo di bisezione)")[
   Supponiamo $f(a) < 0$ e $f(b) > 0$ (il caso opposto segue applicando il ragionamento a $-f$), e poniamo $a_0 = a$, $b_0 = b$.
