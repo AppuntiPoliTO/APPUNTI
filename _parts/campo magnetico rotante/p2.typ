@@ -9,7 +9,7 @@ Alimentiamo le fasi statoriche $U$, $V$ e $W$ (sfasate di $2 pi \/ 3$) con #ipot
 
 Con $p$ gruppi di bobine per fase al traferro si hanno $p$ *coppie polari* ($2 p$ poli alternati). Un periodo elettrico (una coppia Nord–Sud) copre $2 pi \/ p "rad"$ ($360 degree \/ p$ meccanici), ossia $180 degree$ meccanici per $4$ poli ($p = 2$).
 
-#figure(include "../../figs/me-c7-p2-01.typ")
+#img-flag("me-c7-p2-01", pagina: 6, src: "page_5_image_5.jpg", kind: "diagram", caption: [Avvolgimento a $p = 2$ coppie polari ($4$ poli) e f.m.m. su un giro meccanico $2 pi$.], desc: "Schema a due pannelli per un avvolgimento a $p = 2$ coppie polari. A sinistra: sezione trasversale con quattro gruppi di conduttori al traferro (entranti in alto e in basso, uscenti a destra e a sinistra), poli rotorici alternati $N$, $S$, $N$, $S$, linee di campo tratteggiate e angolo $alpha$. A destra: f.m.m. in funzione di $alpha$ su un giro meccanico $2 pi$, con onda quadra rossa di periodo $2 pi / p = pi$ e ampiezza $(N_1 I) / (2 p)$ e fondamentale tratteggiata di ampiezza $2 / pi dot (N_1 I) / p$.")
 
 Con l'*angolo elettrico* $p alpha$, #ipotesi[valgono le relazioni bipolari sostituendo $alpha$ con $p alpha$]; a traferro $l_t$ costante:
 $ B_(t, "tot") (alpha, t) = 3 / 2 mu_0 (N'_1 hat(I)) / l_t sin (p alpha - omega t) $
