@@ -1,0 +1,1540 @@
+#import "@preview/cetz:0.3.4": canvas, draw
+#set page(paper: "a4", margin: 1.5cm, numbering: "1", number-align: bottom + right)
+#set text(lang: "it", size: 11pt)
+#set par(justify: true)
+#set heading(numbering: "1.")
+#show heading: set block(sticky: true)
+
+#let nota(body) = block(
+  width: 100%, fill: luma(240), inset: 8pt, radius: 3pt, breakable: false, body,
+)
+#let circ = sym.degree
+#let varphi = $phi$
+#let varepsilon = $epsilon$
+#let fit-box(body) = layout(size => {
+  let m = measure(body)
+  let k = if m.width > 0pt { calc.min(1, size.width / m.width) } else { 1 }
+  scale(k * 100%, body, reflow: true)
+})
+
+= *Resistenza a Fatica dei Materiali e dei Componenti*
+
+== Introduzione al cedimento a fatica <introduzione-al-cedimento-a-fatica>
+
+Il cedimento a fatica si verifica in modo silente, senza macro-deformazioni plastiche premonitrici che possano fungere da allarme. Il danneggiamento progredisce all'interno del materiale senza manifestazioni esterne visibili fino al collasso finale, che risulta repentino, irreversibile e spesso catastrofico. Progettare componenti soggetti a carichi variabili nel tempo utilizzando esclusivamente i limiti di resistenza statica (snervamento o rottura) sottovaluta gravemente il problema, poiché l'applicazione di *carichi non costanti nel tempo* — in particolare sollecitazioni ad andamento *ciclico* — può condurre alla rottura anche quando la tensione massima raggiunta $sigma_"max"$ rimane nettamente inferiore al *carico unitario di snervamento* del materiale, nel caso di comportamento *duttile* e
+al *carico unitario di rottura* del materiale, nel caso di comportamento *fragile*.
+
+
+Per un materiale metallico *duttile*, il fenomeno della fatica introduce dunque una duplice anomalia rispetto al comportamento statico:
+1. *Abbassamento della soglia di cedimento:* la rottura si verifica per ampiezze di sollecitazione che sono ben al di sotto della tensione di snervamento statico ($sigma_"max" < sigma_s$).
+2. *Inversione del comportamento meccanico a rottura:* pur essendo il materiale intrinsecamente duttile, sotto carichi affaticanti esso non sviluppa una riserva di plasticizzazione macroscopica e manifesta una *frattura di carattere fragile*.
+
+
+
+
+
+=== Condizioni di innesco ed esempio classico della flessione rotante
+
+Per comprendere correttamente quando un organo meccanico è soggetto a fatica, è fondamentale osservare lo stato di sollecitazione dal punto di vista *locale del singolo elemento di materiale* e non soltanto dal punto di vista del sistema di riferimento fisso esterno. Le condizioni che determinano l'instaurarsi della fatica sono infatti due:
+1. l'applicazione di un *carico variabile nel tempo* (su una struttura ferma o in movimento);
+2. l'applicazione di un *carico costante nel tempo (statico)* rispetto al quale la struttura compie un *moto ciclico*, come la rotazione.
+
+
+Il caso studiato da *August Wöhler*  è quello degli *assali ferroviari* (o, più in generale, di un *albero in rotazione* soggetto a carichi trasversali):
+- Le forze trasmesse dalle sospensioni del vagone alle estremità dell'assale sono sostanzialmente *statiche* (costanti nel tempo e dirette verticalmente verso il basso), ma la sezione resistente dell'albero ruota continuamente sotto di esse.
+- Osservando la sezione trasversale nello spazio fisso, il momento flettente costante $M_f$ genera il classico diagramma lineare di tensione normale $sigma$ previsto dalla teoria della flessione: le fibre da un lato dell'asse neutro sono sollecitate a trazione ($sigma > 0$), quelle sull'asse neutro sono scariche ($sigma = 0$) e quelle sul lato opposto sono sollecitate a compressione ($sigma < 0$)
+  Localmente, dunque, il materiale subisce una tensione variabile nel tempo con legge sinusoidale:
+$ sigma(t) = sigma_"max" sin(omega t) $
+
+
+
+
+#figure(
+  fit-box(include "figs/fatica/fatica-fig01.typ"),
+)
+
+
+
+
+La condizione dell'assale di Wöhler si riproduce in laboratorio con la *macchina a flessione rotante* su quattro appoggi (momento flettente costante nel tratto calibrato centrale). Due fenomeni critici emergono dalla prova:
+
+
+#block(breakable: false )[*Influenza della frequenza di carico e fatica termomeccanica:* a velocità corrette, la rottura di un provino d'acciaio richiede milioni di cicli senza alterazioni visibili fino al collasso. Se però la frequenza di rotazione è eccessiva, lo *smorzamento strutturale interno* dissipa calore non smaltibile, portando il tratto centrale all'incandescenza: alla fatica meccanica si sovrappone così una *fatica termica* che conduce al collasso in pochi secondi.
+
+*Influenza degli intagli:* brusche variazioni di sezione (*intagli*, come spallamenti, fori, gole o cave) generano severi picchi locali di tensione proprio nello strato superficiale in cui nuclea il danno, riducendo drasticamente la resistenza a fatica.]
+
+
+=== Ciclo di sollecitazione e parametrizzazione <ciclo-di-sollecitazione-e-parametrizzazione>
+
+Sotto l'ipotesi di sollecitazione periodica, si definisce *ciclo di fatica* il minimo intervallo temporale completo durante il quale la tensione aumenta, diminuisce e ritorna al valore e alla tendenza di partenza. La durata di vita del componente viene espressa tramite il *numero di cicli* $N$ sopportati fino a rottura.
+
+
+
+Per quanto riguarda il parametro di sollecitazione, nella maggior parte delle applicazioni ingegneristiche la caratterizzazione avviene *in termini di tensione* ($sigma$). Tuttavia, nei problemi di *fatica a basso numero di cicli* (o fatica oligociclica), in cui i carichi applicati sono così elevati da indurre la rottura dopo pochi cicli coinvolgendo direttamente il campo  plastico del materiale, è necessario ricorrere a una parametrizzazione *in termini di deformazione* ($varepsilon$).
+#v(1em)
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    Per definire compiutamente un ciclo di fatica periodico, abbiamo bisogno di tre grandezze fondamentali: un parametro relativo al tempo (il numero di cicli) e due parametri relativi alla tensione (o deformazione). Come mostrato nella figura a fianco, un ciclo generico oscilla tra due valori estremi.
+    
+    I parametri operativi di base che definiscono gli estremi del ciclo sono:
+    - $N$: Numero di cicli (parametro temporale).
+    - $sigma_"max"$: Tensione massima raggiunta nel ciclo.
+    - $sigma_"min"$: Tensione minima raggiunta nel ciclo.
+  ],
+  [
+    #fit-box(include "figs/fatica/fatica-fig02.typ")
+  ]
+)
+#v(1em)
+
+A partire da questi valori estremi, la normativa definisce due parametri derivati, molto più utili per i calcoli di resistenza. Il primo inquadra il comportamento "statico" del sistema, il secondo l'ampiezza della fluttuazione dinamica:
+
+     $ sigma_m : "Tensione media." quad quad quad sigma_m = (sigma_"max" + sigma_"min") / 2 $
+     $ sigma_a: "Tensione alternata" quad quad quad sigma_a = (sigma_"max" - sigma_"min") / 2 $
+
+Possiamo inoltre definire l'escursione tensionale totale (o campo di tensione) come la distanza tra il picco massimo e il minimo:
+$ Delta sigma = sigma_"max" - sigma_"min" = 2 sigma_a $
+
+
+Nella letteratura moderna e nelle normative tecniche vigenti si preferisce tuttavia esprimere i calcoli e i diagrammi di resistenza direttamente in funzione della tensione alternata $sigma_a$ (pari alla semiampiezza picco-picco dell'onda armonica) e della tensione media $sigma_m$ (che rappresenta la componente statica o *bias* del segnale).
+
+Per classificare la severità del ciclo si definiscono due rapporti adimensionali fondamentali: il *rapporto di tensione* $R$ e il *rapporto di ampiezza* $R_a$, legati biunivocamente dalle relazioni:
+$ R = frac(sigma_"min", sigma_"max"), quad R_a = frac(sigma_a, sigma_m) = frac(1 - R, 1 + R) arrow.l.r.double R = frac(1 - R_a, 1 + R_a) $
+
+=== Classificazione dei cicli di sollecitazione notevoli
+In funzione della posizione del ciclo di tensione rispetto all'asse temporale (e dunque dei valori assunti da $sigma_m$, $sigma_"min"$, $sigma_"max"$ e dal rapporto di ciclo $R$), la letteratura tecnica identifica alcune configurazioni notevoli di frequente impiego progettuale e sperimentazione:
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [1. *Ciclo alternato simmetrico (o ciclo di inversione):* è il ciclo impiegato da Wöhler nelle prove di flessione rotante. La componente statica è nulla e la tensione oscilla simmetricamente tra un massimo di trazione e un minimo di compressione di uguale modulo:
+],[#figure(
+  fit-box(include "figs/fatica/fatica-fig03.typ"))])
+$ sigma_m = 0, quad sigma_"max" = -sigma_"min" = sigma_a, quad R = frac(sigma_"min", sigma_"max") = -1, quad R_a = oo $
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [2. *Ciclo ripetuto dall'origine di trazione (o ciclo all'origine di trazione):* il ciclo si sviluppa interamente nel semipiano positivo (trazione) annullandosi periodicamente sull'asse temporale:
+],[#figure(
+  fit-box(include "figs/fatica/fatica-fig04.typ"))])
+$ sigma_"min" = 0, quad sigma_"max" = 2 sigma_a = 2 sigma_m > 0, quad R = frac(0, sigma_"max") = 0, quad R_a = 1 $
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [3. *Ciclo ripetuto dall'origine di compressione (o ciclo all'origine di compressione):* situazione duale alla precedente, in cui il ciclo si sviluppa nel semipiano negativo (compressione) con valore massimo nullo e valore minimo negativo di modulo pari al doppio dell'ampiezza alternata:
+],[#figure(
+  fit-box(include "figs/fatica/fatica-fig05.typ"))])
+$ sigma_"max" = 0, quad sigma_"min" = -2 sigma_a = 2 sigma_m < 0, quad R = lim_(sigma_"max" -> 0^-) frac(sigma_"min", sigma_"max") = -oo, quad R_a = -1 $
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [4. *Cicli pulsanti (di trazione o di compressione):* cicli nei quali la tensione non cambia mai segno né si annulla, rimanendo confinata nello stesso semipiano rispetto all'asse temporale:
+   - #text(fill:blue.transparentize(0%), weight: "bold")[*Ciclo pulsante di trazione:*]  $sigma_"min" > 0$ e $sigma_"max" > 0$ (con $0 < R < 1$).
+   - #text(fill:red.transparentize(10%), weight: "bold")[*Ciclo pulsante di compressione:*] $sigma_"min" < 0$ e $sigma_"max" < 0$ (con $1 < R < +oo$).],[#figure(
+  fit-box(include "figs/fatica/fatica-fig06.typ"))])
+
+#block(breakable: false)[== Danneggiamento <analisi-delle-rotture-per-fatica>
+
+*Caratteristiche Generali:* Il cedimento a fatica è un fenomeno intrinsecamente *permanente* (non esiste recupero del danno), *progressivo* (basato sull'accumulo del danno ciclo dopo ciclo) e fortemente *localizzato*. Il processo si divide rigorosamente in tre fasi temporali distinte:
+
+ *Fase 1: Nucleazione (o Innesco)* \
+  Si innesca sempre a livello superficiale. L'azione dei carichi dinamici produce scorrimenti microscopici che generano ondulazioni, intrusioni ed estrusioni. Queste alterano la regolarità microscopica agendo come micro-intagli, che concentrano le tensioni e fessurano il materiale.]
+
+
+Sotto l'azione di una sollecitazione ciclica $Delta F$, anche quando la tensione nominale è ampiamente inferiore al limite di snervamento del materiale, alcuni *grani cristallini superficiali favorevolmente orientati* reagiscono generando e muovendo *dislocazioni*. 
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+  Poiché il moto delle dislocazioni lungo i piani cristallini non è perfettamente reversibile tra la fase di carico e quella di scarico, l'accumulo dei cicli produce bande di scorrimento persistenti (*persistent slip bands*) che emergono in superficie sotto forma di *estrusioni* (*slipband extrusions*) e *intrusioni* (*ridges and grooves*), creando gradini e ondulazioni dell'ordine di $ mu"m"$. 
+  
+  Si tratta quindi di fenomeni di *natura plastica, ma strettamente localizzati* a livello microscopico, tanto che il comportamento globale (macroscopico) del componente rimane *ancora pienamente elastico*. Queste micro-irregolarità geometriche agiscono come severi innalzatori di tensione superficiali, rendendo la superficie incline alla fessurazione (innesco della micro-cricca).
+],[#figure(
+    fit-box(include "figs/fatica/fatica-fig07.typ"))])
+
+  Tale disordine microstrutturale si genera anche qualora la superficie metallica di partenza sia *perfettamente liscia e lappata a specchio* (priva di rugosità o difetti iniziali). Inoltre, l'effetto di concentrazione tensionale non è uniforme lungo il profilo ondulato: mentre sugli *apici* delle estrusioni sporgenti l'innalzamento tensionale è poco sensibile, sul fondo delle *gole* (intrusioni e rientranze a spigolo vivo) si crea un vero e proprio *intaglio occulto* fortemente localizzato, nel quale l'intensificazione delle tensioni supera localmente la resistenza del materiale provocando la micro-fessurazione iniziale.
+
+  
+
+- *Fase 2: Propagazione Stabile* \
+  Consiste nel progressivo avanzamento della microfrattura all'interno del materiale. Il continuo "martellamento" tra i lembi della cricca in apertura e chiusura appiattisce le asperità, generando una superficie *liscia e vellutata* (più lucente vicino all'innesco, dove i cicli di martellamento sono stati più numerosi). All'apice della cricca l'incrudimento locale (*blunting*) arrotonda l'apice stesso e devia leggermente il percorso di taglio; sulla superficie restano visibili le *"linee di spiaggia"* (_beachmarks_), segni permanenti che mappano arresti o variazioni macroscopiche del carico.
+
+- *Fase 3: Rottura Finale Instabile (Schianto)* \
+  Rappresenta il collasso istantaneo: quando la sezione residua non sopporta più il carico e supera la tenacità a frattura, i due lembi si separano di colpo senza martellamento. La zona di schianto appare *ruvida, scabrosa e fragile* anche nei materiali duttili (per la severa triassialità tensionale), separata dalla regione martellata da una *linea di demarcazione netta*; sui bordi liberi possono comparire *bordi di scorrimento a taglio* (*shear lips*, inclinati a $45^circ$) per stato di tensione piana locale.
+
+#block(breakable: false)[Osservando macroscopicamente la sezione di un componente ceduto a fatica, si individuano sei regioni caratteristiche:
+1. *Zona di nucleazione (innesco):* punto o area perimetrale di origine della cricca (difetti superficiali, spallamenti, usura).
+2. *Linee di arresto e di "spiaggia" (beachmarks):* bande concentriche attorno all'innesco che si propagano radialmente segnando le soste o variazioni di carico.
+3. *Zone con diversa granulosità:* rugosità crescente dall'innesco (fine e liscia) verso la zona di schianto (più grossolana).
+4. *"Bordi radiali" (ratchet marks):* gradini quasi radiali che si irradiano dal punto di nucleazione *come i raggi di un sole* quando più cricche su piani sfalsati si uniscono cambiando piano di propagazione.
+5. *Zona di rottura finale (schianto):* area ruvida e scabrosa di collasso statico istantaneo.
+6. *Bordi di scorrimento a taglio (shear lips):* smussi plastici localizzati sul contorno finale di distacco.
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+#figure(
+  fit-box(include "figs/fatica/fatica-fig08.typ")
+)],[#image("images/fatica/linee_di_spiaggia.jpg", width: 80%)])]
+
+
+
+
+*Deduzioni Diagnostiche dall'Analisi Frattografica:* Leggere l'aspetto morfologico del pezzo collassato fornisce parametri inestimabili sulle effettive condizioni di utilizzo:
+
+- *Morfologia dell'innesco:* La presenza di *inneschi multipli* (punti sorgente allineati lungo il perimetro) è un forte indicatore di severi effetti di intaglio, tipicamente imputabili a variazioni brusche di sezione o errori di progettazione (es. spigoli vivi non raccordati).
+
+
+ *Influenza combinata del tipo di sollecitazione e dell'effetto d'intaglio (Atlante Frattografico):* Incrociando la modalità di carico, il livello di tensione nominale (alta vs bassa) e la severità dell'intaglio (assente, debole o elevato) su sezioni circolari e rettangolari, la superficie di frattura assume configurazioni diagnostiche ben precise: la regione di rottura fragile finale (schianto) risulta *sempre più estesa nel pezzo intagliato* rispetto a quello liscio.
+- *Sezioni quadrate e rettangolari:* Quando la sezione trasversale passa da circolare a quadrata o rettangolare, valgono i medesimi criteri interpretativi ma con l'*aggravante degli spigoli vivi* del profilo prismatico, i quali agiscono come ulteriori concentratori di tensione modificando localmente il contorno della zona martellata rispetto alla zona di schianto finale.
+#pagebreak
+ #grid(
+  columns: (0.7fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [*Carichi assiali (Trazione-Compressione):* Poiché la tensione nominale è uniforme su tutta la sezione, in un *provino liscio* (o con debole intaglio) la cricca si innesca in un singolo punto debole del perimetro e avanza con fronte convesso verso il bordo opposto. In presenza di un *forte effetto d'intaglio*, invece, l'innalzamento tensionale perimetrale fa nucleare la cricca simultaneamente lungo tutto il contorno, spostando la zona di rottura finale al centro della sezione.],[
+
+
+
+#fit-box(include "figs/fatica/fatica-fig09.typ")])
+#v(1em)
+  #grid(
+  columns: (0.7fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [*Flessione piana unidirezionale (ripetuta o pulsante):* Solo un lembo della sezione (quello teso) è soggetto a trazione ciclica. La cricca nuclea esclusivamente sul lato teso e avanza verso la fibra compressa opposta. Se l'effetto d'intaglio è assente, le linee di spiaggia sono convesse verso l'interno; se l'effetto d'intaglio è elevato, la cricca corre più velocemente lungo i bordi esterni (dove la concentrazione tensionale è massima), incurvando il fronte di avanzamento fino a renderlo concavo.],[
+#fit-box(include "figs/fatica/fatica-fig10.typ")])
+#v(1em)  
+  #grid(
+  columns: (0.7fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [*Flessione piana alternata ($R = -1$ senza rotazione):* Entrambe le fibre estreme opposte passano ciclicamente in trazione. Si sviluppano quindi *due zone di innesco diametralmente opposte* (sui due lembi più sollecitati) che propagano simmetricamente verso il centro. La zona di schianto finale rimane confinata in una fascia centrale lungo l'asse neutro della sezione.
+     ],[
+
+#fit-box(include "figs/fatica/fatica-fig11.typ")])
+  Nella *flessione piana alternata*  la presenza delle due fratture concorrenti verso il centro è inequivocabilmente diagnosticata dalla *curvatura contrapposta delle linee di spiaggia (beachmarks)* provenienti dai due bordi opposti; la fascia centrale di rottura finale risulta tanto più ampia quanto più elevate sono la tensione nominale e la concentrazione di tensione.
+
+ #block(breakable: false)[ *Flessione rotante:* Poiché l'albero ruota sotto carico flettente, ogni fibra perimetrale sperimenta il picco di trazione a ogni giro.
+    - Se il pezzo è *liscio o debolmente intagliato*, l'innesco parte da un punto singolo ma il fronte di propagazione si sviluppa in modo *asimmetrico*, apparendo ruotato (sfalsato angolarmente) in senso opposto al verso di rotazione dell'albero, con una serie di bordi radiali pronunciati.
+    - Se il pezzo presenta un *forte intaglio circonferenziale* (o tensioni nominali molto elevate), l'innesco è multiplo lungo tutta la circonferenza; il fronte di fatica converge radialmente da tutti i lati e racchiude la zona di rottura finale in un'*isola interna* (quasi centrale, ma leggermente eccentrica per effetto del gradiente flessionale e della rotazione).
+#figure(
+  fit-box(include "figs/fatica/fatica-fig12.typ")
+)]
+
+=== Confronto trazione e torsione: statica vs fatica
+
+- *Sollecitazione di Trazione:*
+  - *Caso Statico ($F$ costante):* Superato il carico di snervamento su tutta la sezione, il materiale duttile subisce una forte deformazione plastica macroscopica (strizione) e cede per scorrimento lungo i piani di massima tensione tangenziale ($tau_"max" = sigma / 2$), inclinati di *$45^circ$* rispetto all'asse del carico.
+  - *Caso a Fatica ($F'(t)$ ciclico):* La tensione nominale resta in campo elastico; la cricca nuclea localmente e si propaga in direzione normale alla tensione principale massima $sigma_"max"$, producendo una *decoesione frontale netta a $90^circ$* rispetto all'asse del carico, *priva di strizione* e con aspetto macroscopico da *rottura fragile*.
+
+- *Sollecitazione di Torsione (Sezioni circolari lisce e intagliate):* Nello stato di pura torsione, i piani trasversali ($90^circ$) e longitudinali ($0^circ$) sono soggetti alla tensione tangenziale massima $tau_"max"$, mentre le tensioni principali di trazione e compressione ($sigma_1 = +tau_"max"$, $sigma_3 = -tau_"max"$) agiscono su piani inclinati a *$plus.minus 45^circ$* rispetto all'asse dell'albero:
+  - *Caso Statico:* Un albero duttile cede per scorrimento plastico torsionale lungo il piano dove agisce direttamente $tau_"max"$, producendo una *recisione piana netta a $90^circ$* (ortogonale all'asse).
+  - *Caso a Fatica (Sezione circolare liscia):* Dopo il micro-innesco, la cricca si propaga ortogonalmente alla massima tensione normale di trazione $sigma_"max"$, sviluppandosi lungo un'elica inclinata a *$45^circ$*. Se la torsione è *alternata*, si attivano entrambe le direzioni principali coniugate a $plus.minus 45^circ$, generando caratteristiche ramificazioni simmetriche a *"X"* sulla superficie cilindrica.
+
+#v(0.8em)
+
+#align(center)[
+  #canvas(length: 1cm, {
+    import draw: *
+
+    rect((0.00, 6.60), (10.20, 7.30), fill: gray.transparentize(85%), stroke: none)
+    rect((0.00, 0.00), (1.40, 6.60), fill: gray.transparentize(88%), stroke: none)
+    rect((0.00, 0.00), (10.20, 7.30), stroke: 0.85pt + gray.darken(25%))
+    line((0.00, 6.60), (10.20, 6.60), stroke: 0.75pt + gray.darken(20%))
+    line((0.00, 3.30), (10.20, 3.30), stroke: 0.65pt + gray.darken(10%))
+    line((1.40, 0.00), (1.40, 7.30), stroke: 0.75pt + gray.darken(20%))
+    line((5.80, 0.00), (5.80, 7.30), stroke: 0.65pt + gray.darken(10%))
+
+    content((0.70, 6.95), text(size: 8pt)[*Carico*])
+    content((3.60, 6.95), text(size: 9pt)[*Caso Statico*])
+    content((8.00, 6.95), text(size: 9pt)[*Caso a Fatica*])
+    content((0.70, 4.95), text(size: 8.5pt)[*Trazione*])
+    content((0.70, 1.65), text(size: 8.5pt)[*Torsione*])
+
+    // --- Trazione: Caso Statico ---
+    content((3.60, 6.28), text(size: 8pt)[$F$ costante])
+    circle((2.30, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    line(
+      (2.30, 5.55), (2.80, 5.55), (3.00, 5.525), (3.17, 5.47), (3.33, 5.415),
+      (3.50, 5.39), (3.67, 5.409), (3.80, 5.45), (3.641, 5.362), (3.40, 5.15),
+      (3.217, 4.938), (3.20, 4.85), (3.02, 4.781), (2.80, 4.75), (2.30, 4.75),
+      close: true, fill: blue.transparentize(85%), stroke: none
+    )
+    line(
+      (3.80, 5.45), (3.641, 5.362), (3.40, 5.15), (3.217, 4.938),
+      (3.20, 4.85), (3.359, 4.938), (3.60, 5.15), (3.783, 5.362),
+      close: true, fill: red.transparentize(80%), stroke: none
+    )
+    line(
+      (4.00, 5.45), (4.18, 5.519), (4.40, 5.55), (4.90, 5.55), (4.90, 4.75),
+      (4.40, 4.75), (4.20, 4.775), (4.03, 4.83), (3.87, 4.885), (3.70, 4.91),
+      (3.53, 4.891), (3.40, 4.85), (3.417, 4.938), (3.60, 5.15), (3.841, 5.362),
+      close: true, fill: blue.transparentize(85%), stroke: none
+    )
+    arc((2.30, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((2.30, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((2.30, 5.55), (2.80, 5.55), stroke: 0.95pt)
+    bezier((2.80, 5.55), (3.50, 5.39), (3.10, 5.55), (3.25, 5.39), stroke: 0.95pt)
+    bezier((3.50, 5.39), (3.80, 5.45), (3.63, 5.39), (3.72, 5.42), stroke: 0.95pt)
+    line((2.30, 4.75), (2.80, 4.75), stroke: 0.95pt)
+    bezier((2.80, 4.75), (3.20, 4.85), (2.96, 4.75), (3.08, 4.80), stroke: 0.95pt)
+    bezier((3.80, 5.45), (3.40, 5.15), (3.745, 5.45), (3.566, 5.316), stroke: 1.05pt + red.darken(20%))
+    bezier((3.40, 5.15), (3.20, 4.85), (3.234, 4.984), (3.145, 4.85), stroke: 1.05pt + red.darken(20%))
+    bezier((3.20, 4.85), (3.60, 5.15), (3.255, 4.85), (3.434, 4.984), stroke: 1.05pt + red.darken(20%))
+    bezier((3.60, 5.15), (3.80, 5.45), (3.766, 5.316), (3.855, 5.45), stroke: 1.05pt + red.darken(20%))
+    bezier((4.00, 5.45), (4.40, 5.55), (4.12, 5.50), (4.24, 5.55), stroke: 0.95pt)
+    line((4.40, 5.55), (4.90, 5.55), stroke: 0.95pt)
+    bezier((3.40, 4.85), (3.70, 4.91), (3.48, 4.88), (3.57, 4.91), stroke: 0.95pt)
+    bezier((3.70, 4.91), (4.40, 4.75), (3.95, 4.91), (4.10, 4.75), stroke: 0.95pt)
+    line((4.40, 4.75), (4.90, 4.75), stroke: 0.95pt)
+    bezier((4.00, 5.45), (3.60, 5.15), (3.945, 5.45), (3.766, 5.316), stroke: 1.05pt + red.darken(20%))
+    bezier((3.60, 5.15), (3.40, 4.85), (3.434, 4.984), (3.345, 4.85), stroke: 1.05pt + red.darken(20%))
+    bezier((3.40, 4.85), (3.80, 5.15), (3.455, 4.85), (3.634, 4.984), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    bezier((3.80, 5.15), (4.00, 5.45), (3.966, 5.316), (4.055, 5.45), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    circle((4.90, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    line((3.80, 5.45), (4.25, 5.90), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((3.90, 5.55), (4.40, 5.55), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    arc((3.90, 5.55), start: 0deg, stop: 45deg, radius: 0.28, anchor: "origin", stroke: 0.65pt + gray.darken(30%))
+    content((4.24, 5.71), text(size: 7.5pt)[$45^circ$], anchor: "west")
+    line((2.08, 5.15), (1.58, 5.15), mark: (end: ">"), stroke: 1.1pt + blue.darken(25%))
+    line((5.12, 5.15), (5.62, 5.15), mark: (end: ">"), stroke: 1.1pt + blue.darken(25%))
+    content((1.83, 5.32), text(size: 8pt)[$F$], anchor: "south")
+    content((5.37, 5.32), text(size: 8pt)[$F$], anchor: "south")
+    content((3.60, 4.18), text(size: 7.5pt)[Strizione plastica (duttile)])
+    content((3.60, 3.74), text(size: 7.5pt)[Scorrimento a $45^circ$ ($tau_"max" = sigma\/2$)])
+
+    // --- Trazione: Caso a Fatica ---
+    content((8.00, 6.28), text(size: 8pt)[$F'(t)$ ciclico])
+    circle((6.70, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((6.70, 4.75), (7.88, 5.55), fill: blue.transparentize(85%), stroke: none)
+    circle((7.88, 5.15), radius: (0.13, 0.40), fill: red.transparentize(80%), stroke: 1.05pt + red.darken(20%))
+    arc((6.70, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((6.70, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((6.70, 5.55), (7.88, 5.55), stroke: 0.95pt)
+    line((6.70, 4.75), (7.88, 4.75), stroke: 0.95pt)
+    circle((8.12, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((8.12, 4.75), (9.30, 5.55), fill: blue.transparentize(85%), stroke: none)
+    arc((8.12, 5.15), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 1.05pt + red.darken(20%))
+    arc((8.12, 5.15), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    line((8.12, 5.55), (9.30, 5.55), stroke: 0.95pt)
+    line((8.12, 4.75), (9.30, 4.75), stroke: 0.95pt)
+    circle((9.30, 5.15), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    line((7.88, 5.55), (7.88, 5.95), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((7.88, 5.55), (8.30, 5.55), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((7.88, 5.72), (8.05, 5.72), (8.05, 5.55), stroke: 0.65pt + gray.darken(30%))
+    content((8.13, 5.74), text(size: 7.5pt)[$90^circ$], anchor: "west")
+    line((5.98, 5.15), (6.48, 5.15), mark: (start: ">", end: ">"), stroke: 1.1pt + blue.darken(25%))
+    line((9.52, 5.15), (10.02, 5.15), mark: (start: ">", end: ">"), stroke: 1.1pt + blue.darken(25%))
+    content((6.23, 5.32), text(size: 7.8pt)[$F'(t)$], anchor: "south")
+    content((9.77, 5.32), text(size: 7.8pt)[$F'(t)$], anchor: "south")
+    content((8.00, 4.18), text(size: 7.5pt)[Senza strizione (aspetto fragile)])
+    content((8.00, 3.74), text(size: 7.5pt)[Decoesione piana a $90^circ$ ($sigma_"max"$)])
+
+    // --- Torsione: Caso Statico ---
+    content((3.60, 2.98), text(size: 8pt)[$M_t$ costante])
+    line((1.62, 1.85), (2.17, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((4.90, 1.85), (5.58, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    circle((2.30, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((2.30, 1.45), (3.48, 2.25), fill: blue.transparentize(85%), stroke: none)
+    circle((3.48, 1.85), radius: (0.13, 0.40), fill: red.transparentize(80%), stroke: 1.05pt + red.darken(20%))
+    arc((2.30, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((2.30, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((2.30, 2.25), (3.48, 2.25), stroke: 0.95pt)
+    line((2.30, 1.45), (3.48, 1.45), stroke: 0.95pt)
+    circle((3.72, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((3.72, 1.45), (4.90, 2.25), fill: blue.transparentize(85%), stroke: none)
+    arc((3.72, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 1.05pt + red.darken(20%))
+    arc((3.72, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    line((3.72, 2.25), (4.90, 2.25), stroke: 0.95pt)
+    line((3.72, 1.45), (4.90, 1.45), stroke: 0.95pt)
+    circle((4.90, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    line((3.48, 2.25), (3.48, 2.65), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((3.48, 2.25), (3.90, 2.25), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    line((3.48, 2.42), (3.65, 2.42), (3.65, 2.25), stroke: 0.65pt + gray.darken(30%))
+    content((3.73, 2.44), text(size: 7.5pt)[$90^circ$], anchor: "west")
+    arc((1.88, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">"), stroke: 1.05pt + blue.darken(25%))
+    arc((5.32, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (end: ">"), stroke: 1.05pt + blue.darken(25%))
+    content((1.88, 2.36), text(size: 8pt)[$M_t$], anchor: "south")
+    content((5.32, 2.36), text(size: 8pt)[$M_t$], anchor: "south")
+    content((3.60, 0.88), text(size: 7.5pt)[Scorrimento plastico torsionale])
+    content((3.60, 0.44), text(size: 7.5pt)[Recisione piana a $90^circ$ ($tau_"max"$)])
+
+    // --- Torsione: Caso a Fatica ---
+    content((8.00, 2.98), text(size: 8pt)[$M_t (t)$ alternata])
+    line((6.02, 1.85), (6.57, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((9.30, 1.85), (9.98, 1.85), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    circle((6.70, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(85%), stroke: none)
+    rect((6.70, 1.45), (9.30, 2.25), fill: blue.transparentize(85%), stroke: none)
+    line((6.70, 1.85), (9.30, 1.85), stroke: (dash: "dashed", thickness: 0.5pt, paint: gray.darken(10%)))
+    arc((6.70, 1.85), start: 90deg, stop: 270deg, radius: (0.13, 0.40), anchor: "origin", stroke: 0.95pt)
+    arc((6.70, 1.85), start: -90deg, stop: 90deg, radius: (0.13, 0.40), anchor: "origin", stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(20%)))
+    line((6.70, 2.25), (9.30, 2.25), stroke: 0.95pt)
+    line((6.70, 1.45), (9.30, 1.45), stroke: 0.95pt)
+    circle((9.30, 1.85), radius: (0.13, 0.40), fill: blue.transparentize(75%), stroke: 0.95pt)
+    bezier((7.37, 1.45), (7.15, 1.57), (7.30, 1.45), (7.23, 1.50), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    bezier((7.37, 1.45), (7.87, 1.85), (7.51, 1.45), (7.66, 1.64), stroke: 1.15pt + red.darken(20%))
+    bezier((7.87, 1.85), (8.63, 2.25), (8.08, 2.06), (8.35, 2.25), stroke: 1.15pt + red.darken(20%))
+    bezier((8.63, 2.25), (9.03, 2.13), (8.77, 2.25), (8.90, 2.20), stroke: (dash: "dashed", thickness: 0.7pt, paint: red.darken(20%)))
+    bezier((7.37, 2.25), (7.87, 1.85), (7.51, 2.25), (7.66, 2.06), stroke: 1.0pt + red.darken(15%))
+    bezier((7.87, 1.85), (8.63, 1.45), (8.08, 1.64), (8.35, 1.45), stroke: 1.0pt + red.darken(15%))
+    line((7.87, 1.85), (8.62, 2.60), stroke: (dash: "dashed", thickness: 0.6pt, paint: gray.darken(30%)))
+    arc((8.27, 2.25), start: 0deg, stop: 45deg, radius: 0.28, anchor: "origin", stroke: 0.65pt + gray.darken(30%))
+    content((8.60, 2.43), text(size: 7.5pt)[$plus.minus 45^circ$], anchor: "west")
+    arc((6.28, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">", end: ">"), stroke: 1.05pt + blue.darken(25%))
+    arc((9.72, 1.85), start: 55deg, stop: 305deg, radius: (0.16, 0.42), anchor: "origin", mark: (start: ">", end: ">"), stroke: 1.05pt + blue.darken(25%))
+    content((6.28, 2.36), text(size: 7.8pt)[$M_t (t)$], anchor: "south")
+    content((9.72, 2.36), text(size: 7.8pt)[$M_t (t)$], anchor: "south")
+    content((8.00, 0.88), text(size: 7.5pt)[Elica a $45^circ$ (a "X" se alternata)])
+    content((8.00, 0.44), text(size: 7.5pt)[Normale a $sigma_"max"$ (piani $plus.minus 45^circ$)])
+  })
+]
+  
+
+
+
+
+
+#v(1em)
+
+
+== Dati sperimentali
+
+=== Dati sperimentali di base e dualismo materiale–componente
+
+In campo statico, grandezze come il carico unitario di rottura $R_m$ e il limite di snervamento convenzionale $R_"p0.2"$ (o superiore $R_"eH"$ negli acciai con pianerottolo netto) misurate su un campione semplice valgono direttamente anche per il pezzo reale. A fatica questa equivalenza cade: scala dimensionale, geometria, intagli, finitura superficiale e processo tecnologico abbattono quasi sempre la resistenza del componente rispetto al campione (salvo specifici trattamenti superficiali compressivi).
+
+La caratterizzazione sperimentale richiede quindi due livelli di prova. Si parte da *provette* normate, con forma e finitura controllate per isolare il comportamento del materiale; si passa poi a componenti in scala o al vero e a interi assiemi, come cellule aeronautiche testate su banchi multi-attuatore.
+
+I dati di base si ricavano con sollecitazioni *nominali* (prive di intagli o concentrazioni locali di tensione), *uniassiali*, *cicliche* e ad *ampiezza costante*. Le prove multiassiali o ad ampiezza variabile restano invece riservate alle campagne industriali avanzate per riprodurre gli spettri reali di esercizio.
+
+
+=== Diagramma S–N (curva di Wöhler) e regimi di fatica
+
+La resistenza a fatica lega tre variabili: ampiezza di tensione alternata $sigma_a$, numero di cicli a rottura $N$ e tensione media $sigma_m$. Poiché la superficie tridimensionale nello spazio $(sigma_a, N, sigma_m)$ è scomoda da ricavare e da usare nei calcoli, la si seziona su due piani complementari: a $sigma_m$ costante (diagramma S–N) e a $N$ costante (diagramma di Haigh).
+
+Fissando $sigma_m = "costante"$ si ottiene il *diagramma S–N*, con $log_10 N$ in ascissa e la componente alternata $sigma_a$ in ordinata (in scala lineare o logaritmica). Ogni curva presuppone anche una *temperatura di prova* $T$ costante e dichiarata, di norma quella ambiente di riferimento ($23.5^circ "C"$).
+
+Al crescere di $T$, i legami interatomici si indeboliscono e il materiale diventa più cedevole, come già mostrano le curve statiche di trazione. L'intera curva S–N si abbassa e il limite di fatica $sigma_D$ cala, imponendo campagne termiche dedicate per gli organi destinati a lavorare a caldo.
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig34.typ")],
+)
+
+Su un tracciato metallico tipico (come quello degli acciai) si distinguono tre regimi, governati da meccanismi fisici e criteri di progetto diversi:
+
+- *Fatica oligociclica* ($10^0 lt.eq N lt.eq 10^3$): dal greco *oligos* ("poco"), scende dalla rottura statica ($R_m$) a $0.8"–"0.9 thin R_m$. Dominata dalla plasticità ciclica, si studia in deformazione ($varepsilon$) ed è spesso omessa nei diagrammi ad alto numero di cicli.
+- *Resistenza a termine* ($10^3 < N < N_"ginocchio"$): la tensione ammissibile $sigma_a$ decade rapidamente al crescere di $N$. A ogni livello di carico corrisponde una durata limite finita $overline(N)$, espressa in cicli oppure in ore di servizio (come nei cuscinetti volventi).
+- *Resistenza a vita infinita* ($N gt.eq N_"ginocchio"$): oltre il *ginocchio* la pendenza si abbatte. Negli acciai ($N_"ginocchio" approx 2 dot 10^6$) compare un asintoto orizzontale al *limite di fatica* $sigma_D$; nelle leghe di alluminio il ginocchio si sposta verso $10^7$ cicli mantenendo una lieve pendenza residua.
+
+Se il materiale possiede un vero asintoto orizzontale, qualsiasi ciclo con $sigma_a < sigma_D$ evita la rottura per fatica indipendentemente dal numero di cicli. La verifica diventa allora analoga a quella statica, ma confronta la tensione di lavoro con il limite $sigma_D$, molto più basso di $R_m$ e $R_"p0.2"$.
+
+Nella regione a termine, invece, il progettista entra in ordinata con la tensione alternata nominale $sigma_a$ e legge sulla curva la vita ammissibile $overline(N)$: se la durata richiesta in esercizio supera $overline(N)$, occorre ridurre le tensioni o scendere sotto $sigma_D$.
+
+
+
+=== Dispersione statistica, metodo stair-case e stime empiriche
+
+Le prove di fatica hanno una dispersione intrinseca elevata, dovuta a micro-eterogeneità del materiale, tolleranze geometriche e variabilità superficiale. A parità di $sigma_a$, le vite a rottura possono spaziare su oltre un ordine di grandezza, rendendo indispensabile un approccio probabilistico.
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Nel diagramma S–N le rotture (`x`) e i campioni sospesi senza cedimento o *run-outs* (`o`) formano una fascia dispersa, interpolata con modelli statistici come la distribuzione di Weibull a due parametri.
+
+    Le curve iso-probabilità indicano la frazione di rotture: $B_90$ (90% di rotture, superata solo dal 10% dei provini migliori), la mediana $B_50$ (50% di rotture) e la cautelativa $B_10$ (10% di rotture, ossia *affidabilità del 90%*).
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig40.typ"),
+    )
+  ],
+)
+
+#v(0.5em)
+
+Nel progetto ordinario si usa la curva mediana $B_50$ (50% di probabilità di rottura), affidando le incertezze al coefficiente di sicurezza; nei settori ad alta affidabilità o vincolati da prassi normativa, come i cuscinetti a corpi volventi, si adotta direttamente la curva conservativa $B_10$ (90% di sopravvivenza).
+
+#nota[
+  *Il metodo stair-case (Dixon–Mood).* Per stimare il limite mediano $B_50$ di $sigma_(D-1)$ si testano in sequenza almeno 15 provini a passo costante $d$: se il provino $i$-esimo si rompe si scende a $sigma_(i+1) = sigma_i - d$, se supera il troncamento (*run-out*) si sale a $sigma_i + d$. Elaborando l'evento meno frequente (es. filetti M8 a $sigma_m = 400$ MPa, $d = 10$ MPa, $N = 5 dot.op 10^6$, 7 non rotture su 15 da $sigma_0 = 30" MPa"$), si ricavano $sigma_(D,50) = sigma_0 + d(A \/ N plus.minus 0.5) approx 47.9" MPa"$ ($+0.5$ per le non rotture, $-0.5$ per le rotture) e la deviazione standard. Alla frequenza massima ammissibile ($f = 100$ Hz), con $approx 5$ ore medie a provino fino a $2 dot.op 10^6$ cicli, un lotto di 15 campioni richiede comunque $t_"tot" approx 75$ ore ($approx 3$ giorni continui) per un singolo punto della curva S–N.
+]
+
+#block(breakable: false)[==== Stime empiriche preliminari dalla resistenza statica
+
+Nelle prime fasi di progetto, alcune correlazioni empiriche evitano campagne lunghe stimando il limite di fatica dal solo carico unitario di rottura $R_m$, ricavabile con una rapida prova di trazione. Sono stime orientative valide soprattutto per metalli duttili e acciai strutturali non intagliati.
+
+- *Criterio di Bach.* Lega linearmente il limite di fatica al carico di rottura $R_m$, distinguendo tra il ciclo alterno simmetrico ($R = -1$) e il ciclo pulsante all'origine ($R = 0$):
+  $ sigma_(D-1) = 0.5 R_m quad (R = -1, med sigma_"min" = -sigma_"max") , quad sigma_(D 0) = 0.3 R_m quad (R = 0, med sigma_"min" = 0) $
+
+- #block(breakable: false)[
+    *Criterio di Fuchs (acciai legati).* Corregge la sovrastima del criterio di Bach negli acciai ad alta resistenza, dove l'elevata sensibilità ai microdifetti satura il limite di fatica oltre $R_m = 1400$ MPa:
+    $ sigma_(D-1) = 0.5 R_m quad (R_m < 1400 text(" MPa")) , quad sigma_(D-1) = 700 text(" MPa") quad (R_m >= 1400 text(" MPa")) $
+  ]]
+
+#nota[
+  *Ambito applicativo delle stime empiriche.* Le relazioni di Bach e Fuchs servono solo per predimensionamenti di massima e confronti rapidi tra materiali. Per la progettazione esecutiva e la certificazione normativa, la dispersione statistica della fatica impone campagne sperimentali dedicate o banche dati certificate.
+]
+
+==== Effetto della tensione media sul limite di fatica
+
+Sovrapponendo una tensione media statica $sigma_m$, il limite di fatica cambia sensibilmente: in trazione ($sigma_m > 0$) lo sforzo medio apre i microdifetti superficiali e abbatte rapidamente l'ampiezza ammissibile $sigma_a$ fino ad annullarla a $R_m$.
+
+Nei dati su acciaio raccolti da Collins, passare dal ciclo simmetrico ($sigma_m = 0$) a una tensione media di trazione di $60 thin 000$ psi ($approx 400$ MPa) quasi dimezza il limite a vita infinita. In compressione ($sigma_m < 0$), al contrario, la resistenza cresce leggermente perché il carico statico ostacola l'apertura della cricca, almeno finché non subentra la plasticizzazione.
+
+Per lavorare sul piano anziché sulla superficie 3D, alla curva S–N (sezione a $sigma_m$ costante) si affianca in coppia il *diagramma di Haigh*, ottenuto sezionando la superficie a numero di cicli $N$ costante.
+
+==== Costruzione del diagramma di Haigh e retta di Goodman
+
+Il diagramma di Haigh riporta $sigma_m$ in ascissa e la tensione alternata limite $sigma_a$ in ordinata per un fissato numero di cicli (tipicamente $N = 2 dot.op 10^6$ negli acciai). Sperimentalmente si ricava tracciando più curve S–N a diversi livelli di tensione media $sigma_m$ e leggendo su ciascuna l'ampiezza limite al numero di cicli $N$ prefissato. In trazione ($sigma_m > 0$), la nuvola sperimentale delle rotture segue un andamento concavo verso l'origine, approssimabile dalla *parabola di Gerber* tra $(0, sigma_(D-1))$ e $(R_m, 0)$; poiché tale parabola è più scomoda da tracciare e lascia una parte dei cedimenti sperimentali al di sotto, in sede progettuale si adotta una frontiera lineare cautelativa.
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    Goodman adotta una retta cautelativa che sottende l'intera fascia dei cedimenti congiungendo due soli valori noti: il limite alterno simmetrico $(0, sigma_(D-1))$ e la rottura statica $(R_m, 0)$:
+
+$ frac(sigma_D, sigma_(D-1)) + frac(sigma_m, R_m) = 1 arrow.r.double sigma_D = sigma_(D-1) - frac(sigma_(D-1), R_m) sigma_m $
+  ],
+  [#include "figs/fatica-fig01.typ"]
+)
+
+Qui $sigma_D$ è l'ordinata limite sulla retta di confine corrispondente all'ascissa operativa $sigma_m$, mentre il rapporto $sigma_(D-1) \/ R_m$ è un fattore di scala che rende omogenea la componente statica $sigma_m$ a quella alternata.
+
+#block(breakable: false)[==== Chiusura a snervamento, compressione e rapporti di ciclo
+
+Nei materiali duttili la sola retta di Goodman non impedisce lo snervamento statico al picco del ciclo: occorre imporre $sigma_"max" = sigma_m + sigma_a lt.eq R_"p0.2"$ in trazione e $sigma_"min" = sigma_m - sigma_a gt.eq -R_"p0.2"$ in compressione, ottenendo due rette inclinate a $plus.minus 45^circ$ di equazione $plus.minus sigma_m + sigma_a = R_"p0.2"$ (parallele all'inviluppo statico esterno $plus.minus sigma_m + sigma_a = R_m$). In compressione ($sigma_m < 0$), inoltre, le prove mostrano inizialmente un lieve aumento di resistenza seguito da una stabilizzazione orizzontale; a favore di sicurezza si adotta un plateau costante $sigma_a = sigma_(D-1)$.
+
+
+
+1. *Retta di Goodman (trazione, $sigma_m > 0$).* Si individua $R_m$ sul semiasse positivo delle ascisse e $sigma_(D-1)$ sull'asse delle ordinate, congiungendoli con la retta di Goodman da $(0, sigma_(D-1))$ a $(R_m, 0)$.
+2. *Chiusura a snervamento in trazione.* Si riporta $R_"p0.2"$ su entrambi gli assi positivi e si traccia la retta a $-45^circ$ tra $(0, R_"p0.2")$ e $(R_"p0.2", 0)$. Essa interseca la retta di Goodman dividendo il confine: fino all'intersezione domina la fatica (retta di Goodman), oltre l'intersezione domina lo snervamento e il contorno scende lungo la retta a $-45^circ$ fino a $(R_"p0.2", 0)$.
+3. *Plateau in compressione e chiusura a snervamento ($sigma_m < 0$).* Da $(0, sigma_(D-1))$ si traccia verso sinistra la semiretta orizzontale costante $sigma_a = sigma_(D-1)$. Si segna quindi $-R_"p0.2"$ sul semiasse negativo delle ascisse (adottando cautelativamente lo stesso limite della trazione) e lo si congiunge con $(0, R_"p0.2")$ tramite la retta a $+45^circ$: l'intersezione tronca il plateau e chiude il contorno in $(-R_"p0.2", 0)$.
+4. *Verifica del punto di lavoro.* Noto il ciclo operativo $(sigma_m, sigma_a)$, se ne colloca il punto sul piano: il componente è verificato se ricade dentro il poligono chiuso; in particolare, nella verifica secondo norma ISO, fissata l'ascissa $sigma_m$ si legge sulla verticale l'ordinata limite $sigma_D$ sul confine di fatica e si impone $sigma_a < sigma_D$.
+
+#block(breakable: false)[
+La costruzione suddivide il piano $(sigma_m, sigma_a)$ in tre zone:
+
+- *Poligono di sicurezza.* L'area grigia racchiusa tra il plateau in compressione, la retta di Goodman e le due chiusure a $plus.minus 45^circ$ su $R_"p0.2"$ garantisce l'assenza sia di rottura per fatica (entro $N$ cicli) sia di deformazioni plastiche permanenti.
+- *Triangolo di plasticizzazione.* La zona ambrata tra la retta di snervamento in trazione e la retta di Goodman è sicura rispetto alla rottura per fatica, ma causa plasticizzazione locale, inaccettabile in organi con tolleranze strette.
+- *Regione esterna.* Oltre le chiusure a $plus.minus R_"p0.2"$ insorge la plasticizzazione (in compressione, sotto $sigma_(D-1)$, senza rottura a fatica), mentre al di sopra del confine di fatica si sommano plasticizzazione e cedimento a fatica, fino al collasso statico oltre le rette esterne per $plus.minus R_m$.
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig75.typ")],
+)]]
+
+Ogni punto sul piano $(sigma_m, sigma_a)$ giace su un raggio uscente dall'origine a rapporto di asimmetria $R$ o rapporto di ampiezza $R_a$ costante:
+
+$ R = frac(sigma_"min", sigma_"max") , quad R_a = frac(sigma_a, sigma_m) = frac(1 - R, 1 + R) , quad R = frac(1 - R_a, 1 + R_a) $
+
+Ogni raggio raggruppa i cicli con lo stesso rapporto di sollecitazione: l'asse verticale corrisponde al ciclo simmetrico ($R = -1$), la bisettrice del primo quadrante al ciclo all'origine ($R = 0$, $sigma_a = sigma_m$), la bisettrice del secondo al ciclo pulsante negativo ($R = -infinity$, $sigma_"max" = 0$) e l'asse orizzontale al carico statico puro ($R = 1$). Da questa lettura su $(sigma_m, sigma_a)$ derivano anche le varianti di Goodman–Smith, Moore e Rös.
+
+=== Diagrammi alternativi di tensione media
+
+Il diagramma di Haigh legge direttamente la coppia $(sigma_m, sigma_a)$, ma norme e manuali usano anche rappresentazioni basate su $sigma_"max"$, $sigma_"min"$ e sul rapporto di ciclo $R$, scegliendo di volta in volta in base ai dati di carico disponibili.
+
+==== Diagramma di Goodman--Smith
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Il diagramma di *Goodman--Smith* riporta $sigma_m$ in ascissa e sullo stesso asse verticale sia $sigma_"max" = sigma_m + sigma_a$ sia $sigma_"min" = sigma_m - sigma_a$, simmetrici rispetto alla bisettrice $sigma = sigma_m$. Un ciclo è quindi un segmento verticale di altezza $2 sigma_a$ centrato sulla bisettrice, sicuro se entrambi gli apici restano nel poligono limite.
+
+    Partendo da soli tre dati ($sigma_(D-1)$, $R_"eH"$ o $R_"p0.2"$, $R_m$): (1) si traccia la bisettrice fino a $(R_m, R_m)$ e si segnano $plus.minus sigma_(D-1)$ a $sigma_m = 0$; (2) si congiungono $plus.minus sigma_(D-1)$ con $(R_m, R_m)$; (3) si tronca in orizzontale a $R_"eH"$ fino alla bisettrice in $B = (R_"eH", R_"eH")$ chiudendo in verticale su $A$; (4) in compressione ($sigma_m < 0$) si estendono due rami paralleli alla bisettrice ($45^circ$) fino a $-R_"eH"$ (adottato per sicurezza anche in compressione).
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig76.typ"),
+    )
+  ],
+)
+
+==== Cenni sui diagrammi di Moore--Kommer--Jasper e di Rös
+
+- *Diagramma di Moore--Kommer--Jasper:* porta in ascissa il rapporto di ciclo $R = sigma_"min" \/ sigma_"max" in [-1, 1]$ e in ordinata $sigma_"max"$. Poiché $R$ è legato in modo non lineare a $(sigma_m, sigma_a)$, la retta di Goodman diventa un arco crescente da $sigma_(D-1)$ verso $R_m$ troncato a $R_"p0.2"$, risultando scomodo per il tracciamento manuale.
+- *Diagramma di Rös (curva "master"):* nelle normative aeronautiche statunitensi ruota di $45^circ$ il piano di Haigh sugli assi $(sigma_"min", sigma_"max")$ tramite $sigma_m = (sigma_"max" + sigma_"min")/2$ e $sigma_a = (sigma_"max" - sigma_"min")/2$. Ogni ciclo è individuato da un solo punto $P$ (leggendo insieme estremi e componenti media/alternata), con raggi uscenti dall'origine a $R$ costante; la verifica operativa su tale piano è illustrata nella Sez. 6.
+
+=== Stima analitica della curva S--N ed equazione di Basquin
+
+Se manca l'intera campagna sperimentale ma sono noti la resistenza statica $R_m$ e il limite di fatica $sigma_D$ alla tensione media $sigma_m$ di lavoro, si può ricostruire per via analitica la curva S--N approssimata nella sola *regione a termine*.
+
+==== Punti cardine $F$ e $G$
+
+Il modello traccia un segmento tra due punti pivot: $F$, alla transizione tra campo oligociclico e resistenza a termine (pari a circa $0.8"–"0.9 thin R_m$ a media nulla, o al $90%$ della riserva statica residua $R_m - sigma_m$ per $sigma_m != 0$), e $G$ (*ginocchio*), all'ingresso della vita infinita:
+
+$ F = (N_F, sigma_F) = (10^3, 0.9(R_m - sigma_m)) , quad G = (N_G, sigma_D) $
+
+Le altre due regioni restano escluse dalla legge analitica. Nella fatica oligociclica ($N < 10^3$) la tensione varia poco ma domina la *plasticità ciclica*, da trattare in deformazione ($varepsilon$); oltre $N_G$, invece, negli acciai la curva diventa orizzontale su $sigma_D$.
+
+Nelle leghe leggere di alluminio o nei giunti saldati il ginocchio $G$ non apre un asintoto piatto, bensì un secondo tratto a pendenza molto bassa; per convenzione, $(N_G, sigma_D)$ resta comunque il riferimento operativo per la lunga durata.
+
+==== Formulazione log--log (Basquin) e semi--log
+
+In scala doppiamente logaritmica ($log_(10) N$ in ascissa, $log_(10) sigma_a$ in ordinata), il tratto a termine $F$--$G$ è una retta descritta dall'*equazione di Basquin*, esplicitabile rispetto ai cicli $N$ oppure alla tensione $sigma_a$:
+
+$ N sigma_a^k = B arrow.l.r.double log(N) = log(B) - k log(sigma_a) , quad sigma_a = A N^b arrow.l.r.double log(sigma_a) = log(A) + b log(N) $
+
+Imponendo il passaggio per $F$ e $G$ si ricavano le costanti del materiale $(k, B)$ e $(b, A)$, con coefficiente angolare $b = -1 \/ k$ sul piano $(log N, log sigma_a)$:
+
+$ k = frac(log(N_G) - log(N_F), log(sigma_F) - log(sigma_D)) , quad log(B) = log(N_G) + frac(log(N_G) - log(N_F), log(sigma_F) - log(sigma_D)) log(sigma_D) $
+
+$ b = frac(log(sigma_D) - log(sigma_F), log(N_G) - log(N_F)) = -frac(1, k) , quad log(A) = log(sigma_D) - frac(log(sigma_D) - log(sigma_F), log(N_G) - log(N_F)) log(N_G) $
+
+In scala *semi--logaritmica*, invece, i cicli restano in $log N$ mentre la tensione alternata $sigma_a$ rimane lineare, evitando di passare al logaritmo delle tensioni.
+
+Si usa $N sigma_a^k = B$ quando si cerca la vita a fatica dato il carico, e $sigma_a = A N^b$ per trovare la tensione ammissibile fissata la durata. In scala semi--logaritmica le forme diretta e inversa diventano:
+
+$ sigma_a = sigma_F - frac(sigma_F - sigma_D, log N_G - log N_F) (log N - log N_F) , quad log N = log N_F + frac(sigma_F - sigma_a, sigma_F - sigma_D) (log N_G - log N_F) $
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig79.typ")],
+)
+
+== Da provetta a componente
+
+Le curve S–N e i poligoni di Haigh appena costruiti qualificano il *materiale base* su provette standard ($d = 8"–"12 thin "mm"$, lappate a specchio). Su un componente reale, taglia, intagli, finitura superficiale e ambiente operativo modificano sensibilmente la resistenza locale, imponendo due famiglie di parametri correttivi:
+
+*Fattori legati al componente:*
+- *Dimensioni ($C_S$).* Al crescere della taglia la resistenza cala quando la sollecitazione presenta un gradiente lungo la sezione.
+- *Intagli ($K_f$).* Brusche variazioni di sezione concentrano localmente le tensioni proprio dove si innesca il danno.
+- *Finitura superficiale ($C_F$).* La rugosità lasciata dalle lavorazioni introduce micro-irregolarità che accelerano la nucleazione delle cricche.
+- *Trattamenti superficiali.* Processi meccanici (come la *pallinatura* sul filo delle molle elicoidali), termici, chimici o rivestimenti modificano lo strato corticale per difendere da usura e corrosione (talvolta penalizzando la fatica) oppure per recuperare resistenza persa.
+
+*Fattori legati alle condizioni di utilizzo:*
+- *Tipo di carico ($C_L$).* Flessione, torsione e trazione-compressione distribuiscono in modo diverso le tensioni nella sezione, mutando la severità del ciclo rispetto al riferimento.
+- *Temperatura e ambiente corrosivo.* Temperature elevate o fluttuanti generano tensioni e deformazioni termiche accoppiate ai carichi meccanici, mentre gli agenti aggressivi alterano lo stato chimico-fisico superficiale.
+
+Il limite di fatica a inversione del componente ($sigma_(D-1)^C$) si ricava moltiplicando il limite misurato sulla provetta standard ($sigma_(D-1)$) per una produttoria di coefficienti correttivi $C_i$:
+
+$ sigma_(D-1)^C = sigma_(D-1) dot product_i C_i $
+
+Nella verifica strutturale, la tensione massima operativa nel punto critico non deve superare la resistenza del componente: $sigma_("max,op")(K_f) <= sigma_(D-1)^C$. I fattori $C_i$ compaiono a destra perché modificano la *resistenza del materiale* (di norma riducendola, salvo specifici trattamenti di rinforzo), mentre il fattore d'intaglio a fatica $K_f$ sta a sinistra perché amplifica la *tensione locale applicata*; anche quando li si raccoglie formalmente dallo stesso lato, il loro significato fisico resta distinto.
+
+Per $C_L$, $C_S$, $C_F$ e $K_f$ la letteratura fornisce formule e abachi consolidati per il calcolo quantitativo diretto. Temperatura di esercizio, ambienti corrosivi e trattamenti superficiali specifici richiedono invece prove sperimentali dedicate sul singolo prodotto e si discutono qui in chiave qualitativa.
+
+=== Effetto del tipo di carico ($C_L$)
+
+Il coefficiente di carico $C_L$ (da *load*) rapporta la resistenza a fatica del componente alla prova di *flessione rotante* di Wöhler, assunta come riferimento unitario ($C_L = 1$ sia in flessione rotante sia in flessione piana). A parità di tensione massima al bordo, la *trazione-compressione* risulta invece sensibilmente più severa.
+
+La differenza nasce dal profilo di tensione nella *zona di processo* (ZP), il sottile strato corticale di pochi micrometri sotto la superficie in cui il disordine cristallino nuclea le micro-cricche: l'azione ciclica effettiva nello strato d'innesco è governata dalla *tensione alterna efficace* $sigma_(a,"eff")("ZP")$ (media spaziale nella ZP). In trazione-compressione il profilo è uniforme e l'intera ZP lavora continuativamente al picco nominale ($sigma_(a,"eff") = sigma_"tc"$); in flessione (e torsione) il gradiente lineare riduce invece la tensione sulle fibre interne della ZP ($sigma_(a,"eff") = alpha dot sigma_a < sigma_f$, con $alpha < 1$), ritardando l'innesco.
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig80.typ")],
+)
+
+==== Valori di progetto e legame analitico
+
+Nei materiali metallici (specie negli acciai), il limite di fatica in trazione-compressione ($sigma_(D-1)^T$) risulta sempre inferiore a quello in flessione ($sigma_(D-1)^f$) secondo un rapporto compreso tra $0.6$ e $0.85$. Poiché il cedimento interviene quando $sigma_(a,"eff")$ raggiunge la soglia intrinseca $sigma_(D-1)^0$ (pari a $sigma_(D-1)^T$ in trazione uniforme e a $alpha dot sigma_(D-1)^f$ in flessione), il fattore empirico $C_L$ coincide analiticamente con il parametro geometrico di attenuazione $alpha$:
+
+$ sigma_(D-1)^T = alpha dot sigma_(D-1)^f = C_L dot sigma_(D-1)^f, quad C_L = 0.6 div 0.85 $
+
+Nel dimensionamento preliminare si adotta di norma il valore medio $C_L = 0.7$.
+
+#nota[
+  *Scelta progettuale di $C_L$.* Alcuni testi di riferimento (come lo *Shigley*) prescrivono in trazione-compressione $C_L = 0.85$ per non penalizzare eccessivamente la verifica in specifiche formulazioni. La scelta tra $0.7$ e $0.85$ va accordata al protocollo di calcolo adottato e alla disponibilità di dati sperimentali sul materiale.
+]
+
+=== Effetto delle dimensioni o effetto scala ($C_S$)
+
+La prova di *flessione rotante* su provetta normalizzata ($d = 8"–"12 thin "mm"$) fissa la condizione di riferimento unitaria sia per il carico ($C_L = 1$) sia per la taglia ($C_S = 1$). Quando le dimensioni trasversali del componente crescono a parità di tensione massima in superficie, la resistenza a fatica diminuisce nei carichi dotati di *gradiente di tensione*, ovvero *flessione* e *torsione*.
+
+In *trazione-compressione*, invece, la distribuzione è già uniforme su tutta la sezione: l'aumento del diametro incrementa lievemente il volume esposto a possibili difetti ma non altera il profilo corticale di tensione. Non si applica pertanto un'ulteriore riduzione dimensionale (*$C_S = 1$ in trazione-compressione*), poiché la penalizzazione di circa il $30%$ rispetto alla flessione è già interamente conteggiata in $C_L$.
+
+#v(0.5em)
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    *Attenuazione del gradiente.* A pari tensione superficiale massima $sigma_a$, l'aumento del diametro riduce la pendenza della retta di flessione attorno all'asse neutro (che tende a raddrizzarsi). Nella *zona di processo* (ZP), la tensione efficace $sigma_(a,"eff")("ZP")$ si avvicina così al valore massimo $sigma_a$, come già accade in trazione.
+
+    *Fascia ad alta sollecitazione.* Individuando la regione esposta a tensioni comprese tra $sigma_a$ e l'$80% thin sigma_a$, al crescere della taglia tale porzione diventa più estesa rispetto al provino da $8"–"12 thin "mm"$, sia in termini di *area assoluta* sia in *termini percentuali*.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig82.typ")
+    )
+  ],
+)
+
+#v(0.7em)
+
+*Probabilità statistica di difetti.* Nella fascia maggiormente sollecitata ($0.80 thin sigma_a div sigma_a$) una superficie molto più ampia lavora vicino al picco ciclico: cresce quindi la probabilità statistica di intercettare micro-difetti superficiali che accelerano la nucleazione, giustificando il cedimento anticipato di grandi organi come gli alberi delle turbine idroelettriche rispetto alla provetta da $10 thin "mm"$.
+
+*Estensione alla torsione.* Lo stesso decadimento dimensionale vale per la *torsione*, pura o combinata: mentre in flessione il gradiente lineare agisce lungo il diametro di un singolo piano di inflessione, nella sezione circolare torta la tensione tangenziale cresce linearmente lungo tutti i raggi.
+
+#v(0.5em)
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, left + horizon),
+  [
+    #fit-box(include "figs/fatica/fatica-fig83.typ")
+  ],
+  [
+    *Lettura del diagramma $C_S (d)$.* Fino al diametro normato della provetta ($d = 10 thin "mm"$, o $8"–"12 thin "mm"$ secondo lo standard) vale $C_S = 1$. Oltre questa soglia, la curva per flessione e torsione scende rapidamente raggiungendo $C_S approx 0.81$ a $d = 50 thin "mm"$ e $C_S = 0.75$ a $d = 90 thin "mm"$.
+
+    *Limite asintotico.* Per grandi diametri ($170"–"200 thin "mm"$), la retta di distribuzione si raddrizza fin quasi alla verticale nella fascia corticale, riproducendo uno stato localmente uniforme: $C_S$ converge così a $0.70$, pari al valore medio di $C_L$ in trazione-compressione.
+  ],
+)
+
+#v(0.7em)
+
+*Sezioni non circolari.* Quando la sezione trasversale non è circolare (ad esempio travi rettangolari o alberi scanalati), si entra nel diagramma sostituendo al diametro $d$ una *dimensione caratteristica equivalente* legata alla geometria della sezione (quale la base o una combinazione del rapporto base-altezza), definita nei manuali di progettazione.
+
+*Limite inferiore della correzione.* La retta rossa a $0.70$ delimita inferiormente l'intervallo di variazione di $C_S$: in flessione e torsione l'abbattimento per effetto scala non scende oltre il livello medio della trazione-compressione ($C_L = 0.6 div 0.85$):
+
+$ C_S = 1 " per " d <= 10 thin "mm", quad lim_(d -> oo) C_S approx C_(L,"medio") = 0.70 $
+
+=== Effetto della finitura superficiale ($C_F$)
+
+La nucleazione del danno nasce sempre da micro-irregolarità superficiali (*creste e avvallamenti*, *ondulazioni*, *estrusioni a bande*, già illustrate nella Sez. 1.2).
+
+#grid(
+  columns: (1.15fr, 0.85fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Anche partendo da una provetta lappata a specchio ($R_a <= 0.8 thin mu"m"$, $C_F = 1$), la sollecitazione alternata genera disordine cristallino superficiale; quando però il pezzo esce di lavorazione con rugosità macroscopica $R_a > 0.8 thin mu"m"$, i solchi d'utensile formano micro-intagli a spigolo vivo preesistenti (ben visibili nei rilievi microscopici 3D) che abbreviano l'innesco e impongono $C_F <= 1$.
+  ],
+  [
+    #figure(
+      image("images/fatica/ECM01-4_topografia_rugosita.png", width: 76%)
+    )
+  ],
+)
+
+==== Sensibilità alla fragilità e lettura del diagramma $C_F (R_m, R_a)$
+
+Il coefficiente $C_F$ non dipende solo dalla rugosità $R_a$, ma è diagrammato anche in funzione del carico di rottura statico $R_m$. Sebbene un alto $R_m$ sembri ostacolare la frattura, negli acciai riduce la duttilità: nell'abaco *$R_m$ funge quindi da indice indiretto di fragilità*.
+
+#grid(
+  columns: (0.90fr, 1fr),
+  column-gutter: 0.9em,
+  align: (left + horizon, center + horizon),
+  [
+    Su acciai duttili a basso $R_m$ ($400 thin "MPa"$), *plasticizzazione* e *incrudimento* locali smussano il fondo delle micro-gole frenando l'avanzamento: $C_F$ resta almeno $0.85$ persino su superfici grezze ($R_a = 160 thin mu"m"$).
+
+    Al crescere di $R_m$ manca il rilassamento plastico e le curve si aprono a ventaglio: per $R_a = 160 thin mu"m"$ il limite si dimezza a $1400 thin "MPa"$ ($C_F = 0.50$, e $0.48$ a $1500 thin "MPa"$), mentre finiture spinte ($R_a <= 3.2 thin mu"m"$) limitano la perdita entro il $9%$.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig85.typ")
+    )
+  ],
+)
+
+==== Criteri progettuali di finitura e protezione in esercizio
+
+*Compromesso costi-finitura.* Per mantenere elevato $C_F$ si prescrive a disegno la rugosità $R_a$ più bassa compatibile con il ciclo tecnologico e i costi di produzione. Lucidare a specchio un acciaio dolce a basso $R_m$ offre benefici minimi, mentre su acciai ad altissima resistenza rettifica o lappatura ($R_a = 0.8"–"3.2 thin mu"m"$) sono indispensabili nelle zone critiche per non vanificarne le prestazioni.
+
+#nota[
+  *Degrado superficiale in esercizio.* Lo stato di finitura misurato alla consegna può peggiorare sensibilmente durante la vita operativa. Agenti aggressivi come umidità o acqua salmastra innescano vaiolature da corrosione che innalzano $R_a$ e degradano la chimica superficiale, facendo crollare $C_F$ ben sotto il valore di progetto: in ambienti severi occorre quindi proteggere il pezzo con rivestimenti o trattamenti superficiali dedicati.
+]
+
+== Intaglio a fatica
+
+=== Fenomenologia e meccanica dell'intaglio
+
+==== Definizione, origini progettuali e stravolgimento del campo tensionale
+
+Un *intaglio* è una brusca variazione della sezione resistente concentrata in una zona limitata del componente (spallamenti per battute di cuscinetti, gole per anelli elastici o scarico rettifica, filettature, scanalature e fori di lubrificazione). A parità di diametro della *sezione minima* $d$, un provino intagliato resiste sensibilmente meno di uno liscio sia in statica sia a fatica: il restringimento costringe le linee di flusso tensionale a curvare verso l'asse, concentrando lo sforzo al bordo libero dove nuclea il danno e trasformando uno stato esterno monoassiale in *biassiale* (lastre sottili) o *triassiale* (solidi assialsimmetrici). L'analisi assume sempre come riferimento la *sezione minima*, affiancando alle tensioni nominali opportuni coefficienti di concentrazione.
+
+==== Distribuzione delle tensioni principali nei casi canonici
+
+Individuata la sezione minima, si calcola per prima la *tensione nominale* ($sigma_n$ o $tau_n$) con il modello di De Saint-Venant, come se il pezzo avesse sezione costante priva di intaglio. Per un albero cilindrico con gola circonferenziale di raggio minimo $a$ e raggio di fondo gola $rho$, soggetto a sforzo assiale $P$ o momento torcente $M_t$, valgono:
+
+$ sigma_n = frac(P, pi a^2) , quad tau_n = frac(2 M_t, pi a^3) $
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    *Gola cilindrica.* Sotto trazione $P$ nasce uno stato triassiale ($sigma_z$, $sigma_r$, $sigma_t$). La tensione assiale $sigma_z$ resta dominante con picco sul bordo ($sigma_(z, "max") approx 5 sigma_n$ per $a slash rho = 24$) e scende lievemente sotto $sigma_n$ sull'asse ($r = 0$) per equilibrio alla traslazione; sulla superficie libera si annulla invece $sigma_r$.
+
+    In torsione ($a slash rho = 8$) il picco superficiale tocca $tau_"max" = 1.71 tau_n$. A differenza delle travi curve (ganci), dove la non linearità investe l'intera sezione, l'intaglio confina il picco in un sottilissimo strato superficiale critico a fatica.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig86.typ")
+    )
+  ],
+)
+
+#v(0.6em)
+
+*Lastra piana intagliata.* In una lastra sottile di spessore $d$ e semi-larghezza minima $a$ (larghezza netta $2 a$) con intagli laterali di raggio $rho$, la tensione nello spessore svanisce e il campo resta *biassiale*. Per trazione assiale $P$ e momento flettente nel piano $M$ le tensioni nominali sono:
+
+$ sigma_n = frac(P, 2 a d) , quad sigma_n = frac(3 M, 2 d a^2) $
+
+Per $a slash rho = 4$, il picco al bordo sale a circa $3 sigma_n$ in trazione e $2 sigma_n$ in flessione: lontano dalle gole il diagramma mantiene l'andamento uniforme o lineare a *farfalla*, mentre presso il bordo subisce un brusco incremento non lineare di ampiezza e gradiente.
+
+Nei calcoli manuali di progetto si amplifica la sola componente principale già attiva nel caso nominale, lasciando al coefficiente di sicurezza la copertura delle componenti trasversali secondarie ($sigma_r$, $sigma_t$).
+
+=== Fattore di concentrazione statico $K_t$ e diagrammi di Peterson
+
+==== Procedura di calcolo in statica e definizione di $K_t$
+
+Per evitare modelli analitici complessi diversi per ogni forma, la verifica statica mantiene le formule elementari delle travi (o di dischi e tubi) correggendole in tre passi:
+
++ *Calcolo della tensione nominale.* Individuata la sezione minima dell'intaglio, si calcola la tensione massima che vi agirebbe in assenza di discontinuità ($sigma_"nom"$ o $tau_"nom"$) mediante De Saint-Venant.
++ *Applicazione del coefficiente correttivo.* Noti geometria, proporzioni e tipo di carico, si ricava da diagrammi sperimentali o modelli numerici il fattore di concentrazione statico per valutare la *tensione effettiva* di picco.
++ *Verifica di resistenza.* Si confronta la tensione locale (oppure quella nominale, in base alla duttilità del materiale e allo stato limite adottato) con la resistenza limite divisa per il coefficiente di sicurezza.
+
+Il rapporto tra la tensione principale massima effettiva all'apice dell'intaglio e la tensione nominale nella sezione ristretta definisce il *fattore di concentrazione delle tensioni* (o *fattore di forma*), indicato con $K_t$ o $alpha_k$:
+
+$ K_t = frac(sigma^"max", sigma_"nom") $
+
+Per un albero con gola (diametro minimo $d$, diametro esterno $D$, raggio di fondo $r$) soggetto a forza assiale $F$, vale $sigma_"nom" = (4 F) / (pi d^2)$: la gola attiva la terna $sigma_z$, $sigma_c$, $sigma_r$ (con $sigma_r = 0$ sul bordo), ma $K_t$ amplifica la sola componente assiale dominante $sigma_z$. Per le geometrie comuni $K_t$ deriva per *via sperimentale* (fotoelasticità, estensimetri, vernici fragili); per forme non tabellate si ricorre alla *via numerica* (FEM o BEM).
+
+==== Limite teorico per raggio nullo e risposta elastoplastica
+
+Nel modello elastico lineare, facendo tendere a zero il raggio di fondo intaglio ($r -> 0$, ossia $r/d -> 0$), tutte le curve di Peterson divergono verso un asintoto verticale ($K_t -> oo$, $sigma^"max" -> oo$), mentre per salto di sezione nullo ($D/d -> 1$) si appiattiscono su $K_t = 1$. Uno spigolo vivo reale non sviluppa però tensioni infinite: non appena il picco locale supera il limite elastico, le fibre al fondo gola snervano, smussando la punta tensionale e ridistribuendo il carico sul nucleo adiacente. Questa riserva separa la progettazione statica: un materiale fragile non tollera plasticizzazione e cede all'innesco sul bordo, mentre un materiale duttile mobilita l'intera sezione prima della rottura.
+
+=== Verifica statica: materiali fragili vs duttili e stati multiassiali
+
+==== Ridistribuzione delle tensioni nei materiali duttili
+
+Consideriamo una lastra duttile di larghezza netta $h$ con due intagli semicircolari laterali, sottoposta a una trazione assiale $P$ crescente. Lungo la sezione minima seguiamo tre posizioni rappresentative: il bordo dell'intaglio $A$, la fascia intermedia $B$ e il punto centrale $C$ (il più distante dalle gole).
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig98.typ")],
+)
+
+Al crescere di $P$, il profilo tensionale evolve attraverso quattro stadi consecutivi:
+
++ *Stadio (a) — Regime elastico.* Per bassi carichi si formano due picchi simmetrici («orecchie di gatto») ai bordi $A$ con $sigma_A = K_t sigma_"nom" < R_"eH"$, mentre il cuore $C$ lavora a tensione molto più bassa.
++ *Stadio (b) — Primo snervamento in $A$.* Aumentando $P$, le fibre in $A$ raggiungono la tensione di snervamento $R_"eH"$ (o $R_"p0.2"$): il picco locale smette di crescere e si arresta sul plateau plastico.
++ *Stadio (c) — Richiamo della fascia intermedia $B$.* Ulteriori incrementi di $P$ trasferiscono il carico extra sulle fibre interne ancora elastiche in $B$, che snervano progressivamente appiattendo le punte laterali.
++ *Stadio (d) — Completa plasticizzazione in $C$.* Quando anche il cuore $C$ raggiunge $R_"eH"$, l'intera sezione è snervata (*cerniera plastica*): esaurita la riserva elastica di recupero (*recovering*), un modesto aumento di $P$ porta tutte le fibre lungo il tratto plastico fino alla rottura duttile ($R_m$).
+
+==== Criteri di verifica per sollecitazioni uniassiali
+
+Il comportamento statico si classifica tramite l'allungamento percentuale a rottura $A\%$, misurato sul tratto calibrato ricomponendo le due metà del provino dopo trazione.
+
+Nei *materiali fragili* ($A < 5\%$) la curva $sigma$–$varepsilon$ resta quasi lineare fino alla decoesione improvvisa: una cricca innescata sul bordo $A$ propaga istantaneamente, perciò la verifica deve confrontare il picco effettivo con il carico unitario di rottura $R_m$:
+
+$ sigma^"max" = K_t dot sigma_"nom" < R_m $
+
+I *materiali duttili* ($A > 5\%$) mostrano invece uno snervamento evidente ($R_"eH"$) o convenzionale allo $0.2\%$ ($R_"p0.2"$), seguito da incrudimento e *strizione* prima della rottura. In essi il criterio cambia secondo lo stato limite scelto (introducendo poi il coefficiente di sicurezza sul limite adottato):
+
+- *Primo snervamento.* Se non è ammessa alcuna plasticizzazione locale, il punto critico resta il bordo $A$ e si applica $K_t$ confrontando $sigma^"max" = K_t sigma_"nom"$ con $R_"eH"$ (o $R_"p0.2"$).
+- *Completa plasticizzazione o rottura duttile.* Se una modesta plasticizzazione all'apice è tollerata, governa il cuore $C$ privo di effetto d'intaglio: si verifica $sigma_"nom" < R_"eH"$ contro la *cerniera plastica* e $sigma_"nom" < R_m$ contro la *rottura duttile*. Diverse normative mantengono formalmente la verifica in $A$ ponendo per convenzione $K_t = 1$, così da evitare errori nella scelta del punto critico pur descrivendo fisicamente lo stato di $C$.
+
+#figure(
+  table(
+    columns: (auto, auto, auto, auto, auto),
+    inset: 5pt,
+    align: (left, left, center, center, left),
+    stroke: 0.6pt + black.transparentize(60%),
+    fill: (x, y) => if y == 0 { luma(235) } else { none },
+    [*Classe materiale*], [*Stato limite*], [*Punto critico*], [*Uso di $K_t$*], [*Verifica uniassiale*],
+    [Fragile ($A < 5\%$)], [Rottura fragile], [$A$ (bordo)], [Applicato], [$sigma^"max" = K_t dot sigma_"nom" < R_m$],
+    [Duttile ($A > 5\%$)], [Primo snervamento], [$A$ (bordo)], [Applicato], [$sigma^"max" = K_t dot sigma_"nom" < R_"eH" \/ R_"p0.2"$],
+    [Duttile ($A > 5\%$)], [Cerniera plastica], [$C$ (cuore)], [Omesso ($K_t = 1$)], [$sigma_"nom" < R_"eH"$],
+    [Duttile ($A > 5\%$)], [Rottura duttile], [$C$ (cuore)], [Omesso ($K_t = 1$)], [$sigma_"nom" < R_m$],
+  ),
+)
+
+==== Estensione alle sollecitazioni multiassiali (criterio di Von Mises)
+
+Quando sulla sezione intagliata agiscono simultaneamente flessione, sforzo normale e torsione, ciascuna sollecitazione possiede una propria tensione nominale e un diverso fattore $K_t$ letto sul relativo diagramma di Peterson:
+
+$ sigma_"flex"^"max" = K_(t("flex")) dot sigma_"nom(flex)" , quad sigma_"norm"^"max" = K_(t("norm")) dot sigma_"nom(norm)" , quad tau^"max" = K_(t("tors")) dot tau_"nom" $
+
+Per i materiali duttili l'ipotesi di Von Mises compone le tensioni nella tensione ideale equivalente $sigma_"id"$, distinguendo i tre stati limite:
+
+- *Primo snervamento (punto $A$, con fattori $K_t$ distinti):*
+  $ sigma_"id" = sqrt((sigma_"flex"^"max" + sigma_"norm"^"max")^2 + 3 (tau^"max")^2) < R_"eH", R_"p0.2" $
+
+- *Completa plasticizzazione — cerniera plastica (punto $C$, senza $K_t$):*
+  $ sigma_"id" = sqrt((sigma_"nom(flex)" + sigma_"nom(norm)")^2 + 3 tau_"nom"^2) < R_"eH" $
+
+- *Rottura duttile (punto $C$, senza $K_t$):*
+  $ sigma_"id" = sqrt((sigma_"nom(flex)" + sigma_"nom(norm)")^2 + 3 tau_"nom"^2) < R_m $
+
+#nota[
+  *Attenzione ad apice $"max"$ e pedice $"nom"$.* Nelle espressioni di Von Mises l'apice $"max"$ ($sigma^"max"$, $tau^"max"$) incorpora già i rispettivi fattori $K_(t("flex"))$, $K_(t("norm"))$, $K_(t("tors"))$ per il controllo al bordo $A$. Il pedice $"nom"$ ($sigma_"nom"$, $tau_"nom"$) indica invece le tensioni nominali pure senza $K_t$, riferite al raggiungimento dello snervamento o della rottura nel punto centrale $C$ (equivalente alla convenzione $K_t = 1$).
+]
+
+=== Effetto dell'intaglio a fatica: fattore $K_f$, sensibilità $q$ e metodi numerici
+
+==== Fattore di riduzione della resistenza a fatica $K_f$ e confronto con $K_t$
+
+#v(1em)
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    A parità di diametro minimo $d$, la curva di Wöhler dei provini intagliati $S_n (n)$ (*notched*) giace sotto quella dei provini lisci $S_n (u)$ (*unnotched*) lungo tutta la vita a fatica. Il rapporto tra le due resistenze definisce il *fattore di riduzione della resistenza a fatica* $K_f$.
+
+    Secondo la norma UNI 3964, a vita finita ($N$ cicli) e al limite di fatica per flessione rotante valgono:
+
+    $ K_f^N = frac(sigma_(N, "liscio"), sigma_(N, "intagliato")) , quad K_f^("fl") = frac(sigma_(D-1, "liscio"), sigma_(D-1, "intagliato")) $
+
+    Dalle prove emerge sistematicamente $1 < K_f < K_t$, ovvero:
+
+    $ 1 < frac(sigma_(D-1, "provino liscio"), sigma_(D-1, "provino con intaglio")) < K_t $
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig48.typ"),
+    )
+  ],
+)
+
+La disuguaglianza $K_f < K_t$ deriva dalla *teoria del gradiente*: il rapido decadimento tensionale sotto il bordo consente ai grani interni meno sollecitati di sostenere lo strato superficiale. Mentre $K_t$ è puramente geometrico, $K_f$ dipende anche da microstruttura e rigidezza della lega; inoltre, come osservato da Strozzi, sotto cicli rapidi lo smorzamento interno ritarda la risposta smussando la punta rispetto al picco statico $K_t sigma_"nom"$.
+
+*Regola progettuale inderogabile a fatica.* Poiché la rottura per fatica procede per propagazione *fragile* senza ridistribuzione plastica su tutta la sezione, nei materiali duttili il fenomeno del *recovering* non è sfruttabile: porre $K_f = 1$ è sempre un errore. Il fattore $K_f$ va applicato integralmente a tutte le componenti tensionali (assiale, flessionale e torsionale) sia a vita finita sia oltre il ginocchio della curva di Wöhler.
+
+==== Sensibilità all'intaglio $q$ e relazione di Neuber-Peterson
+
+Il legame operativo tra $K_f$ e il fattore geometrico statico $K_t$ si esprime tramite il *fattore di sensibilità del materiale all'intaglio* $q$ ($0 <= q <= 1$):
+
+$ K_f = 1 + q (K_t - 1) $
+
+La formula disaccoppia l'effetto di forma e carico ($K_t$) dalla risposta ciclica della lega ($q$): per $q = 0$ il materiale risulta insensibile all'intaglio ($K_f = 1$), mentre per $q = 1$ subisce per intero la concentrazione statica ($K_f = K_t$).
+
+*Abaco sperimentale $q(r)$.* Il diagramma riporta $q$ in funzione del *raggio di curvatura di fondo intaglio* $r$ in $"mm"$ (pari a $d/2$ nel caso di un foro circolare), partendo in genere da $r approx 0.2$–$0.5 "mm"$ per tre famiglie metallurgiche:
+
+- *Acciai temprati.* Elevatissima sensibilità anche con raggi ridotti: già a $r = 1 "mm"$ si raggiunge $q approx 0.95$–$1.0$ (la curva sperimentale si arresta attorno a $r = 2 "mm"$).
+- *Acciai rinvenuti o normalizzati.* Sensibilità intermedia, con $q approx 0.9$ attorno a $r = 2 "mm"$.
+- *Leghe di alluminio.* Maggiore capacità di attenuazione per piccoli raggi: il livello $q approx 0.9$ viene toccato solo verso $r = 4 "mm"$.
+
+Tali curve forniscono valori approssimati e non sono verificate per *intagli profondi*.
+
+*Formulazione analitica di Neuber.* Un'espressione alternativa calcola $q$ esplicitando $r$ (in $"mm"$) e una costante caratteristica del materiale $A$ (in $"mm"^(1\/2)$):
+
+$ q = frac(1, 1 + A / sqrt(r)) $
+
+Il parametro $A$ decresce con la tensione di snervamento $R_"eH"$ o $R_"p0.2"$. Negli *acciai alto-resistenziali* ($R_"eH"$ elevato) $A -> 0$, per cui $q -> 1$ e $K_f -> K_t$: l'incremento di resistenza statica rende l'acciaio quasi totalmente sensibile agli intagli a fatica.
+
+#figure(
+  grid(
+    columns: (1.06fr, 1fr),
+    column-gutter: 1em,
+    align: (center + bottom, center + bottom),
+    [
+      #fit-box(include "figs/fatica/fatica-fig129.typ")
+      #text(size: 8pt)[(a) Abaco sperimentale della sensibilità $q(r)$]
+    ],
+    [
+      #fit-box(include "figs/fatica/fatica-fig130.typ")
+      #text(size: 8pt)[(b) Parametro di Neuber $A(R_"eH", R_"p0.2")$]
+    ],
+  ),
+)
+
+==== Analisi numerica FEM per geometrie complesse
+
+Per geometrie 3D articolate o accoppiamenti multimateriale non riconducibili alle carte di Peterson (es. una *protesi d'anca* in lega di titanio inserita nel femore), si ricorre al *Metodo degli Elementi Finiti* (FEM) o agli *Elementi al Contorno* (BEM). Il solido continuo è discretizzato in una *mesh* di elementi vincolati ai *nodi* con le rispettive leggi costitutive, carichi e condizioni di interfaccia; il solutore calcola spostamenti, deformate e mappe tensionali locali individuando con precisione le concentrazioni d'intaglio.
+
+== Sicurezza a fatica
+
+=== Limite di fatica del componente e stato di tensione con intaglio
+
+Le prove di laboratorio determinano il *limite di fatica standard* del materiale $sigma_(D-1)$ su provetta liscia di diametro $10" mm"$ sollecitata a flessione rotante. Per passare al *componente reale*, tale soglia va ridotta tramite i coefficienti correttivi (minori o al più uguali a $1$) di carico $C_L$, scala $C_S$ e finitura superficiale $C_F$, restringendo la regione di sicurezza:
+
+$ sigma_(D-1)^C = C_L dot C_S dot C_F dot sigma_(D-1) $
+
+Il ciclo di carico è descritto dalla *tensione media* $sigma_m$ (componente statica o *bias*) e dall'*ampiezza alternata* $sigma_a$ (escursione $Delta sigma = 2 sigma_a$). In presenza di un intaglio in stato *uniassiale*, entrambe le componenti nominali vanno moltiplicate per il fattore di intaglio a fatica $K_f > 1$, fissando il punto di lavoro $P(sigma_m, sigma_a)$:
+$ sigma_m = K_f dot sigma_(m,"nom"), quad sigma_a = K_f dot sigma_(a,"nom") $
+
+Applicare il coefficiente dinamico $K_f$ anziché il fattore teorico statico $K_t$ anche alla tensione media $sigma_m$ è solo in apparenza incoerente. Sul pezzo non agiscono due carichi separati, ma l'intero ciclo: l'intaglio amplifica la *tensione massima* nel punto critico e, scomponendo il picco in media e alternata, $K_f$ si distribuisce linearmente su entrambi gli addendi:
+
+$ sigma_"max" = sigma_m + sigma_a arrow.r.double K_f sigma_"max" = K_f (sigma_a + sigma_m) = K_f sigma_a + K_f sigma_m $
+
+Alcune trattazioni portano $K_f$ al denominatore della resistenza del componente (dove $1/K_f < 1$ agisce come ulteriore fattore riduttivo), così da entrare nel diagramma direttamente con le tensioni nominali $(sigma_(m,"nom"), sigma_(a,"nom"))$:
+
+$ sigma_(D-1)^C = frac(C_L dot C_S dot C_F, K_f) sigma_(D-1) $
+
+#nota[
+  *Limite di validità di $1/K_f$.* Portare $1/K_f$ dentro $sigma_(D-1)^C$ vale *solo per stati monoassiali* (trazione, flessione o torsione pura), dove il fattore di intaglio è unico. Negli stati *multiassiali*, invece, ogni sollecitazione semplice possiede un proprio $K_f$ distinto: non si può raccogliere un fattore comune al denominatore e i diversi $K_f$ restano applicati alle tensioni equivalenti $sigma_(m,"eq")$ e $sigma_(a,"eq")$ di $P$.
+]
+
+=== Diagramma di Haigh del componente e margine di sicurezza
+
+Il *diagramma di Haigh* raccoglie le condizioni limite a durata fissata ($N = "costante"$, pari a $sigma_(D-1)^C$ a vita illimitata o alla resistenza a termine $sigma_N^C$ a vita finita) nel piano $(sigma_m, sigma_a)$. Le bisettrici dei quadranti individuano i cicli pulsanti: $R = sigma_"min" / sigma_"max" = -infinity$ per $sigma_m < 0$ e $R = 0$ per $sigma_m > 0$.
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Passando dalla provetta ($sigma_(D-1)$, tratteggiata verso $R_m$) al componente ($sigma_(D-1)^C$, continua spessa), il dominio sicuro si restringe ed è troncato ai lati dalle rette di Langer $|sigma_m| + sigma_a = R_("p0.2")$ contro lo snervamento statico. In compressione ($sigma_m < 0$), alle due scelte estreme — #text(fill: blue, weight: "bold")[chiusura orizzontale conservativa] o prolungamento diretto della retta di Goodman — alcune normative affiancano una pendenza intermedia corretta.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig51.typ"),
+    )
+  ]
+)
+
+Un punto $P(sigma_m, sigma_a)$ interno al contorno del componente è in sicurezza, mentre uno esterno comporta cedimento a fatica; essendo il piano bidimensionale, il margine dipende dalla direzione di crescita del carico (*cicli di esplosione*). Il *coefficiente di sicurezza* $C S$ copre le quattro fonti d'incertezza tipiche del progetto: dispersione sperimentale del materiale, imprecisione su intensità e direzione dei carichi (es. flessioni parassite), scostamenti qualitativi della fornitura e semplificazioni dei modelli analitici. Poiché la fatica risente di intagli, scala e finitura molto più della statica, si adotta di norma $C S = 3"–"4$ (scendendo a $1.5"–"2$ solo con normative analitiche dettagliate come la FKM).
+
+=== Coefficienti di sicurezza per vita illimitata
+
+==== Ipotesi di crescita dei carichi sul diagramma di Haigh
+
+Per verificare un componente a vita illimitata si posiziona $P(sigma_m^P, sigma_a^P)$ sul diagramma di Haigh (con tensioni nominali se $1/K_f$ è già incluso in $sigma_(D-1)^C$, altrimenti amplificate da $K_f$) e lo si proietta fino al contorno limite secondo una delle quattro traiettorie di crescita (*cicli di esplosione*), indicando con $sigma_D^"lim"$ l'ampiezza alternata limite di cedimento sul bordo (distinta da $sigma_(D-1)^C$):
+
+- *Tensione media costante e alternata crescente.* È il caso di un recipiente a pressione costante investito da vibrazioni sismiche crescenti. Ad ascissa $sigma_m^P$ fissa, $P$ sale in verticale fino a $sigma_D^"lim"$, dando $C S = sigma_D^"lim" / sigma_a^P$.
+- *Tensione media e alternata proporzionali.* Se entrambe crescono a rapporto di ciclo $R$ costante, la proiezione avanza dall'origine $O$ lungo la semiretta per $P$. Per similitudine dei triangoli i rapporti sulle componenti coincidono: $C S = sigma_D^"lim" / sigma_a^P = sigma_m^"lim" / sigma_m^P = sigma_"max"^"lim" / sigma_"max"^P = sigma_"min"^"lim" / sigma_"min"^P$.
+- *Tensione media in parte costante e in parte proporzionale.* Separando la quota fissa $sigma_"mc"^P$ da quella proporzionale ad $sigma_a$ pari a $sigma_"mp"^P$ ($sigma_m^P = sigma_"mc"^P + sigma_"mp"^P$), la semiretta parte da $(sigma_"mc"^P, 0)$, passa per $P$ e incontra il contorno in $sigma_D^"lim"$, con $C S = sigma_D^"lim" / sigma_a^P$.
+- *Tensione alternata costante e tensione media crescente.* Si presenta quando la pressione di esercizio subisce una deriva lenta mentre i disturbi vibratori restano invariati. A ordinata $sigma_a^P$ fissa, $P$ scorre in orizzontale verso destra fino a $sigma_m^"lim"$: è l'unico caso valutato sulle ascisse, con $C S = sigma_m^"lim" / sigma_m^P$.
+
+#figure(
+  box(width: 92%)[#fit-box(include "figs/fatica/fatica-fig52.typ")],
+)
+
+Nel caso proporzionale verrebbe spontaneo confrontare le lunghezze dei due segmenti obliqui dall'origine al bordo e a $P$, ma calcolare le ipotenuse espone a errori operativi evitabili. Le normative impiegano perciò direttamente i rapporti sulle coordinate cartesiane, unificando la lettura sulle ordinate ($sigma_D^"lim" / sigma_a^P$) nei primi tre casi e riservando le ascisse al quarto.
+
+==== Effetto delle tensioni residue
+
+Mentre un corpo puramente elastico torna scarico alla rimozione delle forze esterne, i trattamenti meccanici, termici o chimici congelano nel materiale autotensioni statiche permanenti dette *tensioni residue* ($sigma_"res"$). Poiché preesistono a pezzo scarico e sono costanti nel tempo, in esercizio esse traslano sia $sigma_"max"$ sia $sigma_"min"$ lasciando invariata l'ampiezza $sigma_a$ e sommandosi algebricamente alla sola tensione media:
+
+$ sigma_m = sigma_m^"carichi" + sigma_"res" $
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Su Haigh questa sovrapposizione sposta $P$ in orizzontale a ordinata $sigma_a$ fissa. Tensioni residue di trazione ($sigma_"res" > 0$) portano il punto a destra in $P''$, avvicinandolo al contorno limite e riducendo il margine a fatica.
+
+    Al contrario, tensioni residue di compressione ($sigma_"res" < 0$) lo spostano a sinistra in $P'$, aumentando la distanza verticale dal bordo. I trattamenti superficiali mirano perciò a indurre stati compressivi per innalzare la resistenza a fatica.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig100.typ"),
+    )
+  ],
+)
+
+==== Diagramma di Ros per tensione minima costante
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Se la tensione minima $sigma_"min"^P$ resta fissa mentre cresce solo la massima $sigma_"max"$, su Haigh aumentano sia $sigma_m$ sia $sigma_a$ di $0.5 Delta sigma_"max"$ lungo una retta obliqua a $+45^circ$. Risulta allora più diretto il *diagramma di Ros* nel piano $(sigma_"min", sigma_"max")$.
+
+    Qui la bisettrice a $+45^circ$ ($sigma_"max" = sigma_"min"$) individua l'asse statico $sigma_m$, quella a $-45^circ$ l'asse alternato $sigma_a$, e il limite superiore di fatica è troncato in orizzontale dallo snervamento $sigma_"max" = R_"p0.2"$.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig101.typ"),
+    )
+  ],
+)
+
+Fissata l'ascissa $sigma_"min"^P$, il punto $P(sigma_"min"^P, sigma_"max"^P)$ giace sopra la bisettrice di $sigma_m$ (poiché $sigma_"max"^P > sigma_"min"^P$) e sale in verticale fino al contorno superiore $sigma_"max"^"lim"$. Il coefficiente di sicurezza si legge direttamente come rapporto tra le tensioni massime, criterio ampiamente adottato in campo aerospaziale:
+
+$ C S = frac(sigma_"max"^"lim", sigma_"max"^P) $
+
+=== Stima della curva SN del componente e sicurezza a vita limitata
+
+==== Stima della curva SN del componente
+
+La curva SN del componente si stima a partire da quella sperimentale della provetta tracciata a tensione media $sigma_m$ costante. I coefficienti correttivi di carico, scala, finitura superficiale e intaglio spostano il tracciato verso il basso, riducendo l'ampiezza ammissibile a ogni durata.
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    - *Punto iniziale a $10^3$ cicli.* Il regime oligociclico ($N < 10^3$) è omesso e demandato ad analisi in deformazione. Rispetto al valore $0.9 R_m$ della curva di Wöhler a $sigma_m = 0$, una $sigma_m != 0$ riduce l'ordinata di avvio a $0.9(R_m - sigma_m)$.
+    - *Ginocchio e asintoto.* Il ginocchio resta alla durata tipica del materiale ($2 dot 10^6$ cicli per gli acciai), mentre il limite scende da $sigma_"D,provetta"$ a $sigma_"D,componente"$.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig102.typ"),
+    )
+  ],
+)
+
+==== Coefficienti di sicurezza per vita limitata
+
+Verificare a vita limitata equivale a lavorare su famiglie di diagrammi di Haigh tracciati a diversi valori di $N = "costante"$. Sulla curva SN stimata del componente, dal punto di esercizio $P(N_o, sigma_a)$ della #text(fill: red.transparentize(10%), weight: "bold")[costruzione in rosso], si definiscono due diversi coefficienti di sicurezza:
+
+- *Sicurezza in tensione ($C S_sigma$).* A parità di durata prescritta $N_o$, rapporta l'ampiezza limite a rottura $sigma_"No"$ letta sulla curva del componente alla tensione alternata applicata $sigma_a$ (approccio classico in resistenza).
+- *Sicurezza in durata ($C S_N$).* A parità di tensione applicata $sigma_a$, confronta i cicli a cedimento $N_L$ con la durata richiesta di missione $N_o$ (come nei cuscinetti volventi, tra ore effettive di durata e ore nominali d'impiego consigliate).
+
+$ C S_sigma = frac(sigma_"No", sigma_a), quad C S_N = frac(N_L, N_o) $
+
+Sul tratto inclinato della regione a termine, rappresentato come una retta in carta doppio-logaritmica, i due margini sono legati dall'equazione di Basquin ($N dot sigma_a^k = "cost."$) tramite l'esponente $k > 1$ (inverso della pendenza bilogaritmica). Eguagliando la legge nei punti $(N_L, sigma_a)$ e $(N_o, sigma_"No")$, si ricava:
+
+$ cases(
+  N_L dot sigma_a^k = N_o dot sigma_"No"^k,
+  frac(N_L, N_o) = (frac(sigma_"No", sigma_a))^k,
+) arrow.r.double C S_N = C S_sigma^k $
+
+Poiché l'esponente $k$ amplifica fortemente ogni variazione di tensione sul numero di cicli, a uno stesso margine $C S_sigma$ corrisponde un $C S_N$ molto più elevato. Occorre inoltre verificare il tipo di diagramma impiegato: su carte semilogaritmiche (con la sola ascissa $N$ in scala logaritmica e $sigma_a$ lineare) la legge di potenza di Basquin non si rappresenta come una retta.
+
+== Effetti dei trattamenti
+
+=== Ruolo dei trattamenti superficiali e meccanismo delle tensioni residue
+
+Il danneggiamento a fatica nuclea quasi sempre sulla *superficie libera* del componente, dove micro-scorrimenti plastici e irregolarità geometriche trovano minor vincolo. L'efficacia di un trattamento superficiale dipende dal *gradiente di tensione*: in flessione, torsione o presso intagli il picco ricade nello strato trattato e il guadagno è marcato, mentre in trazione uniforme l'innesco può spostarsi al cuore non trattato.
+
+I processi si dividono in *trattamenti meccanici*, *rivestimenti superficiali* e *trattamenti termici o diffusivi* (da qualificare sperimentalmente sul componente). Come già visto nella Sez. 1.6 sul diagramma di Haigh, le *tensioni residue* ($sigma_"res"$) traslano la tensione media efficace ($sigma_(m,"eff") = sigma_m + sigma_"res"$): uno stato di #text(fill: blue, weight: "bold")[compressione residua ($sigma_"res" < 0$)], tipico dei trattamenti meccanici che inducono snervamento compressivo locale vincolato dal nucleo elastico, sposta favorevolmente il punto di lavoro verso sinistra ampliando il margine di sicurezza; viceversa, una #text(fill: red.transparentize(10%), weight: "bold")[trazione residua ($sigma_"res" > 0$)] riduce la resistenza a fatica.
+
+=== Trattamenti meccanici e processi di formatura
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    *Pallinatura (_shot peening_).* Un getto ad alta velocità di piccole sferette d'acciaio incide micro-impronte plastiche sulla superficie, comprimendo uno strato di circa $1 "mm"$ con guadagni di $Delta sigma_(D-1) approx +(20"–"35)\%$ (massimi su acciai di media durezza e ghise). Impiegata su *molle a balestra*, *molle elicoidali* e al piede dei *denti d'ingranaggi*, si tara misurando la freccia $f$ di una lamella unificata (*Almen strip*, classi N, A, C).
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig104.typ"),
+    )
+  ],
+)
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    *Rullatura a freddo (_cold rolling_).* Rulli sagomati lubrificati premono il pezzo rotante creando uno strato compresso più profondo ($h_"rull" approx 10 "mm"$) e regolare, come nei *filetti delle viti* e nei *raccordi perno-maschetta* degli alberi a gomiti. Nel piano bilogaritmico $S"-"N$ la curva #text(fill: blue, weight: "bold")[rullata] ha pendenza più dolce di quella #text(fill: red.transparentize(10%), weight: "bold")[non rullata], esaltando la durata agli alti cicli.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig105.typ"),
+    )
+  ],
+)
+
+*Formatura a freddo e lavorazioni a caldo.* Nella *formatura a freddo* delle lamiere (piegatura, bordatura), il ritorno elastico del nucleo lascia #text(fill: blue, weight: "bold")[compressione residua] sull'estradosso (da esporre preferibilmente alla trazione ciclica) e #text(fill: red.transparentize(10%), weight: "bold")[trazione residua] sull'intradosso. Formatura e rullatura *a caldo* provocano invece *decarburazione superficiale* ($"C" + "O"_2 -> "CO"_2$) il cui ritiro vincolato induce nociva #text(fill: red.transparentize(10%), weight: "bold")[trazione residua], da recuperare con pallinatura o rullatura.
+
+=== Rivestimenti superficiali
+
+I rivestimenti superficiali rispondono a requisiti estetici o proteggono da *corrosione* e *usura*, con effetti sulla fatica molto variabili in funzione dello stato residuo indotto e dell'ambiente operativo.
+
+- *Cromatura e nichelatura.* Molto diffusi contro usura e corrosione, depositano riporti in *trazione residua* ($sigma_"res" > 0$) che riducono sensibilmente la resistenza a fatica in aria; il calo si aggrava al crescere di $R_m$ del substrato, della durata richiesta e dello spessore depositato.
+- *Compensazione in serie.* Per neutralizzare la trazione del riporto si antepone una *pallinatura* o una *nitrurazione* preventiva: il precarico compressivo iniziale bilancia la caduta successiva (la nichelatura risponde a tale sequenza con sensibilità maggiore della cromatura).
+- *Cadmiatura e zincatura.* Risultano neutre sulla fatica in aria e proteggono dalla corrosione, ma offrono scarsa resistenza all'usura.
+- *Elettrorivestimento e idrogeno.* Bagni galvanici non accuratamente controllati fanno diffondere idrogeno atomico nel reticolo metallico, causando *infragilimento da idrogeno* e cedimenti prematuri.
+- *Anodizzazione (leghe leggere).* Crea una pellicola d'ossido dura ma fragile che si fessura sotto carico ciclico, innescando cricche in sinergia con la corrosione ($Delta sigma_(D-1) approx -(20"–"30)\%$).
+
+#figure(
+  {
+    set par(justify: false)
+    set text(hyphenate: false)
+    box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig107.typ")]
+  },
+)
+
+#v(0.3em)
+
+=== Trattamenti termici, diffusivi e lavorazioni termiche
+
+Nei processi termici le tensioni residue derivano da *cambiamenti di fase* localizzati, *diffusione chimica* o *raffreddamento differenziale* sotto forti gradienti di temperatura. Nella *cementazione e nitrurazione*, la diffusione interstiziale di carbonio o azoto indurisce uno strato di circa $1 "mm"$ incrementandone il volume: vincolata dal nucleo, la superficie acquisisce *compressione residua* e ottima resistenza a fatica e usura. Nella *tempra superficiale e a induzione*, la trasformazione martensitica comporta una dilatazione lineare ($varepsilon_"mart" approx 0.5\%$): poiché il nucleo non temprato la blocca, nasce uno strato compresso ($sigma_"res" < 0$) abbinato a un *cuore tenace*. Al contrario, nella *zona termicamente alterata* (ZTA) di una saldatura, così come in rettifiche severe o tagli termici non controllati, il ritiro di raffreddamento vincolato dal metallo freddo lascia in superficie nocive tensioni residue di trazione.
+
+=== Effetto della temperatura di esercizio e scorrimento viscoso
+
+All'aumentare della temperatura decrescono resistenza statica $R_m$ e modulo di Young $E$. Nella progettazione a fatica la temperatura può agire come semplice *condizione al contorno* costante (spostando le curve di Wöhler $S"-"N$) oppure come *sollecitazione diretta* nella *fatica termica* e *termomeccanica*.
+
+Mentre un corpo libero si dilata senza tensioni, in una struttura vincolata — ad esempio una barra doppiamente incastrata o gli organi di un motore a combustione interna — oscillazioni temporali o gradienti spaziali di temperatura impediscono le dilatazioni (generando compressione al riscaldamento e trazione al raffreddamento) e richiedono modelli dedicati.
+
+#block(breakable: false)[
+  A temperatura costante, bisogna invece distinguere tra fase di *nucleazione* e fase di *propagazione*:
+
+  - *Bassa temperatura.* La ridotta agitazione termica ostacola gli scorrimenti plastici locali, innalza $R_"p0.2"$ e ritarda la nucleazione (favorendo i *componenti sani*). Calano tuttavia resilienza e tenacità a frattura $K_"Ic"$: in presenza di *difetti preesistenti* la propagazione accelera verso il collasso fragile.
+  - *Alta temperatura.* L'energia termica facilita il moto delle dislocazioni, anticipando la nucleazione fino alla possibile scomparsa del limite di fatica; l'aumento di tenacità rallenta però la propagazione rispetto al regime freddo.
+]
+
+==== Scorrimento viscoso (_creep_)
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (left + horizon, center + horizon),
+  [
+    Ad alta temperatura compare lo *scorrimento viscoso* (*creep*): una deformazione progressiva nel tempo che evolve anche sotto *carico statico costante* (come nelle palette di turbina in regime di crociera), valutata in laboratorio su provetta riscaldata da bobina termica con peso $F = "cost"$.
+
+    Detta $T_f$ la *temperatura assoluta di fusione* (in Kelvin), il fenomeno si attiva oltre 0.3–0.4 $T_f$ e diventa dominante sopra 0.6–0.7 $T_f$, rendendo inapplicabile l'approccio tensionale classico.
+
+    Dopo la deformazione istantanea $epsilon_0$, la curva $epsilon(t)$ percorre gli stadi *primario* (I, velocità decrescente), *secondario* (II, stazionario) e *terziario* (III, accelerazione instabile fino a rottura).
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig109.typ"),
+    )
+  ],
+)
+
+Nelle macchine termiche (turbine aeronautiche, motori a combustione interna) lo scorrimento viscoso agisce in parallelo con fatica meccanica, fatica termomeccanica e ossidazione ad alta temperatura, rendendo necessari modelli di *danneggiamento combinato*.
+
+=== Effetto dell'ambiente corrosivo e criterio progettuale
+
+L'attacco elettrochimico di un *ambiente corrosivo* altera e irruvidisce la superficie libera creando micro-crateri che anticipano la nucleazione e abbattono drasticamente la durata; l'aumento di temperatura aggrava il degrado accelerando la cinetica chimica.
+
+Gli *acciai altoresistenziali* risultano molto più sensibili alla fatica-corrosione rispetto alle leghe duttili, mentre gli acciai ad *alto tenore di cromo* resistono meglio grazie alla passivazione superficiale. In ambiente aggressivo, riporti come cromatura, nichelatura, cadmiatura e zincatura — pur penalizzanti o neutri in aria — *incrementano la vita a fatica* perché isolano chimicamente il metallo base.
+
+#nota[
+  *Criterio progettuale unificante.* Nei trattamenti meccanici e termici l'effetto sulla fatica è governato dal segno della tensione residua superficiale: $sigma_"res" < 0$ (compressione) trasla favorevolmente il punto di lavoro sul diagramma di Haigh, mentre $sigma_"res" > 0$ (trazione) riduce i margini di sicurezza. Quando un rivestimento anticorrosivo o antiusura induce trazione residua, conviene compensarlo in serie con un trattamento compressivo preventivo e qualificare sperimentalmente l'intero ciclo sul componente.
+]
+
+== Fatica multiassiale
+
+=== Introduzione alla fatica multiassiale e classificazione degli stati di tensione
+
+Nei componenti reali l'esercizio attiva simultaneamente più componenti di tensione nello stesso punto critico: ad esempio, su una *pala di generatore eolico* agiscono insieme resistenza aerodinamica (*drag*), portanza (*lift*), forza centrifuga e gravità, sovrapponendo tensioni normali e tangenziali nella medesima sezione. In base all'evoluzione temporale delle tensioni principali si distinguono tre regimi:
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    - *Stati multiassiali semplici.* Tutte le tensioni principali toccano massimi e minimi nello stesso istante e mantengono direzioni fisse: i carichi operano in fase ($0^circ$) o in controfase ($180^circ$), dove lo sfasamento inverte solo il segno senza spostare gli estremi.
+    - *Stati multiassiali complessi.* Le sollecitazioni presentano uno sfasamento parziale ($Delta phi != 0^circ, 180^circ$); le direzioni principali ruotano nel tempo e occorrono modelli avanzati.
+    - *Caso intermedio.* Le componenti alternate sono in fase, ma tensioni medie con direzioni principali non coincidenti con quelle alternate fanno oscillare gli assi principali complessivi.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig110.typ"),
+    )
+  ],
+)
+
+#v(0.6em)
+La trattazione di base affronta gli *stati multiassiali semplici*: la coincidenza temporale dei picchi consente di definire uno scalare equivalente di verifica, mentre i regimi complessi e intermedi richiedono formulazioni specialistiche.
+
+=== Analisi sperimentale di Gough e Pollard e tensione equivalente
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    Gough e Pollard provano provini duttili in acciaio — #text(fill: blue, weight: "bold")[C 15] ($R_m = 425" MPa"$) e #text(fill: red.transparentize(10%), weight: "bold")[30 Ni Cr Mo 12] ($R_m = 900" MPa"$) — sotto flessione ($sigma_a$) e torsione ($tau_a$) alternate simmetriche ($R = -1$) simultanee, in fase o in controfase.
+
+    Nel piano $(sigma_a, tau_a)$ le rotture seguono archi di ellisse di semiassi pari ai limiti di fatica in sola flessione rotante ($sigma_(D-1)$) e in sola torsione alternata ($tau_(D-1)$): l'area interna è sicura, la curva segna il cedimento incipiente e l'esterno la rottura.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig111.typ"),
+    )
+  ],
+)
+
+#v(0.6em)
+Per i materiali duttili la condizione analitica di sicurezza all'interno o sul contorno dell'ellisse sperimentale si scrive:
+$ (frac(sigma_a, sigma_(D-1)))^2 + (frac(tau_a, tau_(D-1)))^2 <= 1 $
+
+Moltiplicando entrambi i membri per $sigma_(D-1)^2$ emerge il rapporto di scala tra i due limiti di fatica del materiale:
+$ sigma_a^2 + (frac(sigma_(D-1), tau_(D-1)))^2 tau_a^2 <= sigma_(D-1)^2 $
+
+Nei materiali duttili il limite torsionale vale sperimentalmente $tau_(D-1) approx 0.6 sigma_(D-1) approx sigma_(D-1) / sqrt(3)$ (in pratica il 57%–60% di $sigma_(D-1)$). Ponendo $(sigma_(D-1) / tau_(D-1))^2 approx 3$ ed estraendo la radice si ottiene la condizione di resistenza:
+$ sqrt(sigma_a^2 + 3 tau_a^2) <= sigma_(D-1) $
+
+Come nella verifica statica delle travi (dove sulle fibre esterne più sollecitate per flessione e torsione il taglio trasversale si annulla), la tensione equivalente non è misurata direttamente nel solido, ma condensa in un unico scalare lo stesso rischio di danno delle componenti combinate. Confrontando con $sigma_(D-1)$ e usando *Von Mises* per la parte media si ha:
+$ sigma_(a,"eq") = sqrt(sigma_a^2 + 3 tau_a^2), quad sigma_(m,"eq") = sqrt(sigma_m^2 + 3 tau_m^2) $
+
+*Confronto con Von Mises e limiti di validità.* L'espressione di $sigma_(a,"eq")$ coincide nella forma con il criterio statico di Von Mises, ma deriva dall'interpolazione di prove a fatica anziché dal lavoro elastico di distorsione. Mentre in Von Mises il coefficiente $3$ è una costante teorica esatta, in Gough e Pollard il rapporto $(sigma_(D-1) / tau_(D-1))^2$ può scostarsi leggermente da $3$ ed è tarabile sul singolo materiale; il modello vale inoltre per soli carichi in fase ($0^circ$) o controfase ($180^circ$).
+
+*Materiali fragili.* Per materiali nettamente fragili (es. ceramiche tecniche) esiste una curva empirica dedicata di Gough e Pollard, raramente usata a fatica poiché le cricche propagano rapidamente senza ridistribuzione plastica locale (*blunting*) agli intagli.
+
+=== Estensione alle tensioni assiali secondo Shigley ed effetto dell'intaglio
+
+In Gough e Pollard per materiali duttili la tensione normale $sigma_a$ è puramente flettente ($sigma_a^f$) e il cedimento limite vale $sqrt((sigma_a^f)^2 + 3 tau_a^2) = sigma_(D-1)$. Molti organi rotanti, come i rotori verticali di potenza, associano però torsione $tau_a$ e flessione rotante $sigma_a^f$ indotta dai vincoli a una tensione assiale di trazione-compressione $sigma_a^t$ dovuta al peso proprio o a spinte assiali.
+
+Diversamente dal caso statico duttile, dove la resistenza a trazione governa anche la flessione, a fatica i due limiti differiscono: in flessione il gradiente confina il picco alle sole fibre esterne, perciò $sigma_(D-1)$ supera il limite in trazione-compressione uniforme $sigma_(D-1)^T = C_L dot sigma_(D-1)$, con $0.6 <= C_L <= 0.85$.
+
+Per evitare arbitri nella scelta di $C_L$ senza sovrastimare il peso del termine assiale, Shigley adotta il valore unico $C_L = 0.85$. In sola trazione-compressione alternata il cedimento si raggiunge quando $sigma_a^t = 0.85 dot sigma_(D-1)$; dividere $sigma_a^t$ per $0.85$ riporta quindi la tensione assiale alla scala della flessione per il confronto con $sigma_(D-1)$:
+
+$ sigma_a^t = sigma_(D-1)^T = C_L dot sigma_(D-1) approx 0.85 dot sigma_(D-1) quad arrow.r.double quad frac(sigma_a^t, 0.85) = sigma_(D-1) $
+
+Poiché flessione e azione assiale agiscono lungo il medesimo asse del componente, le due tensioni normali rese omogenee si sommano direttamente in $sigma_(a,"eq")$, mentre la componente media conserva la forma statica di Von Mises:
+
+$ sigma_(a,"eq") = sqrt((sigma_a^f + frac(sigma_a^t, 0.85))^2 + 3 tau_a^2), quad sigma_(m,"eq") = sqrt((sigma_m^f + sigma_m^t)^2 + 3 tau_m^2) $
+
+#nota[
+  *Omogeneità dei termini.* In $sigma_(a,"eq")$, $tau_a$ non va divisa per $0.85$ perché il coefficiente $3$ (da $(sigma_(D-1) / tau_(D-1))^2 approx 3$) la converte già alla scala di $sigma_(D-1)$. In $sigma_(m,"eq")$ manca invece lo $0.85$ poiché in regime statico duttile trazione e flessione hanno uguale limite di cedimento.
+]
+
+==== Effetto dell'intaglio e punto di lavoro
+
+In presenza di intagli si passa dalle tensioni nominali a quelle effettive moltiplicando ogni termine per il proprio coefficiente di intaglio a fatica $K_f$ (anziché $K_t$). Poiché il danneggiamento dipende dalla tensione massima locale $sigma_"max" = sigma_m + sigma_a$, ciascun fattore specifico ($K_f^f$ per flessione, $K_f^t$ per trazione-compressione e $K_f^tau$ per torsione) si applica sia alla parte alternata sia a quella media:
+
+$ sigma_(a,"eq") = sqrt((K_f^f sigma_a^f + frac(K_f^t sigma_a^t, 0.85))^2 + 3(K_f^tau tau_a)^2), quad sigma_(m,"eq") = sqrt((K_f^f sigma_m^f + K_f^t sigma_m^t)^2 + 3(K_f^tau tau_m)^2) $
+
+Con stati multiassiali semplici (componenti in fase o controfase e direzioni principali fisse), la coppia $(sigma_(m,"eq"), sigma_(a,"eq"))$ individua il punto di lavoro $P$ sul diagramma di Haigh, riconducendo la verifica al caso monoassiale.
+
+=== Verifica sul diagramma di Haigh multiassiale e cenni alla normativa FKM-Guideline
+
+Individuato $P(sigma_(m,"eq"), sigma_(a,"eq"))$, il diagramma di Haigh del componente traccia la retta di Goodman tra $R_m$ e il limite di fatica ridotto $sigma_(D-1)^C$, ricavato dal limite in flessione rotante $sigma_(D-1)$ tramite i soli fattori dimensionale $C_S$ e di finitura superficiale $C_F$:
+
+$ sigma_(D-1)^C = C_S dot C_F dot sigma_(D-1) $
+
+Il fattore di carico $C_L$ va escluso da $sigma_(D-1)^C$: la correzione $0.85$ è già inclusa su $sigma_a^t$ dentro $sigma_(a,"eq")$ e reinserirla conterebbe due volte lo stesso effetto. Nel caso di riferimento a tensione media costante ($sigma_(m,"eq") = "cost"$, pur restando applicabili sul piano equivalente anche le altre leggi di carico come $R = "cost"$), la verticale per $P$ interseca l'asse $sigma_m$ in $H$ e la retta di Goodman in $L$, fissando il limite locale $sigma_D^"lim"$ e il coefficiente di sicurezza $"CS"$:
+
+$ "CS" = frac(overline("LH"), overline("PH")) = frac(sigma_D^"lim", sigma_(a,"eq")) $
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig112.typ")],
+) <fig:haigh-multi>
+
+Poiché a $sigma_(m,"eq")$ costante la similitudine dei triangoli con vertice in $R_m$ dà $sigma_D^"lim" / "CS" = (sigma_(D-1)^C / "CS")(1 - sigma_(m,"eq") / R_m)$, la @fig:haigh-multi (b) traccia direttamente la retta limite ridotta tra $sigma_(D-1)^C / "CS"$ e $R_m$: fissato il $"CS"$ minimo di progetto o normativa, ogni punto $P$ interno al triangolo ridotto è verificato.
+
+==== Cenni alla normativa FKM-Guideline (2003)
+
+La normativa tedesca *FKM-Guideline* (*Analytical Strength Assessment*, VDMA Verlag, 2003) è lo standard europeo di riferimento per alberi di trasmissione. Mantiene la struttura di Shigley con ciascuna tensione nominale moltiplicata per il proprio $K_f$, ma senza il divisore $0.85$ poiché riferisce il confronto al limite in trazione-compressione $sigma_(C,D-1) = C_F dot sigma_(D-1)^"tc"$:
+$ sigma_(a,"eq,eff")^"FKM" = sqrt((sigma_(a,"nom")^"tc" K_f^"tc" + sigma_(a,"nom")^b K_f^b)^2 + 3(tau_(a,"nom")^t K_f^t)^2), quad sigma_(m,"eq,eff")^"FKM" = sqrt((sigma_m^"tc" K_f^"tc" + sigma_m^b K_f^b)^2 + 3(tau_m^t K_f^t)^2) $
+
+=== Il metodo storico di Sines e i suoi limiti
+
+Per valutare l'influenza delle tensioni medie in fatica multiassiale, *Sines* provò provini cilindrici rilevando che la resistenza cala al crescere della tensione media normale ($sigma_m$), mentre restava pressoché costante in torsione statica pura ($tau_m$, dove le tensioni principali medie sono uguali e opposte: $sigma_(m,1) = -sigma_(m,2)$). Sines riscrisse quindi la retta di Goodman in *tensioni principali*, esprimendo $sigma_(a,"eq")$ secondo *Von Mises* e sostituendo a $sigma_(m,"eq")$ la sola traccia del tensore medio:
+
+$ frac(1, sqrt(2)) sqrt((sigma_(a,1) - sigma_(a,2))^2 + (sigma_(a,1) - sigma_(a,3))^2 + (sigma_(a,2) - sigma_(a,3))^2) + m (sigma_(m,1) + sigma_(m,2) + sigma_(m,3)) <= sigma_(D-1), quad m = frac(sigma_(D-1), R_m) $
+
+In torsione statica pura ($sigma_(m,1) = -sigma_(m,2)$, $sigma_(m,3) = 0$) il contributo medio si annulla, azzerando ogni effetto di $tau_m$. Oggi il criterio di Sines è abbandonato perché generalizza indebitamente prove particolari: organi reali quali *molle elicoidali*, *viti* e *bulloni* mostrano diagrammi $(tau_m, tau_a)$ nettamente decrescenti, e negli *alberi di trasmissione* ignorare $tau_m$ trascurerebbe una causa primaria di rottura.
+
+=== Critica all'approccio $K_f$ riduttivo e complessità delle prove multiassiali
+
+Un altro schema storico porta $K_f$ a denominatore del limite di fatica a flessione alternata $sigma_(D-1)^b$ (*bending*), lasciando nominali le tensioni in $sigma_(a,"eq")$ ed escludendo la torsione dalla componente media:
+
+$ sigma_(D-1)^C = frac(C_L dot C_S dot C_F, K_f) sigma_(D-1)^b, quad sigma_(a,"eq") = sqrt(sigma_a^2 + 3 tau_a^2), quad sigma_(m,"eq") = sigma_m $
+
+L'impostazione è coerente solo sotto carico monoassiale, dove $K_f$ e i fattori correttivi sono univoci. Quando invece coesistono sforzo normale $N$ (trazione-compressione) e momento flettente $M_f$ (flessione rotante), i diagrammi di *Peterson* forniscono $K_f$ distinti a parità di geometria dell'intaglio, rendendo ambiguo sia quale $K_f$ porre a denominatore sia quali coefficienti $C_L$ e $C_S$ adottare a numeratore.
+
+Per aggirare il dubbio si calcolavano talvolta due limiti di fatica distinti per flessione e per trazione-compressione, assumendo in via cautelativa il minore tra i due. Questa approssimazione è oggi sconsigliata dalla letteratura e dalle normative, che mantengono $sigma_(D-1)^C = C_S C_F sigma_(D-1)$ sul lato resistente e applicano ogni $K_f$ specifico alla rispettiva tensione nominale sul lato dei carichi.
+
+==== Difficoltà delle prove sperimentali multiassiali
+
+Provare su più assi componenti reali — come una *pala eolica* sollecitata simultaneamente su due piani ortogonali — richiede banchi dedicati, potenze elevate e alti costi. Poiché *attuatori ortogonali* e telai di supporto sono elastici, occorre interporre *cerniere di disaccoppiamento* agli estremi degli attuatori affinché lo spostamento in un piano non infletta l'attuatore ortogonale contaminando la dinamica del provino.
+
+== Fatica ad ampiezza variabile
+
+=== Sollecitazioni ad ampiezza variabile e classificazione dei segnali
+
+I modelli classici di fatica assumono cicli sinusoidali ad ampiezza costante, come nella prova di flessione rotante. In esercizio gli organi meccanici subiscono invece storie temporali irregolari per ampiezza, frequenza, tensione media e sequenza di applicazione. Nei banchi prova multiasse tali storie, rilevate su pista o in opera, vengono iniettate tramite attuatori su sottosistemi completi (ad esempio un gruppo sospensione), misurando forze e risposta dinamica con celle di carico e accelerometri.
+
+Per il dimensionamento analitico occorre ricondurre il segnale di tensione registrato $sigma(t)$ a cicli sinusoidali elementari confrontabili con la curva di Wöhler (a $sigma_m = 0$) o con le curve #box[$S$–$N$] (a $sigma_m != 0$). I *segnali periodici* (quasi totalità delle applicazioni meccaniche e meccatroniche, in cui una finestra di periodo $T$ si ripete identica) vengono scomposti in blocchi sinusoidali $(n_i, sigma_"ai", sigma_"mi")$, mentre i *segnali casuali* (_random fatigue_) richiedono metodi statistici nel dominio della frequenza.
+
+La procedura si articola in due fasi: estrarre dal segnale periodico i blocchi elementari $(n_i, sigma_"ai", sigma_"mi")$ e cumularne gli effetti di danno rispetto alla resistenza del materiale. Si esamina dapprima il sottocaso a tensione media costante ($sigma_m = "cost"$, eventualmente nulla), per poi estendere il modello al caso generale con $sigma_a$ e $sigma_m$ entrambe variabili.
+
+=== Danneggiamento elementare e regola lineare di Palmgren-Miner
+
+Quando $sigma_m$ resta costante su tutti i blocchi, l'intera storia di carico afferisce a un'unica curva #box[$S$–$N$] (curva di Wöhler se $sigma_m = 0$). Sul diagramma bilogaritmico si confrontano i cicli $n_i$ previsti in missione con la durata a rottura $N_i$ che compete a ciascun livello di tensione alternata $sigma_"ai"$.
+
+#v(0.4em)
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    Applicando $n_1$ cicli al livello $sigma_"a1"$ (#text(fill: red.transparentize(10%), weight: "bold")[punti rossi]), il componente non cede perché resta a sinistra della retta di Basquin, sulla quale il collasso avviene dopo $N_1$ cicli (#text(fill: blue, weight: "bold")[punti blu]).
+
+    Lo stesso vale per un secondo blocco a $sigma_"a2" > sigma_"a1"$, i cui $n_2 < N_2$ cicli non provocano da soli la rottura ma consumano un'ulteriore aliquota della vita potenziale del materiale.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig123.typ"),
+    )
+  ],
+)
+#v(0.4em)
+
+La frazione di vita esaurita dal singolo blocco è quantificata dal *danno elementare* $D_i$, definito come rapporto tra i cicli applicati in missione $n_i$ e i cicli a rottura $N_i$ letti sulla curva #box[$S$–$N$] alla medesima tensione media:
+
+$ D_1 = frac(n_1, N_1), quad D_2 = frac(n_2, N_2), quad D_i = frac(n_i, N_i) $
+
+Secondo la *regola lineare di Palmgren-Miner*, i danni parziali si accumulano linearmente: se un primo livello consuma il 40% della vita e un secondo il 20%, il danno complessivo vale $0.6$ e resta un margine residuo del 40%. Il cedimento sopraggiunge all'esaurimento del 100% della capacità del materiale:
+
+$ D = sum D_i = sum frac(n_i, N_i) = 1 <==> "Rottura a fatica" $
+
+#nota[
+  *Soglia convenzionale e margine di sicurezza.* La soglia critica $D = 1$ vale al livello di confidenza statistica della curva #box[$S$–$N$] adottata. Trattamenti superficiali, stato del componente e storia di carico possono spostare il collasso sperimentale leggermente sopra o sotto l'unità; in progetto si impone quindi $D < 1$ con un opportuno coefficiente di sicurezza sui cicli o sulle tensioni.
+]
+
+==== Cicli sotto il limite di fatica ed effetto della sequenza di carico
+
+Nella regola di Palmgren-Miner classica sono *efficaci* i soli blocchi con ampiezza pari o superiore al limite di fatica ($sigma_"ai" >= sigma_D$). Per livelli sotto l'asintoto orizzontale ($sigma_"ai" < sigma_D$), la vita teorica diverge e il contributo alla sommatoria si annulla:
+
+$ sigma_"ai" < sigma_D ==> N_i -> infinity ==> D_i = frac(n_i, infinity) = 0 $
+
+Poiché l'addizione è commutativa, il modello lineare trascura inoltre l'*ordine di applicazione* dei carichi. Nella realtà fisica la sequenza incide: se cicli severi ($sigma_"ai" > sigma_D$) agiscono per primi e innescano una microcricca, la soglia di avanzamento si abbassa e anche i successivi cicli sotto l'asintoto ($sigma_"ai" < sigma_D$) contribuiscono in piccola parte a propagarla. Mentre metodi di calcolo più raffinati includono il danno delle ampiezze sotto $sigma_D$, nella verifica ordinaria tale scarto viene assorbito dal margine di sicurezza imposto su $D$.
+
+=== Durata totale e tensione alternata equivalente ($sigma_m$ costante)
+
+In sede di progetto il numero assoluto di cicli $n_i$ per ciascun regime non è noto a priori. Le specifiche di missione forniscono invece la ripartizione percentuale dell'esercizio: per un autoveicolo, ad esempio, le quote trascorse su percorso urbano (50%), autostradale (20%), collinare (10%) e montano (20%).
+
+Ogni livello di carico si esprime allora come frazione $alpha_i = n_i slash N_"TOT"$ della durata totale incognita $N_"TOT"$ (espressa in cicli), con $0 < alpha_i < 1$ e $sum alpha_i = 1$:
+
+$ n_i = alpha_i dot N_"TOT" quad (alpha_i < 1, quad sum alpha_i = 1) $
+
+Sostituendo nella condizione limite di Palmgren-Miner ($D = 1$) si isola $N_"TOT"$, utilizzabile sia in *verifica* (calcolare la durata disponibile note le $alpha_i$), sia in *progetto* (fissare una vita di targa $N_"TOT"$ per dimensionare la sezione resistente):
+
+$ sum frac(n_i, N_i) = 1 arrow.r.double N_"TOT" sum frac(alpha_i, N_i) = 1 arrow.r.double N_"TOT" = frac(1, sum frac(alpha_i, N_i)) $
+
+==== Derivazione tramite legge di Basquin e tensione equivalente
+
+Per esprimere $N_"TOT"$ direttamente in funzione delle ampiezze di tensione $sigma_"ai"$, si opera nella regione della *fatica a termine ad alto numero di cicli*. Resta escluso il primo tratto di *fatica oligociclica* (tra $0.9 R_m$ e $R_m$), dove prevalgono deformazioni plastiche cicliche studiate con modelli deformativi.
+
+Lungo il tratto inclinato vale l'equazione di Basquin $sigma_a^k N = B$, dove $k$ governa la pendenza bilogaritmica della curva e la costante $B$ si determina imponendo il passaggio per il punto di ginocchio $(sigma_D, N_G)$ (tipicamente $N_G approx 2 dot 10^6$ cicli per gli acciai). Per ogni livello efficace ($sigma_"ai" >= sigma_D$) si ricava:
+
+$ sigma_"ai"^k N_i = B , quad B = sigma_D^k N_G arrow.r.double N_i = frac(sigma_D^k N_G, sigma_"ai"^k) $
+
+I blocchi con $sigma_"ai" < sigma_D$ danno danno nullo ($alpha_i slash N_i = 0$) e vanno esclusi dalla sostituzione di Basquin, altrimenti si prolungherebbe fittiziamente la retta inclinata sotto l'asintoto sovrastimando il danno. Limitando la somma ai soli livelli efficaci ($sigma_"ai" >= sigma_D$, pur mantenendo le $alpha_i$ riferite all'intera missione) si ottiene:
+
+$ N_"TOT" = frac(sigma_D^k N_G, sum_(sigma_"ai" >= sigma_D) alpha_i sigma_"ai"^k) = frac(B, sum_(sigma_"ai" >= sigma_D) alpha_i sigma_"ai"^k) arrow.r.double N_"TOT" sum_(sigma_"ai" >= sigma_D) alpha_i sigma_"ai"^k = B $
+
+Questa relazione vale *esclusivamente se $sigma_m$ è costante* per tutti i blocchi, così che $(B, k, sigma_D)$ siano unici. Sotto tale ipotesi si definisce una #text(fill: blue, weight: "bold")[tensione alternata equivalente] $sigma_"a,eq"$ che, applicata ad ampiezza costante per tutti gli $N_"TOT"$ cicli (indicati anche con $N_"eq"$), produce lo stesso danno cumulato dello spettro reale:
+
+$ sigma_"a,eq"^k N_"TOT" = B arrow.r.double sigma_"a,eq" = root(k, sum_(sigma_"ai" >= sigma_D) alpha_i sigma_"ai"^k) , quad N_"TOT" = frac(B, sigma_"a,eq"^k) $
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    Pur non coincidendo in generale con nessuna delle ampiezze effettivamente applicate, #text(fill: blue, weight: "bold")[$sigma_"a,eq"$] sintetizza la severità dell'intera missione in un solo parametro tensionale collocato sulla retta di Basquin in $(sigma_"a,eq", N_"TOT")$.
+
+    Mentre il generico blocco #text(fill: red.transparentize(10%), weight: "bold")[$n_i$] consuma la sola frazione $n_i slash N_i$, la stessa media pesata di potenza $k$ si ritrova nel calcolo del *carico dinamico equivalente* dei cuscinetti a corpi volventi (con le forze al posto delle tensioni).
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig124.typ"),
+    )
+  ],
+)
+
+=== Cumulativo di sollecitazione ed estensione a $sigma_m$ variabile
+
+Per descrivere lo spettro di missione nelle specifiche tecniche tra costruttore e committente, i blocchi estratti vengono riordinati dalla tensione alternata $sigma_a$ (o escursione $Delta sigma$) massima alla minima e riportati in funzione dei cicli cumulati $N$. L'area sottesa restituisce una fotografia sintetica della severità globale d'esercizio, scalabile dal singolo periodo di riferimento all'intera vita utile tramite le frazioni $alpha_i$.
+
+#v(0.4em)
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    L'istogramma a gradini prende il nome di *cumulativo di sollecitazione* o *diagramma delle eccedenze* (in gergo motoristico *accumulata di carico*): ogni ascissa cumulata $N = sum_(j <= i) n_j$ (spesso riportata in scala logaritmica sugli spettri estesi) indica per quanti cicli una data ampiezza $sigma_a$ viene eguagliata o superata.
+
+    Operativamente i rettangoli discreti ($n_1 dots n_6$) vengono interpolati con una #text(fill: blue, weight: "bold")[curva continua] troncata al raggiungimento del limite di fatica #text(fill: red.transparentize(10%), weight: "bold")[$sigma_D$], scartando la coda inferiore inefficace.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig125.typ"),
+    )
+  ],
+)
+#v(0.4em)
+
+Quando $sigma_m$ è costante su tutti i livelli, il cumulativo si traduce in una tabella di progetto in cui $sigma_m$ e il corrispondente limite di fatica $sigma_D$ restano fissi su tutte le righe (con $sigma_D = sigma_"D-1"$ nel caso simmetrico $sigma_m = 0$).
+
+==== Caso generale con $sigma_m$ e $sigma_a$ entrambe variabili
+
+Quando anche la tensione media $sigma_"mi"$ varia da un blocco all'altro, lo spettro si distribuisce su una matrice bidimensionale $(sigma_a, sigma_m)$ (una famiglia di cumulativi affiancati per ciascuna classe di tensione media). Poiché a ogni $sigma_"mi"$ competono uno specifico limite di fatica $sigma_"D,i"$ e una diversa curva #box[$S$–$N$] di parametri $(B_i, k_i)$, cade l'ipotesi per calcolare direttamente un'unica $sigma_"a,eq"$. Resta invece pienamente valida la legge di Palmgren-Miner espressa tramite le frazioni di missione $alpha_i$, purché ogni durata a rottura $N_i (sigma_"mi")$ sia valutata sulla curva #box[$S$–$N$] pertinente alla propria tensione media:
+
+$ N_"TOT" = frac(1, sum frac(alpha_i, N_i (sigma_"mi"))) $
+
+#v(0.4em)
+
+#figure(
+  box(width: 90%)[#fit-box(include "figs/fatica/fatica-fig126.typ")],
+) <fig:haigh-wohler>
+
+Operativamente la durata $N_"TOT"$ si calcola seguendo una di due procedure normative equivalenti (@fig:haigh-wohler), illustrabili analiticamente adottando ad esempio la retta di Goodman per $sigma_"mi" > 0$:
+
+$ sigma_"D,i" = sigma_"D-1" (1 - frac(sigma_"mi", R_m)) , quad sigma_"a,eq,0" = frac(sigma_"ai", 1 - sigma_"mi" slash R_m) $
+
+- *Procedura multi-curva (Haigh $arrow.r$ #box[$S$–$N$]).* Per ogni $sigma_"mi"$ si legge su Haigh il limite $sigma_"D,i"$, si traccia la relativa curva #box[$S$–$N$] di costanti $(B_i, k_i)$, si ricava $N_i (sigma_"mi")$ a livello $sigma_"ai"$ e si applica Palmgren-Miner; esige cautela per non abbinare carichi e curve di media diversa.
+- *Riduzione a tensione media nulla ($sigma_m = 0$).* Adottata dalla direttiva FKM e dalle norme USA, proietta su Haigh ogni stato $(sigma_"mi", sigma_"ai")$ sull'asse $sigma_m = 0$, riconducendo l'intera lista all'unica curva di Wöhler in $sigma_"D-1"$ tramite le ampiezze equivalenti $sigma_"a,eq,0"$; sposta il rischio d'errore sulla proiezione in Haigh.
+
+=== Conteggio dei cicli (*cycle counting*) e metodo *Rainflow*
+
+Per ricondurre una storia di tensione irregolare ma periodica $sigma(t)$ alla lista discreta di blocchi sinusoidali $(n_i, sigma_"ai", sigma_"mi")$ richiesta dalle verifiche precedenti, le normative impiegano gli algoritmi di *conteggio dei cicli* (*cycle counting*) applicati alla sequenza di picchi e valli registrata in un periodo $T$.
+
+==== Preparazione della finestra «periodico tra max»
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1em,
+  align: (center + horizon, center + horizon),
+  [
+    #set align(left)
+    Riconosciuta la periodicità $T$ del segnale registrato, si evita di sezionarlo in istanti generici e si trasla rigidamente la finestra temporale fino a farla iniziare e terminare su due *massimi assoluti consecutivi* $sigma_"max"$ (@fig:finestra-max).
+
+    Questa configurazione, detta *«periodico tra max»*, conserva inalterato l'intero contenuto informativo del periodo e crea alle due estremità due sponde verticali alla quota più alta, indispensabili per confinare il fluido nell'analogia idrologica.
+  ],
+  [
+    #figure(
+      fit-box(include "figs/fatica/fatica-fig124.typ"),
+    ) <fig:finestra-max>
+  ],
+)
+
+==== Algoritmo idrologico del serbatoio (*rainflow*)
+
+Il criterio più accreditato nelle normative è il metodo *rainflow* («flusso di pioggia»), noto in Italia nella variante equivalente del *metodo del serbatoio*: la spezzata cresta-valle racchiusa tra i due estremi $sigma_"max"$ è assimilata a un bacino montano inizialmente colmo d'acqua fino alla quota massima. Aprendo una valvola sul fondo di una valle, l'acqua drena individuando un ciclo chiuso tra il pelo libero iniziale ($sigma_"max,i"$) e il fondo della valvola ($sigma_"min,i"$); le creste intermedie trattengono sacche isolate da svuotare in sequenza fino al prosciugamento completo, garantendo l'estrazione di tutti i cicli indipendentemente dall'ordine di apertura (purché si aggiornino coerentemente i peli liberi adiacenti). Per ogni salto si calcolano:
+
+$ Delta sigma_i = sigma_"max,i" - sigma_"min,i", quad sigma_"ai" = (sigma_"max,i" - sigma_"min,i") / 2, quad sigma_"mi" = (sigma_"max,i" + sigma_"min,i") / 2 $
+
+==== Esempio guidato su griglia MPa e costruzione dell'accumulata
+
+Si applichi il metodo del serbatoio alla sequenza di estremi $300 -> 0 -> 200 -> -200 -> 200 -> -150 -> 100 -> 0 -> 100 -> -100 -> 300" MPa"$, delimitata dalle due sponde a $300" MPa"$ :
+
+- *Ciclo 1 (scarico principale).* A serbatoio colmo ($300" MPa"$), l'apertura della valvola più profonda a $-200" MPa"$ estrae il ciclo maggiore ($Delta sigma_1 = 500" MPa"$); le due creste a $200" MPa"$ arginano due bacini laterali a tale quota.
+- *Ciclo 2 (sacca sinistra).* La valvola a $0" MPa"$ prosciuga l'invaso compreso tra la sponda sinistra e la prima cresta a $200" MPa"$ ($Delta sigma_2 = 200" MPa"$).
+- *Ciclo 3 (valle secondaria destra).* Nel bacino destro a pelo libero $200" MPa"$, la valvola a $-150" MPa"$ scarica un salto $Delta sigma_3 = 350" MPa"$, lasciando due sottosacche arginate dalle creste a $100" MPa"$.
+- *Cicli 4 e 5 (sottolivelli residui).* Le ultime due valvole svuotano le sacche residue da $100" MPa"$ rispettivamente fino a $0" MPa"$ ($Delta sigma_4 = 100" MPa"$) e fino a $-100" MPa"$ ($Delta sigma_5 = 200" MPa"$), lasciando il profilo completamente asciutto.
+#figure(
+      
+      include("figs/fatica/fatica-fig128.typ"))
+
+
+
+#grid(
+  columns: 2,
+  gutter: 1em,
+  [Su storie industriali più estese  più sacche distinte possono presentare la medesima coppia $(sigma_"min", sigma_"max")$ (ad esempio tre salti identici tra $-100$ e $+100" MPa"$ nello stesso periodo). In fase di sintesi le estrazioni uguali si accorpano sommando le rispettive occorrenze nella molteplicità $n_i$ per periodo (da cui le frazioni di missione $alpha_i = n_i slash sum n_j$) e si riordinano infine per $sigma_a$ decrescente per tracciare l'*accumulata di carico* e condurre la verifica di Palmgren-Miner.],
+  [#table(
+        columns: (auto, auto, auto, auto, auto, auto),
+        inset: 4pt,
+        align: center + horizon,
+        stroke: 0.6pt + black.transparentize(60%),
+        fill: (x, y) => if y == 0 { luma(235) } else if calc.odd(y) { white } else { luma(248) },
+        [*Ciclo*], [*$sigma_"min"$*], [*$sigma_"max"$*], [*$Delta sigma$*], [*$sigma_a$*], [*$sigma_m$*],
+        [1], [$-200$], [$300$], [$500$], [$250$], [$50$],
+        [2], [$0$], [$200$], [$200$], [$100$], [$100$],
+        [3], [$-150$], [$200$], [$350$], [$175$], [$25$],
+        [4], [$0$], [$100$], [$100$], [$50$], [$50$],
+        [5], [$-100$], [$100$], [$200$], [$100$], [$0$],
+      )],
+)
+
