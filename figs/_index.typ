@@ -1,5 +1,10 @@
 // Registro automatico delle figure generate (non modificare a mano)
 #let fig-registry = (
+  "me-c6-p1-01": (type: "typ", path: "me-c6-p1-01.typ"),
+  "me-c6-p1-02": (type: "typ", path: "me-c6-p1-02.typ"),
+  "me-c7-p1-01": (type: "typ", path: "me-c7-p1-01.typ"),
+  "me-c7-p1-02": (type: "typ", path: "me-c7-p1-02.typ"),
+  "me-c7-p2-01": (type: "typ", path: "me-c7-p2-01.typ"),
   "sorgenti-c1-p1-01": (type: "typ", path: "sorgenti-c1-p1-01.typ"),
   "sorgenti-c1-p1-02": (type: "typ", path: "sorgenti-c1-p1-02.typ"),
   "sorgenti-c1-p1-03": (type: "typ", path: "sorgenti-c1-p1-03.typ"),
@@ -32,9 +37,9 @@
   "sorgenti-c5-p3-02": (type: "typ", path: "sorgenti-c5-p3-02.typ"),
   "sorgenti-c5-p3-03": (type: "typ", path: "sorgenti-c5-p3-03.typ"),
   "sorgenti-c5-p4-01": (type: "typ", path: "sorgenti-c5-p4-01.typ"),
-  "me-c6-p1-01": (type: "typ", path: "me-c6-p1-01.typ"),
-  "me-c6-p1-02": (type: "typ", path: "me-c6-p1-02.typ"),
-  "me-c7-p1-01": (type: "typ", path: "me-c7-p1-01.typ"),
-  "me-c7-p1-02": (type: "typ", path: "me-c7-p1-02.typ"),
-  "me-c7-p2-01": (type: "typ", path: "me-c7-p2-01.typ"),
+  "sorgenti-c8-p1-01": (type: "typ", path: "sorgenti-c8-p1-01.typ"),
+  "sorgenti-c8-p1-02": (type: "typ", path: "sorgenti-c8-p1-02.typ"),
+  "sorgenti-c8-p1-03": (type: "typ", path: "sorgenti-c8-p1-03.typ"),
+  "sorgenti-c8-p2-01": (type: "typ", path: "sorgenti-c8-p2-01.typ"),
+  "sorgenti-c8-p2-02": (type: "typ", path: "sorgenti-c8-p2-02.typ"),
 )
