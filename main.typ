@@ -5,3 +5,5 @@
 #include "trasformatore trifase.typ"
 #include "trasformatore monofase.typ"
 #include "macchina in corrente continua.typ"
+#include "riscaldamento e tipi di servizio.typ"
+#include "campo magnetico rotante.typ"
