@@ -13,7 +13,11 @@ Lo studio del comportamento locale e globale delle funzioni reali poggia su tre 
 == Intorni e Topologia di base
 // ============================================================
 
-Per parlare in modo preciso di «punti vicini» a un numero reale o all'infinito, introduciamo il linguaggio degli intorni sulla retta reale estesa $Rbar$. Geometricamente, un intorno di un punto finito è semplicemente un piccolo intervallo aperto centrato in quel punto; agli estremi infiniti della retta reale, invece, la vicinanza si esprime mediante semirette illimitate.
+La nozione di «vicinanza» tra due punti $x, y$ in un insieme $A$ si formalizza mediante uno *spazio metrico* $(A, d)$, ossia una coppia formata da un insieme $A$ e da una funzione *distanza* $d : A times A -> [0, +infinity)$ tale che per ogni $x, y, z in A$: (1) $d(x, y) = 0 <==> x = y$; (2) $d(x, y) = d(y, x)$ (simmetria); (3) $d(x, z) <= d(x, y) + d(y, z)$ (disuguaglianza triangolare). Su $RR^n$ la metrica standard è la *distanza euclidea*:
+$
+  d(x, y) = sqrt((x_1 - y_1)^2 + dots.c + (x_n - y_n)^2),
+$
+che in dimensione $n = 1$ si riduce al valore assoluto $d(x, y) = |x - y|$. Per estendere il linguaggio della vicinanza anche agli estremi infiniti, introduciamo gli intorni sulla retta reale estesa $Rbar$. Geometricamente, un intorno di un punto finito è un piccolo intervallo aperto centrato nel punto, mentre agli estremi infiniti la vicinanza si esprime mediante semirette illimitate.
 
 *Definizione 1.1.1 (Intorno).* Si chiama *intorno* di centro $xbar in RR$ e raggio $r > 0$ l'intervallo aperto $B_r (xbar) = (xbar - r, xbar + r)$. Infatti:
 $
@@ -44,11 +48,34 @@ Dato un insieme $A subset.eq RR$ e un punto $xbar in Rbar$, la relazione geometr
     forall B(xbar), quad B(xbar) inter A without {xbar} != emptyset.
   $
   In questo caso esistono punti di $A$ arbitrariamente vicini a $xbar$, ma $xbar$ può non appartenere ad $A$. Analogamente, $xbar$ è *punto di accumulazione da destra* (risp. *da sinistra*) se ogni intorno destro $B_delta^+ (xbar)$ (risp. sinistro $B_delta^- (xbar)$) contiene punti di $A$ diversi da $xbar$.
-- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$, ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$.
+- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$ (o $A^c$), ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$ (o equivalentemente $partial A$).
 
-Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione è $[0, 1]$ (si noti che $0 in.not A$ ma $0$ è comunque punto di accumulazione da destra di $A$). Per l'insieme $QQ$, invece, ogni numero reale è di accumulazione e ogni punto di $RR$ è anche di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali.
+Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione finiti è $[0, 1]$ (si noti che $0 in.not A$ ma $0$ è comunque punto di accumulazione da destra di $A$). Per l'insieme $QQ$, invece, ogni numero reale è di accumulazione e ogni punto di $RR$ è anche di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali.
 
 Conviene cogliere subito i legami logici tra queste quattro famiglie di punti: ogni punto interno appartiene necessariamente ad $A$ ed è automaticamente anche punto di accumulazione (ogni intorno contiene infatti un intero intervallo di punti di $A$), mentre un punto isolato appartiene sempre sia ad $A$ sia a $Fr(A)$ — giacché un suo intorno interseca $A$ in sé stesso e il complementare nei punti vicini — ma *non* è mai di accumulazione. Al contrario, i punti di accumulazione che non sono interni appartengono sempre alla frontiera e possono perfino trovarsi *fuori* dal dominio $A$ (come $0$ per $(0, 1]$ oppure $+infinity$): è proprio la situazione tipica delle singolarità e degli asintoti, dove vogliamo studiare il comportamento di $f(x)$ avvicinandoci a un punto in cui $f$ non è definita.
+
+=== Insiemi aperti, chiusi, chiusura, compatti e insiemi localmente finiti
+
+Le nozioni puntuali appena introdotte permettono di classificare i sottoinsiemi $A subset.eq RR$:
+- *Insieme aperto:* $A$ è *aperto* se ogni suo punto è interno, ovvero $A = intA(A)$ (equivalente a $A inter Fr(A) = emptyset$). Sono aperti gli intervalli aperti $(a, b)$, $(-infinity, a)$, $(a, +infinity)$, $RR$ e $emptyset$; unioni arbitrarie e intersezioni *finite* di aperti sono ancora aperte.
+- *Insieme chiuso:* $A$ è *chiuso* se il suo complementare $RR without A$ è aperto (equivalente a contenere tutta la propria frontiera, $Fr(A) subset.eq A$, oppure tutti i propri punti di accumulazione finiti, $D(A) subset.eq A$, dove $D(A)$ è l'*insieme derivato* dei punti di accumulazione in $RR$). Sono chiusi $[a, b]$, $[a, +infinity)$, $(-infinity, a]$, i singoletti ${x_0}$, $ZZ$, $RR$ e $emptyset$ ($RR$ ed $emptyset$ sono gli unici sottoinsiemi contemporaneamente aperti e chiusi in $RR$; esistono però insiemi né aperti né chiusi, come $(0, 1]$ e $QQ$).
+- *Chiusura e densità:* si chiama *chiusura* di $A$ il più piccolo chiuso contenente $A$, dato da:
+  $
+    overline(A) = A union Fr(A) = A union D(A).
+  $
+  Un insieme $A subset.eq RR$ è *denso* in $RR$ se $overline(A) = RR$ (cioè ogni intorno aperto di qualunque reale contiene punti di $A$: per il Teorema 0.2.2, sia $QQ$ sia $RR without QQ$ sono densi in $RR$).
+- *Insieme compatto:* in $RR$ (Teorema di Heine-Borel) un insieme $K subset.eq RR$ è *compatto* se e solo se è *chiuso e limitato* (il prototipo è l'intervallo chiuso e limitato $[a, b]$).
+- *Insieme localmente finito:* un insieme $S subset.eq RR$ si dice *localmente finito* se ogni $x in RR$ possiede un intorno $B(x)$ tale che $S inter B(x)$ è finito (equivalentemente, $S inter [a, b]$ è finito per ogni intervallo chiuso e limitato $[a, b]$, ossia $S$ non possiede punti di accumulazione al finito, $D(S) = emptyset$). Ogni insieme finito è localmente finito, così come $ZZ$; al contrario ${1/n : n in NN_+}$ non è localmente finito perché $0$ è di accumulazione.
+
+*Proposizione 1.1.2 (Punti di accumulazione e cardinalità).* _Se $A subset.eq RR$ possiede almeno un punto di accumulazione $xbar in Rbar$, allora $A$ è un insieme infinito._
+
+#dimostrazione(titolo: "Dimostrazione", breakable: false)[
+  Se per assurdo $A = {a_1, dots, a_m}$ fosse finito (e supponendo $xbar in RR$; analogo per $plus.minus infinity$), posto $r = min { |xbar - a_k| : a_k != xbar } > 0$ (oppure $r = 1$ se $A without {xbar} = emptyset$), l'intorno $B_r (xbar)$ non conterrebbe alcun elemento di $A$ diverso da $xbar$, contraddicendo che $xbar$ sia di accumulazione. _(In realtà il procedimento fornisce una successione infinita di punti distinti in $A$ convergenti a $xbar$.)_
+]
+
+#esempio(titolo: [Analisi topologica completa di $A = {1 / n : n in NN_+}$])[
+  Sia $A = {1, 1/2, 1/3, dots} subset.eq RR$. Tutti i punti di $A$ sono *isolati* (per ogni $n >= 1$, l'intorno di raggio $r = 1/n - 1/(n+1)$ attorno a $1/n$ contiene solo $1/n$), quindi $intA(A) = emptyset$ ($A$ non è aperto). Inoltre $0 in.not A$ è l'unico punto di accumulazione di $A$ ($D(A) = {0}$), poiché ogni intorno $(-delta, delta)$ contiene $1/n$ per $n > 1/delta$ (proprietà archimedea). Pertanto $A$ *non è chiuso*, $Fr(A) = A union {0}$ e la chiusura è $overline(A) = A union {0}$, che è invece un insieme *compatto* (chiuso e limitato in $[0, 1]$).
+]
 
 // ============================================================
 == Limiti di funzioni e teoremi generali
@@ -279,8 +306,8 @@ Nel calcolo dei limiti tramite cambio di variabile $y = f(x)$, è naturale chied
 Se $g$ presenta una discontinuità eliminabile in $y_0$ (cioè $lim_(y -> y_0) g(y) != g(y_0)$) e $f(x)$ assume infinite volte esattamente il valore $y_0$ vicino a $xbar$ (come $f(x) = x sin(1/x)$ attorno a $0$, o una funzione costante), allora $g(f(x))$ potrebbe valere $g(y_0)$ invece che $lim_(y -> y_0) g(y)$. A escludere questo inghippo serve l'ipotesi tecnica del punto 3 seguente.
 
 *Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$, $g : dom g -> RR$ con $op("Im") f subset.eq dom g$, e sia $xbar$ punto di accumulazione di $dom(g compose f)$. Supponiamo che:
-1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$ (con $y_0$ punto di accumulazione di $dom g$);
-2. $exists lim_(y -> y_0) g(y) = ell in Rbar$;
+1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$ (con $y_0$ punto di accumulazione di $dom g$, *oppure* $y_0 in dom g$ e $g$ continua in $y_0$);
+2. $exists lim_(y -> y_0) g(y) = ell in Rbar$ (dove, se $g$ è continua in $y_0 in dom g$ ed esso è isolato in $dom g$, si intende $ell = g(y_0)$);
 3. #ipotesi[*Ipotesi tecnica:* o $g$ è continua in $y_0$, *oppure* esiste un intorno $B(xbar)$ tale che $f(x) != y_0$ per ogni $x in B(xbar) inter dom(g compose f) without {xbar}$].
 
 Allora:
@@ -424,11 +451,60 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
      -|x| <= x sin(1/x) <= |x| quad (forall x in RR without {0}).
    $
    Poiché $lim_(x -> 0) (-|x|) = lim_(x -> 0) |x| = 0$, il Teorema 1.6.2 garantisce subito che esiste il limite centrale e vale $0$.
-2. *Limite notevole trigonometrico ($lim_(x -> 0) (sin x)/x = 1$):* sulla circonferenza goniometrica, per ogni arco $x in (0, pi/2)$, il settore circolare di raggio $1$ e ampiezza $x$ è compreso tra la corda e la tangente ($sin x < x < tan x$). Dividendo per $sin x > 0$ e passando ai reciproci si ottiene la stima bilaterale (valida per parità anche su $(-pi/2, 0)$):
+2. *Limite notevole trigonometrico ($lim_(x -> 0) (sin x)/x = 1$):* sulla circonferenza goniometrica, per ogni arco $x in (0, pi/2)$, confrontando le aree del triangolo inscritto $O A P$, del settore circolare di raggio $1$ e ampiezza $x$, e del triangolo rettangolo circoscritto $O A T$ si ottiene $1/2 sin x < 1/2 x < 1/2 tan x$ (ossia la catena di lunghezze $sin x < x < tan x$). Dividendo per $sin x > 0$ e passando ai reciproci si ottiene la stima bilaterale (valida per parità anche su $(-pi/2, 0)$):
    $
      cos x <= (sin x) / x <= 1 quad (0 < |x| < pi / 2).
    $
    Poiché per continuità $lim_(x -> 0) cos x = 1 = lim_(x -> 0) 1$, entrambi i «carabinieri» convergono a $1$, fissando $(sin x)/x -> 1$.
+
+#block(breakable: false)[
+  #align(center)[
+    #cetz.canvas(length: 2.2cm, {
+      import cetz.draw: *
+      let ang = 44deg
+      let cx = calc.cos(ang)
+      let sy = calc.sin(ang)
+      let ty = calc.tan(ang)
+
+      line((0, 0), (1, 0), (1, ty), close: true, fill: rgb("#f1f5f9"), stroke: none)
+      arc((1, 0), start: 0deg, stop: ang, radius: 1, mode: "PIE", fill: c-fluido, stroke: none)
+      line((0, 0), (1, 0), (cx, sy), close: true, fill: rgb("#b8d4f2"), stroke: none)
+
+      line((-0.25, 0), (1.38, 0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      line((0, -0.22), (0, 1.25), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      content((1.45, 0), text(size: 8.5pt)[$x$])
+      content((0, 1.33), text(size: 8.5pt)[$y$])
+
+      arc((1, 0), start: 0deg, stop: 90deg, radius: 1, stroke: 1.0pt + c-norm)
+      arc((1, 0), start: 0deg, stop: ang, radius: 1, stroke: 1.9pt + c-norm)
+
+      line((0, 0), (1, ty), stroke: 0.85pt + c-geo)
+      line((1, 0), (cx, sy), stroke: 1.0pt + c-norm)
+
+      line((cx - 0.06, 0), (cx - 0.06, 0.06), (cx, 0.06), stroke: 0.55pt + c-forza)
+      line((cx, 0), (cx, sy), stroke: (paint: c-forza, dash: "dashed", thickness: 1.35pt))
+      line((1, 0), (1, ty), stroke: 1.5pt + c-vel)
+
+      arc((0.26, 0), start: 0deg, stop: ang, radius: 0.26, stroke: 0.75pt + c-geo)
+      content((0.35, 0.14), text(size: 8pt)[$x$])
+
+      for pt in ((0, 0), (1, 0), (cx, sy), (cx, 0), (1, ty)) {
+        circle(pt, radius: 0.025, fill: c-geo, stroke: none)
+      }
+
+      content((-0.11, -0.11), text(size: 8pt)[$O$])
+      content((cx - 0.05, -0.11), text(size: 8pt)[$H$])
+      content((1.09, -0.11), text(size: 8pt)[$A(1,0)$])
+      content((cx - 0.07, sy + 0.10), text(size: 8pt)[$P$])
+      content((1.09, ty + 0.06), text(size: 8pt)[$T$])
+
+      content((cx - 0.16, sy * 0.45), text(size: 8pt, fill: c-forza)[$sin x$])
+      content((1.19, ty * 0.50), text(size: 8pt, fill: c-vel)[$tan x$])
+      content((0.91, 0.56), text(size: 8pt, fill: c-norm)[$x$])
+    })
+  ]
+  #dida[Confronto geometrico sulla circonferenza goniometrica per $x in (0, pi/2)$: $"Area"(O A P) < "Area"("settore" O A P) < "Area"(O A T)$, da cui $sin x < x < tan x$.]
+]
 
 #domanda-esame(numero: 3)[Siano $f, g$ definite in un intorno bucato di $xbar in Rbar$ con $f$ limitata e $lim_(x -> xbar) g(x) = +infinity$. Cosa si può affermare sui limiti di $f + g$, $f dot g$ e $f / g$? Dimostrare inoltre con i teoremi del confronto che se $lim_(x -> +infinity) h(x) = 0$ allora $lim_(x -> +infinity) h(x) M(x) = 0$, e se $lim_(x -> +infinity) h(x) = +infinity$ allora $lim_(x -> +infinity) (h(x) + M(x)) = +infinity$, dove $M$ è la mantissa.]
 
@@ -468,7 +544,7 @@ Poiché $f$ è limitata, esiste $K > 0$ tale che $-K <= f(x) <= K$ nell'intorno 
 Una *successione* è una funzione $a : NN -> RR$ (o definita su ${n in NN : n >= n_0}$), indicata con $a_n$. L'unico punto di accumulazione di $NN$ in $Rbar$ è $+infinity$, quindi per le successioni ha senso studiare esclusivamente $lim_(n -> +infinity) a_n$. Tutte le definizioni di limite e i teoremi generali già visti valgono immutati scegliendo intorni $B(+infinity) = (M, +infinity)$.
 
 - *Proprietà definitiva e frequente:* una successione soddisfa una proprietà *definitivamente* se esiste $N in NN$ tale che la proprietà vale per ogni $n > N$ (i primi finiti termini non alterano mai il limite); la soddisfa *frequentemente* se per ogni $N in NN$ esiste almeno un indice $n > N$ in cui essa vale.
-- *Limitatezza e sottosuccessioni:* ogni successione *convergente* è necessariamente *limitata*. Una *sottosuccessione* $a_(n_k)$ è estratta tramite una successione strettamente crescente di indici $n_1 < n_2 < dots$: se $a_n -> ell in Rbar$, ogni sua sottosuccessione converge a $ell$; inoltre *ogni successione reale ammette almeno una sottosuccessione monotona*.
+- *Limitatezza e sottosuccessioni:* ogni successione *convergente* è necessariamente *limitata*. Una *sottosuccessione* $a_(n_k)$ è estratta tramite una successione strettamente crescente di indici $n_1 < n_2 < dots$: se $a_n -> ell in Rbar$, ogni sua sottosuccessione converge a $ell$; inoltre *ogni successione reale ammette almeno una sottosuccessione monotona*. Vale in particolare il *criterio pari/dispari*: $exists lim_(n -> +infinity) a_n = ell <==> lim_(k -> +infinity) a_(2k) = lim_(k -> +infinity) a_(2k+1) = ell$ (chiave per $(-1)^n$ e $q^n$ con $q <= -1$).
 - *Teorema di Bolzano-Weierstrass:* ogni successione *limitata* ammette almeno una sottosuccessione convergente. (Questo risultato sostituisce, sui numeri reali, l'assenza di limite quando una successione oscilla dentro un intervallo chiuso e limitato, ed è la chiave della dimostrazione di Weierstrass.)
 - *Successioni e funzioni monotone:* una successione monotona $(a_n)$ ammette sempre limite in $Rbar$ (uguale a $sup_(n in NN) a_n$ se crescente, a $inf_(n in NN) a_n$ se decrescente); in particolare, ogni successione (definitivamente) monotona e limitata converge.
 
@@ -533,7 +609,7 @@ _(Se $ell = 1$ il criterio non dà informazioni: ad es. $a_n = n$ e $b_n = 1/n$ 
       0 < a_(n+1) < q^(n - n_0 + 1) a_(n_0).
     $
     Poiché $0 < q < 1$, si ha $q^(n - n_0 + 1) -> 0$ per $n -> +infinity$; per i due carabinieri $lim_(n -> +infinity) a_n = 0$.
-  - *Caso $ell > 1$:* scegliendo $epsilon > 0$ tale che $q = ell - epsilon > 1$, si ottiene definitivamente $a_(n+1) > q a_n$, ossia:
+  - *Caso $ell > 1$:* se $ell in RR$, scegliamo $epsilon > 0$ tale che $q = ell - epsilon > 1$; se $ell = +infinity$, fissiamo direttamente un qualunque $q > 1$ (per definizione di limite $+infinity$). In entrambi i casi esiste $n_0$ tale che per ogni $n >= n_0$ vale $a_(n+1) > q a_n$, ossia:
     $
       a_(n+1) > q^(n - n_0 + 1) a_(n_0) --> +infinity quad (n -> +infinity).
     $
@@ -556,7 +632,7 @@ Allora:
       0 <= a_n < q^n --> 0 quad (n -> +infinity),
     $
     e per i due carabinieri risulta $a_n -> 0$.
-  - *Caso $ell > 1$:* scegliamo $epsilon > 0$ tale che $q = ell - epsilon > 1$. Definitivamente vale $root(n, a_n) > q$, da cui $a_n > q^n -> +infinity$.
+  - *Caso $ell > 1$:* se $ell in RR$, scegliamo $epsilon > 0$ tale che $q = ell - epsilon > 1$; se $ell = +infinity$, fissiamo direttamente un qualunque $q > 1$ (per definizione di limite $+infinity$). Definitivamente vale $root(n, a_n) > q$, da cui $a_n > q^n -> +infinity$.
 
   Ciò completa la dimostrazione del criterio.
 ]
@@ -570,6 +646,8 @@ Per una funzione $f : A -> RR$ monotona su un semintorno bucato $U without {x_0}
 - *da destra o a $-infinity$ ($x -> x_0^+$ oppure $x -> -infinity$):* vale $inf_(x in U without {x_0}) f(x)$ se $f$ è crescente, e $sup_(x in U without {x_0}) f(x)$ se $f$ è decrescente.
 
 Inoltre, passando al limite, le disuguaglianze deboli restano valide ma le disuguaglianze strette possono indebolirsi nell'uguaglianza, e i valori all'interno dell'intervallo vincolano i possibili limiti infiniti agli estremi.
+
+*Corollario (Limite di funzione monotona da una sola successione).* _Se $f$ è monotona in un intorno laterale di $xbar$ ed esiste una successione $(x_n)$ convergente a $xbar$ da quel lato ($x_n != xbar$) tale che $lim_(n -> +infinity) f(x_n) = ell in Rbar$, allora $lim_(x -> xbar^plus.minus) f(x) = ell$._ _(Infatti il limite laterale di $f$ esiste a priori per monotonia, e per il teorema ponte deve coincidere con il limite lungo $(x_n)$.)_
 
 #dimostrazione(titolo: "Dimostrazione e controesempi")[
   1. *Funzione crescente su $(0, 1]$:* poiché $f$ è crescente, esiste certamente $lim_(x -> 1^-) f(x) in Rbar$; inoltre per ogni $x in (0, 1)$ vale la maggiorazione $f(x) <= f(1)$. Passando al limite per $x -> 1^-$ (corollario della permanenza del segno / confronto) si ottiene:
@@ -632,10 +710,11 @@ $
   come volevasi dimostrare.
 ]
 
-Più in generale, negli esercizi compaiono continuamente forme $1^infinity$ del tipo $(1 + k / x)^(c x + d)$ per $x -> plus.minus infinity$ (con $k, c, d in RR$). Conviene capire subito perché la traslazione additiva $d$ all'esponente non alteri il risultato mentre $k$ e $c$ si moltiplicano: per $x -> plus.minus infinity$, riscrivendo
+Più in generale, negli esercizi compaiono continuamente forme $1^infinity$ del tipo $(1 + k / x)^(c x + d)$ per $x -> plus.minus infinity$ (con $k, c, d in RR$). Conviene capire subito perché la traslazione additiva $d$ all'esponente non alteri il risultato mentre $k$ e $c$ si moltiplicano: per $k != 0$ e $x -> plus.minus infinity$, riscrivendo
 $
-  (1 + k / x)^(c x + d) = [(1 + 1 / (x / k))^(x / k)]^(c k) dot underbrace((1 + k / x)^d, -> 1^d = 1) --> e^(c k).
+  (1 + k / x)^(c x + d) = [(1 + 1 / (x / k))^(x / k)]^(c k) dot underbrace((1 + k / x)^d, -> 1^d = 1) --> e^(c k)
 $
+_(per $k = 0$ il limite vale banalmente $1 = e^0$)_.
 Analogamente, tutta la colonna destra della tavola seguente discende dalla linearizzazione locale attorno a $x = 0$: affermare che $sin(x)/x -> 1$, $(e^x - 1)/x -> 1$ oppure $log(1 + x)/x -> 1$ significa geometricamente che in $(0, f(0))$ le tre curve $sin x$, $e^x - 1$ e $log(1 + x)$ sono tutte tangenti alla bisettrice $y = x$, mentre $1 - cos x tilde x^2 / 2$ si appiattisce tangenzialmente sull'asse $x$ in modo quadratico.
 
 #block(breakable: false)[
@@ -801,7 +880,7 @@ Sia $f : A -> RR$:
   $
     m = lim_(x -> +infinity) f(x) / x in RR without {0} quad "e" quad q = lim_(x -> +infinity) (f(x) - m x) in RR
   $
-  (e analogamente per $x -> -infinity$). Si noti che l'asintoto orizzontale e l'asintoto obliquo per $x -> +infinity$ si escludono a vicenda.
+  (e analogamente per $x -> -infinity$). Si noti che l'asintoto orizzontale e l'asintoto obliquo per $x -> +infinity$ si escludono a vicenda. Come *condizione necessaria*, se $f$ ammette asintoto obliquo per $x -> plus.minus infinity$ allora $f$ ha ordine di infinito $1$ rispetto a $x$; il *viceversa è falso* (ad es. $f(x) = x + log x$ ha ordine $1$ rispetto a $x$, ma $f(x) - x = log x -> +infinity$, quindi non possiede asintoto obliquo).
 
 #esempio(titolo: "Esempio: ricerca dell'asintoto obliquo")[
   Studiamo gli asintoti di $f(x) = sqrt(x^2 + 2x)$ per $x -> +infinity$ e $x -> -infinity$. Per $x -> +infinity$ si ha $f(x) -> +infinity$, quindi cerchiamo un eventuale asintoto obliquo:
@@ -924,7 +1003,7 @@ La dimostrazione per bisezione non è soltanto teorica, ma fornisce anche un alg
 
 Negli esercizi d'esame, il Teorema degli zeri si applica spesso anche su intervalli *illimitati* come $RR$ o $(0, +infinity)$: se $f : RR -> RR$ è continua e soddisfa $lim_(x -> -infinity) f(x) < 0$ e $lim_(x -> +infinity) f(x) > 0$, esistono due numeri reali $a < b$ tali che $f(a) < 0$ e $f(b) > 0$, sicché il teorema applicato a $[a, b]$ assicura almeno uno zero su $RR$.
 
-Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo (ad es. $f'(x) > 0$ ovunque), che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) e $f'(x) = e^x + 1 > 0$, sicché lo zero $c in (-1, 0)$ è *unico*.
+Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo (ad es. $f'(x) > 0$ ovunque), che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) e $f'(x) = e^x + 1 > 0$, sicché lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
 
 #dimostrazione(titolo: "Dimostrazione (metodo di bisezione)")[
   Supponiamo $f(a) < 0$ e $f(b) > 0$ (il caso opposto segue applicando il ragionamento a $-f$), e poniamo $a_0 = a$, $b_0 = b$.
@@ -1052,6 +1131,7 @@ Tutti e tre i quesiti combinano i teoremi globali sulle funzioni continue (Valor
 === Funzioni continue e funzioni inverse
 Sappiamo in generale che una funzione iniettiva su un insieme sconnesso può non essere monotona (ad esempio $1/x$ su $RR without {0}$). Quando però il dominio è un intervallo e la funzione è continua, il Teorema dei valori intermedi forza la monotonia stretta e assicura la continuità dell'inversa:
 - Una funzione continua e iniettiva su un intervallo $I$ è necessariamente *strettamente monotona* su $I$.
+- *Caratterizzazione della continuità per funzioni strettamente monotone:* se $f : I -> RR$ è strettamente monotona su un intervallo $I$, allora *$f$ è continua su $I$ se e solo se $f(I)$ è un intervallo* (l'eventuale discontinuità di salto di una funzione monotona apre necessariamente un «buco» nell'immagine).
 - *Continuità della funzione inversa:* se $f : I -> RR$ è continua e strettamente monotona su un intervallo $I$, allora la sua inversa
   $
     f^(-1) : f(I) -> I

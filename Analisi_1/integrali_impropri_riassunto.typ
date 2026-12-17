@@ -71,7 +71,7 @@ Calcolando la primitiva $1/(1 - alpha) x^(1 - alpha)$ per $alpha != 1$ si verifi
 $
   integral_1^(+infinity) 1/x^alpha dif x = cases(
     display("converge a " 1/(alpha - 1)) & "se" alpha > 1,
-    "diverge positivamente" & "se" 0 < alpha <= 1.
+    "diverge positivamente" & "se" alpha <= 1.
   )
 $
 L'esponente $alpha = 1$ funge da spartiacque esatto: una regione illimitata di lunghezza infinita può avere area finita solo se l'altezza $1/x^alpha$ scende più rapidamente di $1/x$.
@@ -282,7 +282,7 @@ In pratica conviene sostituire espressioni complicate con la loro *parte princip
   Restano così provati tutti e tre i punti del criterio del confronto asintotico.
 ]
 
-*Corollario 7.4.2 (Criterio in notazione $cal(O)$ grande).* _Sia $f$ localmente integrabile su $[a, +infinity)$. Se esiste $alpha > 1$ tale che $f(x) in cal(O)(1 / x^alpha)$ per $x -> +infinity$ (ossia $|f(x)| <= M / x^alpha$ definitivamente per un'opportuna costante $M > 0$), allora $integral_a^(+infinity) f(x) dif x$ converge assolutamente. Analogamente, in un intorno destro (risp. sinistro) di una singolarità finita $c$, se esiste $alpha < 1$ tale che $f(x) in cal(O)(1 / |x - c|^alpha)$ per $x -> c$, allora l'integrale di seconda specie converge assolutamente._
+*Corollario 7.4.2 (Criterio in notazione $cal(O)$ grande).* _Sia $f$ localmente integrabile su $[a, +infinity)$. Se esiste $alpha > 1$ tale che $f(x) in cal(O)(1 / x^alpha)$ per $x -> +infinity$ (ossia $|f(x)| <= M / x^alpha$ definitivamente per un'opportuna costante $M > 0$), allora $integral_a^(+infinity) f(x) dif x$ converge assolutamente. Analogamente, in un intorno destro (risp. sinistro) di una singolarità finita $c$, se esiste $alpha < 1$ tale che $f(x) in cal(O)(1 / abs(x - c)^alpha)$ per $x -> c$, allora l'integrale di seconda specie converge assolutamente._
 
 Quando l'integranda si annulla proprio come $1/x$ moltiplicata per una potenza di $log x$, il confronto con $1/x^beta$ non conclude perché $1/(x log x)$ sta strettamente tra $1/x$ e $1/x^(1+epsilon)$: il calcolo diretto della primitiva fornisce la scala logaritmica di riferimento.
 
@@ -410,7 +410,7 @@ Tutte le proposizioni della sezione 7.2, il criterio del confronto e la converge
 *Teorema 7.6.2 (Confronto asintotico su $[a, b)$, illimitata in $b$).* Siano $f, g$ loc. integrabili su $[a, b)$ e illimitate in $b$:
 1. se $f, g >= 0$ e $f(x) asymp g(x)$ per $x -> b^-$, $integral_a^b f$ e $integral_a^b g$ hanno lo stesso comportamento;
 2. se $lim_(x -> b^-) |f(x)| = +infinity$:
-   - se $f$ ha *ordine di infinito $>= 1$* rispetto a $1/(|x - b|)$ per $x -> b^-$, allora $integral_a^b f$ *diverge*;
+   - se $f$ ha *ordine di infinito $>= 1$* rispetto a $1/(|x - b|)$ per $x -> b^-$ #ipotesi[e ha segno costante in un intorno sinistro di $b$] (es. $f >= 0$, oppure $f$ continua vicino a $b^-$), allora $integral_a^b f$ *diverge*;
    - se esiste $beta < 1$ (in particolare $beta in [0, 1)$) tale che $f(x) in cal(O)(1/(|x - b|^beta))$ per $x -> b^-$, allora $integral_a^b f$ *converge* (assolutamente).
 _(Regole identiche valgono su $(a, b]$ per $x -> a^+$ confrontando con $1/(|x - a|)$.)_
 

@@ -179,7 +179,7 @@ Prima di dividere per $g(y)$ occorre sempre cercare eventuali zeri di $g$: se in
 
 #nota-attenzione(titolo: "Attenzione — Soluzioni costanti e intervallo massimale")[
   1. Non dividere mai per $g(y)$ senza avere prima elencato le soluzioni costanti $g(k) = 0$.
-  2. La soluzione di un Problema di Cauchy è sempre definita su un *intervallo*: scegli *solo* il componente connesso che contiene $t_0$ (es. $(-sqrt(2), sqrt(2))$ per $t_0 = 0$, mai $RR without {plus.minus sqrt(2)}$!).
+  2. La soluzione di un Problema di Cauchy è sempre definita su un *intervallo*: scegli *solo* la componente connessa che contiene $t_0$ (es. $(-sqrt(2), sqrt(2))$ per $t_0 = 0$, mai $RR without {plus.minus sqrt(2)}$!).
 ]
 
 È fondamentale insistere su questa seconda precauzione, perché nelle equazioni non lineari accade spesso che una soluzione diverga all'infinito in un *tempo finito* (esplosione in tempo finito), fenomeno impossibile nelle equazioni lineari a coefficienti continui.
@@ -207,7 +207,7 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
     $
       y(t) = - 2 / (t^2 - 2) quad "con asintoti verticali in " t = plus.minus sqrt(2),
     $
-    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unico componente connesso $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito!).
+    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unica componente connessa $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito!).
 ]
 
 #esempio(titolo: [Esempio 2: $y' = y(1 - y)$ (curve integrali che non si intersecano)], breakable: true)[
@@ -384,7 +384,7 @@ Coppie linearmente indipendenti tipiche su $RR$ sono $(e^(a t), e^(b t))$ per $a
 
 === Equazioni omogenee a coefficienti costanti
 
-Per $y'' + a y' + b y = 0$ ($a, b in RR$), cercando soluzioni esponenziali della forma $phi.alt(t) = e^(z t)$ (dove $(dif)/(dif t) e^(z t) = z e^(z t)$) si raccoglie $e^(z t) != 0$ ottenendo l'*equazione caratteristica* algebrica di secondo grado:
+Per $y'' + a y' + b y = 0$ ($a, b in RR$), cercando soluzioni esponenziali complesse della forma $phi.alt(t) = e^(z t)$ con $z = alpha + i beta in CC$ — per cui la formula di Eulero $e^(z t) = e^(alpha t)(cos(beta t) + i sin(beta t))$ assicura la regola di derivazione $(dif)/(dif t) e^(z t) = e^(alpha t)[(alpha cos(beta t) - beta sin(beta t)) + i(alpha sin(beta t) + beta cos(beta t))] = z e^(z t)$ — si raccoglie $e^(z t) != 0$ ottenendo l'*equazione caratteristica* algebrica di secondo grado:
 $
   z^2 + a z + b = 0 quad "con discriminante " Delta = a^2 - 4b.
 $
@@ -398,10 +398,14 @@ In base al segno di $Delta$ si presentano tre casi:
    $
      y_0 (t) = c_1 e^(z_1 t) + c_2 t e^(z_1 t), quad c_1, c_2 in RR.
    $
-3. *$Delta < 0$ (radici complesse coniugate $z_(1,2) = alpha plus.minus i beta$, $beta != 0$):* passando dalle combinazioni di $e^((alpha plus.minus i beta)t)$ alle parti reale e immaginaria reali tramite le formule di Eulero:
+3. *$Delta < 0$ (radici complesse coniugate $z_(1,2) = alpha plus.minus i beta$, $beta != 0$):* passando dalle combinazioni di $e^((alpha plus.minus i beta)t)$ alle funzioni reali $e^(alpha t) cos(beta t)$ ed $e^(alpha t) sin(beta t)$ tramite le formule di Eulero:
    $
      y_0 (t) = c_1 e^(alpha t) cos(beta t) + c_2 e^(alpha t) sin(beta t), quad c_1, c_2 in RR.
    $
+
+#nota[
+  *Estensione alle EDO lineari di ordine $n$.* Per $y^((n)) + a_1(t) y^((n-1)) + dots.c + a_n(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $n$ condizioni $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale della completa è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ soluzioni linearmente indipendenti dell'omogenea. Nel caso *a coefficienti costanti* ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$), tale base è generata dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ogni radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
+]
 
 #dimostrazione(titolo: [Verifica del Caso 2 ($Delta = 0$): $phi.alt_2(t) = t e^(z_1 t)$ è soluzione], breakable: false)[
   Calcolando $phi.alt'_2(t) = e^(z_1 t)(1 + z_1 t)$ e $phi.alt''_2(t) = e^(z_1 t)(2 z_1 + z_1^2 t)$ e sostituendo nell'equazione omogenea:

@@ -128,6 +128,12 @@ Molti integrali apparentemente non immediati rientrano nella tabella semplicemen
     quad quad
     integral frac(phi'(x), 1 + [phi(x)]^2) dif x = arctan phi(x) + k.
   $
+  In particolare, per $a > 0$, si incontrano frequentemente le forme riscalate:
+  $
+    integral frac(dif x, a^2 + x^2) = 1 / a arctan(x / a) + k,
+    quad quad
+    integral frac(dif x, sqrt(a^2 - x^2)) = arcsin(x / a) + k.
+  $
 ]
 
 // ============================================================
@@ -232,7 +238,7 @@ $
 
 *Uso pratico (notazione differenziale):* in un integrale indefinito si possono seguire due strategie complementari:
 - *Sostituzione diretta ($y = phi(x)$):* quando nell'integranda è già presente $phi(x)$ moltiplicata per la sua derivata, si pone $dif y = phi'(x) dif x$, ci si riconduce a $integral f(y) dif y = F(y) + k$ e infine si sostituisce $y = phi(x)$.
-- *Sostituzione inversa ($x = psi(t)$):* utile in presenza di radicali o esponenziali ($sqrt(1 - x^2)$, $sqrt(x + 1)$, $e^x$); si sceglie una funzione invertibile con $dif x = psi'(t) dif t$ che elimini la radice (ad es. $x = sin t$, oppure $t = sqrt(x + 1) ==> x = t^2 - 1$, $dif x = 2 t dif t$), si calcola la primitiva in $t$ e si ritorna a $x$ tramite $t = psi^(-1)(x)$.
+- *Sostituzione inversa ($x = psi(t)$):* utile in presenza di radicali o esponenziali ($sqrt(a^2 - x^2)$, $sqrt(x + 1)$, $e^x$); si sceglie una funzione invertibile con $dif x = psi'(t) dif t$ che elimini la radice — in particolare, per radicali quadratici con $a > 0$: $sqrt(a^2 - x^2) |-> x = a sin t$, $sqrt(a^2 + x^2) |-> x = a sinh t$, $sqrt(x^2 - a^2) |-> x = a cosh t$ (oppure $t = sqrt(x + 1) ==> x = t^2 - 1$, $dif x = 2 t dif t$) — si calcola la primitiva in $t$ e si ritorna a $x$ tramite $t = psi^(-1)(x)$.
 
 #esempio(titolo: "Esempi di integrazione per sostituzione")[
   1. $display(integral frac(log x, x) dif x)$: con $y = log x$ ($dif y = 1/x dif x$) diventa $integral y dif y = 1/2 log^2 x + k$.

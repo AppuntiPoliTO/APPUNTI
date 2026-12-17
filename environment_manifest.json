@@ -1,7 +1,22 @@
 {
   "environment_id": "021d19cf805e",
-  "environment_name": "Appunti",
+  "environment_name": "ALDOMORO_SI_SPERA",
   "folder_events": [
+    {
+      "at": 1796491383,
+      "deleted": true,
+      "name": "_ALDOMORO_ Analisi 2"
+    },
+    {
+      "at": 1796816078,
+      "deleted": true,
+      "name": "_ALDOMORO_ elettrotecnica"
+    },
+    {
+      "at": 1796756947,
+      "deleted": false,
+      "name": "_ALDOMORO_ fms"
+    },
     {
       "at": 1794904627,
       "deleted": true,
@@ -33,19 +48,44 @@
       "name": "cacaaaaa"
     },
     {
-      "at": 1796578888,
+      "at": 1796658031,
+      "deleted": true,
+      "name": "ECM"
+    },
+    {
+      "at": 1796658028,
+      "deleted": true,
+      "name": "ECM - QTR"
+    },
+    {
+      "at": 1796658036,
       "deleted": true,
       "name": "ECM Colori"
     },
     {
-      "at": 1796578971,
+      "at": 1796642857,
       "deleted": true,
       "name": "ECM Colori _copia_"
     },
     {
-      "at": 1796579018,
-      "deleted": true,
+      "at": 1796658016,
+      "deleted": false,
       "name": "ECM Colori _copia_ _copia_"
+    },
+    {
+      "at": 1796827389,
+      "deleted": true,
+      "name": "macchine elettriche"
+    },
+    {
+      "at": 1796642415,
+      "deleted": true,
+      "name": "Meccanica dei fluidi finale"
+    },
+    {
+      "at": 1796491366,
+      "deleted": true,
+      "name": "Meccanica_dei_Fluidi"
     },
     {
       "at": 1794904627,
@@ -54,21 +94,15 @@
     }
   ],
   "folders": [
-    "ECM",
-    "ECM - QTR",
-    "Meccanica_dei_Fluidi",
-    "_ALDOMORO_ Analisi 2",
-    "_ALDOMORO_ elettrotecnica",
-    "_ALDOMORO_ fms",
     "Analisi_2",
     "FMS",
-    "Meccanica dei fluidi finale",
     "AN2 Colori",
+    "Meccanica_dei_Fluidi_completa",
+    "ECM Colori _copia_ _copia_",
     "Analisi_1",
+    "_ALDOMORO_ fms",
     "Elettrotecnica",
     "Macchine_Elettriche",
-    "Meccanica_dei_Fluidi_completa",
-    "macchine elettriche",
     "ME"
   ]
 }

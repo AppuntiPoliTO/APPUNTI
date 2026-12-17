@@ -373,7 +373,10 @@ Diciamo che $f in C^1 ([a, b])$ se ammette un prolungamento $tilde(f) in C^1 (I)
 
 #esempio(titolo: "Esempio — Sostituzione definita")[
   Calcoliamo $display(integral_0^2 x / sqrt(2 + x) dif x)$. Ponendo $t = sqrt(2 + x)$, da cui $x = t^2 - 2$ e $dif x = 2t dif t$, per $x = 0$ si ha $t = sqrt(2)$ e per $x = 2$ si ha $t = 2$:
-  $ integral_0^2 x / sqrt(2 + x) dif x = integral_sqrt(2)^2 (t^2 - 2) / t dot 2t dif t = 2 [t^3 / 3 - 2t]_sqrt(2)^2 = -8 / 3 + (2 sqrt(2)) / 3. $
+  $
+    integral_0^2 x / sqrt(2 + x) dif x &= integral_sqrt(2)^2 (t^2 - 2) / t dot 2t dif t = 2 [t^3 / 3 - 2t]_sqrt(2)^2 \
+    &= 2 [(8 / 3 - 4) - ((2 sqrt(2)) / 3 - 2 sqrt(2))] = 2 (-4 / 3 + (4 sqrt(2)) / 3) = (8 (sqrt(2) - 1)) / 3.
+  $
 ]
 
 Si apprezza subito il vantaggio operativo della sostituzione negli integrali definiti: aggiornando immediatamente gli estremi di integrazione ($alpha |-> phi.alt(alpha)$ e $beta |-> phi.alt(beta)$), si può calcolare la primitiva direttamente nella nuova variabile senza mai doverla riconvertire nella variabile iniziale. Inoltre, nella formula $integral_alpha^beta f(phi.alt(x)) phi.alt'(x) dif x = integral_(phi.alt(alpha))^(phi.alt(beta)) f(y) dif y$ *non* è necessario richiedere l'invertibilità di $phi.alt$: anche se la sostituzione non è monotona sull'intero intervallo, il Teorema Fondamentale e la regola della catena garantiscono $G(phi.alt(beta)) - G(phi.alt(alpha)) = [G(phi.alt(x))]_alpha^beta$.
@@ -453,7 +456,90 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
       G''(x) = -2 x e^(-x^2)(x^2 - 1) + 2 x e^(-x^2) = 2 x e^(-x^2)(2 - x^2).
     $
     Studiando il segno di $x(2 - x^2)$, $G$ è *strettamente convessa* su $(-infinity, -sqrt(2))$, $(0, sqrt(2))$ e *strettamente concava* su $(-sqrt(2), 0)$, $(sqrt(2), +infinity)$, con tre punti di flesso alle ascisse $x = -sqrt(2), 0, sqrt(2)$.
-  - *Comportamento all'infinito:* poiché $e^(-t^2)(t^2 - 1) in o(1/t^2)$ per $t -> plus.minus infinity$, entrambi i limiti $ell_(plus.minus) = lim_(x -> plus.minus infinity) G(x)$ esistono finiti (integrali impropri convergenti, Cap. 7), dotando $G$ di due asintoti orizzontali simmetrici $y = ell$ e $y = -ell$.
+  - *Comportamento all'infinito:* poiché $e^(-t^2)(t^2 - 1) in o(1/t^2)$ per $t -> plus.minus infinity$, entrambi i limiti $ell_(plus.minus) = lim_(x -> plus.minus infinity) G(x)$ esistono finiti (integrali impropri convergenti, Cap. 7), con $ell_- = +ell > 0$ (per $x -> -infinity$) ed $ell_+ = -ell < 0$ (per $x -> +infinity$, ove $ell = sqrt(pi)/4$), dotando $G$ di due asintoti orizzontali simmetrici $y = ell$ (a sinistra) e $y = -ell$ (a destra).
+]
+
+#block(breakable: false)[
+  #align(center)[
+    #cetz.canvas(length: 1.15cm, {
+      import cetz.draw: *
+      let r2 = calc.sqrt(2)
+      let y-top = 1.65
+      let y-bot = -1.35
+
+      let g(t) = calc.exp(-t * t) * (t * t - 1)
+
+      let N = 160
+      let xmax = 3.2
+      let dx = xmax / N
+      let G-pos = (0.0,)
+      let acc = 0.0
+      for i in range(1, N + 1) {
+        let t0 = (i - 1) * dx
+        let t1 = i * dx
+        acc = acc + 0.5 * (g(t0) + g(t1)) * dx
+        G-pos.push(acc)
+      }
+
+      for xv in (-r2, -1, 1, r2) {
+        line((xv, y-bot - 0.95), (xv, y-top + 0.65), stroke: (paint: c-aux, dash: "dotted", thickness: 0.65pt))
+      }
+
+      let sy1 = 0.95
+      line((-3.4, y-top), (3.55, y-top), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      line((0, y-top - 1.15), (0, y-top + 0.75), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      content((3.7, y-top - 0.1), text(size: 8pt)[$t$])
+      content((0.68, y-top + 0.72), text(size: 8pt, weight: "bold", fill: c-norm)[$g(t) = G'(t)$])
+
+      let pts-g = range(-N, N + 1).map(i => { let t = i * dx; (t, y-top + sy1 * g(t)) })
+      line(..pts-g, stroke: 1.4pt + c-norm)
+
+      for xv in (-1, 1) {
+        circle((xv, y-top), radius: 0.06, fill: c-vel, stroke: none)
+      }
+      for (xv, yv) in ((-r2, g(-r2)), (0, -1), (r2, g(r2))) {
+        circle((xv, y-top + sy1 * yv), radius: 0.055, fill: c-forza, stroke: none)
+      }
+      content((-1.25, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
+      content((1.21, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$1$])
+      content((r2 + 0.34, y-top + sy1 * g(r2) + 0.2), text(size: 7pt, fill: c-forza)[$sqrt(2)$])
+      content((-r2 - 0.42, y-top + sy1 * g(-r2) + 0.2), text(size: 7pt, fill: c-forza)[$-sqrt(2)$])
+
+      let sy2 = 1.45
+      let ell-val = calc.sqrt(calc.pi) / 4
+      line((-3.4, y-bot), (3.55, y-bot), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      line((0, y-bot - 1.05), (0, y-bot + 1.05), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+      content((3.7, y-bot - 0.1), text(size: 8pt)[$x$])
+      content((0.55, y-bot + 1.02), text(size: 8pt, weight: "bold", fill: c-vel)[$G(x)$])
+
+      line((-3.3, y-bot + sy2 * ell-val), (3.4, y-bot + sy2 * ell-val), stroke: (paint: c-vel, dash: "dashed", thickness: 0.65pt))
+      line((-3.3, y-bot - sy2 * ell-val), (3.4, y-bot - sy2 * ell-val), stroke: (paint: c-vel, dash: "dashed", thickness: 0.65pt))
+      content((3.1, y-bot - sy2 * ell-val - 0.2), text(size: 7.5pt, fill: c-vel)[$-ell$])
+      content((-3.1, y-bot + sy2 * ell-val + 0.2), text(size: 7.5pt, fill: c-vel)[$+ell$])
+
+      let pts-G = range(-N, N + 1).map(i => {
+        let x = i * dx
+        let val = if i >= 0 { G-pos.at(i) } else { -G-pos.at(-i) }
+        (x, y-bot + sy2 * val)
+      })
+      line(..pts-G, stroke: 1.45pt + c-vel)
+
+      let i1 = int(calc.round(1.0 / dx))
+      let ir2 = int(calc.round(r2 / dx))
+      let G1 = G-pos.at(i1)
+      let Gr2 = G-pos.at(ir2)
+
+      circle((-1, y-bot - sy2 * G1), radius: 0.06, fill: c-vel, stroke: none)
+      circle((1, y-bot + sy2 * G1), radius: 0.06, fill: c-vel, stroke: none)
+      circle((0, y-bot), radius: 0.055, fill: c-forza, stroke: none)
+      circle((-r2, y-bot - sy2 * Gr2), radius: 0.055, fill: c-forza, stroke: none)
+      circle((r2, y-bot + sy2 * Gr2), radius: 0.055, fill: c-forza, stroke: none)
+
+      content((-1, y-bot - sy2 * G1 + 0.24), text(size: 7pt, fill: c-vel)[Max])
+      content((1, y-bot + sy2 * G1 - 0.24), text(size: 7pt, fill: c-vel)[Min])
+    })
+  ]
+  #dida[Corrispondenza grafica tra l'integranda $g(t) = e^(-t^2)(t^2 - 1)$ e la funzione integrale $G(x) = integral_0^x g(t) dif t$: gli zeri $plus.minus 1$ di $g$ danno gli estremi di $G$, mentre gli estremi $0, plus.minus sqrt(2)$ di $g$ danno i flessi di $G$.]
 ]
 
 #domanda-esame(numero: 31)[Dimostrare che se $g : RR -> RR$ è continua e positiva, allora la funzione $G(x) = integral_2^x g(t) dif t$ ammette limite per $x -> +infinity$.]

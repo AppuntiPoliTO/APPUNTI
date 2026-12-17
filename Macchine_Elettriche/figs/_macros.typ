@@ -33,8 +33,8 @@
   let dx = -0.65 * len
   let dy = -0.45 * len
   line((ox, oy), (ox, oy + len), mark: (end: ">"), stroke: stroke-style)
-  line((ox, oy), (ox + len, oy), mark: (end: ">"), stroke: stroke-style)
-  line((ox, oy), (ox + dx, oy + dy), mark: (end: ">"), stroke: stroke-style)
+  line((ox, oy), (ox + len, oy), mark: (end: ">"), stroke-style)
+  line((ox, oy), (ox + dx, oy + dy), mark: (end: ">"), stroke-style)
   content((ox, oy + len + 0.15), text(size: 8pt)[#lz], anchor: "south")
   content((ox + len + 0.15, oy), text(size: 8pt)[#ly], anchor: "west")
   content((ox + dx - 0.12, oy + dy - 0.10), text(size: 8pt)[#lx], anchor: "north-east")

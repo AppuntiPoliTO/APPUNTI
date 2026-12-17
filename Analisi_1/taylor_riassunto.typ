@@ -239,6 +239,7 @@ Ecco la tavola degli sviluppi di Maclaurin fondamentali per $x -> 0$, tutti espr
     [$sinh x$], [$display(x + x^3 / (3!) + x^5 / (5!) + dots.c + x^(2k+1) / ((2k+1)!) + o(x^(2k+2)))$],
     [$cosh x$], [$display(1 + x^2 / (2!) + x^4 / (4!) + dots.c + x^(2k) / ((2k)!) + o(x^(2k+1)))$],
     [$log(1 + x)$], [$display(x - x^2 / 2 + x^3 / 3 - x^4 / 4 + dots.c + (-1)^(n-1) x^n / n + o(x^n))$],
+    [$display(1 / (1 - x))$, $display(1 / (1 + x))$], [$display(1 + x + x^2 + dots.c + x^n + o(x^n))$, $quad display(1 - x + x^2 - dots.c + (-1)^n x^n + o(x^n))$],
     [$(1 + x)^alpha quad (alpha in RR)$], [$display(1 + alpha x + (alpha(alpha - 1)) / (2!) x^2 + dots.c + binom(alpha, n) x^n + o(x^n))$],
     [$arctan x$], [$display(x - x^3 / 3 + x^5 / 5 - dots.c + (-1)^k x^(2k+1) / (2k+1) + o(x^(2k+2)))$],
     [$tan x$], [$display(x + x^3 / 3 + 2/15 x^5 + o(x^6))$],

@@ -251,6 +251,10 @@ $
 $
 Se invece $f'(x_0) = 0$, la tangente a $f$ è orizzontale e, per simmetria rispetto a $y = x$, $f^(-1)$ ha tangente verticale in $y_0$ (non è derivabile).
 
+*Teorema 2.3.3 (Invertibilità locale).* _Sia $f$ derivabile in un intorno $B(x_0)$, con $f'$ #ipotesi[continua in $x_0$] e $f'(x_0) != 0$. Allora esistono un intorno $B_delta (x_0) subset.eq B(x_0)$ e un intorno $J = f(B_delta (x_0))$ di $y_0 = f(x_0)$ tali che $f$ è strettamente monotona (quindi invertibile) su $B_delta (x_0)$, e la sua inversa locale $f^(-1) : J -> B_delta (x_0)$ è derivabile in $y_0$ con $(f^(-1))'(y_0) = 1 / f'(x_0)$._
+
+_(Dimostrazione immediata: supponendo $f'(x_0) > 0$, per continuità di $f'$ e permanenza del segno esiste $B_delta (x_0)$ su cui $f'(x) > 0$; pertanto $f$ è strettamente crescente — dunque continua e invertibile — su $B_delta (x_0)$, e si applica il Teorema 2.3.2. Analogo per $f'(x_0) < 0$.)_
+
 #align(center)[
   #include "figs/calcolo_differenziale_riassunto/calcolo_differenziale_riassunto-fig05.typ"
 ]
@@ -525,9 +529,9 @@ Su un #ipotesi[*intervallo* $I$], il Teorema di Lagrange collega direttamente il
 1. Se $f$ è crescente (risp. decrescente) su un intervallo aperto $I$, allora $f'(x) >= 0$ (risp. $f'(x) <= 0$) per ogni $x in I$. Si noti che una funzione strettamente crescente può comunque avere punti isolati in cui $f'(x_0) = 0$, come $f(x) = x^3$ in $x_0 = 0$.
 2. Viceversa (*test di monotonia*, esteso a finiti punti di non derivabilità): sia $f$ *continua su un intervallo $I$* e derivabile su $I_0 = I without {x_1, dots, x_n}$ (togliendo al più finiti punti, ad esempio angoli, cuspidi o gli estremi di $[a, b]$):
    - $f'(x) >= 0$ su $I_0$ $==>$ $f$ è *crescente* su $I$;
-   - $f'(x) > 0$ su $I_0$ (anche con zeri isolati di $f'$) $==>$ $f$ è *strettamente crescente* su $I$;
+   - $f'(x) >= 0$ su $I_0$, con $f'(x) > 0$ tranne al più su un insieme localmente finito di punti $==>$ $f$ è *strettamente crescente* su $I$;
    - $f'(x) <= 0$ su $I_0$ $==>$ $f$ è *decrescente* su $I$;
-   - $f'(x) < 0$ su $I_0$ (anche con zeri isolati di $f'$) $==>$ $f$ è *strettamente decrescente* su $I$ (e $f'(x) = 0$ su $I_0 ==> f$ costante su $I$).
+   - $f'(x) <= 0$ su $I_0$, con $f'(x) < 0$ tranne al più su un insieme localmente finito di punti $==>$ $f$ è *strettamente decrescente* su $I$ (e $f'(x) = 0$ su $I_0 ==> f$ costante su $I$).
 
 *Criterio della derivata prima per gli estremi locali:* sia $f$ *continua* in $x_0$ e derivabile in un intorno bucato $B_delta (x_0) without {x_0}$:
 - se $f'(x) <= 0$ su $(x_0 - delta, x_0)$ e $f'(x) >= 0$ su $(x_0, x_0 + delta)$ $==>$ $x_0$ è *minimo locale*;
@@ -601,6 +605,12 @@ Come applicazione diretta di de l'Hôpital al rapporto incrementale $(f(x) - f(x
      $
 
   Ne seguono tutti i casi dell'enunciato. _(Conseguenza con il Teorema di Darboux: una funzione derivata $f'$ non può mai avere discontinuità eliminabili o di salto.)_
+]
+
+*Proposizione 2.7.3 (Discontinuità di $f'$).* _Sia $f$ derivabile su un intorno completo $B(x_0)$. Se $f'$ è discontinua in $x_0$, allora almeno uno dei due limiti laterali $lim_(x -> x_0^-) f'(x)$ o $lim_(x -> x_0^+) f'(x)$ *non esiste* (esclusi anche $plus.minus infinity$)._
+
+#dimostrazione(titolo: "Dimostrazione", breakable: false)[
+  Se per assurdo esistessero entrambi i limiti laterali $ell_1, ell_2 in Rbar$, per il Teorema del tappabuchi i limiti sinistro e destro del rapporto incrementale in $x_0$ varrebbero rispettivamente $ell_1$ e $ell_2$. Poiché $f$ è *derivabile* in $x_0$, tali limiti devono essere finiti e coincidere con $f'(x_0) in RR$, da cui seguirebbe $ell_1 = ell_2 = f'(x_0)$, rendendo $f'$ continua in $x_0$: contraddizione.
 ]
 
 #domanda-esame(numero: 22)[Data la funzione $f(x) = (e^x tan x) dot |x - pi|$, stabilire se $f$ è derivabile in $x_0 = pi$ e se $x_0 = pi$ è un punto di estremo locale (massimo o minimo), motivando rigorosamente la risposta.]
