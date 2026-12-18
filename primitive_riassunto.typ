@@ -242,7 +242,7 @@ $
      $
      e posto $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-cos x + 2/3 cos^3 x - 1/5 cos^5 x + k$.
   6. $display(integral frac(1, sqrt(5 - 2x)) dif x)$ ($x < 5/2$): con $y = 5 - 2x$ si ha $-sqrt(5 - 2x) + k$.
-  7. *Sostituzione inversa per eliminare una radice:* in $display(integral frac(x, sqrt(1 + x)) dif x)$ ($x > -1$) poniamo $t = sqrt(1 + x) > 0$, sicché $x = t^2 - 1$ e $dif x = 2 t dif t$; il fattore $t$ si semplifica col denominatore lasciando un semplice polinomio:
+  7. *Sostituzione inversa per eliminare una radice:* in $display(integral frac(x, sqrt(1 + x)) dif x)$ ($x > -1$) poniamo $t = sqrt(1 + x) > 0$, quindi $x = t^2 - 1$ e $dif x = 2 t dif t$; il fattore $t$ si semplifica col denominatore lasciando un semplice polinomio:
      $
        integral frac(t^2 - 1, t) dot 2 t dif t = 2 integral (t^2 - 1) dif t = 2/3 t^3 - 2 t + k = 2/3 (1 + x)^(3/2) - 2 sqrt(1 + x) + k.
      $
@@ -262,7 +262,7 @@ $
 
 Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coefficienti reali) ammette sempre una primitiva elementare esprimibile mediante polinomi, logaritmi e arcotangenti. È fondamentale rispettare sempre l'*ordine gerarchico delle due fasi* seguenti: solo quando il numeratore ha grado *strettamente inferiore* al denominatore funziona la decomposizione in fratti semplici senza perdere il termine polinomiale!
 
-1. *Riduzione del grado (obbligatoria se $deg P >= deg Q$):* si esegue la divisione polinomiale tra $P(x)$ e $Q(x)$, scrivendo $P(x) = Q(x) D(x) + R(x)$ con $deg R < deg Q$, sicché:
+1. *Riduzione del grado (obbligatoria se $deg P >= deg Q$):* si esegue la divisione polinomiale tra $P(x)$ e $Q(x)$, scrivendo $P(x) = Q(x) D(x) + R(x)$ con $deg R < deg Q$, quindi:
    $
      integral frac(P(x), Q(x)) dif x = integral D(x) dif x + integral frac(R(x), Q(x)) dif x,
    $

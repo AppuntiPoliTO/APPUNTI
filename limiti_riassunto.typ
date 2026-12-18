@@ -459,7 +459,7 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
    $
      cos x <= (sin x) / x <= 1 quad (0 < |x| < pi / 2).
    $
-   Poiché per continuità $lim_(x -> 0) cos x = 1 = lim_(x -> 0) 1$, entrambi i «carabinieri» convergono a $1$, fissando $(sin x)/x -> 1$.
+   Poiché per continuità $lim_(x -> 0) cos x = 1 = lim_(x -> 0) 1$, entrambe le funzioni di confronto convergono a $1$, fissando $(sin x)/x -> 1$.
 
 #block(breakable: false)[
   #align(center)[
@@ -1113,7 +1113,7 @@ La dimostrazione si articola in tre passaggi chiave: costruzione di una successi
 - se l'intervallo *non è limitato*, $f(x) = arctan x$ su $[0, +infinity)$ è continua e limitata, ma non raggiunge il proprio $sup = pi/2$.
 
 Questi tre controesempi chiariscono perché la dimostrazione sfrutti la *compattezza* di $[a, b]$:
-- la *limitatezza* impedisce alle successioni massimizzanti di scappare all'infinito lungo un asintoto orizzontale (come per $e^(-x)$ su $[0, +infinity)$);
+- la *limitatezza* impedisce alle successioni massimizzanti di divergere all'infinito lungo un asintoto orizzontale (come per $e^(-x)$ su $[0, +infinity)$);
 - la *chiusura* impedisce al punto limite $x_M$ di appartenere alla frontiera esclusa dal dominio (come in $x = 1$ per $(0, 1)$);
 - la *continuità* in $x_M$ impedisce che $f$ presenti una discontinuità in $x_M$ rendendo il valore estremo irraggiungibile.
 

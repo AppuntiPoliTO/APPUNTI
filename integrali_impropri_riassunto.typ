@@ -361,7 +361,7 @@ Quando l'intervallo di integrazione è *limitato* ma la funzione diventa *illimi
   Non si possono far tendere gli estremi insieme in modo simmetrico: $integral_(-1)^1 1/x dif x$ *non converge* perché $integral_(-1)^0 1/x dif x = -infinity$ e $integral_0^1 1/x dif x = +infinity$. Calcolare $lim_(t -> 0^+) (integral_(-1)^(-t) 1/x dif x + integral_t^1 1/x dif x) = 0$ (valore principale) *non* dimostra la convergenza dell'integrale improprio.
 ]
 
-*Perché le soglie si invertono tra prima e seconda specie?* Il grafico seguente mette a confronto le tre curve $1/x^(1/2)$, $1/x$ e $1/x^2$: vicino a $x = 0^+$ (seconda specie), $1/x^(1/2)$ è la curva più *bassa* (esplode più lentamente e racchiude area finita contro l'asintoto verticale!), mentre $1/x^2$ esplode più rapidamente; all'infinito (prima specie), invece, le posizioni si scambiano esattamente e $1/x^2$ schiaccia la coda orizzontale più velocemente.
+*Perché le soglie si invertono tra prima e seconda specie?* Il grafico seguente mette a confronto le tre curve $1/x^(1/2)$, $1/x$ e $1/x^2$: vicino a $x = 0^+$ (seconda specie), $1/x^(1/2)$ è la curva più *bassa* (esplode più lentamente e racchiude area finita contro l'asintoto verticale!), mentre $1/x^2$ esplode più rapidamente; all'infinito (prima specie), invece, le posizioni si scambiano esattamente e $1/x^2$ decresce verso zero più rapidamente più velocemente.
 
 #block(breakable: false)[
 #grid(

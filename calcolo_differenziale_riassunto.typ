@@ -390,7 +390,7 @@ I tre teoremi classici di questo paragrafo costruiscono una catena logica unitar
   Allora esiste almeno un punto $c in (a, b)$ tale che $f'(c) = 0$.
 ]
 
-Geometricamente, se $f$ parte da una certa quota $f(a)$ e ritorna esattamente alla stessa quota $f(b) = f(a)$ muovendosi in modo continuo e liscio (senza salti né spigoli), deve esserci almeno un istante intermedio in cui inverte la rotta o si appiattisce, cioè un punto con tangente orizzontale.
+Geometricamente, se $f$ parte da una certa quota $f(a)$ e ritorna esattamente alla stessa quota $f(b) = f(a)$ muovendosi in modo continuo e liscio (senza salti né spigoli), deve esserci almeno un istante intermedio in cui inverte il proprio andamento o annulla la pendenza, cioè un punto con tangente orizzontale.
 
 Tutte e tre le ipotesi sono indispensabili:
 - se manca la *continuità* (es. $f(x) = x$ su $[0, 1)$ con $f(1) = 0$), la funzione salta all'estremo pur avendo $f' equiv 1$ su $(0, 1)$;

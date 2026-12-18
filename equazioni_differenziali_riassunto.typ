@@ -90,7 +90,7 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
       y(0) = 0.
     )
   $
-  La funzione $f(t, y) = root(3, y)$ è continua su tutto $RR^2$, ma *non è lipschitziana* in $y = 0$ (la derivata $g'(y) = 1 / (3 root(3, y^2))$ tende a $+infinity$ per $y -> 0$, flesso a tangente verticale). Oltre alla soluzione costante nulla $phi.alt(t) equiv 0$, per ogni parametro $k >= 0$ anche tutte le funzioni «incollate» definite da
+  La funzione $f(t, y) = root(3, y)$ è continua su tutto $RR^2$, ma *non è lipschitziana* in $y = 0$ (la derivata $g'(y) = 1 / (3 root(3, y^2))$ tende a $+infinity$ per $y -> 0$, flesso a tangente verticale). Oltre alla soluzione costante nulla $phi.alt(t) equiv 0$, per ogni parametro $k >= 0$ anche tutte le funzioni raccordate a tratti definite da
   $
     psi_(1,2)^k (t) = cases(
       0 & "se" t <= k,
@@ -105,7 +105,7 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
   #dida[Pennello di Peano per $y' = root(3, y)$ con $y(0) = 0$: dall'equilibrio $y equiv 0$ si staccano infinite curve soluzioni in ogni istante $t = k >= 0$.]
 ]
 
-Geometricamente, questa patologia chiarisce il ruolo dell'ipotesi di lipschitzianità: in un problema ben posto come $y' = y$ oppure $y' = y(1 - y)$, le soluzioni costanti (i punti di equilibrio) fungono da *barriere impenetrabili* nel piano $(t, y)$: nessuna traiettoria partita con dato iniziale $y(t_0) != overline(y)$ può mai toccare o attraversare in tempo finito la retta $y = overline(y)$, altrimenti nello stesso punto passerebbero due soluzioni distinte violando l'unicità di Picard-Lindelöf. Tale vincolo di non intersezione permette di studiare qualitativamente monotonia e limitatezza delle soluzioni ancora prima di integrare l'equazione!
+Geometricamente, questa patologia chiarisce il ruolo dell'ipotesi di lipschitzianità: in un problema ben posto come $y' = y$ oppure $y' = y(1 - y)$, le soluzioni costanti (i punti di equilibrio) fungono da *traiettorie non attraversabili* nel piano $(t, y)$: nessuna traiettoria partita con dato iniziale $y(t_0) != overline(y)$ può mai toccare o attraversare in tempo finito la retta $y = overline(y)$, altrimenti nello stesso punto passerebbero due soluzioni distinte violando l'unicità di Picard-Lindelöf. Tale vincolo di non intersezione permette di studiare qualitativamente monotonia e limitatezza delle soluzioni ancora prima di integrare l'equazione!
 
 === Teoremi di esistenza, unicità e intervallo massimale
 
@@ -298,7 +298,7 @@ Sia $A(t) = integral a(t) dif t$ una qualsiasi primitiva di $a(t)$ su $I$:
      $
        integral 1 / y dif y = - integral a(t) dif t ==> log |y| = -A(t) + k ==> |y(t)| = tilde(C) e^(-A(t)) quad (tilde(C) > 0).
      $
-     Poiché per unicità nessuna soluzione non nulla può tagliare l'equilibrio $y equiv 0$, sciogliendo il valore assoluto e includendo anche la soluzione nulla ($C = 0$) si ricava l'intera famiglia $y(t) = C e^(-A(t))$ ($C in RR$).
+     Poiché per unicità nessuna soluzione non nulla può intersecare la soluzione stazionaria $y equiv 0$, sciogliendo il valore assoluto e includendo anche la soluzione nulla ($C = 0$) si ricava l'intera famiglia $y(t) = C e^(-A(t))$ ($C in RR$).
 
   2. *Equazione completa (variazione delle costanti):* cercando una soluzione della forma $y(t) = C(t) e^(-A(t))$ e sostituendo in $y' + a(t)y = b(t)$ (ricordando $A'(t) = a(t)$), i termini $plus.minus a(t) C(t) e^(-A(t))$ si semplificano lasciando:
      $
