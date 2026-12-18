@@ -20,4 +20,4 @@ Il limite di tensione ($V_"base"$ a $omega_"base"$) divide il funzionamento in t
 - *Deflussaggio ($omega_"base" < omega <= omega_1$)*: a $V_(s, "fase") = V_"base"$ si ha $hat(Phi)_u prop 1 \/ omega$, $C_m = C_"base" (omega_"base" \/ omega)$ a potenza costante $P_"base" = C_m (omega \/ p)$ e $C_"max" prop 1 \/ omega^2$.
 - *Potenza decrescente ($omega > omega_1$)*: per stabilità $C_m <= C_"max" prop 1 \/ omega^2$ e $P_m = P_"base" (omega_1 \/ omega)$.
 
-Il controllo scalare $V \/ f$ è in anello aperto; il *controllo vettoriale* (*field-oriented control*) regola modulo e fase della corrente con due anelli chiusi in cascata (velocità PI esterno, coppia interno).
+L'intero inviluppo coppia-velocità è simmetrico nei *quattro quadranti* del piano $(Omega, C_m)$ (motore avanti/indietro nei quadranti I e III, frenatura rigenerativa nei quadranti II e IV attorno a $plus.minus omega_"base" \/ p$ e $plus.minus omega_1 \/ p$). Il controllo scalare $V \/ f$ è in anello aperto; il *controllo vettoriale* (*field-oriented control*) regola modulo e fase della corrente con due anelli chiusi in cascata (velocità PI esterno, coppia interno).

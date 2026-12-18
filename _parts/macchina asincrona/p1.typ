@@ -9,19 +9,13 @@ La macchina asincrona (*macchina a induzione*) sfrutta il campo magnetico rotant
 
 La macchina ha geometria cilindrica a rotore interno, nucleo laminato a *grani non orientati* (poiché il flusso ruota continuamente) e traferro radiale ridotto.
 
-#figrid(
-  columns: (1.2fr, 0.8fr),
-  [
-    Lo *statore*, in carcassa alettata, ospita nelle cave un avvolgimento trifase distribuito in rame, separato dal *rotore* laminato (calettato sull'albero) tramite il traferro. Il rotore può essere:
-    - *avvolto*: trifase con stesso numero di coppie polari $p$ dello statore, accessibile tramite tre anelli e spazzole (grandi potenze e modello didattico);
-    - *a gabbia di scoiattolo*: sbarre in alluminio pressofuso cortocircuitate da anelli frontali; senza contatti striscianti, economico e robusto, è il più diffuso.
-  ],
-  [
-    #fig-safe(include "../../figs/sorgenti-c8-p1-01.typ") /* figura sorgenti-c8-p1-01, pagina 12: Sezione trasversale schematica di mezza macchina asincrona: carcassa alettata, corona stat */
-  ],
-)
+Lo *statore*, in carcassa alettata, ospita nelle cave un avvolgimento trifase distribuito in rame, separato dal *rotore* laminato (calettato sull'albero) tramite il traferro. Il rotore può essere:
+- *avvolto*: trifase con stesso numero di coppie polari $p$ dello statore, accessibile tramite tre anelli e spazzole (grandi potenze e modello didattico);
+- *a gabbia di scoiattolo*: sbarre in alluminio pressofuso cortocircuitate da anelli frontali; senza contatti striscianti, economico e robusto, è il più diffuso.
 
 Le cave rotoriche sono inclinate assialmente (*skewing*, circa un passo cava) per *limitare le oscillazioni di coppia*. I sei morsetti di statore ($U_1 - U_2$, $V_1 - V_2$, $W_1 - W_2$) consentono il collegamento a *stella* ($Y$, tensione di fase $V \/ sqrt(3)$) o a *triangolo* ($Delta$, tensione di fase $V$): un motore $230 "V" (Delta) \/ 400 "V" (Y)$ mantiene così la tensione di fase nominale di $230 "V"$.
+
+#fig-safe(include "../../figs/sorgenti-c8-p1-01.typ", caption: [Rotore a gabbia di scoiattolo con sbarre inclinate (*skewing*) e anelli di cortocircuito (sinistra) e morsettiera statorica nei collegamenti a stella $Y$ e a triangolo $Delta$ (destra).])
 
 == Principio di funzionamento e scorrimento
 
@@ -33,7 +27,7 @@ con $N_s^*$ e $N_r^*$ spire equivalenti di statore e rotore.
 
 *2. Rotore in movimento e fasi aperte.* Il campo statorico ruota alla *velocità di sincronismo* $Omega_s = omega / p$, ovvero $n_s = 60 f / p$ (a $50 "Hz"$: $3000 "rpm"$ per $p = 1$, cioè $2$ poli; $1500 "rpm"$ per $p = 2$; $1000 "rpm"$ per $p = 3$; $750 "rpm"$ per $p = 4$). Alla velocità rotorica $Omega$ ($n$ in $"rpm"$), si definisce lo *scorrimento*:
 $ s = (Omega_s - Omega) / Omega_s = (n_s - n) / n_s $
-con $s = 0$ al sincronismo ($Omega = Omega_s$) e $s = 1$ a rotore fermo ($Omega = 0$). La velocità relativa $Omega_"sc" = Omega_s - Omega$ dà pulsazione elettrica rotorica $p Omega_"sc" = s omega$ (frequenza $f_r = s f$), quindi:
+con $s = 0$ al sincronismo ($Omega = Omega_s$) e $s = 1$ a rotore fermo ($Omega = 0$). La velocità relativa $Omega_"sc" = Omega_s - Omega$ dà pulsazione elettrica rotorica $p Omega_"sc" = s omega$ (frequenza $f_r = s f$); indicando con $overline(lambda)_r$ il fasore in *valore efficace* del flusso concatenato ($|overline(lambda)_r| = hat(lambda)_r \/ sqrt(2) = N_r^* hat(Phi)_u \/ sqrt(2)$), la f.e.m. rotorica vale:
 $ overline(E)_r = j s omega overline(lambda)_r = j 4.44 N_r^* s f hat(Phi)_u $
 La f.e.m. rotorica si annulla per $s = 0$. Un motore a $50 "Hz"$ che gira a carico a $2940 "rpm"$ lavora appena sotto $3000 "rpm"$ e ha quindi $p = 1$ ($2$ poli).
 
@@ -43,8 +37,8 @@ Campo statorico e f.m.m. rotorica sono *sincroni* a $Omega_s$ e generano (forza 
 
 == Circuito equivalente monofase
 
-Per analogia con il trasformatore, lo statore ha $R_s$, $X_s = omega L_(d s)$ e ramo trasversale ($X_m = omega L_m$), mentre il rotore in cortocircuito ha $R_r$ e $s omega L_(d r)$ a pulsazione $s omega$. Riportando il rotore alle spire statoriche ($N_s^* / N_r^*$) si ha $overline(E)'_r = s overline(E)_s$, $R'_r = R_r (N_s^* / N_r^*)^2$ e $X'_r = omega L_(d r) (N_s^* / N_r^*)^2$. Dividendo per $s$ tensione e impedenza rotoriche si rendono isofrequenziali i due circuiti senza alterare la corrente:
-$ overline(I)'_r = (s overline(E)_s) / (R'_r + j s X'_r) = overline(E)_s / (R'_r / s + j X'_r), quad R'_r / s = R'_r + R'_r (1 - s) / s $
+Per analogia con il trasformatore, lo statore ha $R_s$, reattanza di dispersione $X_(d s) = omega L_(d s)$ e ramo trasversale ($X_m = omega L_m$), mentre il rotore in cortocircuito ha $R_r$ e $s omega L_(d r)$ a pulsazione $s omega$. Riportando il rotore alle spire statoriche ($N_s^* / N_r^*$) si ha $overline(E)'_r = s overline(E)_s$, $R'_r = R_r (N_s^* / N_r^*)^2$ e $X'_(d r) = omega L_(d r) (N_s^* / N_r^*)^2$. Dividendo per $s$ tensione e impedenza rotoriche si rendono isofrequenziali i due circuiti senza alterare la corrente:
+$ overline(I)'_r = (s overline(E)_s) / (R'_r + j s X'_(d r)) = overline(E)_s / (R'_r / s + j X'_(d r)), quad R'_r / s = R'_r + R'_r (1 - s) / s $
 Eliminato il trasformatore ideale, $R'_r / s$ assorbe l'intera potenza al traferro: $R'_r$ rappresenta le perdite Joule rotoriche e $R'_r (1 - s) / s$ la potenza elettromeccanica convertita.
 
 #figrid(
@@ -57,7 +51,7 @@ Eliminato il trasformatore ideale, $R'_r / s$ assorbe l'intera potenza al trafer
 )
 
 #nota-attenzione(titolo: "Attenzione — Traferro e resistenza fittizia")[
-  Poiché $I_m$ vale il $30% - 60%$ di $I_N$, la caduta su $R_s$ e $X_s$ a vuoto non è trascurabile e non si può spostare il ramo trasversale ai morsetti di ingresso. Inoltre, $R'_r / s$ assorbe tutta la potenza al traferro, non solo quella meccanica.
+  Poiché $I_m$ vale il $30% - 60%$ di $I_N$, la caduta su $R_s$ e $X_(d s)$ a vuoto non è trascurabile e non si può spostare il ramo trasversale ai morsetti di ingresso. Inoltre, $R'_r / s$ assorbe tutta la potenza al traferro, non solo quella meccanica.
 ]
 
 Il circuito equivalente si estende direttamente al rotore a gabbia.

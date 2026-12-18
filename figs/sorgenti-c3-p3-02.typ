@@ -102,7 +102,7 @@ label("$t$", (xT1 + xT2) / 2, yBot, { ...LBL, anchor: "center", color: C_BLK });
 
 label("$overline(E)_2$", xE2, yMid, { ...LBL, anchor: "right", dx: 0.16, color: C_VOLT });
 label("$overline(I)_2$", 4.80, yTop, { ...LBL, anchor: "above", dy: 0.18, color: C_CURR });
-label("$overline(Z)_(\"cc\")''$", xZcc0 + wZcc / 2, yTop + hZcc / 2, { ...LBL, anchor: "above", dy: 0.16, color: C_BLK });
+label("$overline(Z)''_(\"cc\")$", xZcc0 + wZcc / 2, yTop + hZcc / 2, { ...LBL, anchor: "above", dy: 0.16, color: C_BLK });
 
 label("$overline(V)_2$", xOut, yMid, { ...LBL, anchor: "left", dx: -0.18, color: C_VOLT });
 label("$overline(Z)_c$", xLoad + wVertZ / 2, yMid, { ...LBL, anchor: "right", dx: 0.16, color: C_BLK });

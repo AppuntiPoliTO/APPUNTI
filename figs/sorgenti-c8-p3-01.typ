@@ -1,6 +1,6 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
-#jsdraw(unit: 1cm, ```js
+#jsdraw(unit: 1.3cm, ```js
 // --- Parametri ---
 const xAxisMin = -0.35;
 const xAxisMax = 6.6;
@@ -68,10 +68,11 @@ leftBrace(braceX, 0, yAv, braceW, ST_BRACE);
 leftBrace(braceX, yAv, yNom, braceW, ST_BRACE);
 
 // --- Etichette ---
-label("$0$", [0.16, 0], { anchor: "below", dy: -0.15, size: 9, color: "#000000" });
-label("$V_(s 0)$", [xAxisMax - 0.08, 0], { anchor: "above-left", dx: -0.05, dy: 0.16, size: 9, color: "#000000" });
-label('$V_(s N, "fase") = V_(s N) slash sqrt(3)$', [xNom, 0], { anchor: "below", dy: -0.16, size: 9, color: "#000000" });
-label('$P_("av")$', [braceX - braceW, yAv * 0.5], { anchor: "left", dx: -0.16, size: 9, color: "#8c3824" });
-label('$P_("fe,nom")$', [braceX - braceW, (yAv + yNom) * 0.5], { anchor: "left", dx: -0.16, size: 9, color: "#8c3824" });
-label('$P_("av") + P_("fe")$', [2.65, 2.85], { anchor: "center", size: 9, color: "#2e6b3e" });
+label("$0$", [0.16, 0], { anchor: "below", dy: -0.15, size: 9.5, color: "#000000" });
+label("$V_(s 0)$", [xAxisMax - 0.06, 0], { anchor: "above-left", dx: -0.05, dy: 0.16, size: 9.5, color: "#000000" });
+label('$V_(s 0, "min")$', [xMinMeas, 0], { anchor: "below", dy: -0.16, size: 9, color: "#475569" });
+label('$V_(s N, "fase") = V_(s N) slash sqrt(3)$', [xNom, 0], { anchor: "below", dy: -0.16, size: 9.5, color: "#000000" });
+label('$P_("av")$', [braceX - braceW, yAv * 0.5], { anchor: "left", dx: -0.16, size: 9.5, color: "#8c3824" });
+label('$P_("fe,nom")$', [braceX - braceW, (yAv + yNom) * 0.5], { anchor: "left", dx: -0.16, size: 9.5, color: "#8c3824" });
+label('$P_("av") + P_("fe")$', [2.55, 2.95], { anchor: "center", size: 9.5, color: "#2e6b3e" });
 ```)

@@ -62,8 +62,7 @@ label("$bold(S)$", polar(r_pole, 315, [cx, cy]), { size: 9 });
 arcArrow(cx, cy, 1.56, 185, 232, { stroke: "#000000", width: 0.6, headSize: 0.11 });
 label("$alpha$", polar(1.68, 208, [cx, cy]), { anchor: "left", size: 9 });
 
-label("Avvolgimento", [cx + 0.96, cy + 1.18], { anchor: "right", size: 9 });
-label("$p = 2$", [cx + 1.22, cy + 0.92], { anchor: "right", size: 9 });
+label("Avvolgimento $p = 2$", [cx, cy + R_out + 0.24], { anchor: "above", size: 9 });
 
 const lbl_campo = [2.95, 0.36];
 label("Linee di campo", lbl_campo, { size: 9, color: "#5b3a8c" });
@@ -71,7 +70,7 @@ arrow([2.35, 0.50], polar(1.20, 278, [cx, cy]), { stroke: "#5b3a8c", width: 0.6,
 arrow([3.35, 0.50], polar(1.20, 342, [cx, cy]), { stroke: "#5b3a8c", width: 0.6, headSize: 0.11 });
 
 // grafico f.m.m. e fondamentale
-const x0 = 4.45, y0 = cy;
+const x0 = 4.75, y0 = cy;
 const W = 4.60;
 const A_sq = 0.90;
 const A_1 = (4 / Math.PI) * A_sq;

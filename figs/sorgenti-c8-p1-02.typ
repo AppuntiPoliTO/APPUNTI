@@ -137,21 +137,22 @@ drawCurrentOnWire(xXm, 1.77, 0, -0.22);
 drawCurrentOnWire(xIr, yTop, 0.22, 0);
 
 // --- Etichette (Livello 6) ---
-label("$V_s$", [xVs, (yBot + yTop) / 2], { anchor: "left", dx: -0.14, size: 9, color: COL_VOLT });
-label("$I_s$", [xIs, yTop], { anchor: "above", dy: 0.16, size: 9, color: COL_CURR });
+label('$overline(V)_(s,"fase")$', [xVs, (yBot + yTop) / 2 + 0.24], { anchor: "left", dx: -0.14, size: 8.5, color: COL_VOLT });
+label('$= overline(V)_s / sqrt(3)$', [xVs, (yBot + yTop) / 2 - 0.24], { anchor: "left", dx: -0.14, size: 8, color: COL_VOLT });
+label("$overline(I)_s$", [xIs, yTop], { anchor: "above", dy: 0.16, size: 9, color: COL_CURR });
 label("$R_s$", rsBox.north, { anchor: "above", dy: 0.12, size: 9, color: "black" });
-label("$X_s$", [(xXs1 + xXs2) / 2, yTop + 0.14], { anchor: "above", dy: 0.12, size: 9, color: "black" });
+label("$X_(d s)$", [(xXs1 + xXs2) / 2, yTop + 0.14], { anchor: "above", dy: 0.12, size: 9, color: "black" });
 
-label("$I_0$", [xNode, 2.31], { anchor: "right", dx: 0.14, size: 9, color: COL_CURR });
-label('$I_("fe")$', [xRfe, 1.77], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
+label("$overline(I)_0$", [xNode, 2.31], { anchor: "right", dx: 0.14, size: 9, color: COL_CURR });
+label('$overline(I)_("fe")$', [xRfe, 1.77], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
 label('$R_("fe")$', rfeBox.west, { anchor: "left", dx: -0.13, size: 9, color: "black" });
-label("$I_m$", [xXm, 1.77], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
+label("$overline(I)_m$", [xXm, 1.77], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
 label("$X_m$", [xXm - 0.08, 1.08], { anchor: "left", dx: -0.13, size: 9, color: "black" });
-label("$E_s$", [xEs, (yBot + yTop) / 2], { anchor: "right", dx: 0.13, size: 9, color: COL_VOLT });
+label("$overline(E)_s$", [xEs, (yBot + yTop) / 2], { anchor: "right", dx: 0.13, size: 9, color: COL_VOLT });
 
-label("$I'_r$", [xIr, yTop], { anchor: "above", dy: 0.16, size: 9, color: COL_CURR });
+label("$overline(I)'_r$", [xIr, yTop], { anchor: "above", dy: 0.16, size: 9, color: COL_CURR });
 label("traferro", [xGap, yTop + 0.48], { anchor: "above", dy: 0.08, size: 9, color: "black" });
-label("$X'_r$", [(xXr1 + xXr2) / 2, yTop + 0.14], { anchor: "above", dy: 0.12, size: 9, color: "black" });
+label("$X'_(d r)$", [(xXr1 + xXr2) / 2, yTop + 0.14], { anchor: "above", dy: 0.12, size: 9, color: "black" });
 label("$R'_r$", rrBox.north, { anchor: "above", dy: 0.12, size: 9, color: "black" });
 label("$R'_r (1 - s)/s$", loadBox.east, { anchor: "right", dx: 0.14, size: 9, color: "black" });
 ```)
