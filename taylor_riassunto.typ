@@ -469,7 +469,7 @@ $
             plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 0.5)
             punto-plot(((0, 0.5),), fill: c-vel, stroke: 0.8pt + c-vel)
             plot.annotate(resize: false, {
-              draw.content((0.0, -0.04), text(size: 8.5pt)[$x_0$], anchor: "north", padding: 4pt)
+              draw.content((0.0, -0.22), text(size: 8.5pt)[$x_0$], anchor: "north")
             })
           },
         )
@@ -493,7 +493,7 @@ $
             plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.9)
             punto-plot(((0, 1.9),), fill: c-vel, stroke: 0.8pt + c-vel)
             plot.annotate(resize: false, {
-              draw.content((0.0, -0.04), text(size: 8.5pt)[$x_0$], anchor: "north", padding: 4pt)
+              draw.content((0.0, -0.22), text(size: 8.5pt)[$x_0$], anchor: "north")
             })
           },
         )
@@ -517,7 +517,7 @@ $
             plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.2)
             punto-plot(((0, 1.2),), fill: c-vel, stroke: 0.8pt + c-vel)
             plot.annotate(resize: false, {
-              draw.content((0.0, -0.04), text(size: 8.5pt)[$x_0$], anchor: "north", padding: 4pt)
+              draw.content((0.0, -0.22), text(size: 8.5pt)[$x_0$], anchor: "north")
             })
           },
         )

@@ -499,7 +499,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
       for (xv, yv) in ((-r2, g(-r2)), (0, -1), (r2, g(r2))) {
         circle((xv, y-top + sy1 * yv), radius: 0.055, fill: c-forza, stroke: none)
       }
-      content((-1.05, y-top + 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
+      content((-1.08, y-top - 0.24), text(size: 7.2pt, fill: c-vel)[$-1$])
       content((1.21, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$1$])
       content((r2 + 0.34, y-top + sy1 * g(r2) + 0.2), text(size: 7pt, fill: c-forza)[$sqrt(2)$])
       content((-r2 - 0.42, y-top + sy1 * g(-r2) + 0.2), text(size: 7pt, fill: c-forza)[$-sqrt(2)$])

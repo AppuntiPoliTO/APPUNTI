@@ -194,10 +194,12 @@ Un errore concettuale frequente consiste nel pensare che la permanenza del segno
 
 Mentre il limite analizza solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xbar$ e che non presenti discontinuità tra i valori circostanti e $f(xbar)$.
 
-*Definizione 1.3.1 (Continuità in $xbar$).* Sia $f : A -> RR$ e sia #ipotesi[$xbar in A = dom f$]. Diciamo che $f$ è *continua* in $xbar$ se:
-$
-  forall B(f(xbar)) quad exists B(xbar) quad : quad x in B(xbar) inter A ==> f(x) in B(f(xbar)),
-$
+#block(breakable: false)[
+  *Definizione 1.3.1 (Continuità in $xbar$).* Sia $f : A -> RR$ e sia #ipotesi[$xbar in A = dom f$]. Diciamo che $f$ è *continua* in $xbar$ se:
+  $
+    forall B(f(xbar)) quad exists B(xbar) quad : quad x in B(xbar) inter A ==> f(x) in B(f(xbar)),
+  $
+]
 cioè, in forma $epsilon$-$delta$:
 $
   forall epsilon > 0 quad exists delta > 0 quad "tale che" quad forall x in A, quad |x - xbar| < delta ==> |f(x) - f(xbar)| < epsilon.
@@ -243,10 +245,12 @@ Per mostrare che la condizione $f(a) = 0$ vale in generale, si combinano la cont
 
 Quando due funzioni tendono entrambe a limiti noti, ci si chiede se si possa calcolare il limite della loro somma, prodotto o quoziente combinando direttamente i due limiti. La risposta è positiva ogni volta che l'operazione su $Rbar$ è ben definita; nei pochi casi in cui i contributi competono o si compensano (le *forme indeterminate*), il risultato dipende dal comportamento fine delle singole funzioni.
 
-Siano $f, g$ definite su un dominio comune $A = dom f inter dom g$ e $xbar in Rbar$ punto di accumulazione di $A$. Se #ipotesi[esistono entrambi i limiti]
-$
-  lim_(x -> xbar) f(x) = ell_1 in Rbar, quad quad lim_(x -> xbar) g(x) = ell_2 in Rbar,
-$
+#block(breakable: false)[
+  Siano $f, g$ definite su un dominio comune $A = dom f inter dom g$ e $xbar in Rbar$ punto di accumulazione di $A$. Se #ipotesi[esistono entrambi i limiti]
+  $
+    lim_(x -> xbar) f(x) = ell_1 in Rbar, quad quad lim_(x -> xbar) g(x) = ell_2 in Rbar,
+  $
+]
 allora valgono le seguenti regole (salvo le *forme indeterminate*):
 
 - *Somma:*
@@ -504,7 +508,7 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
 
       content((cx - 0.16, sy * 0.45), text(size: 8pt, fill: c-forza)[$sin x$])
       content((1.19, ty * 0.50), text(size: 8pt, fill: c-vel)[$tan x$])
-      content((0.91, 0.56), text(size: 8pt, fill: c-norm)[$x$])
+      content((0.96, 0.61), text(size: 8pt, fill: c-norm)[$x$])
     })
   ]
   #dida[Confronto geometrico sulla circonferenza goniometrica per $x in (0, pi/2)$: $"Area"(O A P) < "Area"("settore" O A P) < "Area"(O A T)$, da cui $sin x < x < tan x$.]
@@ -816,12 +820,18 @@ Sia $A$ il dominio comune alle funzioni considerate e ai loro reciproci, e sia $
    - *Formula di Stirling ($n -> +infinity$):* $display(n! tilde sqrt(2 pi n) (n / e)^n)$.
 
 === Ordini di infinitesimo e di infinito
-- Due funzioni $f, g$ si dicono *infinitesime* in $xbar$ se $lim_(x -> xbar) f(x) = lim_(x -> xbar) g(x) = 0$:
-  - se $lim_(x -> xbar) f(x)/g(x) = 0$ ($f in o(g)$), $f$ tende a zero più velocemente ed ha *ordine superiore* rispetto a $g$;
-  - se $lim_(x -> xbar) |f(x)/g(x)| = +infinity$ ($g in o(f)$), $f$ ha *ordine inferiore* rispetto a $g$.
-- Due funzioni $f, g$ si dicono *infinite* in $xbar$ se $lim_(x -> xbar) |f(x)| = lim_(x -> xbar) |g(x)| = +infinity$:
-  - se $lim_(x -> xbar) f(x)/g(x) = 0$ ($f in o(g)$), $f$ diverge più lentamente ed ha *ordine inferiore* rispetto a $g$;
-  - se $lim_(x -> xbar) |f(x)/g(x)| = +infinity$ ($g in o(f)$), $f$ ha *ordine superiore* rispetto a $g$.
+#block(breakable: false)[
+  #set list(spacing: 0.9em)
+  - Due funzioni $f, g$ si dicono *infinitesime* in $xbar$ se $lim_(x -> xbar) f(x) = lim_(x -> xbar) g(x) = 0$:
+    - se $lim_(x -> xbar) f(x)/g(x) = 0$ ($f in o(g)$), $f$ tende a zero più velocemente ed ha *ordine superiore* rispetto a $g$;
+    - se $lim_(x -> xbar) |f(x)/g(x)| = +infinity$ ($g in o(f)$), $f$ ha *ordine inferiore* rispetto a $g$.
+]
+#block(breakable: false)[
+  #set list(spacing: 0.9em)
+  - Due funzioni $f, g$ si dicono *infinite* in $xbar$ se $lim_(x -> xbar) |f(x)| = lim_(x -> xbar) |g(x)| = +infinity$:
+    - se $lim_(x -> xbar) f(x)/g(x) = 0$ ($f in o(g)$), $f$ diverge più lentamente ed ha *ordine inferiore* rispetto a $g$;
+    - se $lim_(x -> xbar) |f(x)/g(x)| = +infinity$ ($g in o(f)$), $f$ ha *ordine superiore* rispetto a $g$.
+]
 - Se $lim_(x -> xbar) |f(x)/g(x)|$ non esiste (es. $x sin(1/x)$ rispetto a $x$ per $x -> 0$), le due funzioni sono *non confrontabili*.
 
 #esempio[
@@ -837,7 +847,7 @@ Sia $A$ il dominio comune alle funzioni considerate e ai loro reciproci, e sia $
 #domanda-esame(numero: 6, tag: [Esame 07/02/2025])[Definire cosa si intende per ordine di infinitesimo (o di infinito) e parte principale di una funzione $f$ rispetto a una funzione campione $g$ per $x -> xbar$.]
 
 Per misurare quantitativamente l'ordine rispetto a una scala fissa scegliamo una funzione campione $g(x)$ dipendente dal punto limite $xbar$:
-1. per $xbar in RR$: infinitesimo campione $g(x) = abs(x - xbar)$ (oppure $x - xbar$ quando $alpha in NN_+$), infinito campione $g(x) = 1 / abs(x - xbar)$;
+1. per $xbar in RR$: infinitesimo campione $g(x) = abs(x - xbar)$ (oppure $x - xbar$ quando $alpha in NN_+$), infinito campione $g(x) = 1 / abs(x - xbar)$ (oppure $1 / (x - xbar)$ quando $alpha in NN_+$);
 2. per $xbar = plus.minus infinity$: infinitesimo campione $g(x) = 1 / abs(x)$, infinito campione $g(x) = abs(x)$.
 
 *Definizione 1.9.1 (Ordine e parte principale).* Siano $f, g in o(1)$ per $x -> xbar$ (oppure entrambe infinite per $x -> xbar$), con $g(x) > 0$ in un intorno forato di $xbar$ quando $alpha in.not ZZ$. Se esiste $alpha > 0$ tale che:
@@ -1145,10 +1155,12 @@ La dimostrazione si articola in tre passaggi chiave: costruzione di una successi
 - se $lim_(x -> a^+) f(x) = lim_(x -> b^-) f(x) = -infinity$, allora $f$ è limitata superiormente e ammette *massimo assoluto*.
 
 
-*Essenzialità delle ipotesi (controesempi):*
-- se manca la *continuità*, $f(x) = x$ per $x in [0, 1)$ e $f(1) = 0$ su $[0, 1]$ ha $sup f = 1$ ma non ammette massimo assoluto;
-- se l'intervallo *non è chiuso*, $f(x) = log x$ su $(0, 1]$ è continua ma non è limitata inferiormente (manca il minimo); analogamente $f(x) = x$ su $(0, 1)$ è limitata ma priva sia di massimo sia di minimo;
-- se l'intervallo *non è limitato*, $f(x) = arctan x$ su $[0, +infinity)$ è continua e limitata, ma non raggiunge il proprio $sup = pi/2$.
+#block(breakable: false)[
+  *Essenzialità delle ipotesi (controesempi):*
+  - se manca la *continuità*, $f(x) = x$ per $x in [0, 1)$ e $f(1) = 0$ su $[0, 1]$ ha $sup f = 1$ ma non ammette massimo assoluto;
+  - se l'intervallo *non è chiuso*, $f(x) = log x$ su $(0, 1]$ è continua ma non è limitata inferiormente (manca il minimo); analogamente $f(x) = x$ su $(0, 1)$ è limitata ma priva sia di massimo sia di minimo;
+  - se l'intervallo *non è limitato*, $f(x) = arctan x$ su $[0, +infinity)$ è continua e limitata, ma non raggiunge il proprio $sup = pi/2$.
+]
 
 Questi tre controesempi chiariscono perché la dimostrazione sfrutti la *compattezza* di $[a, b]$:
 - la *limitatezza* impedisce alle successioni massimizzanti di divergere all'infinito lungo un asintoto orizzontale (come per $e^(-x)$ su $[0, +infinity)$);

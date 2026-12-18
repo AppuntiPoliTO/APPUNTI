@@ -36,17 +36,9 @@ In base al risultato del limite, distinguiamo il *carattere* (o *comportamento*)
 - *diverge positivamente* (risp. *negativamente*) se il limite è $+infinity$ (risp. $-infinity$);
 - è *indeterminato* se il limite non esiste (cosa possibile solo quando $f$ cambia segno infinite volte, come vedremo).
 
-La buona definizione degli integrali impropri agli estremi di un intervallo poggia su due proprietà strutturali che legano la funzione integrale all'integrale proprio di Riemann:
+Per la Proposizione 6.6.2, se $f : I -> RR$ è localmente integrabile su un intervallo $I$, la funzione integrale $F(x) = integral_(x_0)^x f(t) dif t$ è *continua* su tutto $I$. Ne discende immediatamente:
 
-#block(breakable: false)[
-  *Proposizione 7.1.2 (Continuità della funzione integrale).* Sia $f : I -> RR$ #ipotesi[localmente integrabile su un intervallo $I$] e sia $x_0 in I$. Allora la funzione integrale
-  $
-    F(x) = integral_(x_0)^x f(t) dif t
-  $
-  è *continua* su tutto $I$.
-]
-
-*Corollario 7.1.3 (Coerenza con l'integrale di Riemann).* _Se $f : [a, b] -> RR$ è Riemann-integrabile su $[a, b]$, allora vale l'identità limite agli estremi:_
+*Corollario 7.1.2 (Coerenza con l'integrale di Riemann).* _Se $f : [a, b] -> RR$ è Riemann-integrabile su $[a, b]$, allora vale l'identità limite agli estremi:_
 $
   integral_a^b f(x) dif x = lim_(c -> a^+) integral_c^b f(x) dif x = lim_(c -> b^-) integral_a^c f(x) dif x.
 $
@@ -137,6 +129,7 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
 ]
 
 #block(breakable: false)[
+  #set enum(spacing: 1.05em)
   *Proposizione 7.2.3 (Test di divergenza).* Sia $f$ localmente integrabile su $[a, +infinity)$:
   1. se $f(x) >= ell > 0$ definitivamente (oppure $lim_(x -> +infinity) f(x) = ell > 0$), $integral_a^(+infinity) f(x) dif x$ *diverge positivamente*;
   2. se $f(x) <= k < 0$ definitivamente (oppure $lim_(x -> +infinity) f(x) = k < 0$), $integral_a^(+infinity) f(x) dif x$ *diverge negativamente*.
@@ -164,9 +157,12 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
   #dida[Funzione continua a «picchi» di altezza $1$ e base $2/n^2$: l'area totale è finita, ma $f(x)$ non tende a $0$ per $x -> +infinity$.]
 ]
 
-*Proposizione 7.2.4 (Linearità e algebra).* Siano $f, g$ localmente integrabili su $[a, +infinity)$:
-- per ogni $alpha != 0$, $integral_a^(+infinity) alpha f = alpha integral_a^(+infinity) f$ (con $alpha < 0$ si inverte il segno della divergenza);
-- per la somma $integral_a^(+infinity) (f + g)$ valgono le regole dell'algebra dei limiti applicate a $F(t) + G(t)$:
+#block(breakable: false)[
+  #set list(spacing: 1.15em)
+  *Proposizione 7.2.4 (Linearità e algebra).* Siano $f, g$ localmente integrabili su $[a, +infinity)$:
+  - per ogni $alpha != 0$, $integral_a^(+infinity) alpha f = alpha integral_a^(+infinity) f$ (con $alpha < 0$ si inverte il segno della divergenza);
+  - per la somma $integral_a^(+infinity) (f + g)$ valgono le regole dell'algebra dei limiti applicate a $F(t) + G(t)$:
+]
 
 #block(breakable: false)[
   #table(
@@ -196,9 +192,12 @@ Nella maggior parte degli esercizi non è possibile determinare una primitiva el
 $
   #ipotesi[$0 <= f(x) <= g(x) quad forall x in [a, +infinity)$] quad (text("salvo al più un insieme loc. finito ") E).
 $
-Allora:
-1. se $integral_a^(+infinity) g(x) dif x$ converge a $m$, allora $integral_a^(+infinity) f(x) dif x$ converge a un limite $ell <= m$;
-2. se $integral_a^(+infinity) f(x) dif x$ diverge, allora $integral_a^(+infinity) g(x) dif x$ diverge.
+#block(breakable: false)[
+  #set enum(spacing: 1.05em)
+  Allora:
+  1. se $integral_a^(+infinity) g(x) dif x$ converge a $m$, allora $integral_a^(+infinity) f(x) dif x$ converge a un limite $ell <= m$;
+  2. se $integral_a^(+infinity) f(x) dif x$ diverge, allora $integral_a^(+infinity) g(x) dif x$ diverge.
+]
 
 #block(breakable: false)[
 #align(center)[
@@ -441,9 +440,12 @@ Un integrale è *multi-improprio* quando presenta più punti di improprietà (es
     integral_0^(+infinity) frac(1, (1 + x) root(3, x - 1)) dif x.
   $
   Qui vi sono tre punti di improprietà: $x = 1^-$ (seconda specie), $x = 1^+$ (seconda specie) e $x = +infinity$ (prima specie). Spezziamo in $[0, 1)$, $(1, 2]$ e $[2, +infinity)$:
-  1. *Su $[0, 1)$ ($x -> 1^-$):* $1 / ((1 + x) root(3, x - 1)) tilde - 1 / (2 (1 - x)^(1/3))$ con $alpha = 1/3 < 1$ (2ª specie) $==> "converge"$.
-  2. *Su $(1, 2]$ ($x -> 1^+$):* $1 / ((1 + x) root(3, x - 1)) tilde 1 / (2 (x - 1)^(1/3))$ con $alpha = 1/3 < 1$ (2ª specie) $==> "converge"$.
-  3. *Su $[2, +infinity)$ ($x -> +infinity$):* $1 / ((1 + x) root(3, x - 1)) tilde 1 / x^(4/3)$ con $alpha = 4/3 > 1$ (1ª specie) $==> "converge"$.
+  #block(above: 0.4em, below: 0.4em)[
+    #set enum(spacing: 1.05em)
+    1. *Su $[0, 1)$ ($x -> 1^-$):* $1 / ((1 + x) root(3, x - 1)) tilde - 1 / (2 (1 - x)^(1/3))$ con $alpha = 1/3 < 1$ (2ª specie) $==> "converge"$.
+    2. *Su $(1, 2]$ ($x -> 1^+$):* $1 / ((1 + x) root(3, x - 1)) tilde 1 / (2 (x - 1)^(1/3))$ con $alpha = 1/3 < 1$ (2ª specie) $==> "converge"$.
+    3. *Su $[2, +infinity)$ ($x -> +infinity$):* $1 / ((1 + x) root(3, x - 1)) tilde 1 / x^(4/3)$ con $alpha = 4/3 > 1$ (1ª specie) $==> "converge"$.
+  ]
   Convergono tutti e tre i sottointegrali, quindi l'integrale iniziale *converge*.
 ]
 

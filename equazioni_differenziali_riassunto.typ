@@ -380,7 +380,11 @@ Coppie linearmente indipendenti tipiche su $RR$ sono $(e^(a t), e^(b t))$ per $a
 
 === Equazioni omogenee a coefficienti costanti
 
-Per $y'' + a y' + b y = 0$ ($a, b in RR$), cercando soluzioni esponenziali complesse della forma $phi.alt(t) = e^(z t)$ con $z = alpha + i beta in CC$ — per cui la formula di Eulero $e^(z t) = e^(alpha t)(cos(beta t) + i sin(beta t))$ assicura la regola di derivazione $(dif)/(dif t) e^(z t) = e^(alpha t)[(alpha cos(beta t) - beta sin(beta t)) + i(alpha sin(beta t) + beta cos(beta t))] = z e^(z t)$ — si raccoglie $e^(z t) != 0$ ottenendo l'*equazione caratteristica* algebrica di secondo grado:
+Per $y'' + a y' + b y = 0$ ($a, b in RR$), cerchiamo soluzioni esponenziali complesse della forma $phi.alt(t) = e^(z t)$ con $z = alpha + i beta in CC$. Dalla formula di Eulero $e^(z t) = e^(alpha t)(cos(beta t) + i sin(beta t))$ discende la regola di derivazione:
+$
+  frac(dif, dif t) e^(z t) = e^(alpha t)[(alpha cos(beta t) - beta sin(beta t)) + i(alpha sin(beta t) + beta cos(beta t))] = z e^(z t).
+$
+Sostituendo nell'equazione e raccogliendo $e^(z t) != 0$ si ottiene l'*equazione caratteristica* algebrica di secondo grado:
 $
   z^2 + a z + b = 0 quad "con discriminante " Delta = a^2 - 4b.
 $

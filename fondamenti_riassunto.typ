@@ -124,11 +124,11 @@ Se esiste in $A$ un elemento più grande (risp. più piccolo) di tutti gli altri
 Per l'insieme vuoto si conviene $sup emptyset = -infinity$ e $inf emptyset = +infinity$.
 
 #dimostrazione(titolo: [Incompletezza di $QQ$: $sqrt(2) in.not QQ$], breakable: false)[
-  Supponiamo per assurdo che esistano $p, q in ZZ$ ($q != 0$) primi tra loro tali che $(p/q)^2 = 2$:
+  Supponiamo per assurdo che esistano $p, q in ZZ$ ($q != 0$) primi tra loro tali che $(p/q)^2 = 2$. Ricordando che il quadrato di un numero dispari è dispari (quindi $n^2$ pari $==> n$ pari), otteniamo:
   $
-    (p / q)^2 = 2 ==> p^2 = 2 q^2 ==> p = 2 k ==> 4 k^2 = 2 q^2 ==> q^2 = 2 k^2.
+    (p / q)^2 = 2 ==> p^2 = 2 q^2 ==> p = 2 k space (k in ZZ) ==> 4 k^2 = 2 q^2 ==> q^2 = 2 k^2 ==> q " pari".
   $
-  Poiché il quadrato di un dispari è dispari, tanto $p$ quanto $q$ risultano pari, contraddicendo l'ipotesi che $p$ e $q$ siano primi tra loro.
+  Tanto $p$ quanto $q$ risultano quindi pari, contraddicendo l'ipotesi che siano primi tra loro.
 ]
 
 La lacuna lasciata in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmata dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
@@ -302,7 +302,7 @@ Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi
           circle((k, 0), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, 1), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((-0.26, 1.04), box(fill: white, inset: (x: 1.5pt, y: 0.5pt), text(size: 7.5pt)[$1$]), anchor: "east")
+        content((0.20, 1.08), box(fill: white, inset: (x: 1.5pt, y: 0.5pt), text(size: 7.5pt)[$1$]), anchor: "west")
       })
       #v(2pt)
       #text(size: 8.5pt)[*$M(x) = x - floor(x)$*]

@@ -101,7 +101,11 @@ Il coniugio corrisponde alla riflessione rispetto all'asse reale ed è lo strume
 *Proposizione 8.3.1 (Proprietà del coniugato).* Per ogni $z, w in CC$ valgono:
 1. $overline((overline(z))) = z$; $quad$ 2. $overline(z) = z <==> z in RR$; $quad$ 3. $z + overline(z) = 2 Re z$, $z - overline(z) = 2 i Im z$;
 4. $overline(z + w) = overline(z) + overline(w)$; $quad$ 5. $overline(z dot w) = overline(z) dot overline(w)$ (e $overline(z^n) = (overline(z))^n$); $quad$ 6. $|z| = |overline(z)|$;
-7. $z dot overline(z) = a^2 + b^2 = |z|^2$; $quad$ 8. $forall z != 0$: $display(1 / z = overline(z) / (|z|^2) = (a - i b) / (a^2 + b^2))$; $quad$ 9. $1 / overline(z) = overline((1 / z))$.
+7. $z dot overline(z) = a^2 + b^2 = |z|^2$; $quad$ 8. $1 / overline(z) = overline((1 / z))$ ($z != 0$);
+9. *formula del reciproco* ($forall z != 0$):
+   $
+     1 / z = overline(z) / (|z|^2) = (a - i b) / (a^2 + b^2).
+   $
 
 #dimostrazione(titolo: "Dimostrazione (Prodotto dei coniugati e reciproco)")[
   1. *Proprietà $overline(z dot w) = overline(z) dot overline(w)$:* siano $z = a + i b$ e $w = c + i d$ con #ipotesi[quattro parametri reali indipendenti] $a, b, c, d in RR$. Calcoliamo separatamente entrambi i membri:
