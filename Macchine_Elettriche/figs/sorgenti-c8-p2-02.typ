@@ -1,96 +1,112 @@
 // figura jsdraw (niente @preview/cetz: qui)
 #import "@local/jsdraw:0.2.0": jsdraw
 #jsdraw(unit: 1cm, ```js
-// --- Parametri e stili ---
-const C_BLACK = "#000000";
-const C_CURVE = "#2e6b3e";
-const C_GEN = "#1f4e8c";
-const C_DASH = "#666666";
+const xMin = -2.3;
+const xMax = 7.4;
+const yMin = -2.15;
+const yMax = 2.75;
+const xSync = 3.4;
 
-const ST_AXIS = { stroke: C_BLACK, width: 0.55, headSize: 0.14, headAngle: 24 };
-const ST_DASH = { stroke: C_DASH, width: 0.5, dash: "dashed" };
-const ST_CURVE = { stroke: C_CURVE, width: 1.0, samples: 220 };
-const ST_DOT = { fill: "white", stroke: C_BLACK, width: 0.9 };
+const Req = 0.08;
+const Xtot = 0.40;
+const Rr = 0.14;
+const sk = Rr / Math.hypot(Req, Xtot);
+const xM = xSync * (1 - sk);
+const yPeak = 1.45;
+const fPeak = (Rr / sk) / ((Req + Rr / sk) ** 2 + Xtot ** 2);
 
-// Sistema di coordinate (1 unità = 1 cm)
-const x0 = 2.30;
-const y0 = 2.40;
-const Sx = 2.90;
-const Sy = 1.45;
-
-// Parametri normalizzati della caratteristica (Rs > 0)
-const Rs = 0.12;
-const Rr = 0.25;
-const Xcc = 0.70;
-const sMax = Rr / Math.hypot(Rs, Xcc);
-const Cnorm = (sMax * Rr) / ((Rs * sMax + Rr) ** 2 + (Xcc * sMax) ** 2);
-
-function torqueNorm(wRatio) {
-  const s = 1 - wRatio;
-  return ((s * Rr) / ((Rs * s + Rr) ** 2 + (Xcc * s) ** 2)) / Cnorm;
+function torque(x) {
+  const s = 1 - x / xSync;
+  if (Math.abs(s) < 1e-6) return 0;
+  const r = Rr / s;
+  return (yPeak * (r / ((Req + r) ** 2 + Xtot ** 2))) / fPeak;
 }
 
-const pt = (wRatio, cRatio) => [x0 + wRatio * Sx, y0 + cRatio * Sy];
+const yAvv = torque(0);
+const colBlack = "#000000";
+const colCurve = "#2e6b3e";
+const colDash = "#666666";
+const colRed = "#8c3824";
+const colBlue = "#1f4e8c";
+
+// Linee di costruzione
+line(0, yPeak, xM, yPeak, { stroke: colDash, width: 0.5, dash: "dashed" });
+line(xM, 0, xM, yPeak, { stroke: colDash, width: 0.5, dash: "dashed" });
+line(xSync, yMin - 0.55, xSync, yMax, { stroke: colDash, width: 0.5, dash: "dashed" });
+
+// Assi principali
+arrow([xMin, 0], [xMax, 0], { stroke: colBlack, width: 0.65, headSize: 0.14 });
+arrow([0, yMin], [0, yMax], { stroke: colBlack, width: 0.65, headSize: 0.14 });
+
+// Secondo asse orizzontale: scorrimento s (invertito rispetto a Omega)
+const yS = -2.62;
+arrow([xMax - 0.15, yS], [xMin + 0.10, yS], { stroke: colBlue, width: 0.6, headSize: 0.13 });
+line([0, yS - 0.08], [0, yS + 0.08], { stroke: colBlue, width: 0.65 });
+line([xM, yS - 0.08], [xM, yS + 0.08], { stroke: colBlue, width: 0.65 });
+line([xSync, yS - 0.08], [xSync, yS + 0.08], { stroke: colBlue, width: 0.65 });
+label("$s$", xMin + 0.02, yS, { anchor: "left", dx: -0.10, size: 9, color: colBlue });
+label("$s = 1$", 0, yS, { anchor: "below", dy: -0.12, size: 8.5, color: colBlue });
+label('$s_(C_"max")$', xM, yS, { anchor: "below", dy: -0.12, size: 8.5, color: colBlue });
+label("$s = 0$", xSync, yS, { anchor: "below", dy: -0.12, size: 8.5, color: colBlue });
+label("$s > 1$", -1.35, yS, { anchor: "below", dy: -0.12, size: 8, color: colBlue });
+label("$s < 0$", 5.45, yS, { anchor: "below", dy: -0.12, size: 8, color: colBlue });
+
+// Curva caratteristica
+plot(torque, -1.95, 7.15, {
+  samples: 240,
+  yMinClip: yMin,
+  yMaxClip: 2.0,
+  stroke: colCurve,
+  width: 1.05
+});
 
 // Punti notevoli
-const wMin = -0.56;
-const wMax = 2.32;
-const wM = 1 - sMax;
-const pAvv = pt(0, torqueNorm(0));
-const pM = pt(wM, 1);
-const pWs = pt(1, 0);
+circle(0, yAvv, 0.065, { fill: "white", stroke: colRed, width: 0.9 });
+circle(xM, yPeak, 0.065, { fill: "white", stroke: colBlack, width: 0.9 });
+circle(xSync, 0, 0.065, { fill: "white", stroke: colBlack, width: 0.9 });
 
-const xAxisMin = 0.25;
-const xAxisMax = 8.95;
-const yAxisBot = 0.10;
-const yAxisTop = 4.65;
-const yGapTop = 5.10;
-
-// --- Livello 1: Assi e linee di costruzione ---
-arrow([xAxisMin, y0], [xAxisMax, y0], ST_AXIS);
-arrow([x0, yAxisBot], [x0, yAxisTop], ST_AXIS);
-
-line([pWs[0], yAxisBot], [pWs[0], yGapTop], ST_DASH);
-line([x0, pM[1]], pM, ST_DASH);
-
-// --- Livello 2: Curva caratteristica coppia-velocità ---
-parametric(
-  t => pt(t, torqueNorm(t)),
-  wMin, wMax, ST_CURVE
-);
-
-// --- Livello 3: Punti notevoli ---
-for (const p of [pAvv, pM, pWs]) {
-  circle(p, 0.055, ST_DOT);
-}
-
-// --- Livello 4: Frecce di zona e richiamo ---
-arrow([x0 + 0.08, 4.38], [pWs[0] - 0.08, 4.38], {
-  stroke: C_CURVE, width: 0.75, head: "both", headSize: 0.13, headAngle: 24
+// Frecce zone di funzionamento
+arrow([-1.95, 1.98], [-0.10, 1.98], {
+  head: "end",
+  stroke: colRed,
+  width: 0.6,
+  headSize: 0.13
 });
-arrow([5.55, 4.24], [pM[0] + 0.07, pM[1] + 0.02], {
-  stroke: C_BLACK, width: 0.7, headSize: 0.13, headAngle: 24
+arrow([0.08, 1.98], [xSync - 0.08, 1.98], {
+  head: "both",
+  stroke: colBlack,
+  width: 0.6,
+  headSize: 0.13
 });
-arrow([pWs[0] + 0.06, 0.85], [pWs[0] + 0.88, 0.85], {
-  stroke: C_GEN, width: 0.8, headSize: 0.13, headAngle: 24
+arrow([xSync + 0.08, -1.35], [xSync + 1.15, -1.35], {
+  stroke: colBlack,
+  width: 0.6,
+  headSize: 0.13
 });
 
-// --- Livello 5: Etichette ---
-label("$C_m$", [x0 - 0.12, yAxisTop - 0.02], { anchor: "left", size: 9, color: C_BLACK });
-label("$omega_r$", [xAxisMax, y0 + 0.15], { anchor: "above", size: 9, color: C_BLACK });
-label("$0$", [x0 + 0.10, y0 - 0.12], { anchor: "below-right", size: 9, color: C_BLACK });
-label("$C_max$", [x0 - 0.12, pM[1]], { anchor: "left", size: 9, color: C_BLACK });
-label("$M$", [pM[0] - 0.04, pM[1] + 0.13], { anchor: "above", size: 9, color: C_BLACK });
-label("$omega_s = omega / p$", [pWs[0] - 0.10, y0 - 0.14], { anchor: "below-left", size: 8.5, color: C_BLACK });
+// Etichette assi e punti
+label("$C_m$", 0, 2.65, { anchor: "left", dx: -0.14, size: 9, color: colBlack });
+label('$C_"max"$', 0, yPeak, { anchor: "left", dx: -0.14, size: 9, color: colBlack });
+label('$C_"avv"$', 0, yAvv, { anchor: "below-right", dx: 0.14, dy: -0.06, size: 9, color: colRed });
+label("$M$", xM, yPeak, { anchor: "above", dy: 0.14, size: 9, color: colBlack });
+label("$0$", 0, 0, { anchor: "below-right", dx: 0.12, dy: -0.12, size: 8.5, color: colBlack });
+label("$Omega_s = omega / p$", xSync, 0, {
+  anchor: "below-left",
+  dx: -0.12,
+  dy: -0.14,
+  size: 8.5,
+  color: colBlack
+});
+label("$Omega$", 7.35, 0, { anchor: "above", dy: 0.14, size: 9, color: colBlack });
 
-label("Coppia massima", [5.60, 4.26], { anchor: "above-right", size: 9, color: C_BLACK });
+// Etichette regimi
+label("Freno in", -1.15, 2.42, { anchor: "center", size: 8.5, color: colRed });
+label("controcorrente", -1.15, 2.16, { anchor: "center", size: 8.5, color: colRed });
 
-const xMotMid = (x0 + pWs[0]) / 2;
-label("Funzionamento da motore", [xMotMid, 4.78], { anchor: "above", size: 8.5, color: C_CURVE });
-label("(iposincrono)", [xMotMid, 4.48], { anchor: "above", size: 8.5, color: C_CURVE });
+label("Funzionamento da motore", xSync / 2, 2.42, { anchor: "center", size: 8.5, color: colBlack });
+label("(iposincrono)", xSync / 2, 2.16, { anchor: "center", size: 8.5, color: colBlack });
 
-const xGenMid = 7.05;
-label("Funzionamento da generatore", [xGenMid, 2.25], { anchor: "below", size: 8.5, color: C_GEN });
-label("frenatura rigenerativa", [xGenMid, 1.95], { anchor: "below", size: 8.5, color: C_GEN });
-label("(ipersincrono)", [xGenMid, 1.65], { anchor: "below", size: 8.5, color: C_GEN });
+label("Funzionamento da generatore", 5.45, -0.35, { anchor: "center", size: 8.5, color: colBlack });
+label("frenatura rigenerativa", 5.45, -0.65, { anchor: "center", size: 8.5, color: colBlack });
+label("(ipersincrono)", 5.45, -0.95, { anchor: "center", size: 8.5, color: colBlack });
 ```)

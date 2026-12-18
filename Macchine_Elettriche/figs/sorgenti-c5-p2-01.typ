@@ -125,7 +125,7 @@ drawCurrentArrow(4.36, yTop);
 
 // --- Freccia verso il regime ---
 arrow(6.22, yMid, 7.42, yMid, ST_ARR_TR);
-label('$I_a = "cost."$', [6.82, yMid], { anchor: "below", dy: -0.18, size: 9, color: C_MAIN });
+label('$I_a = "cost."$', [6.82, yMid], { anchor: "above", dy: 0.18, size: 9, color: C_MAIN });
 
 // --- 3. Circuito equivalente a regime ---
 const yR3 = 2.55;

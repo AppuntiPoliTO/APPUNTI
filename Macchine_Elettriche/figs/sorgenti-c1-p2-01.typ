@@ -56,7 +56,7 @@ const pA = polar(Rloop, 90 + beta, C);
 const pBcond = polar(Rloop, -90 + beta, C);
 const pVend = polar(0.84, 180 + beta, pA);
 const pVext = polar(0.86, beta, pA);
-const pBref = [pA[0] + 0.90, pA[1]];
+const pBref = [pA[0] + 1.18, pA[1]];
 const pVendB = polar(0.84, beta, pBcond);
 
 // --- Livello 1: linee di campo magnetico B ---
@@ -99,8 +99,8 @@ line(pAxis1, pAxis2, ST_AXIS);
 // --- Livello 5: vettori, archi e quote ---
 arrow([pTermBot[0] - 0.18, pTermBot[1]], [pTermTop[0] - 0.18, pTermTop[1]], ST_EMF);
 
-const pOmegaC = vadd(pLoopC, vmul(uL, 1.68));
-arcArrow(pOmegaC[0], pOmegaC[1], 0.30, -50, 125, { stroke: C_BLACK, width: 0.9, ...HEAD });
+const pOmegaC = vadd(pLoopC, vmul(uL, 1.72));
+arcArrow(pOmegaC[0], pOmegaC[1], 0.38, -45, 130, { stroke: C_BLACK, width: 0.95, headSize: 0.14, headAngle: 22 });
 
 dimension(pBotR, pTopR, "$d$", {
   offset: -0.28,
@@ -127,7 +127,7 @@ arrow(polar(rCond, 180 + beta, pA), pVend, ST_VEL);
 arrow(polar(rCond, beta, pBcond), pVendB, ST_VEL);
 
 arc(C[0], C[1], 0.54, 90, 90 + beta, ST_THIN);
-arc(pA[0], pA[1], 0.48, 0, beta, ST_THIN);
+arc(pA[0], pA[1], 0.56, 0, beta, ST_THIN);
 arcArrow(C[0], C[1], Rloop + 0.18, 212, 248, { stroke: C_BLACK, width: 0.8, ...HEAD });
 
 // --- Livello 6: etichette ---
@@ -144,13 +144,13 @@ label("$-$", perp(pBotF, pBotR, -0.18, 0.11), { anchor: "center", size: 9, color
 label("$+$", perp(pBotF, pBotR, -0.18, 0.89), { anchor: "center", size: 9, color: C_EMF });
 label("$E''$", perp(pBotF, pBotR, -0.24, 0.50), { anchor: "center", size: 9, color: C_EMF });
 
-label("$Omega$", [pOmegaC[0] + 0.38, pOmegaC[1] - 0.04], { anchor: "right", size: 9, color: C_BLACK });
+label("$Omega$", [pOmegaC[0] + 0.46, pOmegaC[1] - 0.04], { anchor: "right", size: 9, color: C_BLACK });
 label("$Omega$", polar(Rloop + 0.38, 230, C), { anchor: "center", size: 9, color: C_BLACK });
 
 label("$v$", perp(pA, pVend, -0.21, 0.58), { anchor: "center", size: 9, color: C_VEL });
 label("$v$", perp(pBcond, pVendB, -0.21, 0.58), { anchor: "center", size: 9, color: C_VEL });
 
-label("$beta$", polar(0.68, beta / 2, pA), { anchor: "center", size: 9, color: C_BLACK });
+label("$beta$", polar(0.80, beta / 2 + 2, pA), { anchor: "center", size: 9, color: C_BLACK });
 label("$beta$", polar(0.74, 90 + beta / 2, C), { anchor: "center", size: 9, color: C_BLACK });
 label("$beta = Omega t$", [C[0], C[1] - Rloop - 0.36], { anchor: "center", size: 9, color: C_BLACK });
 ```)

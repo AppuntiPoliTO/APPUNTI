@@ -1,5 +1,6 @@
+// Disegno creato con Studio di LocalTypst
+#import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
 #jsdraw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const COL_MAIN = "#000000";
@@ -44,8 +45,8 @@ const yTopLead = yMid + 1.5 * pitch + 0.09;
 const yBotLead = yTopLead - nTurns * pitch;
 
 // Circuito equivalente (destra)
-const rx0 = 5.95;
-const rx1 = 7.95;
+const rx0 = 6.50;
+const rx1 = 8.50;
 const ry0 = 0.15;
 const ry1 = 2.95;
 const rxMid = (rx0 + rx1) / 2;
@@ -62,10 +63,16 @@ polygon([
 ], { stroke: COL_MAIN, width: 1.0, fill: COL_CORE, join: "miter" });
 
 // --- Linea media tratteggiata e frecce del flusso ---
+const mxMid = (mx0 + mx1) / 2;
 rect(mx0, my0, mx1 - mx0, my1 - my0, ST_FLUX_DASH);
-arrow([rxMid - 5.10, my1], [rxMid - 4.70, my1], ST_FLUX_ARR);
-arrow([mx1, gy1 + 0.04], [mx1, gy0 - 0.04], ST_FLUX_ARR);
-arrow([rxMid - 4.70, my0], [rxMid - 5.10, my0], ST_FLUX_ARR);
+arrow([mxMid - 0.28, my1], [mxMid + 0.28, my1], ST_FLUX_ARR);
+arrow([mx1, gy1 + 0.06], [mx1, gy0 - 0.06], ST_FLUX_ARR);
+arrow([mxMid + 0.28, my0], [mxMid - 0.28, my0], ST_FLUX_ARR);
+
+// Quota traferro l_t sul lato destro del nucleo
+line([cx1 + 0.06, gy1], [cx1 + 0.24, gy1], { stroke: COL_MAIN, width: 0.5 });
+line([cx1 + 0.06, gy0], [cx1 + 0.24, gy0], { stroke: COL_MAIN, width: 0.5 });
+arrow([cx1 + 0.16, gy0], [cx1 + 0.16, gy1], { head: "both", stroke: COL_MAIN, width: 0.5, headSize: 0.09 });
 
 // --- Avvolgimento sulla colonna sinistra ---
 line([xTerm, yTopLead], [ix0, yTopLead], ST_WIRE);
@@ -89,9 +96,9 @@ arrow([0.16, yTopLead], [0.56, yTopLead], ST_I_ARR);
 
 // --- Freccia di equivalenza centrale ---
 polygon([
-  [3.72, yMid + 0.13], [4.37, yMid + 0.13], [4.37, yMid + 0.26],
-  [4.67, yMid],
-  [4.37, yMid - 0.26], [4.37, yMid - 0.13], [3.72, yMid - 0.13]
+  [4.27, yMid + 0.13], [4.92, yMid + 0.13], [4.92, yMid + 0.26],
+  [5.22, yMid],
+  [4.92, yMid - 0.26], [4.92, yMid - 0.13], [4.27, yMid - 0.13]
 ], { stroke: COL_MAIN, width: 0.95, fill: "white", join: "miter" });
 
 // --- Circuito magnetico equivalente ---
@@ -113,6 +120,8 @@ arcArrow(rxMid, yMid, rPhi, 145, -135, ST_FLUX_ARR);
 
 // --- Etichette ---
 label("$I$", [0.36, yTopLead], { anchor: "above", dy: 0.16, size: 9, color: COL_I });
+label("$Phi$", [mxMid, cy1], { anchor: "above", dy: 0.12, size: 9, color: COL_FLUX });
+label("$l_t$", [cx1 + 0.24, yMid], { anchor: "right", dx: 0.08, size: 8.5, color: COL_MAIN });
 label("$N$", [ix0 + 0.26, yMid], { anchor: "right", size: 9, color: COL_MAIN });
 label("$N I$", [rx0 - rGen, yMid], { anchor: "left", dx: -0.16, size: 9, color: COL_FLUX });
 label("$cal(R)_f$", [rxMid, ry1 + resW / 2], { anchor: "above", dy: 0.16, size: 9, color: COL_MAIN });

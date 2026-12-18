@@ -139,6 +139,12 @@ arrow([xFluxC + nodeGap + 0.14, yFluxTop], [xFluxC + nodeGap, yFluxTop], {
   stroke: C_FLUX, width: 0.9, ...ARROW_HEAD
 });
 
+// Tre freccette di verso visibili a metà delle tre colonne (Phi_R + Phi_S + Phi_T = 0 ai nodi)
+const yLimbArr = yWin0 + hWin * 0.50;
+arrow([xFluxL, yLimbArr - 0.22], [xFluxL, yLimbArr + 0.22], { stroke: C_FLUX, width: 1.0, ...ARROW_HEAD });
+arrow([xFluxC, yLimbArr - 0.22], [xFluxC, yLimbArr + 0.22], { stroke: C_FLUX, width: 1.0, ...ARROW_HEAD });
+arrow([xFluxR, yLimbArr - 0.22], [xFluxR, yLimbArr + 0.22], { stroke: C_FLUX, width: 1.0, ...ARROW_HEAD });
+
 // Nodi neri sui gioghi
 circle(xFluxC, yFluxTop, rNode, { fill: C_BLACK, stroke: C_BLACK, width: 0.5 });
 circle(xFluxC, yFluxBot, rNode, { fill: C_BLACK, stroke: C_BLACK, width: 0.5 });

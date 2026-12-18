@@ -24,7 +24,7 @@ Le armoniche superiori danno ondulazione di coppia e perdite; la sola *armonica 
 
 #figrid(
   [
-    Alimentando una fase ($2 q$ cave) con corrente $i (t) = hat(I) cos (omega t) = sqrt(2) I cos (2 pi f t)$, il campo fondamentale $H_(t, 1) (alpha, t) = (N'_1 hat(I)) / l_t sin (alpha) cos (omega t)$ ha asse fisso e ampiezza variabile (*campo pulsante*). Per prostaferesi equivale a due vettori controrotanti di uguale ampiezza, mostrati a $t = 0$ e $t = alpha / omega$.
+    Alimentando una fase ($2 q$ cave) con corrente $i (t) = hat(I) cos (omega t) = sqrt(2) I cos (2 pi f t)$, il campo fondamentale $H_(t, 1) (alpha, t) = (N'_1 hat(I)) / l_t sin (alpha) cos (omega t)$ ha asse fisso e ampiezza variabile (*campo pulsante*). Per prostaferesi equivale a due vettori controrotanti di uguale ampiezza, mostrati a $t = 0$ e a un generico istante $t = t_1$ (con $omega t_1 = theta$).
   ],
   [
     #img-flag("me-c7-p1-02", pagina: 25, src: "page_24_image_6.jpg", kind: "diagram", desc: "Due circonferenze affiancate per $t = 0$ e $t = alpha / omega$ che rappresentano il campo pulsante monofase $overline(H)_t$ come somma di due vettori controrotanti di uguale modulo con velocità angolari $omega$ e $-omega$, con angolo $alpha$ e conduttori di andata e ritorno sull'asse orizzontale.")

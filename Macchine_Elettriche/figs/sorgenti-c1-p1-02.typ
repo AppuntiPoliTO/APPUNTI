@@ -26,7 +26,7 @@ const cx1 = (x1L + x1R) / 2;
 const rx1 = (x1R - x1L) / 2;
 const ry1 = 0.27;
 
-const xB2 = xLine - RxLine * Math.sqrt(1 - (yS2 / RyLine) ** 2);
+const xB2 = cx2;
 const xB1 = xLine + RxLine * Math.sqrt(1 - (yS1 / RyLine) ** 2);
 const pB2 = [xB2, yS2];
 const pB1 = [xB1, yS1];
@@ -81,7 +81,7 @@ arrow(pB1, [pB1[0], pB1[1] + 1.15], {
 });
 
 circle(pB2, 0.055, { fill: C_FIELD, stroke: null });
-arrow(pB2, [pB2[0], pB2[1] - 0.85], {
+arrow(pB2, [pB2[0], pB2[1] - 1.02], {
   stroke: C_FIELD, width: 0.95, headSize: HEAD_SIZE, headAngle: 25
 });
 
@@ -97,13 +97,13 @@ polyline([pCont, [2.15, -2.15], [2.60, -2.15]], {
 });
 
 // --- Livello 6: etichette ---
-label("$S_2$", [-0.65, yS2], { anchor: "center", size: 9, color: C_BLACK });
+label("$S_2$", [-0.56, yS2], { anchor: "center", size: 9, color: C_BLACK });
 label("$S_1$", [1.54, yS1], { anchor: "center", size: 9, color: C_BLACK });
 
 label("$B_1$", [pB1[0], pB1[1] + 0.72], {
   anchor: "right", dx: 0.14, size: 9, color: C_FIELD
 });
-label("$B_2$", [pB2[0], pB2[1] - 0.68], {
+label("$B_2$", [pB2[0], pB2[1] - 0.84], {
   anchor: "right", dx: 0.14, size: 9, color: C_FIELD
 });
 

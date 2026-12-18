@@ -78,6 +78,11 @@
       "name": "macchine elettriche"
     },
     {
+      "at": 1797593080,
+      "deleted": true,
+      "name": "ME"
+    },
+    {
       "at": 1796642415,
       "deleted": true,
       "name": "Meccanica dei fluidi finale"
@@ -102,7 +107,6 @@
     "Analisi_1",
     "_ALDOMORO_ fms",
     "Elettrotecnica",
-    "Macchine_Elettriche",
-    "ME"
+    "Macchine_Elettriche"
   ]
 }

@@ -80,8 +80,8 @@ for (const [nx, ny] of [[xShunt, yTop], [xShunt, yBot]]) {
 }
 
 // --- Livello 5: Etichette ---
-label('$overline(V)_(1 f) = overline(V)_1 / sqrt(3)$', [xIn, yMid], {
-  anchor: "left", dx: -0.18, size: 9, color: C_VOLT
+label('$overline(V)_(1 f) = overline(V)_1 slash sqrt(3)$', [xIn, yMid], {
+  anchor: "left", dx: -0.16, size: 9, color: C_VOLT
 });
 
 label('$overline(I)_1$', [0.40, yTop], {
@@ -112,12 +112,12 @@ label('$overline(Z)\'\'_("cc")$', [xZcc, yTop + hZhor / 2], {
   anchor: "above", dy: 0.16, size: 9, color: C_BLACK
 });
 
-label('$overline(V)_(2 0 f) = overline(V)_(2 0) / sqrt(3)$', [xV20, yMid], {
-  anchor: "right", dx: 0.16, size: 9, color: C_VOLT
+label('$overline(V)_(2 0 f) = overline(V)_(2 0) slash sqrt(3)$', [xV20, yMid], {
+  anchor: "right", dx: 0.14, size: 8.8, color: C_VOLT
 });
 
-label('$overline(V)_(2 c) = overline(V)_2 / sqrt(3)$', [xOut, yMid], {
-  anchor: "right", dx: 0.16, size: 9, color: C_VOLT
+label('$overline(V)_(2 c) = overline(V)_2 slash sqrt(3)$', [xOut, yMid], {
+  anchor: "right", dx: 0.14, size: 8.8, color: C_VOLT
 });
 
 label('$overline(Z)_c$', [xLoad + wZvert / 2, yMid], {

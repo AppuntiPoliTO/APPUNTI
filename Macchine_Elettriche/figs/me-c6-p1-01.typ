@@ -42,8 +42,8 @@ arrow([xL, 2.48], [xL, 2.80], { ...arrOpts, stroke: cCurr });
 arrow([xM, 2.95], [xM, 2.63], { ...arrOpts, stroke: cCurr });
 arrow([3.02, y1], [3.34, y1], { ...arrOpts, stroke: cCurr });
 
-const rTh = 2.4, cxTh = xM + 0.30 - rTh * Math.cos(rad(32)), cyTh = 1.60;
-arcArrow(cxTh, cyTh, rTh, -32, 32, { ...arrOpts, stroke: cVolt });
+const xTh = xM + 0.62;
+arrow([xTh, y0 + 0.24], [xTh, y1 - 0.24], { ...arrOpts, stroke: cVolt });
 
 const rDt = 2.1, cxDt = xRes, cyDt = 3.05 + rDt * Math.cos(rad(35));
 arcArrow(cxDt, cyDt, rDt, -55, -125, { ...arrOpts, stroke: cVolt });
@@ -53,7 +53,7 @@ label("$P_\"accum\"$", [xM, 2.79], { anchor: "left", dx: -0.16, size: 9, color: 
 label("$P_\"scamb\"$", [3.18, y1], { anchor: "above", dy: 0.16, size: 9, color: cCurr });
 label("$C_\"th\"$", [xM - capW / 2, cy], { anchor: "left", dx: -0.16, size: 9, color: cWire });
 label("$R_\"th\"$", res.north, { anchor: "above", dy: 0.16, size: 9, color: cWire });
-label("$theta(t)$", [cxTh + rTh, cyTh], { anchor: "right", dx: 0.16, size: 9, color: cVolt });
+label("$theta(t)$", [xTh, cy + 0.20], { anchor: "right", dx: 0.14, size: 9, color: cVolt });
 label("$Delta theta(t)$", [cxDt, cyDt - rDt], { anchor: "below", dy: -0.16, size: 9, color: cVolt });
 label("$theta_a$", srcV.west, { anchor: "left", dx: -0.16, size: 9, color: cVolt });
 ```)

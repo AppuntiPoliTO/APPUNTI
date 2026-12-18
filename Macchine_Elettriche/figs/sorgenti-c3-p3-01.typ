@@ -19,8 +19,8 @@ const LBL = { size: 9 };
 // --- Geometria diagramma principale (sinistra) ---
 const O = [0, 0];
 const lenPhi = 2.4;
-const hE1 = 6.2;
-const hE2 = 3.6;
+const hE1 = 5.45;
+const hE2 = 3.45;
 
 const angI2 = 54;
 const lenI2 = 2.65;
@@ -47,8 +47,8 @@ const P_V2 = vsub(P_C2, vR2);
 const angV2 = deg(Math.atan2(P_V2[1], P_V2[0]));
 
 // Triangolo cadute primarie: E1 + R1*I1 + jX1*I1 = V1
-const dR1 = 0.52;
-const dX1 = 0.90;
+const dR1 = 0.48;
+const dX1 = 1.75;
 const vR1 = polar(dR1, angI1);
 const vX1 = polar(dX1, angI1 + 90);
 const P_C1 = vadd(P_E1, vR1);
@@ -86,7 +86,7 @@ line(P_I2p, P_I1, ST_DASH);
 line(P_I10, P_I1, ST_DASH);
 line(P_I1, polar(4.85, angI1, O), ST_DASH);
 
-const rPhi1 = 4.45;
+const rPhi1 = 4.30;
 arcArrow(0, 0, rPhi1, angV1, angI1, { ...ST_AUX, head: "end", headSize: 0.12, headAngle: 24 });
 
 const rPhi2 = 1.85;
@@ -131,8 +131,8 @@ blockArrow([2.35, 0.88], [4.22, 1.32], 0.08, 0.19, 0.38);
 
 // --- Livello 4: linee di richiamo per Delta V1 e Delta V2 ---
 const mDV1 = mid(P_E1, P_V1, 0.55);
-const L_DV1 = [-0.68, 6.45];
-bezier(L_DV1[0], L_DV1[1], -0.35, 6.45, -0.30, 6.72, mDV1[0] - 0.04, mDV1[1], ST_AUX);
+const L_DV1 = [-1.18, 6.15];
+bezier(L_DV1[0], L_DV1[1], -0.85, 6.15, -0.75, 6.32, mDV1[0] - 0.04, mDV1[1], ST_AUX);
 circle(mDV1, 0.03, { fill: C_BLK, stroke: null });
 
 const mDV2 = mid(P_V2, P_E2, 0.52);
@@ -148,7 +148,7 @@ label("$overline(Phi)$", P_dPhi, { ...LBL, anchor: "right", dx: 0.16, color: C_F
 // Correnti sinistra
 label("$overline(I)_(1 0)$", P_I10, { ...LBL, anchor: "right", dx: 0.16, dy: 0.02, color: C_CURR });
 label("$overline(I)_1$", P_I1, { ...LBL, anchor: "right", dx: 0.16, dy: -0.04, color: C_CURR });
-label("$overline(I)_2'$", P_I2p, { ...LBL, anchor: "above-left", dx: -0.10, dy: 0.08, color: C_CURR });
+label("$overline(I)'_2$", P_I2p, { ...LBL, anchor: "above-left", dx: -0.10, dy: 0.08, color: C_CURR });
 label("$overline(I)_2$", P_I2, { ...LBL, anchor: "right", dx: 0.15, dy: 0.04, color: C_CURR });
 
 // Correnti dettaglio destro
@@ -158,7 +158,7 @@ label("$overline(I)_(1 0)$", P_dI10, { ...LBL, anchor: "above-right", dx: 0.10, 
 
 // Tensioni e cadute sinistra
 label("$overline(V)_2$", mid(O, P_V2, 0.86), { ...LBL, anchor: "right", dx: 0.16, color: C_VOLT });
-label("$overline(E)_2$", [-0.14, hE2], { ...LBL, anchor: "left", dx: -0.14, color: C_VOLT });
+label("$overline(E)_2$", [-0.46, hE2], { ...LBL, anchor: "left", dx: -0.12, color: C_VOLT });
 label("$R_2 overline(I)_2$", mid(P_V2, P_C2), { ...LBL, anchor: "right", dx: 0.18, dy: -0.06, color: C_VOLT });
 label("$j X_2 overline(I)_2$", mid(P_C2, P_E2), { ...LBL, anchor: "above-right", dx: 0.12, dy: 0.10, color: C_VOLT });
 label("$Delta overline(V)_2$", L_DV2, { ...LBL, anchor: "left", dx: -0.10, color: C_VOLT });

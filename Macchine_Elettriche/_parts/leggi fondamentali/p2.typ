@@ -3,9 +3,9 @@
 
 == Forza di Lorentz e f.e.m. mozionale
 
-Un conduttore in moto con velocità $overline(v)$ in un campo di induzione magnetica $overline(B)$ sviluppa sul tratto elementare $dif overline(l)$ la *f.e.m. mozionale* $dif E = (overline(v) times overline(B)) dot dif overline(l)$ (polarità data dalla regola della mano sinistra). Se un conduttore rettilineo di lunghezza $l$ trasla a velocità $v$ in un campo uniforme $B$ #ipotesi[perpendicolarmente alle linee di campo], la f.e.m. indotta è massima ($E = B l v$); se il moto è parallelo al campo è invece $E = 0$.
+Un conduttore in moto con velocità $overline(v)$ in un campo di induzione magnetica $overline(B)$ sviluppa sul tratto elementare $dif overline(l)$ la *f.e.m. mozionale* $dif E = (overline(v) times overline(B)) dot dif overline(l)$ (polarità data dalla *regola della mano sinistra*: _indice_ = $overline(B)$, _medio_ = $overline(v)$, _pollice_ = verso positivo di $E$). Se un conduttore rettilineo di lunghezza $l$ trasla a velocità $v$ in un campo uniforme $B$ #ipotesi[perpendicolarmente alle linee di campo], la f.e.m. indotta è massima ($E = B l v$); se il moto è parallelo al campo è invece $E = 0$.
 
-Dualmente, un conduttore percorso da corrente $I$ in un campo $overline(B)$ subisce la *forza di Lorentz* $dif overline(F) = I (dif overline(l) times overline(B))$, con verso ancora dalla regola della mano sinistra. Per un tratto rettilineo di lunghezza $l$ #ipotesi[ortogonale a un campo uniforme $B$], il modulo è massimo ($F = B l I$), mentre si annulla ($F = 0$) se il conduttore è parallelo al campo.
+Dualmente, un conduttore percorso da corrente $I$ in un campo $overline(B)$ subisce la *forza di Lorentz* $dif overline(F) = I (dif overline(l) times overline(B))$, con verso ancora dalla regola della mano sinistra (_indice_ = $overline(B)$, _medio_ = $I$, _pollice_ = $overline(F)$). Per un tratto rettilineo di lunghezza $l$ #ipotesi[ortogonale a un campo uniforme $B$], il modulo è massimo ($F = B l I$), mentre si annulla ($F = 0$) se il conduttore è parallelo al campo.
 
 == Spira rotante in campo uniforme
 

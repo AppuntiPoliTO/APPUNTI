@@ -1,259 +1,236 @@
+// Disegno creato con Studio di LocalTypst
+#import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
 #jsdraw(unit: 1cm, ```js
-// --- Parametri e stili ---
-const C_IRON = "#e6e6e6";
-const C_SHAFT = "#cccccc";
-const C_FRAME_FILL = "#d0e1f9";
+// Due pannelli: sinistra = rotore a gabbia di scoiattolo 3D con skewing; destra = morsettiera Y e Delta
+const C_BLK = "#000000";
 const C_BLUE = "#1f4e8c";
-const C_RED = "#b91c1c";
-const C_BLACK = "#000000";
+const C_BLUE_BACK = "#6b8bb5";
+const C_RED = "#8c3824";
+const C_GRAY = "#666666";
+const C_SHAFT = "#d8dee9";
+const C_SHAFT_CAP = "#c4cddb";
+const C_BAR_FRONT = "#d0e1f9";
+const C_BAR_BACK = "#e5eef9";
+const C_RING_FACE = "#c5dbf7";
+const C_RING_SIDE = "#a8c5eb";
+const C_RING_BORE = "#9ab8e0";
+const C_BG = "#f8fafc";
 
-const R_SHAFT = 0.86;
-const KEY_HW = 0.10;
-const KEY_OUT = 0.09;
+// ==========================================================
+// PANNELLO SINISTRO: Rotore a gabbia di scoiattolo (skewing)
+// ==========================================================
+const xL = 1.25;       // faccia esterna anello sinistro
+const tRing = 0.22;    // spessore assiale anelli di cortocircuito
+const xR = 4.45;       // faccia interna anello destro
+const yC = 2.05;       // asse del rotore
+const R_out = 1.12;    // raggio esterno anelli
+const R_in = 0.72;     // raggio interno anelli
+const R_bar = 0.92;    // raggio posizionamento sbarre (interno agli anelli)
+const rShaft = 0.20;   // raggio albero
+const kProj = 0.34;    // fattore proiezione assonometrica (vista da sinistra-fronte)
 
-const R_ROT_OUT = 2.02;
-const R_GAP = 2.065;
-const R_STAT_IN = 2.11;
-const R_STAT_OUT = 3.50;
-const R_CASE = 3.74;
+const xShaftL = 0.42;
+const xShaftR = 5.55;
 
-const ROT_SLOTS = [90, 72, 54, 36, 18, 0, -18, -36, -54, -72];
-const STAT_SLOTS = linspace(-90, 90, 8);
+function proj(x, y, z) {
+  return [x + kProj * z, yC + y];
+}
 
-const FIN_ANGLES = [-11, -1.5, 8, 17.5, 27, 36.5, 46];
-const FIN_RADII = [4.46, 4.46, 4.46, 4.46, 4.46, 4.58, 4.72];
-const FIN_HT = 0.065;
+function ringPt(x, r, deg) {
+  const t = rad(deg);
+  return proj(x, r * Math.sin(t), r * Math.cos(t));
+}
 
-// --- Helper geometrici ---
-function halfAnnulusPts(rIn, rOut, aStart, aEnd, nSteps) {
+function arcPts(x, r, deg0, deg1, n) {
   const pts = [];
-  for (const a of linspace(aStart, aEnd, nSteps)) pts.push(polar(rIn, a));
-  for (const a of linspace(aEnd, aStart, nSteps)) pts.push(polar(rOut, a));
-  return pts;
-}
-
-function rotPt(u, v, degAngle) {
-  const r = rad(degAngle);
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  return [u * c - v * s, u * s + v * c];
-}
-
-function hatchPolygon(pts, angleDeg, step, opts) {
-  const r = rad(-angleDeg);
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  const rPts = pts.map(([x, y]) => [x * c - y * s, x * s + y * c]);
-  let yMin = Infinity;
-  let yMax = -Infinity;
-  for (const [, y] of rPts) {
-    if (y < yMin) yMin = y;
-    if (y > yMax) yMax = y;
-  }
-  const rc = Math.cos(-r);
-  const rs = Math.sin(-r);
-  const n = rPts.length;
-  for (let y = yMin + step * 0.5; y < yMax; y += step) {
-    const xs = [];
-    for (let i = 0; i < n; i++) {
-      const [x1, y1] = rPts[i];
-      const [x2, y2] = rPts[(i + 1) % n];
-      if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) {
-        xs.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
-      }
-    }
-    xs.sort((a, b) => a - b);
-    for (let k = 0; k + 1 < xs.length; k += 2) {
-      const p1 = [xs[k] * rc - y * rs, xs[k] * rs + y * rc];
-      const p2 = [xs[k + 1] * rc - y * rs, xs[k + 1] * rs + y * rc];
-      line(p1, p2, opts);
-    }
-  }
-}
-
-function buildFramePolygon() {
-  const pts = [];
-  const uBase = Math.sqrt(R_CASE * R_CASE - FIN_HT * FIN_HT);
-  const dBase = deg(Math.asin(FIN_HT / R_CASE));
-
-  pts.push(polar(R_STAT_OUT, -21));
-  pts.push(polar(R_CASE, -14.5));
-
-  for (let i = 0; i < FIN_ANGLES.length; i++) {
-    const a = FIN_ANGLES[i];
-    const rTip = FIN_RADII[i];
-    pts.push(rotPt(uBase, -FIN_HT, a));
-    pts.push(rotPt(rTip, -FIN_HT, a));
-    pts.push(rotPt(rTip, FIN_HT, a));
-    pts.push(rotPt(uBase, FIN_HT, a));
-    if (i + 1 < FIN_ANGLES.length) {
-      const a0 = a + dBase;
-      const a1 = FIN_ANGLES[i + 1] - dBase;
-      for (const am of linspace(a0, a1, 5).slice(1, -1)) {
-        pts.push(polar(R_CASE, am));
-      }
-    }
-  }
-
-  pts.push(polar(R_STAT_OUT, 51));
-  for (const a of linspace(51, -21, 24).slice(1, -1)) {
-    pts.push(polar(R_STAT_OUT, a));
+  for (let i = 0; i <= n; i++) {
+    pts.push(ringPt(x, r, lerp(deg0, deg1, i / n)));
   }
   return pts;
 }
 
-function drawStatorSlot(angleDeg, vNeck, u0, u1, u2, v2, u3, v3, u4, rc) {
-  const drawHalf = (fillOnly) => {
-    const p = path(
-      fillOnly
-        ? { fill: "white", stroke: null }
-        : { fill: null, stroke: C_BLACK, width: 0.9, join: "round" }
-    );
-    p.moveTo(...rotPt(u0, vNeck, angleDeg));
-    p.lineTo(...rotPt(u1, vNeck, angleDeg));
-    p.lineTo(...rotPt(u2, v2, angleDeg));
-    p.lineTo(...rotPt(u3, v3, angleDeg));
-    p.quadTo(
-      ...rotPt(u4, v3, angleDeg),
-      ...rotPt(u4, v3 - rc, angleDeg)
-    );
-    p.quadTo(
-      ...rotPt(u4 + 0.025, 0, angleDeg),
-      ...rotPt(u4, -(v3 - rc), angleDeg)
-    );
-    p.quadTo(
-      ...rotPt(u4, -v3, angleDeg),
-      ...rotPt(u3, -v3, angleDeg)
-    );
-    p.lineTo(...rotPt(u2, -v2, angleDeg));
-    p.lineTo(...rotPt(u1, -vNeck, angleDeg));
-    p.lineTo(...rotPt(u0, -vNeck, angleDeg));
-    if (fillOnly) p.close();
-  };
-  drawHalf(true);
-  drawHalf(false);
+function strokePath(pts, style) {
+  for (let i = 0; i < pts.length - 1; i++) {
+    line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], style);
+  }
 }
 
-function drawRotorSlot(angleDeg) {
-  const uIn = 1.44;
-  const uOut = 1.94;
-  const hw = 0.115;
-  const rc = 0.075;
-  const p = path({ fill: "white", stroke: C_BLACK, width: 0.85, join: "round" });
-  p.moveTo(...rotPt(uIn + rc, hw, angleDeg));
-  p.lineTo(...rotPt(uOut - rc, hw, angleDeg));
-  p.quadTo(...rotPt(uOut, hw, angleDeg), ...rotPt(uOut, hw - rc, angleDeg));
-  p.lineTo(...rotPt(uOut, -(hw - rc), angleDeg));
-  p.quadTo(...rotPt(uOut, -hw, angleDeg), ...rotPt(uOut - rc, -hw, angleDeg));
-  p.lineTo(...rotPt(uIn + rc, -hw, angleDeg));
-  p.quadTo(...rotPt(uIn, -hw, angleDeg), ...rotPt(uIn, -(hw - rc), angleDeg));
-  p.lineTo(...rotPt(uIn, hw - rc, angleDeg));
-  p.quadTo(...rotPt(uIn, hw, angleDeg), ...rotPt(uIn + rc, hw, angleDeg));
-  p.close();
+// Disegna una fascia cilindrica tra x0 e x1 a raggio r per deg in [deg0, deg1]
+function drawCylBand(x0, x1, r, deg0, deg1, fillCol, strokeCol, w) {
+  const n = 24;
+  const p0 = arcPts(x0, r, deg0, deg1, n);
+  const p1 = arcPts(x1, r, deg1, deg0, n);
+  polygon(p0.concat(p1), { fill: fillCol, stroke: fillCol, width: 0.2 });
+  strokePath(p0, { stroke: strokeCol, width: w });
+  strokePath(p1, { stroke: strokeCol, width: w });
+  line(p0[0][0], p0[0][1], p1[p1.length - 1][0], p1[p1.length - 1][1], { stroke: strokeCol, width: w });
+  line(p0[p0.length - 1][0], p0[p0.length - 1][1], p1[0][0], p1[0][1], { stroke: strokeCol, width: w });
 }
 
-// --- Livello 1: nuclei ferromagnetici e carcassa ---
-polygon(halfAnnulusPts(R_STAT_IN, R_STAT_OUT, 90, -90, 56), {
-  fill: C_IRON,
-  stroke: null
-});
-polygon(halfAnnulusPts(R_SHAFT, R_ROT_OUT, 90, -90, 48), {
-  fill: C_IRON,
-  stroke: null
-});
-
-const framePts = buildFramePolygon();
-polygon(framePts, { fill: C_FRAME_FILL, stroke: null });
-hatchPolygon(framePts, 45, 0.15, {
-  stroke: C_BLUE,
-  width: 0.35,
-  strokeOpacity: 0.72
-});
-hatchPolygon(framePts, -45, 0.15, {
-  stroke: C_BLUE,
-  width: 0.35,
-  strokeOpacity: 0.55
-});
-polygon(framePts, { fill: null, stroke: C_BLACK, width: 1.0, join: "round" });
-
-// --- Livello 2-3: cave, contorni principali, albero e chiavetta ---
-const V_NECK = 0.085;
-const THETA_NECK = deg(Math.asin(V_NECK / R_STAT_IN));
-const U0 = Math.sqrt(R_STAT_IN * R_STAT_IN - V_NECK * V_NECK);
-
-for (const a of STAT_SLOTS) {
-  drawStatorSlot(a, V_NECK, U0, 2.21, 2.27, 0.165, 2.91, 0.255, 3.01, 0.10);
-}
-for (let i = 0; i + 1 < STAT_SLOTS.length; i++) {
-  arc(0, 0, R_STAT_IN, STAT_SLOTS[i] + THETA_NECK, STAT_SLOTS[i + 1] - THETA_NECK, {
-    stroke: C_BLACK,
-    width: 1.0
-  });
-}
-arc(0, 0, R_STAT_OUT, -90, 90, { stroke: C_BLACK, width: 1.0 });
-
-arc(0, 0, R_ROT_OUT, -90, 90, { stroke: C_BLACK, width: 1.0 });
-for (const a of ROT_SLOTS) {
-  drawRotorSlot(a);
+// Disegna metà corona circolare piana ad ascissa x tra R_in e R_out
+function drawAnnulusHalf(x, deg0, deg1, fillCol, strokeCol, w) {
+  const n = 24;
+  const outer = arcPts(x, R_out, deg0, deg1, n);
+  const inner = arcPts(x, R_in, deg1, deg0, n);
+  polygon(outer.concat(inner), { fill: fillCol, stroke: fillCol, width: 0.2 });
+  strokePath(outer, { stroke: strokeCol, width: w });
+  strokePath(inner, { stroke: strokeCol, width: w });
 }
 
-rect(-KEY_HW, R_SHAFT - 0.06, 2 * KEY_HW, 0.06 + KEY_OUT, {
-  fill: C_SHAFT,
-  stroke: C_BLACK,
-  width: 0.9
-});
-circle(0, 0, R_SHAFT, { fill: C_SHAFT, stroke: C_BLACK, width: 1.0 });
+// Disegna una sbarra elicoidale (skewed) sulla superficie cilindrica di raggio R_bar
+function drawSkewBar(deg1, deg2, x0, x1, halfW, fillCol, strokeCol, w) {
+  const m = 12;
+  const center = [];
+  for (let i = 0; i <= m; i++) {
+    const u = i / m;
+    const x = lerp(x0, x1, u);
+    const t = rad(lerp(deg1, deg2, u));
+    center.push(proj(x, R_bar * Math.sin(t), R_bar * Math.cos(t)));
+  }
+  const upper = [];
+  const lower = [];
+  for (let i = 0; i <= m; i++) {
+    const pPrev = center[Math.max(0, i - 1)];
+    const pNext = center[Math.min(m, i + 1)];
+    const dx = pNext[0] - pPrev[0];
+    const dy = pNext[1] - pPrev[1];
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len;
+    const ny = dx / len;
+    upper.push([center[i][0] + nx * halfW, center[i][1] + ny * halfW]);
+    lower.push([center[i][0] - nx * halfW, center[i][1] - ny * halfW]);
+  }
+  lower.reverse();
+  polygon(upper.concat(lower), { fill: fillCol, stroke: strokeCol, width: w });
+}
 
-// --- Livello 4: assi e arco traferro ---
-line([0, -3.75], [0, 3.80], { stroke: C_BLACK, width: 0.5, dash: "dash-dotted" });
-line([-1.15, 0], [4.75, 0], { stroke: C_BLACK, width: 0.5, dash: "dash-dotted" });
-arc(0, 0, R_GAP, -90, -110, { stroke: C_BLACK, width: 0.5, dash: "dash-dotted" });
+// Preparazione delle 12 sbarre equispaziate con skewing di 22°
+const N_BARS = 12;
+const SKEW_DEG = 22;
+const backBars = [];
+const frontBars = [];
+for (let i = 0; i < N_BARS; i++) {
+  const a1 = -75 + i * (360 / N_BARS);
+  const a2 = a1 + SKEW_DEG;
+  const zMid = Math.cos(rad((a1 + a2) / 2));
+  const item = { a1, a2, zMid };
+  if (zMid < 0) backBars.push(item);
+  else frontBars.push(item);
+}
+backBars.sort((a, b) => a.zMid - b.zMid);
+frontBars.sort((a, b) => a.zMid - b.zMid);
 
-// --- Livello 5: frecce e linee di richiamo ---
-const arrowOpts = (c) => ({ stroke: c, width: 0.9, headSize: 0.14, headAngle: 24 });
+// 1. Metà posteriore dell'anello destro (z <= 0)
+drawCylBand(xR, xR + tRing, R_in, 90, 270, C_RING_BORE, C_BLUE, 0.75);
+drawAnnulusHalf(xR, 90, 270, C_RING_FACE, C_BLUE, 0.9);
 
-arrow([0, 0], polar(R_GAP, -102), arrowOpts(C_RED));
-arrow([-0.85, -2.80], [0.24, -1.80], arrowOpts(C_RED));
-arrow([1.75, -3.75], polar(1.70, -54), arrowOpts(C_BLUE));
+// 2. Sbarre posteriori (dietro l'albero)
+for (const b of backBars) {
+  drawSkewBar(b.a1, b.a2, xL + tRing * 0.55, xR + tRing * 0.05, 0.058, C_BAR_BACK, C_BLUE_BACK, 0.7);
+}
 
-const pDenteStat = polar(2.52, -25.714);
-line(pDenteStat, [3.65, -1.75], { stroke: C_RED, width: 0.9 });
-circle(pDenteStat, 0.055, { fill: C_RED, stroke: null });
+// 3. Albero centrale e tratto sporgente destro (continuo, davanti alle sbarre posteriori)
+const rightCap = arcPts(xShaftR, rShaft, -90, 90, 16);
+const shaftBodyR = [[xL, yC - rShaft]].concat(rightCap).concat([[xL, yC + rShaft]]);
+polygon(shaftBodyR, { fill: C_SHAFT, stroke: C_SHAFT, width: 0.2 });
+line(xL, yC + rShaft, xShaftR, yC + rShaft, { stroke: C_BLK, width: 0.85 });
+line(xL, yC - rShaft, xShaftR, yC - rShaft, { stroke: C_BLK, width: 0.85 });
+strokePath(rightCap, { stroke: C_BLK, width: 0.85 });
 
-const pCavaStat = polar(2.56, -38.571);
-line(pCavaStat, [3.25, -2.75], { stroke: C_BLUE, width: 0.9 });
-circle(pCavaStat, 0.055, { fill: C_BLUE, stroke: null });
+// 4. Metà anteriore dell'anello destro (z >= 0, davanti all'albero)
+drawCylBand(xR, xR + tRing, R_out, -90, 90, C_RING_SIDE, C_BLUE, 0.9);
+drawAnnulusHalf(xR, -90, 90, C_RING_FACE, C_BLUE, 0.95);
 
-line([0.45, 3.26], [-0.14, 3.26], { stroke: C_BLACK, width: 0.55 });
-circle([0.45, 3.26], 0.045, { fill: C_BLACK, stroke: null });
+// 5. Sbarre anteriori (davanti all'albero, intestate sulla faccia interna dell'anello destro)
+for (const b of frontBars) {
+  drawSkewBar(b.a1, b.a2, xL + tRing * 0.55, xR, 0.062, C_BAR_FRONT, C_BLUE, 0.85);
+}
 
-line([0.42, 1.22], [-0.14, 1.22], { stroke: C_BLACK, width: 0.55 });
-circle([0.42, 1.22], 0.045, { fill: C_BLACK, stroke: null });
+// 6. Metà posteriore dell'anello sinistro (z <= 0, dietro al tratto sinistro dell'albero)
+drawCylBand(xL, xL + tRing, R_in, 90, 270, C_RING_BORE, C_BLUE, 0.75);
+drawAnnulusHalf(xL, 90, 270, C_RING_FACE, C_BLUE, 0.95);
 
-line([-0.45, 0.25], [-1.00, 0.36], { stroke: C_BLACK, width: 0.55 });
-circle([-0.45, 0.25], 0.045, { fill: C_BLACK, stroke: null });
+// 7. Tratto sporgente sinistro dell'albero (si raccorda senza cuciture all'albero centrale)
+polygon([
+  [xShaftL, yC - rShaft],
+  [xL + 0.08, yC - rShaft],
+  [xL + 0.08, yC + rShaft],
+  [xShaftL, yC + rShaft]
+], { fill: C_SHAFT, stroke: C_SHAFT, width: 0.2 });
+line(xShaftL, yC + rShaft, xL + 0.08, yC + rShaft, { stroke: C_BLK, width: 0.85 });
+line(xShaftL, yC - rShaft, xL + 0.08, yC - rShaft, { stroke: C_BLK, width: 0.85 });
+polygon(arcPts(xShaftL, rShaft, 0, 360, 24), { fill: C_SHAFT_CAP, stroke: C_BLK, width: 0.85 });
 
-// --- Livello 6: etichette ---
-label("Corona statore", [-0.22, 3.26], { anchor: "left", size: 9, color: C_BLACK });
-label("Corona rotore", [-0.22, 1.22], { anchor: "left", size: 9, color: C_BLACK });
-label("Albero", [-1.08, 0.36], { anchor: "left", size: 9, color: C_BLACK });
+// 8. Metà anteriore dell'anello sinistro (z >= 0, in primo piano)
+drawCylBand(xL, xL + tRing, R_out, -90, 90, C_RING_SIDE, C_BLUE, 0.95);
+drawAnnulusHalf(xL, -90, 90, C_RING_FACE, C_BLUE, 1.0);
 
-label("Raggio", [-0.55, -1.24], { anchor: "left", size: 9, color: C_RED });
-label("traferro", [-0.55, -1.54], { anchor: "left", size: 9, color: C_RED });
+// Asse di rotazione (tratto-punto)
+line(xShaftL - 0.24, yC, xShaftR + 0.24, yC, { stroke: C_GRAY, width: 0.55, dash: "dash-dotted" });
 
-label("Dente", [-0.95, -2.85], { anchor: "left", size: 9, color: C_RED });
-label("rotore", [-0.95, -3.15], { anchor: "left", size: 9, color: C_RED });
+// Titolo e didascalie pannello sinistro (ben distanziati, zero compenetrazioni)
+label("Rotore a gabbia di scoiattolo", 2.95, 3.92, { anchor: "center", size: 9, color: C_BLK });
 
-label("Cava rotore", [1.75, -3.86], { anchor: "below", size: 9, color: C_BLUE });
+arrow([2.95, 3.36], [2.72, 2.95], { stroke: C_RED, width: 0.65, headSize: 0.11 });
+label("Sbarre inclinate (skewing)", 3.05, 3.52, { anchor: "center", size: 8, color: C_RED });
 
-label("Cava", [3.35, -2.60], { anchor: "right", size: 9, color: C_BLUE });
-label("statore", [3.35, -2.90], { anchor: "right", size: 9, color: C_BLUE });
+arrow([2.35, 0.48], [1.42, 0.96], { stroke: C_BLUE, width: 0.65, headSize: 0.11 });
+arrow([3.55, 0.48], [4.52, 0.96], { stroke: C_BLUE, width: 0.65, headSize: 0.11 });
+label("Anelli di cortocircuito", 2.95, 0.30, { anchor: "center", size: 8.5, color: C_BLUE });
 
-label("Dente", [3.75, -1.60], { anchor: "right", size: 9, color: C_RED });
-label("statore", [3.75, -1.90], { anchor: "right", size: 9, color: C_RED });
+arrow([5.36, 2.66], [5.28, 2.28], { stroke: C_GRAY, width: 0.65, headSize: 0.10 });
+label("Albero", 5.38, 2.82, { anchor: "center", size: 8, color: C_GRAY });
 
-label("Carcassa", [3.52, 3.92], { anchor: "right", size: 9, color: C_BLUE });
-label("con alettatura", [3.52, 3.62], { anchor: "right", size: 9, color: C_BLUE });
+// Separatore verticale discreto
+line(6.15, 0.20, 6.15, 4.00, { stroke: "#cbd5e1", width: 0.6, dash: "dashed" });
+
+// ==========================================================
+// PANNELLO DESTRO: Morsettiera statorica Y e Delta
+// ==========================================================
+function drawTerminalBoard(x0, y0, title, mode) {
+  const W = 2.95;
+  const H = 2.00;
+  rect(x0, y0, W, H, { fill: C_BG, stroke: C_BLK, width: 0.85 });
+  label(title, x0 + W / 2, y0 + H + 0.42, { anchor: "center", size: 8.5, color: C_BLK });
+
+  const xs = [x0 + 0.57, x0 + 1.475, x0 + 2.38];
+  const yTop = y0 + 1.40;
+  const yBot = y0 + 0.58;
+
+  // Barrette (ponticelli) in rame disegnate sotto i morsetti
+  const bw = 0.26;
+  if (mode === "Y") {
+    rect(xs[0] - bw / 2, yTop - bw / 2, xs[2] - xs[0] + bw, bw, { fill: "#f5cfc0", stroke: C_RED, width: 0.9 });
+  } else {
+    for (const x of xs) {
+      rect(x - bw / 2, yBot - bw / 2, bw, yTop - yBot + bw, { fill: "#f5cfc0", stroke: C_RED, width: 0.9 });
+    }
+  }
+
+  // Linee di alimentazione L1, L2, L3 dal basso fino al centro dei morsetti inferiori
+  const phases = ["L_1", "L_2", "L_3"];
+  for (let i = 0; i < 3; i++) {
+    line(xs[i], yBot, xs[i], y0 - 0.44, { stroke: C_BLUE, width: 0.95 });
+    label("$" + phases[i] + "$", xs[i], y0 - 0.62, { anchor: "center", size: 8, color: C_BLUE });
+  }
+
+  // 6 morsetti con perno centrale
+  const topNames = ["W_2", "U_2", "V_2"];
+  const botNames = ["U_1", "V_1", "W_1"];
+  for (let i = 0; i < 3; i++) {
+    circle(xs[i], yTop, 0.105, { fill: "#ffffff", stroke: C_BLK, width: 0.9 });
+    circle(xs[i], yTop, 0.032, { fill: C_BLK, stroke: C_BLK, width: 0.4 });
+
+    circle(xs[i], yBot, 0.105, { fill: "#ffffff", stroke: C_BLK, width: 0.9 });
+    circle(xs[i], yBot, 0.032, { fill: C_BLK, stroke: C_BLK, width: 0.4 });
+
+    label("$" + topNames[i] + "$", xs[i], yTop + 0.30, { anchor: "center", size: 8, color: C_BLK });
+    label("$" + botNames[i] + "$", xs[i] + 0.28, yBot - 0.25, { anchor: "center", size: 7.8, color: C_BLK });
+  }
+}
+
+label("Morsettiera statorica (6 morsetti)", 9.85, 3.92, { anchor: "center", size: 9, color: C_BLK });
+drawTerminalBoard(6.55, 1.04, "Stella ($Y$): $V_f = V / sqrt(3)$", "Y");
+drawTerminalBoard(10.15, 1.04, "Triangolo ($Delta$): $V_f = V$", "D");
 ```)

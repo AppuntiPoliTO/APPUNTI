@@ -76,7 +76,7 @@ label("$overline(V)_2$", perp(O, A, -0.22, 0.52), { anchor: "right", size: 9, co
 label("$overline(I)_2$", I_end, { anchor: "above-right", dx: 0.1, dy: 0.1, size: 9, color: COL_I });
 label("$phi_2$", polar(1.9, (thetaV + thetaI) / 2), { anchor: "center", size: 9, color: COL_AXIS });
 
-label(`$R_"cc"'' overline(I)_2$`, perp(A, Q, -0.22, 0.55), { anchor: "below-right", size: 9, color: COL_DV });
-label(`$j X_"cc"'' overline(I)_2$`, perp(Q, P, -0.22, 0.42), { anchor: "above-right", size: 9, color: COL_DV });
+label(`$R''_"cc" overline(I)_2$`, perp(A, Q, -0.22, 0.55), { anchor: "below-right", size: 9, color: COL_DV });
+label(`$j X''_"cc" overline(I)_2$`, perp(Q, P, -0.45, 0.24), { anchor: "right", dx: 0.14, size: 9, color: COL_DV });
 label("$Delta overline(V)$", perp(A, P, 0.16, 0.26), { anchor: "left", size: 9, color: COL_DV });
 ```)

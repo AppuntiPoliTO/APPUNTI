@@ -331,7 +331,7 @@
       #text(size: 10.5pt, weight: "bold", fill: black)[Guida alla lettura e convenzioni del corso]
       #v(0.25em)
       #set text(size: 9pt)
-      Questo volume raccoglie in forma compatta il *Modulo di Macchine Elettriche*: dalle slide e dalle lezioni del corso, con i quiz d'esame (risposta giusta in fondo a ogni parte) e un esercizio d'esame risolto per gli argomenti degli esercizi: trasformatore, macchina in corrente continua con il riscaldamento, macchina asincrona. La prova scritta ha 4 domande a risposta multipla e 2 esercizi.
+      Questo volume raccoglie in forma compatta il *Modulo di Macchine Elettriche*: dalle slide e dalle lezioni del corso, con i quiz d'esame (risposta giusta indicata inline dopo →) e un esercizio d'esame risolto per gli argomenti degli esercizi: trasformatore, macchina in corrente continua con il riscaldamento, macchina asincrona. La prova scritta ha 4 domande a risposta multipla e 2 esercizi.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un risultato.
       - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota_; #swatch(c-teorema, [*ardesia*]) = _Procedura_; #swatch(c-primario, [*blu scuro*]) = _Esempio d'esame_ e _Quiz d'esame_; #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_.
@@ -438,45 +438,23 @@
 
   frontespizio()
 
-  heading(level: 1, numbering: none, outlined: false)[Indice]
-  v(-0.35em)
-  block(width: 100%, {
-    set text(size: 8.5pt)
-    set par(leading: 0.48em, spacing: 0.25em, justify: false)
-    show outline.entry.where(level: 1): it => block(
-      width: 100%,
-      above: 0.55em,
-      below: 0.18em,
-      sticky: true,
-      strong(
-        link(
-          it.element.location(),
-          it.indented(it.prefix(), it.body() + h(1fr) + it.page()),
-        ),
+  show outline.entry.where(level: 1): it => {
+    v(0.4em, weak: true)
+    strong(
+      link(
+        it.element.location(),
+        it.indented(it.prefix(), it.body() + h(1fr) + it.page()),
       ),
     )
-    show outline.entry.where(level: 2): set block(above: 0.16em, below: 0.16em)
+  }
+  show outline.entry.where(level: 2): set block(above: 0.22em)
+  show outline: it => {
+    show heading: set block(below: 0.75em)
+    it
+  }
+  outline(title: [Indice], indent: 1.4em, depth: 2)
 
-    context layout(avail => {
-      let gutter = 14pt
-      let col-w = (avail.width - gutter) / 2
-      let indice = outline(title: none, indent: 0.9em, depth: 2)
-      let full-h = measure(width: col-w, indice).height
-      // +30pt di tolleranza per a-capo e sticky: true sui capitoli
-      let target-h = calc.min(avail.height, full-h / 2 + 30pt)
-      block(
-        width: 100%,
-        height: target-h,
-        columns(2, gutter: gutter, indice),
-      )
-    })
-  })
-
-  // Con l'indice bilanciato su 2 colonne resta spazio in fondo a pagina 1:
-  // così elimini anche la pagina 2 quasi vuota!
-  // (Se invece preferisci tenere la Guida alla lettura da sola su pag. 2,
-  //  sostituisci `#v(1fr)` con `#pagebreak(weak: true)`.)
-  v(1fr)
+  v(0.5cm)
   guida-lettura()
   pagebreak()
 

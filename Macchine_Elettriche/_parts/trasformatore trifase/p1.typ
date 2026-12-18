@@ -139,25 +139,25 @@ $ eta = (sqrt(3) V_2 I_2 cos phi_2) / (sqrt(3) V_2 I_2 cos phi_2 + 3 R''_"cc" I_
   #lead[*a) Parametri longitudinali di cortocircuito riferiti al secondario.*]
   Calcoliamo la corrente nominale secondaria e le potenze di cortocircuito:
   $ I_(2 N) = S_N / (sqrt(3) V_(2 0)) = (630 dot 10^3) / (sqrt(3) dot 400) = 909.33 #u("A"), quad P_"cc" = (P_"cc" %) / 100 S_N = 0.042 dot 630 dot 10^3 = 26460 #u("W") $
-  Da $Q_"cc" = P_"cc" tan(arccos(0.32)) = 78.31 #u("kvar")$ si ottengono resistenza e reattanza di cortocircuito:
-  $ R''_"cc" = P_"cc" / (3 I_(2 N)^2) = 26460 / (3 dot 909.33^2) = 0.0107 #u("Ω") = 10.7 #u("mΩ"), quad X''_"cc" = Q_"cc" / (3 I_(2 N)^2) = 0.0316 #u("Ω") = 31.6 #u("mΩ") $
+  Da $Q_"cc" = P_"cc" tan(arccos(0.32)) = 78.34 #u("kvar")$ si ottengono resistenza e reattanza di cortocircuito:
+  $ R''_"cc" = P_"cc" / (3 I_(2 N)^2) = 26460 / (3 dot 909.33^2) = 0.01067 #u("Ω") = 10.67 #u("mΩ"), quad X''_"cc" = Q_"cc" / (3 I_(2 N)^2) = 0.03158 #u("Ω") = 31.58 #u("mΩ") $
 
   #lead[*b) Fattore di potenza a vuoto e parametri trasversali riferiti al primario.*]
   Ricaviamo la corrente nominale e la corrente a vuoto al primario:
-  $ I_(1 N) = S_N / (sqrt(3) V_(1 N)) = (630 dot 10^3) / (sqrt(3) dot 15000) = 24.25 #u("A"), quad I_(1 0) = (I_0 %) / 100 I_(1 N) = 0.021 dot 24.25 = 0.509 #u("A") $
+  $ I_(1 N) = S_N / (sqrt(3) V_(1 N)) = (630 dot 10^3) / (sqrt(3) dot 15000) = 24.25 #u("A"), quad I_(1 0) = (I_0 %) / 100 I_(1 N) = 0.021 dot 24.25 = 0.5092 #u("A") $
   Il fattore di potenza e la potenza reattiva a vuoto risultano:
-  $ cos phi_0 = P_0 / (sqrt(3) V_(1 N) I_(1 0)) = 600 / (sqrt(3) dot 15000 dot 0.509) = 0.0454, quad Q_0 = P_0 tan(arccos(0.0454)) = 1.3216 dot 10^4 #u("var") $
+  $ cos phi_0 = P_0 / (sqrt(3) V_(1 N) I_(1 0)) = 600 / (sqrt(3) dot 15000 dot 0.5092) = 0.04535, quad Q_0 = P_0 tan(arccos(0.04535)) = 1.3216 dot 10^4 #u("var") $
   I parametri del ramo derivato al primario valgono quindi:
   $ R'_"fe" = V_(1 N)^2 / P_0 = 15000^2 / 600 = 375 #u("kΩ"), quad X'_m = V_(1 N)^2 / Q_0 = 15000^2 / (1.3216 dot 10^4) = 17.02 #u("kΩ") $
 
   #lead[*c) Tensione ai morsetti del carico, rendimento e corrente di cortocircuito.*]
   Con $sin phi_c = sin(arccos(0.85)) = 0.5268$, la caduta di tensione industriale concatenata e la tensione sul carico sono:
-  $ Delta V = sqrt(3) I_c (R''_"cc" cos phi_c + X''_"cc" sin phi_c) = sqrt(3) dot 350 dot (0.0107 dot 0.85 + 0.0316 dot 0.5268) = 15.58 #u("V") $
+  $ Delta V = sqrt(3) I_c (R''_"cc" cos phi_c + X''_"cc" sin phi_c) = sqrt(3) dot 350 dot (0.01067 dot 0.85 + 0.03158 dot 0.5268) = 15.58 #u("V") $
   La tensione concatenata ai morsetti del carico vale quindi $V_c = V_(2 0) - Delta V = 400 - 15.58 = 384.42 #u("V")$.
   La potenza attiva sul carico è $P_c = sqrt(3) V_c I_c cos phi_c = 198.08 #u("kW")$; aggiungendo le perdite nel rame $3 R''_"cc" I_c^2 = 3.92 #u("kW")$ e le perdite nel ferro $P_0 = 0.60 #u("kW")$, il rendimento vale:
   $ eta = P_c / (P_c + 3 R''_"cc" I_c^2 + P_0) dot 100 = 97.77 % $
   Infine, per un cortocircuito trifase franco ai morsetti secondari:
-  $ I_(2 "cc") = V_(2 0) / (sqrt(3) sqrt((R''_"cc")^2 + (X''_"cc")^2)) = 400 / (sqrt(3) sqrt(0.0107^2 + 0.0316^2)) = 6928 #u("A") = 6.928 #u("kA") $
+  $ I_(2 "cc") = V_(2 0) / (sqrt(3) sqrt((R''_"cc")^2 + (X''_"cc")^2)) = 400 / (sqrt(3) sqrt(0.01067^2 + 0.03158^2)) = 6928 #u("A") = 6.928 #u("kA") $
 ]
 
 #nota-esame(titolo: "Quiz d'esame")[

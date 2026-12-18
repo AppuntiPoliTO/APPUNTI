@@ -11,7 +11,7 @@ Nel trasporto dell'energia elettrica, elevare la tensione ($> 36 "kV"$) riduce c
 
 Costruttivamente il trasformatore monofase comprende due parti fondamentali:
 - il *nucleo magnetico*, che ha lo scopo di *massimizzare l'accoppiamento magnetico tra i due avvolgimenti* guidando il flusso in un percorso ad alta permeabilità;
-- almeno due *avvolgimenti* concatenati con il nucleo: il *primario* (collegato all'alimentazione) e il *secondario* (collegato al carico). La macchina è reversibile; per convenzione si indica come primario l'avvolgimento a tensione più elevata.
+- almeno due *avvolgimenti* concatenati con il nucleo: il *primario* (fisicamente il lato collegato all'alimentazione) e il *secondario* (collegato al carico). La macchina è reversibile; nei trasformatori riduttori di distribuzione si adotta spesso come convenzione didattica di indicare come primario il lato a tensione più elevata.
 
 Alle frequenze di rete ($50$--$60 "Hz"$), il nucleo è formato da *lamierini di ferro-silicio a grani orientati* lungo le *colonne* (su cui sono avvolte le bobine cilindriche) e i *gioghi*, richiusi tramite *giunti* che minimizzano il traferro residuo.
 
