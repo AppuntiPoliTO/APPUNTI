@@ -90,51 +90,44 @@
   },
 )
 
-// Inserisce il quadratino QED inline sull'ultima riga (senza orfani o righe vuote)
+// Quadratino QED con spazio minimo non collassabile + allineamento a destra
+#let _qed-mark = { h(0.6em, weak: false); h(1fr); box($square.filled$) }
+
+// Inserisce il quadratino QED inline sull'ultima riga (senza spazi spurii né orfani)
 #let _append-qed(body) = {
-  let mark = box($square.filled$)
   if body.func() == [].func() and body.has("children") {
     let ch = body.children
     while ch.len() > 0 and (ch.last() == [ ] or ch.last() == parbreak()) {
       ch = ch.slice(0, -1)
     }
     if ch.len() == 0 {
-      [#h(1fr)#mark]
+      _qed-mark
     } else {
       let last = ch.last()
-      let rest = ch.slice(0, -1)
+      let rest = ch.slice(0, -1).join()
       let f = last.func()
       if f == math.equation and last.has("block") and last.block == true {
-        [
-          #for c in rest { c }
-          #block(breakable: false, width: 100%, above: 0.7em, below: 0pt)[
-            #last
-            #place(bottom + right, dy: -2pt)[#mark]
-          ]
-        ]
+        rest + block(
+          breakable: false,
+          width: 100%,
+          above: 0.7em,
+          below: 0pt,
+          last + place(bottom + right, dy: -2pt, box($square.filled$)),
+        )
       } else if f == list.item {
-        [
-          #for c in rest { c }
-          #list.item(_append-qed(last.body))
-        ]
+        rest + list.item(_append-qed(last.body))
       } else if f == enum.item {
-        [
-          #for c in rest { c }
-          #if last.has("number") {
-            enum.item(last.number, _append-qed(last.body))
-          } else {
-            enum.item(_append-qed(last.body))
-          }
-        ]
+        if last.has("number") {
+          rest + enum.item(last.number, _append-qed(last.body))
+        } else {
+          rest + enum.item(_append-qed(last.body))
+        }
       } else {
-        [
-          #for c in rest { c }
-          #last~#h(1fr)#mark
-        ]
+        rest + last + _qed-mark
       }
     }
   } else {
-    [#body~#h(1fr)#mark]
+    body + _qed-mark
   }
 }
 
@@ -180,6 +173,8 @@
   radius: (right: 3pt),
   breakable: breakable,
   [
+    #set list(spacing: 0.9em)
+    #set enum(spacing: 0.9em)
     #_box-header(titolo, c-neutro, tag: tag)
     #body
   ],
@@ -363,7 +358,7 @@
       Questo volume raccoglie la trattazione completa di *Analisi Matematica*, integrando teoria, dimostrazioni rigorose, esempi e richiami diretti dai temi d'esame e dai feedback ufficiali del corso.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un teorema.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*blu*]) = _Dimostrazione_; #swatch(c-domanda, [*verde petrolio*]) = _Domanda ricorrente d'esame_ (con pillola sessione nell'intestazione); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu scuro*]) = _Nota d'esame / Procedura / Mappa decisionale_.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*bordo grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*bordo blu*]) = _Dimostrazione_; #swatch(c-domanda, [*riquadro verde petrolio*]) = _Domanda ricorrente d'esame_ (con pillola sessione nell'intestazione); #swatch(c-attenzione, [*bordo bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*bordo blu scuro*]) = _Nota d'esame / Procedura_; #swatch(c-primario, [*intestazione piena blu scuro*]) = _Mappa decisionale_.
       - *Codice cromatico delle figure:* #swatch(c-geo, [assi, pareti e quote]) · #swatch(c-norm, [curve $f(x)$ e grafici]) · #swatch(c-vel, [tangenti, asintoti e intorni]) · #swatch(c-forza, [confronti e intervalli]) · #swatch(c-fluido, [aree integrali]).
       - *Convenzioni di notazione:* $Rbar = RR union {-infinity, +infinity}$, $dom f$ dominio di $f$, $xbar$ punto di accumulazione nei limiti, $x_0$ punto di derivazione/sviluppo o singolarità, $B_delta (xbar)$ intorno di raggio $delta$, $log$ logaritmo naturale, $dif x$ differenziale diritto, $C^k (I)$ classe delle funzioni derivabili $k$ volte con derivata continua su $I$.
     ],
@@ -376,7 +371,7 @@
 #let _regole-base(body, chapter-offset: 0) = {
   set page(
     paper: "a4",
-    margin: (top: 1.85cm, bottom: 1.65cm, x: 1.5cm),
+    margin: (top: 2.0cm, bottom: 1.85cm, x: 2.15cm),
     numbering: "1",
     number-align: bottom + right,
     header: context {
@@ -401,10 +396,10 @@
     },
   )
 
-  set text(lang: "it", region: "IT", fill: black)
-  set par(justify: true, leading: 0.80em, spacing: 1.12em)
-  set list(spacing: 0.78em, indent: 0.4em)
-  set enum(spacing: 0.78em, indent: 0.4em)
+  set text(size: 10pt, lang: "it", region: "IT", fill: black)
+  set par(justify: true, leading: 0.72em, spacing: 1.05em)
+  set list(spacing: 0.65em, indent: 0.4em)
+  set enum(spacing: 0.65em, indent: 0.4em)
   set figure(numbering: none, supplement: [Figura], gap: 0.75em)
   show figure.caption: set text(size: 9.5pt, style: "italic", fill: c-neutro)
 
@@ -478,6 +473,7 @@
   }
   show outline.entry.where(level: 2): set block(above: 0.22em)
   show outline: it => {
+    set par(leading: 0.72em)
     show heading: set block(below: 0.75em)
     it
   }
@@ -500,6 +496,15 @@
 // Helper grafici e derivazioni condivisi
 // ---------------------------------------------------------------
 #let dida(body) = align(center, text(size: 9pt, fill: c-neutro, body))
+
+// Helper atomico per figure con didascalia (impedisce la separazione tra pagine)
+#let fig-plot(canvas, caption: none) = block(breakable: false, width: 100%, above: 0.9em, below: 0.9em)[
+  #align(center)[#canvas]
+  #if caption != none [
+    #v(0.3em)
+    #dida(caption)
+  ]
+]
 
 #let figrid(
   testo,

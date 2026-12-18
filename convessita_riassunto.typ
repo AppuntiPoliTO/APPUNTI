@@ -25,9 +25,10 @@ A livello puntuale (in un singolo punto interno $x_0$ in cui la funzione ammette
     forall x in B(x_0) quad f(x) <= f(x_0) + f'(x_0)(x - x_0). quad (**)
   $
 - Si parla di convessità o concavità *stretta* se $(*)$ e $(**)$ valgono in senso stretto ($>$ oppure $<$) per ogni $x in B(x_0) without {x_0}$.
-- Si dice che $x_0$ è un *punto di flesso* di $f$ se esiste $B_delta (x_0) = (x_0 - delta, x_0 + delta) subset.eq dom f$ tale che si verifichi uno dei due cambi di lato rispetto alla tangente:
-  + *(flesso ascendente)* $forall x in (x_0 - delta, x_0)$ si ha $f(x) <= f(x_0) + f'(x_0)(x - x_0)$ e $forall x in (x_0, x_0 + delta)$ si ha $f(x) >= f(x_0) + f'(x_0)(x - x_0)$;
-  + *(flesso discendente)* oppure accade il viceversa ($>=$ a sinistra di $x_0$ e $<=$ a destra di $x_0$).
+- Si dice che $x_0$ è un *punto di flesso* di $f$ se esiste $B_delta (x_0) = (x_0 - delta, x_0 + delta) subset.eq dom f$ tale che si verifichi uno dei due cambi di lato *stretti* rispetto alla tangente:
+  + *(flesso ascendente)* $forall x in (x_0 - delta, x_0)$ si ha $f(x) < f(x_0) + f'(x_0)(x - x_0)$ e $forall x in (x_0, x_0 + delta)$ si ha $f(x) > f(x_0) + f'(x_0)(x - x_0)$;
+  + *(flesso discendente)* oppure accade il viceversa ($>$ a sinistra di $x_0$ e $<$ a destra di $x_0$).
+  _(Le disuguaglianze strette escludono il caso banale di una retta affine $f(x) = m x + q$, che coincide ovunque con la propria tangente.)_
 
 I *punti di flesso* riguardano esclusivamente punti interni $x_0 in intA(dom f)$, poiché occorre che la curva possa passare da un lato all'altro della retta tangente su entrambi i lati di $x_0$; la nozione di *convessità o concavità locale*, invece, si estende naturalmente anche a un eventuale estremo $x_0 in dom f$ (dove esista la derivata unilaterale), richiedendo che $(*)$ o $(**)$ valga su $B_varepsilon (x_0) inter dom f$.
 

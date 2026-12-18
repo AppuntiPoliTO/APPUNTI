@@ -314,7 +314,7 @@ Nel calcolo dei limiti tramite cambio di variabile $y = f(x)$, è naturale chied
 
 Ad esempio, se $g(y) = 0$ per $y != 0$ e $g(0) = 1$, mentre $f(x) equiv 0$, si ha $lim_(x -> 0) f(x) = 0$ e $lim_(y -> 0) g(y) = 0$, ma $g(f(x)) = g(0) = 1 --> 1 != 0$! A escludere questo inghippo serve l'ipotesi tecnica del punto 3 seguente.
 
-*Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$ e $g : dom g -> RR$ con $op("Im") f subset.eq dom g$, e sia $xbar$ punto di accumulazione di $dom(g compose f)$. Se:
+*Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$ e $g : dom g -> RR$ tali che $xbar$ sia punto di accumulazione di $dom(g compose f)$. Se:
 1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$;
 2. $exists lim_(y -> y_0) g(y) = ell in Rbar$;
 3. #ipotesi[*Ipotesi tecnica:* $g$ è continua in $y_0$, *oppure* esiste un intorno bucato di $xbar$ in cui $f(x) != y_0$];
@@ -743,11 +743,11 @@ Analogamente, tutta la colonna destra della tavola seguente discende dalla linea
     fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
     text(fill: c-tabella-head-text, weight: "bold")[Esponenziali e logaritmici],
     text(fill: c-tabella-head-text, weight: "bold")[Potenze e trigonometrici],
-    [#stack(spacing: 7pt, [$display(lim_(x -> +infinity) (1 + k/x)^x = e^k) quad (k in RR)$], [$display(lim_(x -> +infinity) (1 + 1/(x+a))^x = e)$])],
+    [#stack(spacing: 7pt, [$display(lim_(x -> +infinity) (1 + k/x)^x = e^k) quad (k in RR)$], [$display(lim_(x -> +infinity) (1 + 1/(x+a))^x = e) quad (a in RR)$])],
     [$display(lim_(x -> 0) ((1 + x)^alpha - 1) / x = alpha) quad (forall alpha in RR)$],
-    [#stack(spacing: 7pt, [$display(lim_(x -> 0) (log(1 + x)) / x = 1)$], [$display(lim_(x -> 0) (log_a (1 + x)) / x = 1 / (log a))$])],
+    [#stack(spacing: 7pt, [$display(lim_(x -> 0) (log(1 + x)) / x = 1)$], [$display(lim_(x -> 0) (log_a (1 + x)) / x = 1 / (log a)) quad (a > 0, space a != 1)$])],
     [#stack(spacing: 7pt, [$display(lim_(x -> 0) sin(x) / x = 1)$], [$display(lim_(x -> 0) tan(x) / x = 1)$])],
-    [#stack(spacing: 7pt, [$display(lim_(x -> 0) (e^x - 1) / x = 1)$], [$display(lim_(x -> 0) (a^x - 1) / x = log a)$])],
+    [#stack(spacing: 7pt, [$display(lim_(x -> 0) (e^x - 1) / x = 1)$], [$display(lim_(x -> 0) (a^x - 1) / x = log a) quad (a > 0)$])],
     [#stack(spacing: 7pt, [$display(lim_(x -> 0) (1 - cos x) / x^2 = 1/2)$], [$display(lim_(x -> 0) arctan(x) / x = 1)$])],
   )
 ]
@@ -803,20 +803,19 @@ Sia $A$ il dominio comune alle funzioni considerate e ai loro reciproci, e sia $
 
 === Parte principale di una funzione
 
-#domanda-esame(numero: 6)[Definire cosa si intende per ordine di infinitesimo (o di infinito) e parte principale di una funzione $f$ rispetto a una funzione campione $g$ per $x -> xbar$.]
+#domanda-esame(numero: 6, tag: [Esame 07/02/2025])[Definire cosa si intende per ordine di infinitesimo (o di infinito) e parte principale di una funzione $f$ rispetto a una funzione campione $g$ per $x -> xbar$.]
 
 Per misurare quantitativamente l'ordine rispetto a una scala fissa scegliamo una funzione campione $g(x)$ dipendente dal punto limite $xbar$:
-1. per $xbar = x_0 in RR$: infinitesimo campione $g(x) = x - x_0$, infinito campione $g(x) = 1 / (x - x_0)$;
-2. per $xbar = plus.minus infinity$: infinitesimo campione $g(x) = 1 / x$, infinito campione $g(x) = x$.
+1. per $xbar in RR$: infinitesimo campione $g(x) = |x - xbar|$ (oppure $x - xbar$ quando $alpha in NN_+$), infinito campione $g(x) = 1 / |x - xbar|$;
+2. per $xbar = plus.minus infinity$: infinitesimo campione $g(x) = 1 / |x|$, infinito campione $g(x) = |x|$.
 
-*Definizione 1.9.1 (Ordine e parte principale).* Siano $f, g in o(1)$ per $x -> xbar$ (oppure entrambe infinite per $x -> xbar$). Se esiste $alpha > 0$ tale che:
+*Definizione 1.9.1 (Ordine e parte principale).* Siano $f, g in o(1)$ per $x -> xbar$ (oppure entrambe infinite per $x -> xbar$), con $g(x) > 0$ in un intorno forato di $xbar$ quando $alpha in.not ZZ$. Se esiste $alpha > 0$ tale che:
 $
   lim_(x -> xbar) f(x) / ([g(x)]^alpha) = k in RR without {0} quad ("ossia " f(x) = k [g(x)]^alpha + o([g(x)]^alpha)),
 $
 allora $alpha$ è l'*ordine* di infinitesimo (risp. di infinito) di $f$ rispetto al campione $g$, e la funzione $p(x) = k [g(x)]^alpha$ si dice *parte principale* di $f$ in $xbar$.
 
 Occorre ricordare che non tutte le funzioni possiedono un ordine reale rispetto al campione potenza: ad esempio $e^x$ cresce più velocemente di qualsiasi $x^alpha$ per $x -> +infinity$, mentre $log x$ cresce più lentamente di qualsiasi $x^alpha$ ($alpha > 0$), e $x sin(1/x)$ oscilla impedendo l'esistenza del limite per $x -> 0$.
-#tag-esame[Esame 07/02/2025]
 
 === Principio di eliminazione dei termini trascurabili (P.E.T.T.)
 Il *P.E.T.T.* formalizza una regola intuitiva fondamentale: dentro una somma, un termine infinitesimo (o infinito) di ordine strettamente più piccolo rispetto a quello dominante non incide sul comportamento asintotico di un prodotto o di un quoziente:

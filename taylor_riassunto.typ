@@ -125,7 +125,7 @@ Un dubbio legittimo è se *qualsiasi* polinomio che approssimi $f(x)$ a meno di 
 
 Nel punto $x_0$, il polinomio $P_(n,f)(x)$ condivide con la funzione $f$ la quota $f(x_0)$, la pendenza $f'(x_0)$ della retta tangente, la concavità $f''(x_0)$ e tutte le derivate fino all'ordine $n$ (*contatto di ordine almeno $n$*).
 
-_Idea della dimostrazione:_ sottraendo $P_n (x)$ dal polinomio di Taylor $P_(n,f)(x)$ si ottiene $Q_n (x) = sum_(k=0)^n (a_k - f^((k))(x_0)/k!)(x - x_0)^k = o((x - x_0)^n)$; mandando $x -> x_0$ e dividendo iterativamente per $(x - x_0)^k$ ($k = 0, 1, dots, n$) si ricava che tutti i coefficienti di $Q_n$ sono nulli.
+_Idea della dimostrazione:_ sottraendo $P_n (x)$ dal polinomio di Taylor $P_(n,f)(x)$ si ottiene $Q_n (x) = sum_(k=0)^n (a_k - (f^((k))(x_0)) / k!)(x - x_0)^k = o((x - x_0)^n)$; mandando $x -> x_0$ e dividendo iterativamente per $(x - x_0)^k$ ($k = 0, 1, dots, n$) si ricava che tutti i coefficienti di $Q_n$ sono nulli.
 
 Operativamente, il Teorema 3.2.2 permette di combinare sviluppi noti tramite somme, prodotti e composizioni troncando oltre il grado $n$, con la certezza di ritrovare i coefficienti esatti di Taylor. Va però ricordata la natura *locale* dell'approssimazione: vicino a $x_0$ i polinomi $P_n$ aderiscono sempre meglio alla funzione al crescere di $n$, mentre lontano dal centro si discostano rapidamente.
 
@@ -158,7 +158,7 @@ Operativamente, il Teorema 3.2.2 permette di combinare sviluppi noti tramite som
 
 Il resto di Peano è puramente *qualitativo*: afferma che $(R_n (x)) / (x - x_0)^n -> 0$ per $x -> x_0$, ma non ci dice *quanto sia grande* l'errore in un punto fisso concreto come $x = x_0 + 0","1$. Per ottenere stime numeriche dell'errore di troncamento occorre una formula *quantitativa*, che generalizzi il Teorema di Lagrange a derivate di ordine superiore: il *resto di Lagrange*.
 
-*Teorema 3.3.1 (Formula di Taylor con resto di Lagrange).* _Sia $f$ #ipotesi[derivabile $n$ volte in un intorno $B(x_0)$ e $n+1$ volte in $B(x_0) without {x_0}$]. Allora per ogni $x in B(x_0) without {x_0}$ esiste un punto $c(x)$ nell'intervallo aperto di estremi $x$ e $x_0$ tale che:_
+*Teorema 3.3.1 (Formula di Taylor con resto di Lagrange).* _Sia $f$ #ipotesi[di classe $C^n (B(x_0))$ (derivabile $n$ volte con derivata $n$-esima continua in un intorno $B(x_0)$) e derivabile $n+1$ volte in $B(x_0) without {x_0}$]. Allora per ogni $x in B(x_0) without {x_0}$ esiste un punto $c(x)$ nell'intervallo aperto di estremi $x$ e $x_0$ tale che:_
 $
   f(x) = P_(n,f)(x) + (f^((n+1))(c(x))) / ((n + 1)!) (x - x_0)^(n+1).
 $
