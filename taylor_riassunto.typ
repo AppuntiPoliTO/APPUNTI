@@ -125,7 +125,9 @@ Un dubbio legittimo è se *qualsiasi* polinomio che approssimi $f(x)$ a meno di 
 
 Nel punto $x_0$, il polinomio $P_(n,f)(x)$ condivide con la funzione $f$ la quota $f(x_0)$, la pendenza $f'(x_0)$ della retta tangente, la concavità $f''(x_0)$ e tutte le derivate fino all'ordine $n$ (*contatto di ordine almeno $n$*).
 
-In questo senso il Teorema 3.2.2 rappresenta il «lasciapassare algebrico» dell'intero capitolo: permette di combinare sviluppi noti tramite somme, prodotti e composizioni troncando oltre il grado $n$, con la certezza di ritrovare i coefficienti esatti di Taylor. Va però ricordata la natura *locale* dell'approssimazione: vicino a $x_0$ i polinomi $P_n$ aderiscono sempre meglio alla funzione al crescere di $n$, mentre lontano dal centro si discostano rapidamente.
+_Idea della dimostrazione:_ sottraendo $P_n (x)$ dal polinomio di Taylor $P_(n,f)(x)$ si ottiene $Q_n (x) = sum_(k=0)^n (a_k - f^((k))(x_0)/k!)(x - x_0)^k = o((x - x_0)^n)$; mandando $x -> x_0$ e dividendo iterativamente per $(x - x_0)^k$ ($k = 0, 1, dots, n$) si ricava che tutti i coefficienti di $Q_n$ sono nulli.
+
+Operativamente, il Teorema 3.2.2 permette di combinare sviluppi noti tramite somme, prodotti e composizioni troncando oltre il grado $n$, con la certezza di ritrovare i coefficienti esatti di Taylor. Va però ricordata la natura *locale* dell'approssimazione: vicino a $x_0$ i polinomi $P_n$ aderiscono sempre meglio alla funzione al crescere di $n$, mentre lontano dal centro si discostano rapidamente.
 
 #align(center)[
   #cetz.canvas(length: 1cm, {
@@ -217,7 +219,9 @@ Una seconda applicazione classica del resto di Lagrange è la dimostrazione di *
 $
   e^x = 1 + x + x^2 / 2 + e^c / (3!) x^3 > 1 + x + x^2 / 2 quad (forall x > 0),
 $
-perché il resto $e^c / 6 x^3$ è strettamente positivo su tutto $(0, +infinity)$. Analogamente, per $f(x) = sin x$ su $[0, +infinity)$ vale la doppia disuguaglianza $x - x^3 / 6 <= sin x <= x$: al primo ordine con resto di Lagrange, per $x in (0, pi]$ esiste $c_1 in (0, x)$ tale che $sin x = x - 1/2 (sin c_1) x^2 <= x$ (poiché $sin c_1 > 0$ su $(0, pi)$), mentre per $x > pi$ vale banalmente $sin x <= 1 < x$; al secondo ordine ($f''(0) = 0$ e $f'''(c_2) = -cos c_2 >= -1$ su tutto $RR$), per ogni $x > 0$ esiste $c_2 in (0, x)$ tale che $sin x = x + ((-cos c_2) / 6) x^3 >= x - x^3 / 6$ (in $x = 0$ valgono entrambe le uguaglianze).
+perché il resto $e^c / 6 x^3$ è strettamente positivo su tutto $(0, +infinity)$. Analogamente, per $f(x) = sin x$ su $[0, +infinity)$ vale la doppia disuguaglianza $x - x^3 / 6 <= sin x <= x$ (con uguaglianza in $x = 0$):
+- *stima dall'alto ($sin x <= x$):* al primo ordine con resto di Lagrange, per $x in (0, pi]$ esiste $c_1 in (0, x)$ con $sin c_1 > 0$ tale che $sin x = x - 1/2 (sin c_1) x^2 <= x$, mentre per $x > pi$ vale banalmente $sin x <= 1 < x$;
+- *stima dal basso ($sin x >= x - x^3 / 6$):* al secondo ordine ($f''(0) = 0$ e $f'''(c_2) = -cos c_2 >= -1$), per ogni $x > 0$ esiste $c_2 in (0, x)$ tale che $sin x = x + ((-cos c_2) / 6) x^3 >= x - x^3 / 6$.
 
 // ============================================================
 == Sviluppi di Maclaurin notevoli e simmetria
@@ -266,7 +270,10 @@ dove, per ogni esponente reale $alpha in RR$ e $k in NN$, il *coefficiente binom
 $
   binom(alpha, k) = (alpha(alpha - 1) dots.c (alpha - k + 1)) / (k!) quad (k >= 1);
 $
-in particolare, quando $alpha in NN$ si annulla per ogni $k > alpha$, ritrovando il consueto binomio di Newton finito.
+in particolare, quando $alpha in NN$ si annulla per ogni $k > alpha$, ritrovando il consueto binomio di Newton finito. I due casi non interi più frequenti negli esercizi sono ($alpha = 1/2$ e $alpha = -1/2$):
+$
+  sqrt(1 + x) = 1 + 1/2 x - 1/8 x^2 + o(x^2), quad quad frac(1, sqrt(1 + x)) = 1 - 1/2 x + 3/8 x^2 + o(x^2).
+$
 
 // ============================================================
 == Algebra degli sviluppi e calcolo dei limiti

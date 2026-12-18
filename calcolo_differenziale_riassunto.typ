@@ -40,7 +40,7 @@ Questa osservazione anticipa l'implicazione tra derivabilità e continuità, chi
 
 === Definizione di differenziabilità e derivata
 
-In una variabile reale, possiamo caratterizzare la derivabilità da due punti di vista equivalenti: come esistenza della *migliore approssimazione lineare* vicino a $x_0$ (differenziabilità, concetto che si generalizzerà naturalmente in più variabili) oppure tramite il *limite del rapporto incrementale*.
+Invece di partire dal rapporto incrementale come al liceo, partiamo dall'*approssimazione lineare* (differenziabilità) perché è l'impostazione che si estende direttamente alle funzioni di più variabili; subito dopo mostriamo che in una variabile le due definizioni sono perfettamente equivalenti.
 
 #domanda-esame(numero: 13)[Scrivere la definizione di funzione derivabile in un punto $x_0$ del suo dominio e dimostrare che la derivabilità in $x_0$ implica la continuità in $x_0$.]
 
@@ -92,12 +92,14 @@ $
   Pertanto il limite in $x_0$ coincide con $f(x_0)$ e $f$ è continua in $x_0$.
 ]
 
-#nota-attenzione(titolo: "Attenzione — Definizione di derivabilità vs continuità")[
+#nota-attenzione(titolo: "Attenzione — Definizione di derivabilità vs continuità", tag: [Feedback 07/02/2025])[
   La continuità in $x_0$ *non* fa parte della definizione di derivabilità: è una conseguenza da dimostrare (Teorema 2.1.1). Il viceversa è falso: una funzione può essere continua ma non derivabile in $x_0$ (es. $f(x) = |x|$ in $0$). Per contronominale, se $f$ *non* è continua in $x_0$, allora *non* può essere derivabile in $x_0$.
 ]
-#tag-esame[Feedback 07/02/2025]
 
-Dalla definizione di limite del rapporto incrementale e dai limiti notevoli del Cap. 1 discendono le derivate delle principali funzioni elementari.
+Dalla definizione di limite del rapporto incrementale e dai limiti notevoli del Cap. 1 discendono le derivate delle principali funzioni elementari; ad esempio, per $f(x) = x^2$:
+$
+  f'(x) = lim_(h -> 0) ((x + h)^2 - x^2) / h = lim_(h -> 0) (2 x h + h^2) / h = lim_(h -> 0) (2 x + h) = 2 x.
+$
 
 *Derivate delle funzioni elementari:*
 #block(breakable: false)[
@@ -175,9 +177,12 @@ _(Agli estremi del dominio — ad es. quando $dom f inter (x_0 - delta, x_0 + de
 
 
 
-*Altri casi:* almeno uno dei limiti laterali del rapporto incrementale *non esiste* in $Rbar$, ad esempio per oscillazioni rapide attorno a $x_0$. Conviene confrontare direttamente due funzioni apparentemente molto simili attorno a $x_0 = 0$:
-- $f(x) = x sin(1/x)$ per $x != 0$, $f(0) = 0$ è *continua* in $0$ (per i due carabinieri), ma *non* è derivabile in $0$ perché il rapporto incrementale $(f(x) - f(0))/x = sin(1/x)$ oscilla senza limite tra $-1$ e $1$;
-- $g(x) = x^2 sin(1/x)$ per $x != 0$, $g(0) = 0$ ha invece rapporto incrementale $g(x)/x = x sin(1/x) -> 0$: quindi $g$ è *derivabile* in $0$ con $g'(0) = 0$, pur avendo derivata $g'(x) = 2x sin(1/x) - cos(1/x)$ che non ammette limite per $x -> 0$ ($g$ è derivabile ovunque ma $g in.not C^1 (RR)$!).
+*Altri casi:* almeno uno dei limiti laterali del rapporto incrementale *non esiste* in $Rbar$, ad esempio per oscillazioni rapide attorno a $x_0$.
+
+#esempio(titolo: [Confronto classico in $x_0 = 0$: $x sin(1/x)$ vs $x^2 sin(1/x)$])[
+  - $f(x) = x sin(1/x)$ per $x != 0$, $f(0) = 0$ è *continua* in $0$ (per i due carabinieri), ma *non* è derivabile in $0$ perché il rapporto incrementale $(f(x) - f(0))/x = sin(1/x)$ oscilla senza limite tra $-1$ e $1$.
+  - $g(x) = x^2 sin(1/x)$ per $x != 0$, $g(0) = 0$ ha invece rapporto incrementale $g(x)/x = x sin(1/x) -> 0$: quindi $g$ è *derivabile* in $0$ con $g'(0) = 0$, pur avendo derivata $g'(x) = 2x sin(1/x) - cos(1/x)$ priva di limite per $x -> 0$ ($g$ è derivabile ovunque ma $g in.not C^1 (RR)$).
+]
 
 #nota-attenzione(titolo: [Attenzione — Dominio di $f'$, rami puntuali e continuità per i punti singolari])[
   1. *Sempre $dom(f') subset.eq dom f$:* non estendere mai $dom(f')$ cercando il "dominio massimale" della formula ottenuta derivando! Se un punto non sta in $dom f$, $f'$ non è definita lì e non ha senso classificarlo come cuspide o punto angoloso.
@@ -253,7 +258,7 @@ Se invece $f'(x_0) = 0$, la tangente a $f$ è orizzontale e, per simmetria rispe
 
 *Teorema 2.3.3 (Invertibilità locale).* _Sia $f$ derivabile in un intorno $B(x_0)$, con $f'$ #ipotesi[continua in $x_0$] e $f'(x_0) != 0$. Allora esistono un intorno $B_delta (x_0) subset.eq B(x_0)$ e un intorno $J = f(B_delta (x_0))$ di $y_0 = f(x_0)$ tali che $f$ è strettamente monotona (quindi invertibile) su $B_delta (x_0)$, e la sua inversa locale $f^(-1) : J -> B_delta (x_0)$ è derivabile in $y_0$ con $(f^(-1))'(y_0) = 1 / f'(x_0)$._
 
-_(Dimostrazione immediata: supponendo $f'(x_0) > 0$, per continuità di $f'$ e permanenza del segno esiste $B_delta (x_0)$ su cui $f'(x) > 0$; pertanto $f$ è strettamente crescente — dunque continua e invertibile — su $B_delta (x_0)$, e si applica il Teorema 2.3.2. Analogo per $f'(x_0) < 0$.)_
+_(Dimostrazione immediata: supponendo $f'(x_0) > 0$, per continuità di $f'$ e permanenza del segno esiste $B_delta (x_0)$ su cui $f'(x) > 0$; pertanto $f$ è strettamente crescente per la Sez. 2.6 — dunque continua e invertibile — su $B_delta (x_0)$, e si applica il Teorema 2.3.2. Analogo per $f'(x_0) < 0$.)_
 
 #align(center)[
   #include "figs/calcolo_differenziale_riassunto/calcolo_differenziale_riassunto-fig05.typ"
@@ -491,7 +496,7 @@ _(Si dimostra applicando il Teorema di Rolle alla funzione $h(x) = [g(b) - g(a)]
 - *Seconda formula dell'incremento finito:* se $f$ è derivabile su un intervallo $I$ e $x_0, x in I$, applicando Lagrange tra $x_0$ e $x$ esiste $c(x)$ compreso tra $x_0$ e $x$ tale che $f(x) = f(x_0) + f'(c(x))(x - x_0)$.
 - *Funzioni a derivata nulla su un intervallo:* se $f$ è continua su $[a, b]$, derivabile su $(a, b)$ e $f'(x) = 0$ per ogni $x in (a, b)$, allora $f$ è *costante* su $[a, b]$ (e lo stesso vale su qualunque intervallo aperto $I$). L'ipotesi che il dominio sia un *intervallo connesso* è essenziale: su un insieme sconnesso come $RR without {0}$, $f(x) = sgn(x)$ ha derivata ovunque nulla pur assumendo valori diversi ($-1$ e $+1$) sui due rami.
 - *Differenza di due funzioni con uguale derivata:* se $f'(x) = g'(x)$ su un intervallo $I$, applicando il punto precedente a $h(x) = f(x) - g(x)$ segue che esiste $c in RR$ tale che $f(x) = g(x) + c$ su $I$ (lemma chiave per le primitive nel Cap. 5).
-- *Dimostrazione di disuguaglianze:* applicando Lagrange tra $0$ e $x > 0$ su $sin t$, $log(1 + t)$ o $e^t$, una maggiorazione uniforme su $f'(c)$ produce stime globali quali $|sin x| <= |x|$, $log(1 + x) < x$ ($x > 0$) ed $e^x >= 1 + x$ ($x in RR$).
+- *Dimostrazione di disuguaglianze:* applicando Lagrange tra $0$ e $x$, una maggiorazione uniforme su $f'(c)$ produce stime globali quali $log(1 + x) < x$ ($x > 0$), $e^x >= 1 + x$ ($x in RR$) e $|sin x| <= |x|$: infatti per $x != 0$ esiste $c$ tra $0$ e $x$ tale che $|sin x - sin 0| = |cos c| dot |x - 0| <= 1 dot |x| = |x|$.
 
 #domanda-esame(numero: 20)[Dimostrare tramite il Teorema di Lagrange che se $f : RR -> RR$ è derivabile e $f'(x) < -3$ per ogni $x in RR$, allora $lim_(x -> +infinity) f(x) = -infinity$.]
 
