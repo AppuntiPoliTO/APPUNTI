@@ -1131,7 +1131,7 @@ Questi tre controesempi chiariscono perché la dimostrazione sfrutti la *compatt
 ]
 #dida[Esempio geometrico di Weierstrass su $[-2, 2]$: $f(x) = x^2$ raggiunge il massimo $M = 4$ agli estremi e il minimo $m = 0$ all'interno.]
 
-*Teorema 1.11.4 (Limitatezza locale per funzioni continue).* Sia $f : A -> RR$. Se $f$ è continua in $xtilde in A$, allora esiste un intorno $B(xtilde)$ tale che $f|_(A inter B(xtilde))$ è limitata. _(A differenza di Weierstrass, questa proprietà vale localmente attorno a un singolo punto di continuità senza richiedere un intervallo chiuso.)_
+*Teorema 1.11.4 (Limitatezza locale per funzioni continue).* Sia $f : A -> RR$. Se $f$ è continua in $xbar in A$, allora esiste un intorno $B(xbar)$ tale che $f|_(A inter B(xbar))$ è limitata. _(A differenza di Weierstrass, questa proprietà vale localmente attorno a un singolo punto di continuità senza richiedere un intervallo chiuso.)_
 
 === Applicazioni teoriche su continuità, non iniettività e composti
 

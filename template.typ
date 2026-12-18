@@ -42,7 +42,6 @@
 #let Fr         = $op("Fr")$
 #let sgn        = $op("sgn")$
 #let xbar       = $overline(x)$
-#let xtilde     = $tilde(x)$
 #let Rbar       = $overline(RR)$
 #let intsup     = $overline(integral)$
 #let intinf     = $underline(integral)$

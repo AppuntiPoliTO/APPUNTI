@@ -110,7 +110,7 @@ Per verificare l'integrabilità in una dimostrazione teorica risulta molto più 
 
 Vale la pena capire perché la costruzione di Riemann fallisca sulla funzione di Dirichlet ma riesca per le funzioni dell'analisi elementare:
 - nella funzione di Dirichlet, per quanto sottile si scelga la partizione, la densità sia di $QQ$ sia di $RR without QQ$ mantiene l'oscillazione $s_i - i_i = 1$ su *ogni* rettangolo, sicché lo scarto tra area superiore e inferiore resta sempre almeno $(b - a) dot 1 = 1$;
-- per le *funzioni continue* su $[a, b]$, invece, la continuità uniforme impedisce oscillazioni brusche su intervallini sufficientemente stretti;
+- per le *funzioni continue* su $[a, b]$, invece, la continuità sull'intervallo chiuso garantisce che su intervallini abbastanza stretti l'oscillazione $s_i - i_i$ diventa piccola ovunque;
 - per le *funzioni monotone*, infine, tutti gli scarti si sommano telescopicamente in un unico salto globale finito $f(b) - f(a)$.
 
 // ============================================================
