@@ -3,15 +3,15 @@
 #import "@preview/cetz-plot:0.1.3": plot
 
 // ---------------------------------------------------------------
-// Palette unificata della collana (Analisi · ECM · Meccanica dei Fluidi)
+// Palette sobria da textbook (adattata da AN2 Colori)
 // ---------------------------------------------------------------
-#let c-primario           = rgb("#1e3a5f") // Blu scuro: mappe, header tabelle, procedure
-#let c-teorema            = rgb("#1d4ed8") // Blu accademico: dimostrazioni rigorose
+#let c-primario           = rgb("#1e3a5f") // Blu ardesia sobrio: mappe decisionali, header tabelle, accenti note
+#let c-teorema            = rgb("#166534") // Verde bosco spento: strategia / procedura risolutiva
 #let c-attenzione         = rgb("#881337") // Bordeaux sobrio: attenzione / trappole d'esame
-#let c-esame              = rgb("#1e3a5f") // Blu scuro: bordo nota d'esame e procedure
-#let c-domanda            = rgb("#0f766e") // Verde petrolio (teal): badge, bordo sx e titolo domande d'esame
-#let c-domanda-bg         = rgb("#f0fdfa") // Sfondo teal chiarissimo per domande ricorrenti
-#let c-domanda-border     = rgb("#99f6e4") // Cornice sottile domande d'esame
+#let c-esame              = rgb("#334155") // Ardesia scuro: bordo nota d'esame e dimostrazioni
+#let c-domanda            = rgb("#1e3a5f") // Blu ardesia: badge, bordo sx e titolo domande d'esame
+#let c-domanda-bg         = rgb("#eef4f8") // Sfondo azzurro-ardesia chiarissimo per domande ricorrenti
+#let c-domanda-border     = rgb("#cbd5e1") // Cornice sottile domande d'esame
 #let c-neutro             = rgb("#475569") // Ardesia: didascalie, testatine, titoli esempi
 #let c-tabella-head       = rgb("#1e3a5f")
 #let c-tabella-head-text  = white
@@ -145,12 +145,10 @@
 
 // Box neutro: richiamo tecnico / osservazione matematica
 #let nota(tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
   width: 100%,
   fill: rgb("#f8fafc"),
   stroke: (left: 2pt + rgb("#94a3b8")),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
   [
@@ -164,46 +162,40 @@
 
 // Box neutro con titolo: esempi svolti e controesempi
 #let esempio(titolo: "Esempio", breakable: false, tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
   width: 100%,
   fill: rgb("#f8fafc"),
   stroke: (left: 2pt + rgb("#94a3b8")),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: breakable,
   [
-    #set list(spacing: 0.9em)
-    #set enum(spacing: 0.9em)
+    #set list(spacing: 0.85em)
+    #set enum(spacing: 0.85em)
     #_box-header(titolo, c-neutro, tag: tag)
     #body
   ],
 )
 
-// Box blu accademico: dimostrazioni rigorose (QED inline anti-orfano + tag in header)
+// Box ardesia scuro: dimostrazioni rigorose (QED inline anti-orfano + tag in header)
 #let dimostrazione(titolo: "Dimostrazione", breakable: true, tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
   width: 100%,
   fill: rgb("#f8fafc"),
-  stroke: (left: 2pt + c-teorema),
-  inset: (x: 11pt, y: 10pt),
+  stroke: (left: 2pt + c-esame),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: breakable,
   [
-    #_box-header(titolo, c-teorema, tag: tag)
+    #_box-header(titolo, c-esame, tag: tag)
     #_append-qed(body)
   ],
 )
 
-// Box blu scuro: nota d'esame, criteri di rigore e collegamenti alle prove
+// Box sobrio ardesia: nota d'esame, criteri di rigore e collegamenti alle prove
 #let nota-esame(titolo: "Nota d'esame", tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
   width: 100%,
   fill: rgb("#f4f6f9"),
   stroke: (left: 2pt + c-esame),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
   [
@@ -212,30 +204,26 @@
   ],
 )
 
-// Box blu scuro: procedura risolutiva
+// Box verde bosco spento: procedura / strategia risolutiva (stile AN2 Colori)
 #let nota-metodo(titolo: "Procedura risolutiva", tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
   width: 100%,
-  fill: rgb("#f4f6f9"),
-  stroke: (left: 2pt + c-esame),
-  inset: (x: 11pt, y: 10pt),
+  fill: rgb("#f6faf7"),
+  stroke: (left: 2pt + c-teorema),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
   [
-    #_box-header(titolo, c-primario, tag: tag)
+    #_box-header(titolo, c-teorema, tag: tag)
     #body
   ],
 )
 
 // Box bordeaux sobrio: trappole d'esame ed errori frequenti (zero underline)
 #let nota-attenzione(titolo: "Attenzione — Trappola d'esame", tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
   width: 100%,
   fill: rgb("#fdf8f8"),
   stroke: (left: 2pt + c-attenzione),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
   [
@@ -358,7 +346,7 @@
       Questo volume raccoglie la trattazione completa di *Analisi Matematica*, integrando teoria, dimostrazioni rigorose, esempi e richiami diretti dai temi d'esame e dai feedback ufficiali del corso.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un teorema.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*bordo grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*bordo blu*]) = _Dimostrazione_; #swatch(c-domanda, [*riquadro verde petrolio*]) = _Domanda ricorrente d'esame_ (con pillola sessione nell'intestazione); #swatch(c-attenzione, [*bordo bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*bordo blu scuro*]) = _Nota d'esame / Procedura_; #swatch(c-primario, [*intestazione piena blu scuro*]) = _Mappa decisionale_.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*bordo grigio*]) = _Nota / Esempio_; #swatch(c-esame, [*bordo ardesia*]) = _Dimostrazione / Nota d'esame_; #swatch(c-teorema, [*bordo verde*]) = _Procedura / Strategia risolutiva_; #swatch(c-attenzione, [*bordo bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Domanda ricorrente d'esame_ (con pillola sessione) e _Mappe decisionali_.
       - *Codice cromatico delle figure:* #swatch(c-geo, [assi, pareti e quote]) · #swatch(c-norm, [curve $f(x)$ e grafici]) · #swatch(c-vel, [tangenti, asintoti e intorni]) · #swatch(c-forza, [confronti e intervalli]) · #swatch(c-fluido, [aree integrali]).
       - *Convenzioni di notazione:* $Rbar = RR union {-infinity, +infinity}$, $dom f$ dominio di $f$, $xbar$ punto di accumulazione nei limiti, $x_0$ punto di derivazione/sviluppo o singolarità, $B_delta (xbar)$ intorno di raggio $delta$, $log$ logaritmo naturale, $dif x$ differenziale diritto, $C^k (I)$ classe delle funzioni derivabili $k$ volte con derivata continua su $I$.
     ],
@@ -371,7 +359,7 @@
 #let _regole-base(body, chapter-offset: 0) = {
   set page(
     paper: "a4",
-    margin: (top: 2.0cm, bottom: 1.85cm, x: 2.15cm),
+    margin: (top: 1.9cm, bottom: 1.75cm, x: 1.55cm),
     numbering: "1",
     number-align: bottom + right,
     header: context {
@@ -383,7 +371,7 @@
       if prev.len() == 0 { return }
       let cur = prev.last()
       if cur.body == [Indice] { return }
-      set text(size: 9.5pt, fill: c-neutro)
+      set text(size: 8.5pt, fill: c-neutro)
       stack(
         spacing: 3pt,
         grid(
@@ -396,16 +384,16 @@
     },
   )
 
-  set text(size: 10pt, lang: "it", region: "IT", fill: black)
-  set par(justify: true, leading: 0.72em, spacing: 1.05em)
-  set list(spacing: 0.65em, indent: 0.4em)
-  set enum(spacing: 0.65em, indent: 0.4em)
-  set figure(numbering: none, supplement: [Figura], gap: 0.75em)
+  set text(size: 11pt, lang: "it", region: "IT", fill: black)
+  set par(justify: true, leading: 0.66em)
+  set list(spacing: 0.6em, indent: 0.4em)
+  set enum(spacing: 0.6em, indent: 0.4em)
+  set figure(numbering: none, supplement: [Figura], gap: 0.7em)
   show figure.caption: set text(size: 9.5pt, style: "italic", fill: c-neutro)
 
   set table(
     stroke: 0.45pt + c-tabella-stroke,
-    inset: (x: 7pt, y: 6.5pt),
+    inset: (x: 6pt, y: 4.5pt),
   )
   show table: set text(top-edge: "bounds", bottom-edge: "bounds")
   show table: set par(leading: 0.65em, spacing: 0.75em)
@@ -431,26 +419,26 @@
     if it.numbering == none { return it }
     pagebreak(weak: true)
     counter(math.equation).update(0)
-    v(0.35cm)
-    block(width: 100%, below: 0.95em, sticky: true, {
+    v(0.45cm)
+    block(width: 100%, below: 1.05em, sticky: true, {
       text(size: 9pt, fill: black, weight: "semibold", tracking: 0.1em)[
         CAPITOLO #context str(calc.max(0, counter(heading).get().first() - chapter-offset))
       ]
-      v(0.12em)
-      text(size: 17pt, weight: "bold", fill: black, it.body)
+      v(0.15em)
+      text(size: 17.5pt, weight: "bold", fill: black, it.body)
       v(-0.15em)
       line(length: 100%, stroke: 0.8pt + black)
     })
   }
 
   show heading.where(level: 2): set text(size: 12.5pt, weight: "bold", fill: black)
-  show heading.where(level: 2): set block(above: 1.75em, below: 0.85em, sticky: true)
+  show heading.where(level: 2): set block(above: 1.5em, below: 0.75em, sticky: true)
 
   show heading.where(level: 3): set text(size: 11pt, weight: "semibold", fill: black)
-  show heading.where(level: 3): set block(above: 1.35em, below: 0.65em, sticky: true)
+  show heading.where(level: 3): set block(above: 1.25em, below: 0.6em, sticky: true)
 
   show heading.where(level: 4): set text(size: 10.5pt, style: "italic", weight: "semibold", fill: black)
-  show heading.where(level: 4): set block(above: 1.0em, below: 0.5em, sticky: true)
+  show heading.where(level: 4): set block(above: 0.9em, below: 0.45em, sticky: true)
 
   body
 }
@@ -463,7 +451,7 @@
   frontespizio()
 
   show outline.entry.where(level: 1): it => {
-    v(0.4em, weak: true)
+    v(0.55em, weak: true)
     strong(
       link(
         it.element.location(),
@@ -471,10 +459,10 @@
       ),
     )
   }
-  show outline.entry.where(level: 2): set block(above: 0.22em)
+  show outline.entry.where(level: 2): set block(above: 0.32em)
   show outline: it => {
     set par(leading: 0.72em)
-    show heading: set block(below: 0.75em)
+    show heading: set block(below: 1.0em)
     it
   }
   outline(title: [Indice], indent: 1.4em, depth: 2)
