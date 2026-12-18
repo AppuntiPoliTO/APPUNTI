@@ -50,7 +50,7 @@ Negli *azionamenti elettrici*, motore, due convertitori DC/DC (armatura ed eccit
 $ Phi_u (omega) = Phi_N omega_b / omega quad arrow.r.double quad C^(**) (omega) = C^* omega_b / omega , quad P^(**) = C^(**) omega = C^* omega_b = "cost" $
 A parità di $I_a^*$, la coppia limite decresce iperbolicamente con $omega$ mentre la potenza limite resta costante fino a $omega_"max"$.
 
-#fig-safe(include "../../figs/sorgenti-c5-p3-03.typ", caption: [Campi di regolazione di un azionamento in CC a coppia costante ($0 <= omega <= omega_b$) e a potenza costante in deflussaggio ($omega_b < omega <= omega_"max"$).]) /* figura sorgenti-c5-p3-03, pagina 34: Due grafici impilati con asse comune omega (0, omega_b, omega_max). In alto: inviluppo di  */
+#figure(include "../../figs/sorgenti-c5-p3-03.typ") /* figura sorgenti-c5-p3-03, pagina 34: Due grafici impilati con asse comune omega (0, omega_b, omega_max). In alto: inviluppo di  */
 
 Tale inviluppo vale sui *quattro quadranti* (motore e freno nei due sensi) ed equivale a un cambio continuo di velocità, rendendo i motori deflussabili ideali per la trazione elettrica senza cambio meccanico. I motori a *magneti permanenti*, non deflussabili, sono più compatti ed efficienti ma non dispongono della zona a potenza costante oltre $omega_b$.
 
