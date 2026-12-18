@@ -1,5 +1,6 @@
+// Disegno creato con Studio di LocalTypst
+#import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
 #jsdraw(unit: 1cm, ```js
 // --- Parametri e stili ---
 const COL_MAIN = "#000000";
@@ -44,8 +45,8 @@ const yTopLead = yMid + 1.5 * pitch + 0.09;
 const yBotLead = yTopLead - nTurns * pitch;
 
 // Circuito equivalente (destra)
-const rx0 = 5.95;
-const rx1 = 7.95;
+const rx0 = 6.50;
+const rx1 = 8.50;
 const ry0 = 0.15;
 const ry1 = 2.95;
 const rxMid = (rx0 + rx1) / 2;
@@ -95,9 +96,9 @@ arrow([0.16, yTopLead], [0.56, yTopLead], ST_I_ARR);
 
 // --- Freccia di equivalenza centrale ---
 polygon([
-  [3.72, yMid + 0.13], [4.37, yMid + 0.13], [4.37, yMid + 0.26],
-  [4.67, yMid],
-  [4.37, yMid - 0.26], [4.37, yMid - 0.13], [3.72, yMid - 0.13]
+  [4.27, yMid + 0.13], [4.92, yMid + 0.13], [4.92, yMid + 0.26],
+  [5.22, yMid],
+  [4.92, yMid - 0.26], [4.92, yMid - 0.13], [4.27, yMid - 0.13]
 ], { stroke: COL_MAIN, width: 0.95, fill: "white", join: "miter" });
 
 // --- Circuito magnetico equivalente ---
