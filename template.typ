@@ -1,6 +1,9 @@
 #import "@preview/cetz:0.4.2"
 #import "@preview/cetz:0.4.2": canvas, draw
 #import "@preview/cetz-plot:0.1.3": plot
+#import "@preview/breather:0.2.0": breathe
+
+#show: breathe
 
 // ---------------------------------------------------------------
 // Palette sobria da textbook (adattata da AN2 Colori)
