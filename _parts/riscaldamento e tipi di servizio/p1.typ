@@ -30,7 +30,7 @@ $ C_"th" (dif Delta theta) / (dif t) + (Delta theta) / R_"th" = P_d $
 
 #figrid(
   [Con perdite $P_d$ costanti a gradino e sovratemperatura iniziale $Delta theta_0 = theta_0 - theta_a$, la soluzione dell'equazione termica vale:
-$ Delta theta (t) = Delta theta_0 e^(-t \/ tau_"th") + Delta theta_"reg" (1 - e^(-t \/ tau_"th")), quad Delta theta_"reg" = R_"th" P_d = P_d / (k S) $
+$ Delta theta (t) = Delta theta_0 e^(-t \/ tau_"th") + Delta theta_"reg" (1 - e^(-t \/ tau_"th"))\ quad Delta theta_"reg" = R_"th" P_d = P_d / (k S) $
 
 Da temperatura ambiente ($theta_0 = theta_a$, cioè $Delta theta_0 = 0$) si ha:
 $ theta (t) = theta_a + R_"th" P_d (1 - e^(-t \/ tau_"th")) $],
