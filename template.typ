@@ -402,45 +402,23 @@
 
   frontespizio()
 
-  heading(level: 1, numbering: none, outlined: false)[Indice]
-  v(-0.35em)
-  block(width: 100%, {
-    set text(size: 8.5pt)
-    set par(leading: 0.48em, spacing: 0.25em, justify: false)
-    show outline.entry.where(level: 1): it => block(
-      width: 100%,
-      above: 0.55em,
-      below: 0.18em,
-      sticky: true,
-      strong(
-        link(
-          it.element.location(),
-          it.indented(it.prefix(), it.body() + h(1fr) + it.page()),
-        ),
+  show outline.entry.where(level: 1): it => {
+    v(0.4em, weak: true)
+    strong(
+      link(
+        it.element.location(),
+        it.indented(it.prefix(), it.body() + h(1fr) + it.page()),
       ),
     )
-    show outline.entry.where(level: 2): set block(above: 0.16em, below: 0.16em)
+  }
+  show outline.entry.where(level: 2): set block(above: 0.22em)
+  show outline: it => {
+    show heading: set block(below: 0.75em)
+    it
+  }
+  outline(title: [Indice], indent: 1.4em, depth: 2)
 
-    context layout(avail => {
-      let gutter = 14pt
-      let col-w = (avail.width - gutter) / 2
-      let indice = outline(title: none, indent: 0.9em, depth: 2)
-      let full-h = measure(width: col-w, indice).height
-      // +30pt di tolleranza per a-capo e sticky: true sui capitoli
-      let target-h = calc.min(avail.height, full-h / 2 + 30pt)
-      block(
-        width: 100%,
-        height: target-h,
-        columns(2, gutter: gutter, indice),
-      )
-    })
-  })
-
-  // Con l'indice bilanciato su 2 colonne resta spazio in fondo a pagina 1:
-  // così elimini anche la pagina 2 quasi vuota!
-  // (Se invece preferisci tenere la Guida alla lettura da sola su pag. 2,
-  //  sostituisci `#v(1fr)` con `#pagebreak(weak: true)`.)
-  v(1fr)
+  v(0.5cm)
   guida-lettura()
   pagebreak()
 
