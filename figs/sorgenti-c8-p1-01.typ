@@ -2,258 +2,266 @@
 #import "@local/jsdraw:0.2.0": jsdraw
 #jsdraw(unit: 1cm, ```js
 // --- Parametri e stili ---
-const C_IRON = "#e6e6e6";
-const C_SHAFT = "#cccccc";
-const C_FRAME_FILL = "#d0e1f9";
-const C_BLUE = "#1f4e8c";
-const C_RED = "#b91c1c";
-const C_BLACK = "#000000";
+const R_SHAFT = 0.62;
+const R_R_SLOT_IN = 1.12;
+const R_R_SLOT_OUT = 1.51;
+const R_R_OUT = 1.58;
+const R_S_IN = 1.67;
+const R_S_SLOT_OUT = 2.48;
+const R_S_OUT = 3.18;
+const R_FRAME_OUT = 3.34;
+const R_FIN_TIP = 4.02;
+const R_TRAFERRO = (R_R_OUT + R_S_IN) / 2;
 
-const R_SHAFT = 0.86;
-const KEY_HW = 0.10;
-const KEY_OUT = 0.09;
+const COL_CORE = "#e6e6e6";
+const COL_SHAFT = "#c8c8c8";
+const COL_FRAME_FILL = "#d0e1f9";
+const COL_RED = "#8c3824";
+const COL_BLUE = "#1f4e8c";
 
-const R_ROT_OUT = 2.02;
-const R_GAP = 2.065;
-const R_STAT_IN = 2.11;
-const R_STAT_OUT = 3.50;
-const R_CASE = 3.74;
-
-const ROT_SLOTS = [90, 72, 54, 36, 18, 0, -18, -36, -54, -72];
-const STAT_SLOTS = linspace(-90, 90, 8);
-
-const FIN_ANGLES = [-11, -1.5, 8, 17.5, 27, 36.5, 46];
-const FIN_RADII = [4.46, 4.46, 4.46, 4.46, 4.46, 4.58, 4.72];
-const FIN_HT = 0.065;
+const ST_CORE_OUT = { width: 1.0, stroke: "black" };
+const ST_SLOT = { width: 0.9, stroke: "black", fill: "white" };
+const ST_AXIS = { width: 0.5, stroke: "black", dash: "dash-dotted" };
+const ST_LEADER_RED = { width: 0.7, stroke: COL_RED };
+const ST_LEADER_BLUE = { width: 0.7, stroke: COL_BLUE };
+const ARROW_OPTS = { width: 0.9, headSize: 0.14, headAngle: 24 };
 
 // --- Helper geometrici ---
-function halfAnnulusPts(rIn, rOut, aStart, aEnd, nSteps) {
+function locToGlobal(xLoc, yLoc, degAng) {
+  const c = Math.cos(rad(degAng));
+  const s = Math.sin(rad(degAng));
+  return [xLoc * c - yLoc * s, xLoc * s + yLoc * c];
+}
+
+function sampleArc(r, a1, a2, stepDeg) {
   const pts = [];
-  for (const a of linspace(aStart, aEnd, nSteps)) pts.push(polar(rIn, a));
-  for (const a of linspace(aEnd, aStart, nSteps)) pts.push(polar(rOut, a));
+  const n = Math.max(2, Math.ceil(Math.abs(a2 - a1) / stepDeg));
+  for (let i = 0; i <= n; i++) {
+    pts.push(polar(r, lerp(a1, a2, i / n)));
+  }
   return pts;
 }
 
-function rotPt(u, v, degAngle) {
-  const r = rad(degAngle);
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  return [u * c - v * s, u * s + v * c];
+function cubicPts(p0, p1, p2, p3, n) {
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const u = 1 - t;
+    const x = u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0];
+    const y = u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1];
+    pts.push([x, y]);
+  }
+  return pts;
 }
 
-function hatchPolygon(pts, angleDeg, step, opts) {
-  const r = rad(-angleDeg);
-  const c = Math.cos(r);
-  const s = Math.sin(r);
-  const rPts = pts.map(([x, y]) => [x * c - y * s, x * s + y * c]);
+function statorSlotHalfLoc(sideSign) {
+  const wLip = 0.048;
+  const x0 = Math.sqrt(R_S_IN * R_S_IN - wLip * wLip);
+  const x1 = R_S_IN + 0.075;
+  const x2 = R_S_IN + 0.165;
+  const y2 = 0.165;
+  const x3 = R_S_SLOT_OUT - 0.12;
+  const y3 = 0.275;
+
+  const cap = cubicPts(
+    [x3, sideSign * y3],
+    [x3 + 0.09, sideSign * (y3 + 0.018)],
+    [R_S_SLOT_OUT, sideSign * 0.15],
+    [R_S_SLOT_OUT, 0],
+    8
+  );
+  const pts = [[x0, sideSign * wLip], [x1, sideSign * wLip], [x2, sideSign * y2], ...cap];
+  return pts;
+}
+
+function rotorSlotHalfLoc(sideSign) {
+  const wR = 0.08;
+  const rc = 0.045;
+  const pts = [];
+  for (let i = 0; i <= 6; i++) {
+    const a = lerp(0, 90, i / 6);
+    pts.push([
+      R_R_SLOT_OUT - rc + rc * Math.cos(rad(a)),
+      sideSign * (wR - rc + rc * Math.sin(rad(a)))
+    ]);
+  }
+  for (let i = 0; i <= 6; i++) {
+    const a = lerp(90, 180, i / 6);
+    pts.push([
+      R_R_SLOT_IN + rc + rc * Math.cos(rad(a)),
+      sideSign * (wR - rc + rc * Math.sin(rad(a)))
+    ]);
+  }
+  return pts;
+}
+
+function hatchPolygon(polyPts, step, angleDeg, opts) {
+  const c = Math.cos(rad(-angleDeg));
+  const s = Math.sin(rad(-angleDeg));
+  const cBack = Math.cos(rad(angleDeg));
+  const sBack = Math.sin(rad(angleDeg));
+  const rot = polyPts.map(([x, y]) => [x * c - y * s, x * s + y * c]);
   let yMin = Infinity;
   let yMax = -Infinity;
-  for (const [, y] of rPts) {
+  for (const [, y] of rot) {
     if (y < yMin) yMin = y;
     if (y > yMax) yMax = y;
   }
-  const rc = Math.cos(-r);
-  const rs = Math.sin(-r);
-  const n = rPts.length;
-  for (let y = yMin + step * 0.5; y < yMax; y += step) {
+  const n = rot.length;
+  for (let ys = yMin + step * 0.5; ys < yMax; ys += step) {
     const xs = [];
     for (let i = 0; i < n; i++) {
-      const [x1, y1] = rPts[i];
-      const [x2, y2] = rPts[(i + 1) % n];
-      if ((y1 <= y && y2 > y) || (y2 <= y && y1 > y)) {
-        xs.push(x1 + ((y - y1) * (x2 - x1)) / (y2 - y1));
+      const [xi, yi] = rot[i];
+      const [xj, yj] = rot[(i + 1) % n];
+      if ((yi <= ys && yj > ys) || (yj <= ys && yi > ys)) {
+        xs.push(xi + ((ys - yi) / (yj - yi)) * (xj - xi));
       }
     }
     xs.sort((a, b) => a - b);
     for (let k = 0; k + 1 < xs.length; k += 2) {
-      const p1 = [xs[k] * rc - y * rs, xs[k] * rs + y * rc];
-      const p2 = [xs[k + 1] * rc - y * rs, xs[k + 1] * rs + y * rc];
+      const p1 = [xs[k] * cBack - ys * sBack, xs[k] * sBack + ys * cBack];
+      const p2 = [xs[k + 1] * cBack - ys * sBack, xs[k + 1] * sBack + ys * cBack];
       line(p1, p2, opts);
     }
   }
 }
 
-function buildFramePolygon() {
-  const pts = [];
-  const uBase = Math.sqrt(R_CASE * R_CASE - FIN_HT * FIN_HT);
-  const dBase = deg(Math.asin(FIN_HT / R_CASE));
+// --- Carcassa alettata (Livello 1) ---
+const finAngles = [47, 36, 25, 14, 3, -8];
+const dBase = deg(0.115 / R_FRAME_OUT);
+const dTip = deg(0.065 / R_FIN_TIP);
+const thetaTopInner = finAngles[0] + dBase + 1.2;
+const thetaBotInner = -18.5;
+const thetaBotOuter = -12.2;
 
-  pts.push(polar(R_STAT_OUT, -21));
-  pts.push(polar(R_CASE, -14.5));
-
-  for (let i = 0; i < FIN_ANGLES.length; i++) {
-    const a = FIN_ANGLES[i];
-    const rTip = FIN_RADII[i];
-    pts.push(rotPt(uBase, -FIN_HT, a));
-    pts.push(rotPt(rTip, -FIN_HT, a));
-    pts.push(rotPt(rTip, FIN_HT, a));
-    pts.push(rotPt(uBase, FIN_HT, a));
-    if (i + 1 < FIN_ANGLES.length) {
-      const a0 = a + dBase;
-      const a1 = FIN_ANGLES[i + 1] - dBase;
-      for (const am of linspace(a0, a1, 5).slice(1, -1)) {
-        pts.push(polar(R_CASE, am));
-      }
-    }
+const framePts = [];
+framePts.push(polar(R_S_OUT, thetaTopInner));
+for (let i = 0; i < finAngles.length; i++) {
+  const a = finAngles[i];
+  if (i > 0) {
+    const prevEnd = finAngles[i - 1] - dBase;
+    framePts.push(...sampleArc(R_FRAME_OUT, prevEnd, a + dBase, 1.5));
   }
+  framePts.push(polar(R_FIN_TIP, a + dTip));
+  framePts.push(polar(R_FIN_TIP, a - dTip));
+  framePts.push(polar(R_FRAME_OUT, a - dBase));
+}
+framePts.push(...sampleArc(R_FRAME_OUT, finAngles[finAngles.length - 1] - dBase, thetaBotOuter, 1.5));
+framePts.push(...sampleArc(R_S_OUT, thetaBotInner, thetaTopInner, 1.5));
 
-  pts.push(polar(R_STAT_OUT, 51));
-  for (const a of linspace(51, -21, 24).slice(1, -1)) {
-    pts.push(polar(R_STAT_OUT, a));
+polygon(framePts, { fill: COL_FRAME_FILL, stroke: null });
+hatchPolygon(framePts, 0.13, 45, { width: 0.35, stroke: COL_BLUE, strokeOpacity: 0.5 });
+hatchPolygon(framePts, 0.13, -45, { width: 0.35, stroke: COL_BLUE, strokeOpacity: 0.5 });
+polygon(framePts, { fill: null, stroke: "black", width: 1.0 });
+
+// --- Corona, denti e cave di statore (Livello 2) ---
+const dThetaS = 180 / 7;
+const alphaLipS = deg(Math.asin(0.048 / R_S_IN));
+const statorInnerPts = [];
+
+for (let k = 7; k >= 0; k--) {
+  const theta = 90 - k * dThetaS;
+  if (k < 7) {
+    const prevTheta = 90 - (k + 1) * dThetaS;
+    statorInnerPts.push(...sampleArc(R_S_IN, prevTheta + alphaLipS, theta - alphaLipS, 1.5));
   }
-  return pts;
+  if (k === 7) {
+    const halfOut = statorSlotHalfLoc(1).reverse();
+    for (const [xl, yl] of halfOut) statorInnerPts.push(locToGlobal(xl, yl, theta));
+  } else if (k === 0) {
+    const halfIn = statorSlotHalfLoc(-1);
+    for (const [xl, yl] of halfIn) statorInnerPts.push(locToGlobal(xl, yl, theta));
+  } else {
+    const sideIn = statorSlotHalfLoc(-1);
+    const sideOut = statorSlotHalfLoc(1).slice(0, -1).reverse();
+    for (const [xl, yl] of sideIn) statorInnerPts.push(locToGlobal(xl, yl, theta));
+    for (const [xl, yl] of sideOut) statorInnerPts.push(locToGlobal(xl, yl, theta));
+  }
 }
 
-function drawStatorSlot(angleDeg, vNeck, u0, u1, u2, v2, u3, v3, u4, rc) {
-  const drawHalf = (fillOnly) => {
-    const p = path(
-      fillOnly
-        ? { fill: "white", stroke: null }
-        : { fill: null, stroke: C_BLACK, width: 0.9, join: "round" }
-    );
-    p.moveTo(...rotPt(u0, vNeck, angleDeg));
-    p.lineTo(...rotPt(u1, vNeck, angleDeg));
-    p.lineTo(...rotPt(u2, v2, angleDeg));
-    p.lineTo(...rotPt(u3, v3, angleDeg));
-    p.quadTo(
-      ...rotPt(u4, v3, angleDeg),
-      ...rotPt(u4, v3 - rc, angleDeg)
-    );
-    p.quadTo(
-      ...rotPt(u4 + 0.025, 0, angleDeg),
-      ...rotPt(u4, -(v3 - rc), angleDeg)
-    );
-    p.quadTo(
-      ...rotPt(u4, -v3, angleDeg),
-      ...rotPt(u3, -v3, angleDeg)
-    );
-    p.lineTo(...rotPt(u2, -v2, angleDeg));
-    p.lineTo(...rotPt(u1, -vNeck, angleDeg));
-    p.lineTo(...rotPt(u0, -vNeck, angleDeg));
-    if (fillOnly) p.close();
-  };
-  drawHalf(true);
-  drawHalf(false);
+const statorFillPts = [...sampleArc(R_S_OUT, 90, -90, 1.5), ...statorInnerPts];
+polygon(statorFillPts, { fill: COL_CORE, stroke: null });
+arc(0, 0, R_S_OUT, -90, 90, ST_CORE_OUT);
+polyline(statorInnerPts, ST_CORE_OUT);
+
+// --- Corona, denti e cave di rotore (Livello 3) ---
+const rotorFillPts = [[0, -R_R_OUT], ...sampleArc(R_R_OUT, -90, 90, 1.5)];
+polygon(rotorFillPts, { fill: COL_CORE, stroke: null });
+arc(0, 0, R_R_OUT, -90, 90, ST_CORE_OUT);
+
+for (let k = 0; k <= 12; k++) {
+  const theta = 90 - k * 15;
+  if (k === 0) {
+    const pts = rotorSlotHalfLoc(-1).map(([xl, yl]) => locToGlobal(xl, yl, theta));
+    polygon(pts, { fill: "white", stroke: null });
+    polyline(pts, { width: 0.9, stroke: "black" });
+  } else if (k === 12) {
+    const pts = rotorSlotHalfLoc(1).map(([xl, yl]) => locToGlobal(xl, yl, theta));
+    polygon(pts, { fill: "white", stroke: null });
+    polyline(pts, { width: 0.9, stroke: "black" });
+  } else {
+    const p1 = rotorSlotHalfLoc(-1);
+    const p2 = rotorSlotHalfLoc(1).reverse();
+    const pts = [...p1, ...p2].map(([xl, yl]) => locToGlobal(xl, yl, theta));
+    polygon(pts, ST_SLOT);
+  }
 }
 
-function drawRotorSlot(angleDeg) {
-  const uIn = 1.44;
-  const uOut = 1.94;
-  const hw = 0.115;
-  const rc = 0.075;
-  const p = path({ fill: "white", stroke: C_BLACK, width: 0.85, join: "round" });
-  p.moveTo(...rotPt(uIn + rc, hw, angleDeg));
-  p.lineTo(...rotPt(uOut - rc, hw, angleDeg));
-  p.quadTo(...rotPt(uOut, hw, angleDeg), ...rotPt(uOut, hw - rc, angleDeg));
-  p.lineTo(...rotPt(uOut, -(hw - rc), angleDeg));
-  p.quadTo(...rotPt(uOut, -hw, angleDeg), ...rotPt(uOut - rc, -hw, angleDeg));
-  p.lineTo(...rotPt(uIn + rc, -hw, angleDeg));
-  p.quadTo(...rotPt(uIn, -hw, angleDeg), ...rotPt(uIn, -(hw - rc), angleDeg));
-  p.lineTo(...rotPt(uIn, hw - rc, angleDeg));
-  p.quadTo(...rotPt(uIn, hw, angleDeg), ...rotPt(uIn + rc, hw, angleDeg));
-  p.close();
-}
+// --- Albero e linguetta ---
+rect(-0.085, R_SHAFT - 0.05, 0.17, 0.135, { fill: COL_SHAFT, stroke: "black", width: 0.9 });
+circle(0, 0, R_SHAFT, { fill: COL_SHAFT, stroke: "black", width: 1.0 });
 
-// --- Livello 1: nuclei ferromagnetici e carcassa ---
-polygon(halfAnnulusPts(R_STAT_IN, R_STAT_OUT, 90, -90, 56), {
-  fill: C_IRON,
-  stroke: null
-});
-polygon(halfAnnulusPts(R_SHAFT, R_ROT_OUT, 90, -90, 48), {
-  fill: C_IRON,
-  stroke: null
-});
+// --- Assi di simmetria e costruzione traferro (Livello 4) ---
+line(-1.05, 0, R_FIN_TIP + 0.32, 0, ST_AXIS);
+line(0, -R_S_OUT - 0.32, 0, R_S_OUT + 0.32, ST_AXIS);
+arc(0, 0, R_TRAFERRO, -108, -90, ST_AXIS);
 
-const framePts = buildFramePolygon();
-polygon(framePts, { fill: C_FRAME_FILL, stroke: null });
-hatchPolygon(framePts, 45, 0.15, {
-  stroke: C_BLUE,
-  width: 0.35,
-  strokeOpacity: 0.72
-});
-hatchPolygon(framePts, -45, 0.15, {
-  stroke: C_BLUE,
-  width: 0.35,
-  strokeOpacity: 0.55
-});
-polygon(framePts, { fill: null, stroke: C_BLACK, width: 1.0, join: "round" });
+// --- Frecce e linee di richiamo (Livello 5) ---
+arrow([0, 0], polar(R_TRAFERRO, -101), { ...ARROW_OPTS, stroke: COL_RED });
 
-// --- Livello 2-3: cave, contorni principali, albero e chiavetta ---
-const V_NECK = 0.085;
-const THETA_NECK = deg(Math.asin(V_NECK / R_STAT_IN));
-const U0 = Math.sqrt(R_STAT_IN * R_STAT_IN - V_NECK * V_NECK);
+const pToothR = polar(1.42, -82.5);
+arrow([-0.88, -2.48], pToothR, { ...ARROW_OPTS, stroke: COL_RED });
 
-for (const a of STAT_SLOTS) {
-  drawStatorSlot(a, V_NECK, U0, 2.21, 2.27, 0.165, 2.91, 0.255, 3.01, 0.10);
-}
-for (let i = 0; i + 1 < STAT_SLOTS.length; i++) {
-  arc(0, 0, R_STAT_IN, STAT_SLOTS[i] + THETA_NECK, STAT_SLOTS[i + 1] - THETA_NECK, {
-    stroke: C_BLACK,
-    width: 1.0
-  });
-}
-arc(0, 0, R_STAT_OUT, -90, 90, { stroke: C_BLACK, width: 1.0 });
+const pSlotR = polar(1.32, -75);
+arrow([0.85, -3.34], pSlotR, { ...ARROW_OPTS, stroke: COL_BLUE });
 
-arc(0, 0, R_ROT_OUT, -90, 90, { stroke: C_BLACK, width: 1.0 });
-for (const a of ROT_SLOTS) {
-  drawRotorSlot(a);
-}
+const pCrownS = polar(2.86, 68);
+line([-0.20, 3.12], pCrownS, { width: 0.7, stroke: "black" });
+circle(pCrownS, 0.04, { fill: "black", stroke: null });
 
-rect(-KEY_HW, R_SHAFT - 0.06, 2 * KEY_HW, 0.06 + KEY_OUT, {
-  fill: C_SHAFT,
-  stroke: C_BLACK,
-  width: 0.9
-});
-circle(0, 0, R_SHAFT, { fill: C_SHAFT, stroke: C_BLACK, width: 1.0 });
+const pCrownR = polar(0.88, 56);
+line([-0.20, 1.02], pCrownR, { width: 0.7, stroke: "black" });
+circle(pCrownR, 0.04, { fill: "black", stroke: null });
 
-// --- Livello 4: assi e arco traferro ---
-line([0, -3.75], [0, 3.80], { stroke: C_BLACK, width: 0.5, dash: "dash-dotted" });
-line([-1.15, 0], [4.75, 0], { stroke: C_BLACK, width: 0.5, dash: "dash-dotted" });
-arc(0, 0, R_GAP, -90, -110, { stroke: C_BLACK, width: 0.5, dash: "dash-dotted" });
+const pSlotS = polar(2.15, -90 + dThetaS);
+const pSlotSLbl = [2.42, -2.90];
+line(pSlotSLbl, pSlotS, ST_LEADER_BLUE);
+circle(pSlotS, 0.045, { fill: COL_BLUE, stroke: null });
 
-// --- Livello 5: frecce e linee di richiamo ---
-const arrowOpts = (c) => ({ stroke: c, width: 0.9, headSize: 0.14, headAngle: 24 });
+const pToothS = polar(2.12, -90 + 1.5 * dThetaS);
+const pToothSLbl = [3.15, -2.18];
+line(pToothSLbl, pToothS, ST_LEADER_RED);
+circle(pToothS, 0.045, { fill: COL_RED, stroke: null });
 
-arrow([0, 0], polar(R_GAP, -102), arrowOpts(C_RED));
-arrow([-0.85, -2.80], [0.24, -1.80], arrowOpts(C_RED));
-arrow([1.75, -3.75], polar(1.70, -54), arrowOpts(C_BLUE));
+// --- Etichette (Livello 6) ---
+label("Albero", [0, 0.24], { anchor: "center", size: 9, color: "black" });
+label("Corona statore", [-0.26, 3.12], { anchor: "left", size: 9, color: "black" });
+label("Corona rotore", [-0.26, 1.02], { anchor: "left", size: 9, color: "black" });
 
-const pDenteStat = polar(2.52, -25.714);
-line(pDenteStat, [3.65, -1.75], { stroke: C_RED, width: 0.9 });
-circle(pDenteStat, 0.055, { fill: C_RED, stroke: null });
+label("Carcassa", [3.28, 3.34], { anchor: "right", size: 9, color: COL_BLUE });
+label("alettata", [3.28, 2.97], { anchor: "right", size: 9, color: COL_BLUE });
 
-const pCavaStat = polar(2.56, -38.571);
-line(pCavaStat, [3.25, -2.75], { stroke: C_BLUE, width: 0.9 });
-circle(pCavaStat, 0.055, { fill: C_BLUE, stroke: null });
+label("Raggio", [-0.36, -0.92], { anchor: "left", size: 9, color: "black" });
+label("traferro", [-0.36, -1.29], { anchor: "left", size: 9, color: "black" });
 
-line([0.45, 3.26], [-0.14, 3.26], { stroke: C_BLACK, width: 0.55 });
-circle([0.45, 3.26], 0.045, { fill: C_BLACK, stroke: null });
+label("Dente", [-0.94, -2.52], { anchor: "left", size: 9, color: COL_RED });
+label("rotore", [-0.94, -2.89], { anchor: "left", size: 9, color: COL_RED });
 
-line([0.42, 1.22], [-0.14, 1.22], { stroke: C_BLACK, width: 0.55 });
-circle([0.42, 1.22], 0.045, { fill: C_BLACK, stroke: null });
+label("Cava rotore", [0.85, -3.44], { anchor: "below", size: 9, color: COL_BLUE });
 
-line([-0.45, 0.25], [-1.00, 0.36], { stroke: C_BLACK, width: 0.55 });
-circle([-0.45, 0.25], 0.045, { fill: C_BLACK, stroke: null });
+label("Cava", [2.48, -2.82], { anchor: "right", size: 9, color: COL_BLUE });
+label("statore", [2.48, -3.19], { anchor: "right", size: 9, color: COL_BLUE });
 
-// --- Livello 6: etichette ---
-label("Corona statore", [-0.22, 3.26], { anchor: "left", size: 9, color: C_BLACK });
-label("Corona rotore", [-0.22, 1.22], { anchor: "left", size: 9, color: C_BLACK });
-label("Albero", [-1.08, 0.36], { anchor: "left", size: 9, color: C_BLACK });
-
-label("Raggio", [-0.55, -1.24], { anchor: "left", size: 9, color: C_RED });
-label("traferro", [-0.55, -1.54], { anchor: "left", size: 9, color: C_RED });
-
-label("Dente", [-0.95, -2.85], { anchor: "left", size: 9, color: C_RED });
-label("rotore", [-0.95, -3.15], { anchor: "left", size: 9, color: C_RED });
-
-label("Cava rotore", [1.75, -3.86], { anchor: "below", size: 9, color: C_BLUE });
-
-label("Cava", [3.35, -2.60], { anchor: "right", size: 9, color: C_BLUE });
-label("statore", [3.35, -2.90], { anchor: "right", size: 9, color: C_BLUE });
-
-label("Dente", [3.75, -1.60], { anchor: "right", size: 9, color: C_RED });
-label("statore", [3.75, -1.90], { anchor: "right", size: 9, color: C_RED });
-
-label("Carcassa", [3.52, 3.92], { anchor: "right", size: 9, color: C_BLUE });
-label("con alettatura", [3.52, 3.62], { anchor: "right", size: 9, color: C_BLUE });
+label("Dente", [3.22, -2.06], { anchor: "right", size: 9, color: COL_RED });
+label("statore", [3.22, -2.43], { anchor: "right", size: 9, color: COL_RED });
 ```)

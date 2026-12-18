@@ -3,70 +3,67 @@
 
 = Macchina asincrona
 
-La *macchina asincrona* (o *a induzione*) è il motore elettrico più diffuso in ambito industriale e opera grazie all'interazione fra il campo magnetico rotante statorico e le correnti da esso indotte nel rotore.
+La macchina asincrona (*macchina a induzione*) sfrutta il campo magnetico rotante prodotto dallo statore trifase per indurre f.e.m. e correnti nel rotore; la loro interazione genera la coppia motrice solo quando la velocità rotorica differisce da quella del campo.
 
-== Struttura costruttiva e collegamenti
+== Struttura e collegamenti
 
-Statore fisso e rotore interno sono cilindrici, coassiali e separati da un sottile traferro; entrambi i nuclei sono pacchi di lamierini ferromagnetici a grani non orientati (poiché il flusso ruota nello spazio), alloggiati in una carcassa alettata.
+La macchina ha geometria cilindrica a rotore interno, nucleo laminato a *grani non orientati* (poiché il flusso ruota continuamente) e traferro radiale ridotto.
 
 #figrid(
+  columns: (1.2fr, 0.8fr),
   [
-    Sul traferro si affacciano le *cave* per gli avvolgimenti, separate dai *denti*, mentre le parti anulari esterne costituiscono le *corone* (o *gioghi*). Lo statore porta un avvolgimento trifase distribuito a $p$ coppie polari; il pacco rotorico è calettato sull'albero massiccio.
+    Lo *statore*, in carcassa alettata, ospita nelle cave un avvolgimento trifase distribuito in rame, separato dal *rotore* laminato (calettato sull'albero) tramite il traferro. Il rotore può essere:
+    - *avvolto*: trifase con stesso numero di coppie polari $p$ dello statore, accessibile tramite tre anelli e spazzole (grandi potenze e modello didattico);
+    - *a gabbia di scoiattolo*: sbarre in alluminio pressofuso cortocircuitate da anelli frontali; senza contatti striscianti, economico e robusto, è il più diffuso.
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c8-p1-01.typ") /* figura sorgenti-c8-p1-01, pagina 3: Sezione trasversale di mezza macchina asincrona: tenere corona statore, carcassa con alett */
+    #fig-safe(include "../../figs/sorgenti-c8-p1-01.typ") /* figura sorgenti-c8-p1-01, pagina 12: Sezione trasversale schematica di mezza macchina asincrona: carcassa alettata, corona stat */
   ],
 )
 
-Il rotore può essere *avvolto* (avvolgimento trifase con lo stesso $p$ dello statore, accessibile tramite tre anelli e spazzole; usato per grandi potenze e in didattica) oppure *a gabbia di scoiattolo* (sbarre in alluminio pressofuso cortocircuitate da due anelli frontali; economico, robusto e senza contatti striscianti). Le cave rotoriche sono inclinate assialmente di circa un passo cava (*skewing*) per limitare le oscillazioni di coppia (_ripple_) dovute alla dentatura.
-
-#figrid(
-  [
-    I sei capi delle fasi statoriche ($U_1, V_1, W_1$ e $U_2, V_2, W_2$) fanno capo alla morsettiera per il collegamento a *stella* ($Y$, tensione di fase $V \/ sqrt(3)$) o a *triangolo* ($Delta$, tensione di fase $V$). Un motore da $230 "V"$ di fase opera così sia a $400 "V"$ ($Y$) sia a $230 "V"$ ($Delta$).
-  ],
-  [
-    #fig-safe(include "../../figs/sorgenti-c8-p1-02.typ") /* figura sorgenti-c8-p1-02, pagina 16: Morsettiera trifase a 6 morsetti su due file (U1, V1, W1 in alto; W2, U2, V2 in basso): in */
-  ],
-  columns: (1.25fr, 0.75fr),
-)
+Le cave rotoriche sono inclinate assialmente (*skewing*, circa un passo cava) per *limitare le oscillazioni di coppia*. I sei morsetti di statore ($U_1 - U_2$, $V_1 - V_2$, $W_1 - W_2$) consentono il collegamento a *stella* ($Y$, tensione di fase $V \/ sqrt(3)$) o a *triangolo* ($Delta$, tensione di fase $V$): un motore $230 "V" (Delta) \/ 400 "V" (Y)$ mantiene così la tensione di fase nominale di $230 "V"$.
 
 == Principio di funzionamento e scorrimento
 
-Alimentando lo statore con una terna simmetrica di tensioni a frequenza $f$ ($omega = 2 pi f$), il campo magnetico al traferro ruota alla *velocità di sincronismo*:
-$ Omega_s = omega / p, quad n_s = (60 f) / p $
-A $50 "Hz"$ essa vale $3000 "rpm"$ ($p = 1$, $2$ poli), $1500 "rpm"$ ($p = 2$, $4$ poli), $1000 "rpm"$ ($p = 3$, $6$ poli) e $750 "rpm"$ ($p = 4$, $8$ poli). Analizziamo per gradi una macchina a rotore avvolto.
+Studiamo un rotore avvolto #ipotesi[con statore alimentato da terna simmetrica a frequenza $f$ e pulsazione $omega = 2 pi f$] in tre passi.
 
-*Rotore fermo a fasi aperte.* Con $Omega = 0$ e rotore aperto non circolano correnti rotoriche e lo statore assorbe la sola corrente magnetizzante. Il flusso utile di picco $Phi_u$ induce su entrambi gli avvolgimenti f.e.m. trasformatoriche di pulsazione $omega$, pari a $E_s = 4.44 N_s^* f Phi_u$ ed $E_r = 4.44 N_r^* f Phi_u$: la macchina equivale a un *trasformatore trifase a vuoto* con rapporto $E_s \/ E_r = N_s^* \/ N_r^*$.
+*1. Rotore fermo ($s = 1$) e fasi aperte.* Non circolano correnti nel rotore; lo statore assorbe la sola corrente magnetizzante e la macchina equivale a un *trasformatore trifase a vuoto*. Il flusso utile rotante di picco $hat(Phi)_u$ induce f.e.m. a frequenza $f$:
+$ overline(E)_s = j 4.44 N_s^* f hat(Phi)_u, quad overline(E)_r = j 4.44 N_r^* f hat(Phi)_u, quad E_s / E_r = N_s^* / N_r^* $
+con $N_s^*$ e $N_r^*$ spire equivalenti di statore e rotore.
 
-*Rotore in movimento a fasi aperte.* Se il rotore ruota a velocità $Omega$ nel verso del campo, si definisce lo *scorrimento*:
+*2. Rotore in movimento e fasi aperte.* Il campo statorico ruota alla *velocità di sincronismo* $Omega_s = omega / p$, ovvero $n_s = 60 f / p$ (a $50 "Hz"$: $3000 "rpm"$ per $p = 1$, cioè $2$ poli; $1500 "rpm"$ per $p = 2$; $1000 "rpm"$ per $p = 3$; $750 "rpm"$ per $p = 4$). Alla velocità rotorica $Omega$ ($n$ in $"rpm"$), si definisce lo *scorrimento*:
 $ s = (Omega_s - Omega) / Omega_s = (n_s - n) / n_s $
-con $s = 1$ a rotore fermo e $s = 0$ al sincronismo. Da motore a carico $s$ è piccolo ($2%$–$5%$): così $2940 "rpm"$ a $50 "Hz"$ corrisponde a $n_s = 3000 "rpm"$ ($2$ poli). La pulsazione elettrica vista dal rotore è $p (Omega_s - Omega) = s omega$ (frequenza $f_r = s f$), quindi $E_r = 4.44 N_r^* s f Phi_u$.
+con $s = 0$ al sincronismo ($Omega = Omega_s$) e $s = 1$ a rotore fermo ($Omega = 0$). La velocità relativa $Omega_"sc" = Omega_s - Omega$ dà pulsazione elettrica rotorica $p Omega_"sc" = s omega$ (frequenza $f_r = s f$), quindi:
+$ overline(E)_r = j s omega overline(lambda)_r = j 4.44 N_r^* s f hat(Phi)_u $
+La f.e.m. rotorica si annulla per $s = 0$. Un motore a $50 "Hz"$ che gira a carico a $2940 "rpm"$ lavora appena sotto $3000 "rpm"$ e ha quindi $p = 1$ ($2$ poli).
 
-*Rotore in cortocircuito.* Per $s != 0$ le f.e.m. rotoriche generano correnti trifase di frequenza $s f$ (pulsazione $s omega$). La loro f.m.m. ruota a $s omega \/ p = s Omega_s$ rispetto al rotore e quindi a $Omega + s Omega_s = Omega_s$ rispetto allo statore: campo statorico e f.m.m. rotorica sono sincroni e producono coppia continua per la legge di Lorentz. #ipotesi[Al sincronismo ($Omega = Omega_s$, $s = 0$) f.e.m., correnti rotoriche e coppia sono nulle]: il rotore gira a $Omega_s$ solo se trascinato dall'esterno.
+*3. Rotore in movimento con fasi in cortocircuito.* Per $s != 0$ le f.e.m. rotoriche generano correnti simmetriche di frequenza $s f$, *proporzionale allo scorrimento*. La f.m.m. rotorica ruota a $s omega / p$ rispetto al rotore e dunque, rispetto allo statore, a:
+$ Omega + (s omega) / p = Omega + (omega - p Omega) / p = omega / p = Omega_s $
+Campo statorico e f.m.m. rotorica sono *sincroni* a $Omega_s$ e generano (forza di Lorentz) una coppia continua per ogni $Omega != Omega_s$. Al sincronismo ($s = 0$) f.e.m. e correnti rotoriche si annullano e non si produce coppia: il rotore gira sincrono solo se trascinato.
 
 == Circuito equivalente monofase
 
-In analogia con il trasformatore, statore (pulsazione $omega$) e rotore (pulsazione $s omega$) hanno resistenze $R_s$, $R_r$, induttanze di dispersione $L_(d s)$, $L_(d r)$ (flussi che non attraversano il traferro) e induttanza di magnetizzazione $L_m$. Riportando il rotore alle spire di statore con $t = N_s^* \/ N_r^*$ si ha $overline(E)'_r = s overline(E)_s$, $R'_r = t^2 R_r$ e $L'_(d r) = t^2 L_(d r)$. Dividendo per $s$ tensioni e impedenze rotoriche, i circuiti diventano isofrequenziali a parità di $overline(I)'_r$:
-$ overline(I)'_r = (s overline(E)_s) / (R'_r + j s omega L'_(d r)) = overline(E)_s / (R'_r / s + j X'_r) $
-con $X'_r = omega L'_(d r)$.
+Per analogia con il trasformatore, lo statore ha $R_s$, $X_s = omega L_(d s)$ e ramo trasversale ($X_m = omega L_m$), mentre il rotore in cortocircuito ha $R_r$ e $s omega L_(d r)$ a pulsazione $s omega$. Riportando il rotore alle spire statoriche ($N_s^* / N_r^*$) si ha $overline(E)'_r = s overline(E)_s$, $R'_r = R_r (N_s^* / N_r^*)^2$ e $X'_r = omega L_(d r) (N_s^* / N_r^*)^2$. Dividendo per $s$ tensione e impedenza rotoriche si rendono isofrequenziali i due circuiti senza alterare la corrente:
+$ overline(I)'_r = (s overline(E)_s) / (R'_r + j s X'_r) = overline(E)_s / (R'_r / s + j X'_r), quad R'_r / s = R'_r + R'_r (1 - s) / s $
+Eliminato il trasformatore ideale, $R'_r / s$ assorbe l'intera potenza al traferro: $R'_r$ rappresenta le perdite Joule rotoriche e $R'_r (1 - s) / s$ la potenza elettromeccanica convertita.
 
 #figrid(
   [
-    Eliminato il trasformatore ideale, si scompone $R'_r \/ s = R'_r + R'_r (1 - s) \/ s$, dove $R'_r$ modella le perdite Joule di rotore e $R'_r (1 - s) \/ s$ la potenza elettrica convertita in meccanica. Nel circuito completo compare $R_"fe"$ in parallelo a $X_m = omega L_m$ per le perdite nel ferro di statore (quelle di rotore sono trascurabili a carico perché $s f << f$).
+    Il circuito completo include $R_"fe"$ in parallelo a $X_m$ per le perdite nel ferro di statore; #ipotesi[le perdite nel ferro di rotore si trascurano] perché allo scorrimento nominale ($s approx 3% - 5%$) si ha $s f << f$. Per la presenza del traferro, la corrente magnetizzante $I_m$ è minore ma *significativa* rispetto a $I_N$ ($30% - 60%$).
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c8-p1-03.typ") /* figura sorgenti-c8-p1-03, pagina 58: Circuito equivalente monofase completo a T della macchina asincrona: a sinistra tensione d */
+    #fig-safe(include "../../figs/sorgenti-c8-p1-02.typ") /* figura sorgenti-c8-p1-02, pagina 58: Circuito equivalente monofase completo della macchina asincrona: tensione di fase V_s, cor */
   ],
 )
 
-#nota-attenzione(titolo: "Attenzione — Corrente di magnetizzazione e ramo trasversale")[
-  Per la presenza del traferro, la corrente di magnetizzazione $I_m$ è minore della corrente nominale ma significativa ($30%$–$60%$ di $I_N$), ben maggiore che nel trasformatore: la caduta su $R_s$ e $X_s$ a vuoto non è trascurabile e il ramo trasversale non va spostato a monte.
+#nota-attenzione(titolo: "Attenzione — Traferro e resistenza fittizia")[
+  Poiché $I_m$ vale il $30% - 60%$ di $I_N$, la caduta su $R_s$ e $X_s$ a vuoto non è trascurabile e non si può spostare il ramo trasversale ai morsetti di ingresso. Inoltre, $R'_r / s$ assorbe tutta la potenza al traferro, non solo quella meccanica.
 ]
 
-Lo stesso circuito vale per il rotore a gabbia, equivalente a un avvolgimento trifase riportato a statore.
+Il circuito equivalente si estende direttamente al rotore a gabbia.
 
 #nota-esame(titolo: "Quiz d'esame")[
-  - *91.* La corrente di magnetizzazione $I_m$ di una macchina asincrona è: → _Minore, ma significativa rispetto alla corrente nominale_;
-  - *93.* In un motore asincrono, per le correnti di rotore è valida la seguente affermazione: → _Hanno frequenza proporzionale allo scorrimento_;
-  - *96.* Una macchina asincrona alimentata da rete alla tensione nominale e frequenza di $50 "Hz"$, se lavora da motore e ruota a carico a $2940 "rpm"$, ha: → _2 poli_.
+  - *91.* La corrente di magnetizzazione $I_m$ di una macchina asincrona è: → _minore, ma significativa rispetto alla corrente nominale_;
+  - *93.* In un motore asincrono, per le correnti di rotore è valida la seguente affermazione: → _hanno frequenza proporzionale allo scorrimento_;
+  - *96.* Una macchina asincrona alimentata alla tensione nominale e a $50 "Hz"$, se lavora da motore a carico a $2940 "rpm"$, ha: → _2 poli_.
 ]
