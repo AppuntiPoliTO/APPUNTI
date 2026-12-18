@@ -34,7 +34,7 @@ $ Delta theta (t) = Delta theta_0 e^(-t \/ tau_"th") + Delta theta_"reg" (1 - e^
 Da temperatura ambiente ($theta_0 = theta_a$, cioè $Delta theta_0 = 0$) si ha:
 $ theta (t) = theta_a + R_"th" P_d (1 - e^(-t \/ tau_"th")) $
 
-#img-flag("me-c6-p1-02", pagina: 21, src: "page_20_chart_4.jpg", kind: "diagram", caption: [Andamento percentuale di $Delta theta (t)$ durante il riscaldamento in servizio continuo S1.], desc: "Grafico cartesiano del riscaldamento esponenziale con asse orizzontale t e asse verticale Delta theta %. Curva rossa crescente da 0 fino all'asintoto orizzontale tratteggiato al 100% con etichetta $Delta theta_regime = R_th P_d$. Linee tratteggiate evidenziano ($tau_th$, 63%), ($3 tau_th$, 95%) e ($5 tau_th$, 99%). Assi, tacche e formule pulite.")
+#include "me-c6-p1-02"
 
 A $t = tau_"th"$ la sovratemperatura raggiunge il $63%$ del valore asintotico: dal profilo termico di una macchina avviata da temperatura ambiente in servizio S1 si può quindi stimare la *costante di tempo termica* $tau_"th"$. Per $t > 5 tau_"th"$ si supera il $99%$ e si raggiunge la *temperatura di regime termico* $theta_"reg" = theta_a + R_"th" P_d$, limite termico in servizio S1 ($theta_"reg" <= theta_"max"$). Valori tipici di $tau_"th"$ vanno da decine di minuti a poche ore e si riducono con ventilazione forzata.
 
