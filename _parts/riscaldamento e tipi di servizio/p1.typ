@@ -50,7 +50,7 @@ La norma CEI EN 60034-1 definisce nove tipi di servizio riferiti a $theta_a = 40
   $ P_(u "S2") = P_(u "S1") / (1 - e^(-Delta t_"ON" \/ tau_"th")) > P_(u "S1") $
 - *Servizio S3 (intermittente periodico)*: cicli di periodo $T_C = Delta t_P + Delta t_R$ con carico $Delta t_P < 5 tau_"th"$ e riposo $Delta t_R < 5 tau_"th"$ (senza ritorno a $theta_a$), e *duty cycle* $delta = Delta t_P \/ T_C$. Grazie alle pause, la potenza erogabile è *superiore* a quella continuativa S1 (si calcola imponendo a sistema i due tratti esponenziali ON/OFF con picco pari a $theta_"max"$).
 
-#fig-safe(include "../../figs/me-c6-p1-03.typ", caption: [Profili qualitativi di potenza $P (t)$ e temperatura $theta (t)$ nei servizi normalizzati S1 (continuo), S2 (durata limitata con ritorno a $theta_a$) e S3 (intermittente periodico senza ritorno a $theta_a$).])
+#figure(include "../../figs/me-c6-p1-03.typ")
 
 - *Servizi S4 e S5*: intermittenti periodici con avviamenti ($Delta t_D$, S4) e frenature elettriche ($Delta t_F$, S5); duty cycle $(Delta t_D + Delta t_P) \/ T_C$ e $(Delta t_D + Delta t_P + Delta t_F) \/ T_C$.
 - *Servizi S6, S7 e S8*: ininterrotti periodici senza pause; S6 alterna carico e marcia a vuoto, S7 include avviamenti e frenature ($delta = 1$), S8 varia carico e velocità in modo correlato.
