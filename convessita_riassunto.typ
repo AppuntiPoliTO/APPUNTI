@@ -108,7 +108,7 @@ Va però notato che la convessità locale in un *unico* punto è più debole di 
 == Convessità e concavità globale
 // ============================================================
 
-Passiamo ora alla definizione *globale* su un intervallo $I$: qui *non si richiede nemmeno la derivabilità di $f$*, perché l'idea è puramente geometrica e coinvolge soltanto le corde che uniscono coppie di punti del grafico. Ad esempio anche $f(x) = |x|$ (che ha uno spigolo in $0$) è globalmente convessa su tutto $RR$, perché qualsiasi segmento che unisce due punti del suo grafico non scende mai al di sotto della spezzata.
+Passiamo ora alla definizione *globale* su un intervallo $I$: qui *non si richiede nemmeno la derivabilità di $f$*, perché l'idea è puramente geometrica e coinvolge soltanto le corde che uniscono coppie di punti del grafico. Ad esempio anche $f(x) = |x|$ (che ha un punto angoloso in $0$) è globalmente convessa su tutto $RR$, perché qualsiasi segmento che unisce due punti del suo grafico non scende mai al di sotto della spezzata.
 
 #domanda-esame(numero: 25)[Dare la definizione di funzione convessa (e concava) su un intervallo $I$, enunciare la caratterizzazione tramite la derivata prima e dimostrare il criterio della derivata seconda.]
 
@@ -159,7 +159,7 @@ Da questa proprietà (*disuguaglianza della tangente*) seguono disuguaglianze im
   _(Per la concavità valgono le disuguaglianze opposte e $f'$ è decrescente.)_
 ]
 
-Combinando il punto 2 del Teorema 4.2.1 con il test di monotonia applicato alla funzione $f'$, segue immediatamente il criterio operativo usato negli studi di funzione: studiare il segno della derivata seconda $f''$ su $I$!
+Combinando il punto 2 del Teorema 4.2.1 con il test di monotonia applicato alla funzione $f'$, segue immediatamente il criterio operativo usato negli studi di funzione: studiare il segno della derivata seconda $f''$ su $I$.
 
 #block(breakable: false)[
   *Teorema 4.2.2 (Criterio della derivata seconda globale).* Sia $f$ #ipotesi[derivabile due volte su un intervallo aperto $I$].

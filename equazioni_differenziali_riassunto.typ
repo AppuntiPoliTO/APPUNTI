@@ -97,7 +97,7 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
       plus.minus [(2/3)(t - k)]^(3/2) & "se" t > k
     )
   $
-  restano di classe $C^1$ nel punto di raccordo $t = k >= 0$ (dove la derivata destra vale $0 = root(3, 0)$), soddisfano l'equazione ovunque e verificano la condizione iniziale $psi_(1,2)^k (0) = 0$: esistono dunque *infinite soluzioni* distinte per lo stesso dato iniziale!
+  restano di classe $C^1$ nel punto di raccordo $t = k >= 0$ (dove la derivata destra vale $0 = root(3, 0)$), soddisfano l'equazione ovunque e verificano la condizione iniziale $psi_(1,2)^k (0) = 0$: esistono dunque *infinite soluzioni* distinte per lo stesso dato iniziale.
 
   #align(center)[
     #include "figs/equazioni_differenziali_riassunto/equazioni_differenziali_riassunto-fig02.typ"
@@ -105,7 +105,7 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
   #dida[Pennello di Peano per $y' = root(3, y)$ con $y(0) = 0$: dall'equilibrio $y equiv 0$ si staccano infinite curve soluzioni in ogni istante $t = k >= 0$.]
 ]
 
-Geometricamente, questa patologia chiarisce il ruolo dell'ipotesi di lipschitzianità: in un problema ben posto come $y' = y$ oppure $y' = y(1 - y)$, le soluzioni costanti (i punti di equilibrio) fungono da *traiettorie non attraversabili* nel piano $(t, y)$: nessuna traiettoria partita con dato iniziale $y(t_0) != overline(y)$ può mai toccare o attraversare in tempo finito la retta $y = overline(y)$, altrimenti nello stesso punto passerebbero due soluzioni distinte violando l'unicità di Picard-Lindelöf. Tale vincolo di non intersezione permette di studiare qualitativamente monotonia e limitatezza delle soluzioni ancora prima di integrare l'equazione!
+Geometricamente, questa patologia chiarisce il ruolo dell'ipotesi di lipschitzianità: in un problema ben posto come $y' = y$ oppure $y' = y(1 - y)$, le soluzioni costanti (i punti di equilibrio) fungono da *traiettorie non attraversabili* nel piano $(t, y)$: nessuna traiettoria partita con dato iniziale $y(t_0) != overline(y)$ può mai toccare o attraversare in tempo finito la retta $y = overline(y)$, altrimenti nello stesso punto passerebbero due soluzioni distinte violando l'unicità di Picard-Lindelöf. Tale vincolo di non intersezione permette di studiare qualitativamente monotonia e limitatezza delle soluzioni ancora prima di integrare l'equazione.
 
 === Teoremi di esistenza, unicità e intervallo massimale
 
@@ -237,7 +237,7 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
 
 Un'equazione differenziale ordinaria del primo ordine in forma normale $y' = f(x, y)$ si dice *autonoma* quando il secondo membro *non dipende esplicitamente dalla variabile indipendente $x$*, ossia ha la forma $y' = h(y)$ con $h : J -> RR$.
 
-#dimostrazione(titolo: "Dimostrazione (invarianza per traslazione delle EDO autonome)")[
+#dimostrazione(titolo: "Dimostrazione (invarianza per traslazione delle EDO autonome)", breakable: false)[
   Sia $y : I -> J$ una soluzione di $y' = h(y)$ sull'intervallo aperto $I$, e fissiamo $k in RR$.
 
   1. *Dominio e derivabilità di $y_k$:* definiamo la funzione traslata $y_k (x) = y(x + k)$ sull'intervallo traslato:
@@ -291,7 +291,7 @@ Sia $A(t) = integral a(t) dif t$ una qualsiasi primitiva di $a(t)$ su $I$:
    Imponendo $y(t_0) = y_0$ si trova subito la formula chiusa $y(t) = y_0 e^(-(A(t) - A(t_0)))$.
 2. *Equazione completa* $y' + a(t) y = b(t)$: applicando il metodo della *variazione delle costanti arbitrarie* (cercando una soluzione della forma $y(t) = C(t) e^(-A(t))$ dove la costante $C$ diventa una funzione incognita $C(t)$), si ottiene l'*integrale generale della completa*:
    $ y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t = C e^(-A(t)) + y_p (t) quad (C in RR), $
-   che mostra la struttura fondamentale *integrale generale dell'omogenea associata + una soluzione particolare $y_p (t)$*. _(Attenzione al segno: se l'equazione è scritta nella forma $y' = a(t) y + b(t)$ anziché $y' + a(t) y = b(t)$, i segni davanti ad $A(t)$ si invertono!)_
+   che mostra la struttura fondamentale *integrale generale dell'omogenea associata + una soluzione particolare $y_p (t)$*. _(Attenzione al segno: se l'equazione è scritta nella forma $y' = a(t) y + b(t)$ anziché $y' + a(t) y = b(t)$, i segni davanti ad $A(t)$ si invertono.)_
 
 #dimostrazione(titolo: "Dimostrazione (Omogenea, variazione delle costanti e unicità)", breakable: false)[
   1. *Equazione omogenea ($b equiv 0$):* per $y != 0$, separando le variabili si ottiene:

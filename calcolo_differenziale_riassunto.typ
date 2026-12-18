@@ -334,7 +334,7 @@ Intuitivamente, se $f$ ha in un punto interno $x_0$ un massimo locale e ammette 
   $
 ]
 
-#dimostrazione(titolo: "Dimostrazione (Teorema di Fermat)")[
+#dimostrazione(titolo: "Dimostrazione (Teorema di Fermat)", breakable: false)[
   Supponiamo che $x_0$ sia punto di massimo locale: poiché $x_0$ è interno ad $I$, esiste $B(x_0) subset.eq I$ tale che:
   $
     f(x) - f(x_0) <= 0 quad forall x in B(x_0).
@@ -402,7 +402,7 @@ Tutte e tre le ipotesi sono indispensabili:
 ]
 #dida[Teorema di Rolle: a quote iniziali e finali uguali corrisponde almeno una tangente orizzontale interna.]
 
-#dimostrazione(titolo: "Dimostrazione (Teorema di Rolle)")[
+#dimostrazione(titolo: "Dimostrazione (Teorema di Rolle)", breakable: false)[
   Poiché $f$ è continua sul compatto $[a, b]$, per il Teorema di Weierstrass esistono due punti $x_m, x_M in [a, b]$ rispettivamente di minimo e massimo assoluti per $f$. Distinguiamo due casi:
 
   - *Caso 1 ($f$ costante su $[a, b]$):* se $f(x_m) = f(x_M)$, allora il minimo e il massimo coincidono e quindi $f$ è costante su $[a, b]$; ne segue $f'(c) = 0$ per qualsiasi punto interno $c in (a, b)$.
@@ -661,7 +661,7 @@ Ad esempio, $f(x) = x^2 sin(1/x)$ (estesa con $f(0) = 0$) è derivabile ovunque 
   Sia $f(x) = x |x|$. Allora $f'(x) = 2x$ per $x >= 0$ e $f'(x) = -2x$ per $x < 0$ (continua in $0$ con $f'(0) = 0$, quindi $f in C^1 (RR)$). Tuttavia per $x != 0$ si ha $f''(x) = 2$ se $x > 0$ e $f''(x) = -2$ se $x < 0$, quindi $f''$ ha un salto in $x = 0$ e $f$ non è derivabile due volte in $0$ ($f in.not C^2 (RR)$).
 ]
 
-Nelle prove scritte compare spesso il problema inverso: determinare i parametri reali affinché una funzione definita a tratti appartenga a $C^1 (RR)$. Occorrono *due* condizioni nel punto di raccordo $x_0$: prima si impone la continuità, poi (solo *dopo* aver garantito la continuità!) si eguagliano i limiti destro e sinistro di $f'(x)$ tramite il Teorema del tappabuchi.
+Nelle prove scritte compare spesso il problema inverso: determinare i parametri reali affinché una funzione definita a tratti appartenga a $C^1 (RR)$. Occorrono *due* condizioni nel punto di raccordo $x_0$: prima si impone la continuità, poi (solo *dopo* aver garantito la continuità.) si eguagliano i limiti destro e sinistro di $f'(x)$ tramite il Teorema del tappabuchi.
 
 Ad esempio, per
 $

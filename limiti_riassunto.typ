@@ -413,17 +413,19 @@ A differenza del Primo teorema del confronto — che richiede come ipotesi l'esi
 
 #domanda-esame(numero: 2, tag: [Esami 2017/18 · 22/01/2025])[Enunciare e dimostrare il Teorema del confronto (dei due carabinieri) nel caso di limite finito, ed enunciare la versione per il limite $+infinity$.]
 
-*Teorema 1.6.2 (dei due carabinieri).* Siano $f, g, h : A -> RR$ e $xbar in Rbar$ punto di accumulazione di $A$. Supponiamo che:
-1. esistano #ipotesi[uguali] i limiti delle funzioni «esterne»:
-   $
-     lim_(x -> xbar) f(x) = lim_(x -> xbar) h(x) = ell in Rbar;
-   $
-2. esista $B(xbar)$ tale che $forall x in B(xbar) inter A without {xbar}$ si abbia $f(x) <= g(x) <= h(x)$.
+#block(breakable: false)[
+  *Teorema 1.6.2 (dei due carabinieri).* Siano $f, g, h : A -> RR$ e $xbar in Rbar$ punto di accumulazione di $A$. Supponiamo che:
+  1. esistano #ipotesi[uguali] i limiti delle funzioni «esterne»:
+     $
+       lim_(x -> xbar) f(x) = lim_(x -> xbar) h(x) = ell in Rbar;
+     $
+  2. esista $B(xbar)$ tale che $forall x in B(xbar) inter A without {xbar}$ si abbia $f(x) <= g(x) <= h(x)$.
 
-Allora:
-$
-  exists lim_(x -> xbar) g(x) = ell.
-$
+  Allora:
+  $
+    exists lim_(x -> xbar) g(x) = ell.
+  $
+]
 _(Caso $+infinity$: se $g(x) >= f(x)$ in $B(xbar) inter A without {xbar}$ e $lim_(x -> xbar) f(x) = +infinity$, allora $lim_(x -> xbar) g(x) = +infinity$.)_
 
 #dimostrazione(titolo: "Dimostrazione (caso finito)")[

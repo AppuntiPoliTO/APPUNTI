@@ -80,7 +80,7 @@ $
 $
 Inoltre *l'ordine di $forall$ ed $exists$ non è commutativo*: $exists y forall x, P(x, y)$ (uno stesso $y$ vale per tutti gli $x$) è molto più forte di $forall x exists y, P(x, y)$ (dove $y$ può dipendere da $x$; ad esempio $forall x in RR, exists y in RR : y > x$ è vera, mentre $exists y in RR : forall x in RR, y > x$ è falsa).
 
-#nota-esame(titolo: [Negare una definizione $epsilon$-$delta$])[
+#nota-metodo(titolo: [Negare una definizione $epsilon$-$delta$])[
   Per negare una condizione quantificata come $forall epsilon > 0, space exists delta > 0 : forall x in A, space (dots ==> |f(x) - ell| < epsilon)$, si convertono in sequenza tutti i quantificatori e si nega l'implicazione finale ricordando che $not(P ==> Q) <==> P and not Q$: si ottiene così $exists epsilon > 0 : forall delta > 0, space exists x in A$ tale che le ipotesi valgono *ma* $|f(x) - ell| >= epsilon$. È lo strumento standard per provare che un limite *non* vale $ell$.
 ]
 
@@ -93,7 +93,7 @@ L'insieme dei numeri naturali $NN = {0, 1, 2, dots}$ è caratterizzato dagli *As
 2. *passo induttivo:* per ogni $n >= n_0$, l'ipotesi induttiva $P(n)$ implica $P(n + 1)$;
 allora $P(n)$ è vera per ogni $n >= n_0$.
 
-#esempio(titolo: "Due dimostrazioni per induzione")[
+#dimostrazione(titolo: "Due dimostrazioni per induzione", breakable: false)[
   1. *Somma dei primi $n$ naturali:* proviamo che $sum_(k=1)^n k = (n(n+1)) / 2$ per ogni $n >= 1$.
      - *Base ($n = 1$):* $sum_(k=1)^1 k = 1 = (1 dot 2)/2$, vero.
      - *Passo induttivo ($n -> n + 1$):* assumendo vera la formula per $n$, sommiamo $n + 1$:
@@ -349,7 +349,7 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 
   Il *viceversa è falso in generale* quando il dominio non è un intervallo oppure quando $f$ non è continua:
   1. $f(x) = 1/x$ su $RR without {0}$ è iniettiva, ma non è monotona sull'intero dominio (infatti $-1 < 1$ e $f(-1) = -1 < 1 = f(1)$, mentre su $(0, +infinity)$ decresce);
-  2. la funzione $f : RR -> RR$ definita ponendo $f(x) = x$ se $x in QQ$ e $f(x) = -x$ se $x in RR without QQ$ è biiettiva su tutto $RR$, ma non è monotona su alcun intervallo aperto!
+  2. la funzione $f : RR -> RR$ definita ponendo $f(x) = x$ se $x in QQ$ e $f(x) = -x$ se $x in RR without QQ$ è biiettiva su tutto $RR$, ma non è monotona su alcun intervallo aperto.
 ]
 
 - *parità e disparità:* se $A$ è simmetrico rispetto all'origine ($x in A ==> -x in A$), $f$ è *pari* se $f(-x) = f(x)$ (grafico simmetrico rispetto all'asse $y$) e *dispari* se $f(-x) = -f(x)$ (simmetrico rispetto all'origine). In particolare, se $f$ è *dispari e definita in $0$*, vale necessariamente $f(0) = -f(0) ==> f(0) = 0$.

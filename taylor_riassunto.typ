@@ -40,7 +40,7 @@ Poiché per $x -> x_0$ sia il numeratore sia il denominatore tendono a $0$, appl
 $
   lim_(x -> x_0) (f'(x) - f'(x_0) - 2 a(x - x_0)) / (2(x - x_0)) = lim_(x -> x_0) [ 1/2 dot (f'(x) - f'(x_0)) / (x - x_0) - a ] = 1/2 f''(x_0) - a = 0 ==> a = 1/2 f''(x_0).
 $
-Si noti un fatto sottile e importante: per determinare $a$ abbiamo applicato de l'Hôpital *una volta sola* e poi usato la definizione di $f''(x_0)$ come limite del rapporto incrementale di $f'$ — non è quindi necessaria la continuità di $f''$ in $x_0$, ma solo la sua esistenza nel punto!
+Si noti un fatto sottile e importante: per determinare $a$ abbiamo applicato de l'Hôpital *una volta sola* e poi usato la definizione di $f''(x_0)$ come limite del rapporto incrementale di $f'$ — non è quindi necessaria la continuità di $f''$ in $x_0$, ma solo la sua esistenza nel punto.
 
 #nota[
   *Formula di Taylor di grado 2.* Se $x_0 in intA(dom f)$, $f$ è derivabile in un intorno $B(x_0)$ ed esiste $f''(x_0) in RR$, allora per $x -> x_0$:
@@ -247,9 +247,9 @@ Prima di presentare la tavola degli sviluppi fondamentali attorno all'origine, o
      Per induzione tutte le derivate di ordine pari $2k <= n$ si annullano in $0$, lasciando solo le potenze dispari di $x$.
 ]
 
-Ecco la tavola degli sviluppi di Maclaurin fondamentali per $x -> 0$, tutti espressi in formato pieno:
-
 #block(breakable: false)[
+  Ecco la tavola degli sviluppi di Maclaurin fondamentali per $x -> 0$, tutti espressi in formato pieno:
+  #v(0.4em)
   #table(
     columns: (auto, 1fr),
     fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
@@ -368,7 +368,7 @@ Poiché $f(0) = 0$, l'argomento $t = f(x)$ tende a $0$ per $x -> 0$: possiamo qu
 
 Nell'algebra degli sviluppi conviene ricordare tre regole operative di precisione che evitano di perdere o sovrastimare il grado di accuratezza dei calcoli (per $x -> 0$):
 - *Assorbimento e prodotti:* vale $o(x^p) + o(x^q) = o(x^(min(p,q)))$ (prevale il resto di ordine inferiore), $x^m dot o(x^p) = o(x^(m+p))$ e $o(x^p) dot o(x^q) = o(x^(p+q))$.
-- *Elevamento a potenza di uno sviluppo:* se $f(x) = a x^r + dots + o(x^n)$ con $a != 0$ e $r >= 1$, elevando al quadrato il prodotto incrociato tra il termine dominante $a x^r$ e l'errore $o(x^n)$ produce un resto $o(x^(r + n))$. Ad esempio, $(x + o(x^3))^2 = x^2 + o(x^4)$ (e *non* $o(x^6)$!); tralasciare il doppio prodotto con $o(x^3)$ porterebbe a mantenere termini di grado superiore non giustificati dall'ordine del resto.
+- *Elevamento a potenza di uno sviluppo:* se $f(x) = a x^r + dots + o(x^n)$ con $a != 0$ e $r >= 1$, elevando al quadrato il prodotto incrociato tra il termine dominante $a x^r$ e l'errore $o(x^n)$ produce un resto $o(x^(r + n))$. Ad esempio, $(x + o(x^3))^2 = x^2 + o(x^4)$ (e *non* $o(x^6)$.); tralasciare il doppio prodotto con $o(x^3)$ porterebbe a mantenere termini di grado superiore non giustificati dall'ordine del resto.
 - *Quozienti mediante Maclaurin:* dovendo sviluppare $1 / (1 + u)$ quando $u -> 0$, invece di forzare de l'Hôpital basta usare la serie geometrica $1/(1 + u) = 1 - u + u^2 - u^3 + dots + (-1)^m u^m + o(u^m)$ (caso $(1 + u)^(-1)$ della tavola); combinando poi con la moltiplicazione polinomiale si ricava facilmente, per esempio, lo sviluppo di $tan x = (sin x) / (cos x)$ oppure di $x / (e^x - 1)$.
 
 === Applicazione al calcolo dei limiti

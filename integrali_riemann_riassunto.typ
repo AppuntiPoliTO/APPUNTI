@@ -208,8 +208,10 @@ Il concetto di media integrale estende la media aritmetica finita a una funzione
 
 #domanda-esame(numero: 28)[Dare la definizione di media integrale, enunciare e dimostrare il Teorema della media integrale e discutere cosa accade se cade l'ipotesi di continuità (es. funzione con salto).]
 
-*Definizione 6.5.1 (Media integrale).* Sia $f : [a, b] -> RR$ ($a < b$) integrabile. Si chiama *media integrale* di $f$ su $[a, b]$ il numero:
-$ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
+#block(breakable: false)[
+  *Definizione 6.5.1 (Media integrale).* Sia $f : [a, b] -> RR$ ($a < b$) integrabile. Si chiama *media integrale* di $f$ su $[a, b]$ il numero:
+  $ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
+]
 
 *Teorema 6.5.2 (Della media integrale).* Sia $f : [a, b] -> RR$ limitata e integrabile, con $i = inf_([a, b]) f$ e $s = sup_([a, b]) f$. Allora:
 + $i <= display(1 / (b - a) integral_a^b f(x) dif x) <= s$;
@@ -272,14 +274,16 @@ $
 == Funzioni integrali e Teorema Fondamentale
 // ============================================================
 
-Fin qui abbiamo integrato su un intervallo fisso $[a, b]$. Se lasciamo fisso l'estremo iniziale $x_0$ e facciamo variare l'estremo superiore $x$, l'area accumulata diventa una vera *funzione integrale* $F(x)$. I risultati di questa sezione dimostrano che l'integrazione migliora la regolarità (una funzione integrabile produce sempre una funzione integrale continua; una funzione continua produce una funzione integrale derivabile!) e sanciscono il legame definitivo tra area definita e primitiva indefinita.
+Fin qui abbiamo integrato su un intervallo fisso $[a, b]$. Se lasciamo fisso l'estremo iniziale $x_0$ e facciamo variare l'estremo superiore $x$, l'area accumulata diventa una vera *funzione integrale* $F(x)$. I risultati di questa sezione dimostrano che l'integrazione migliora la regolarità (una funzione integrabile produce sempre una funzione integrale continua; una funzione continua produce una funzione integrale derivabile) e sanciscono il legame definitivo tra area definita e primitiva indefinita.
 
 *Definizione 6.6.1 (Funzione localmente integrabile).* Una funzione $f : I -> RR$ su un intervallo $I$ si dice *localmente integrabile* su $I$ se per ogni sottointervallo chiuso e limitato $[a, b] subset.eq I$, $f$ è Riemann-integrabile su $[a, b]$.
 
-Fissato $x_0 in I$, per ogni $x in I$ è quindi ben definita la *funzione integrale*:
-$
-  F(x) = integral_(x_0)^x f(t) dif t.
-$
+#block(breakable: false)[
+  Fissato $x_0 in I$, per ogni $x in I$ è quindi ben definita la *funzione integrale*:
+  $
+    F(x) = integral_(x_0)^x f(t) dif t.
+  $
+]
 
 *Proposizione 6.6.2.*
 + Se $f : I -> RR$ è localmente integrabile su $I$, allora $F(x) = integral_(x_0)^x f(t) dif t$ è sempre *continua* su $I$ (anche se $f$ presenta salti o discontinuità).
@@ -368,7 +372,7 @@ Diciamo che $f in C^1 ([a, b])$ se ammette un prolungamento $tilde(f) in C^1 (I)
   $
     integral_alpha^beta f(phi.alt(x)) phi.alt'(x) dif x = integral_(phi.alt(alpha))^(phi.alt(beta)) f(y) dif y.
   $
-  Se invece $phi.alt$ è biettiva, vale $display(integral_a^b f(y) dif y = integral_(phi.alt^(-1)(a))^(phi.alt^(-1)(b)) f(phi.alt(x)) phi.alt'(x) dif x)$. _(Il vantaggio pratico negli integrali definiti è che, trasformando subito anche gli estremi da $x$ a $y = phi.alt(x)$, non occorre più tornare indietro alla variabile iniziale!)_
+  Se invece $phi.alt$ è biettiva, vale $display(integral_a^b f(y) dif y = integral_(phi.alt^(-1)(a))^(phi.alt^(-1)(b)) f(phi.alt(x)) phi.alt'(x) dif x)$. _(Il vantaggio pratico negli integrali definiti è che, trasformando subito anche gli estremi da $x$ a $y = phi.alt(x)$, non occorre più tornare indietro alla variabile iniziale.)_
 
 #esempio(titolo: "Esempio — Sostituzione definita")[
   Calcoliamo $display(integral_0^2 x / sqrt(2 + x) dif x)$. Ponendo $t = sqrt(2 + x)$, da cui $x = t^2 - 2$ e $dif x = 2t dif t$, per $x = 0$ si ha $t = sqrt(2)$ e per $x = 2$ si ha $t = 2$:

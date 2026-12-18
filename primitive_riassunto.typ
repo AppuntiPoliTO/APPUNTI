@@ -262,7 +262,7 @@ $
 
 === Integrazione di funzioni razionali (fratti semplici)
 
-Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coefficienti reali) ammette sempre una primitiva elementare esprimibile mediante polinomi, logaritmi e arcotangenti. È fondamentale rispettare sempre l'*ordine gerarchico delle due fasi* seguenti: solo quando il numeratore ha grado *strettamente inferiore* al denominatore funziona la decomposizione in fratti semplici senza perdere il termine polinomiale!
+Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coefficienti reali) ammette sempre una primitiva elementare esprimibile mediante polinomi, logaritmi e arcotangenti. È fondamentale rispettare sempre l'*ordine gerarchico delle due fasi* seguenti: solo quando il numeratore ha grado *strettamente inferiore* al denominatore funziona la decomposizione in fratti semplici senza perdere il termine polinomiale.
 
 1. *Riduzione del grado (obbligatoria se $deg P >= deg Q$):* si esegue la divisione polinomiale tra $P(x)$ e $Q(x)$, scrivendo $P(x) = Q(x) D(x) + R(x)$ con $deg R < deg Q$, quindi:
    $
@@ -280,7 +280,7 @@ Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coef
      $
        frac(R(x), a(x - x_0)^2) = frac(A, x - x_0) + frac(B, (x - x_0)^2),
      $
-     dando un logaritmo $A log |x - x_0|$ più una potenza razionale $-B / (x - x_0)$. (Attenzione: non dimenticare entrambi gli addendi se $x_0$ è doppia!)
+     dando un logaritmo $A log |x - x_0|$ più una potenza razionale $-B / (x - x_0)$. (Attenzione: non dimenticare entrambi gli addendi se $x_0$ è doppia.)
    - *$Delta < 0$ (nessuna radice reale, polinomio irriducibile su $RR$):* se al numeratore compare un polinomio lineare $R(x) = m x + q$, prima si fa comparire la derivata $Q'(x) = 2 a x + b$ scrivendo $R(x) = alpha Q'(x) + beta$: il termine $display(alpha frac(Q'(x), Q(x)))$ si integra subito in $alpha log |Q(x)|$, mentre per la costante residua $display(frac(beta, Q(x)))$ si *completa il quadrato* riscrivendo $Q(x) = a[(x + h)^2 + omega^2]$, che si integra in un'$arctan$.
 
 3. *Decomposizione generale e frazioni «modello» di ordine $n >= 2$:* per un denominatore di grado arbitrario fattorizzato su $RR$ in fattori distinti (radici reali $alpha_i$ di molteplicità $m_i$ e trinomi monici irriducibili $x^2 + p_j x + q_j$ con $p_j^2 - 4 q_j < 0$ di molteplicità $n_j$),
@@ -328,10 +328,12 @@ Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coef
 
 Negli esercizi d'esame raramente un integrale si risolve con un solo passaggio: quasi sempre occorre prima una sostituzione per eliminare una radice o un argomento composto, e solo in un secondo momento applicare parti oppure i fratti semplici. Vediamo due svolgimenti completi passo per passo.
 
-1. *Sostituzione seguita da integrazione per parti:* calcoliamo per $x > 0$
-   $
-     I = integral arctan sqrt(x) dif x.
-   $
+1. #block(breakable: false)[
+     *Sostituzione seguita da integrazione per parti:* calcoliamo per $x > 0$
+     $
+       I = integral arctan sqrt(x) dif x.
+     $
+   ]
    La presenza di $sqrt(x)$ dentro l'arcotangente suggerisce la sostituzione inversa $t = sqrt(x) > 0$, ovvero $x = t^2$ e $dif x = 2 t dif t$. L'integrale si trasforma così in un prodotto tra un polinomio e un'arcotangente:
    $
      I = integral 2 t arctan t dif t.

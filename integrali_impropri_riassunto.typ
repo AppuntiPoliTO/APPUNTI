@@ -384,7 +384,7 @@ Questo scambio di ruoli è trasparente anche attraverso il cambio di variabile $
 $
   integral_t^1 1 / x^alpha dif x = integral_1^(1/t) u^alpha dot (dif u) / u^2 = integral_1^(1/t) 1 / u^(2 - alpha) dif u.
 $
-Così l'integrale di seconda specie vicino a $0$ di $1/x^alpha$ converge se e solo se converge l'integrale di prima specie all'infinito con esponente $2 - alpha > 1$, cioè esattamente per $alpha < 1$, mentre l'esponente di spartiacque $alpha = 1$ resta fisso in entrambi i regimi e diverge logaritmicamente!
+Così l'integrale di seconda specie vicino a $0$ di $1/x^alpha$ converge se e solo se converge l'integrale di prima specie all'infinito con esponente $2 - alpha > 1$, cioè esattamente per $alpha < 1$, mentre l'esponente di spartiacque $alpha = 1$ resta fisso in entrambi i regimi e diverge logaritmicamente.
 
 *Integrale campione su $(a, b]$ o $[a, b)$:* integrando $1/(x - a)^alpha$ su $(a, b]$ (e analogamente $1/(b - x)^alpha$ su $[a, b)$) per $alpha in RR$:
 $

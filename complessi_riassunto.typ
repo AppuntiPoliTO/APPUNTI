@@ -34,7 +34,7 @@ L'insieme $RR$ si identifica con il sottoinsieme di $CC$ formato dai numeri con 
   La parte immaginaria $Im z$ di $z = x + i y$ è il numero reale *$y$*, *non* $i y$! Inoltre su $CC$ non esiste alcuna relazione d'ordine compatibile con le operazioni: espressioni come $i y <= x$ o $z < w$ tra numeri complessi non reali sono prive di senso (ad es. $Im z <= Re z$ si traduce nella disequazione reale $y <= x$).
 ]
 
-È molto istruttivo verificare in tre righe *perché* su $CC$ non possa esistere un ordinamento totale $<$ compatibile con somma e prodotto come avviene su $RR$. In qualunque campo ordinato il quadrato di un elemento non nullo è sempre strettamente positivo (se $a > 0$, $a^2 > 0$; se $a < 0$, $-a > 0$ quindi $a^2 = (-a)^2 > 0$). Applicando questa regola a #box($1 != 0$) si dovrebbe avere $1 = 1^2 > 0$ (e quindi $-1 < 0$), mentre applicandola all'unità immaginaria $i != 0$ si dovrebbe ottenere $i^2 = -1 > 0$: contraddizione! Per questo motivo le disuguaglianze negli esercizi sui numeri complessi coinvolgono esclusivamente quantità reali estratte da $z$, quali $Re z$, $Im z$, il modulo $|z|$ oppure l'argomento $theta$.
+È molto istruttivo verificare in tre righe *perché* su $CC$ non possa esistere un ordinamento totale $<$ compatibile con somma e prodotto come avviene su $RR$. In qualunque campo ordinato il quadrato di un elemento non nullo è sempre strettamente positivo (se $a > 0$, $a^2 > 0$; se $a < 0$, $-a > 0$ quindi $a^2 = (-a)^2 > 0$). Applicando questa regola a #box($1 != 0$) si dovrebbe avere $1 = 1^2 > 0$ (e quindi $-1 < 0$), mentre applicandola all'unità immaginaria $i != 0$ si dovrebbe ottenere $i^2 = -1 > 0$: contraddizione. Per questo motivo le disuguaglianze negli esercizi sui numeri complessi coinvolgono esclusivamente quantità reali estratte da $z$, quali $Re z$, $Im z$, il modulo $|z|$ oppure l'argomento $theta$.
 
 === Il Piano di Gauss
 
@@ -346,7 +346,7 @@ dove ogni fattore quadratico ha $Delta = p_i^2 - 4 q_i < 0$ e $sum h_i + 2 sum k
     $
 ]
 
-Per vedere concretamente come il punto (c) permetta di scomporre su $RR$ polinomi apparentemente irriducibili di grado superiore al secondo, consideriamo il polinomio $P(x) = x^4 + 4$: pur non avendo alcuna radice reale ($x^4 + 4 >= 4 > 0$ ovunque su $RR$), non è irriducibile su $RR$! Risolvendo in $CC$ l'equazione $z^4 = -4 = 4 (cos pi + i sin pi)$, troviamo quattro radici semplici di modulo $root(4, 4) = sqrt(2)$ e argomenti $theta_k = pi/4 + (k pi)/2$ ($k = 0, 1, 2, 3$):
+Per vedere concretamente come il punto (c) permetta di scomporre su $RR$ polinomi apparentemente irriducibili di grado superiore al secondo, consideriamo il polinomio $P(x) = x^4 + 4$: pur non avendo alcuna radice reale ($x^4 + 4 >= 4 > 0$ ovunque su $RR$), non è irriducibile su $RR$. Risolvendo in $CC$ l'equazione $z^4 = -4 = 4 (cos pi + i sin pi)$, troviamo quattro radici semplici di modulo $root(4, 4) = sqrt(2)$ e argomenti $theta_k = pi/4 + (k pi)/2$ ($k = 0, 1, 2, 3$):
 $
   z_0 = 1 + i, quad z_1 = -1 + i, quad z_2 = -1 - i, quad z_3 = 1 - i.
 $
