@@ -4,7 +4,7 @@
 = Calcolo differenziale
 
 #nota[
-  *Notazione del capitolo.* $x_0$ indica un punto interno al dominio $A = dom f$ in cui si studia la derivabilità (e $xtilde$ un eventuale punto di estremo o di interesse), $B(x_0)$ un suo intorno, $B_+(x_0) = [x_0, x_0 + delta)$ e $B_-(x_0) = (x_0 - delta, x_0]$ gli intorni destro e sinistro. $Rbar = RR union {-infinity, +infinity}$ è la retta reale estesa e $log$ indica il logaritmo naturale.
+  *Notazione del capitolo.* $x_0$ indica un punto interno al dominio $A = dom f$ in cui si studia la derivabilità (mentre $xbar in Rbar$ indica il punto di limite nei teoremi asintotici come de l'Hôpital), $B(x_0)$ un suo intorno, $B_+(x_0) = [x_0, x_0 + delta)$ e $B_-(x_0) = (x_0 - delta, x_0]$ gli intorni destro e sinistro. $Rbar = RR union {-infinity, +infinity}$ è la retta reale estesa e $log$ indica il logaritmo naturale.
 ]
 
 Se il concetto di limite permette di descrivere a quale valore si avvicina una funzione e la continuità garantisce l'assenza di strappi, il calcolo differenziale fa un passo decisivo in più: misura *quanto velocemente* varia la funzione e sostituisce localmente una curva qualunque con una retta — la retta tangente — aprendo così la strada allo studio di monotonia, estremi locali, forme indeterminate e approssimazioni polinomiali.
@@ -536,37 +536,35 @@ Su un #ipotesi[*intervallo* $I$], il Teorema di Lagrange collega direttamente il
 - se $f'(x) <= 0$ su $(x_0 - delta, x_0)$ e $f'(x) >= 0$ su $(x_0, x_0 + delta)$ $==>$ $x_0$ è *minimo locale*;
 - se $f'(x) >= 0$ su $(x_0 - delta, x_0)$ e $f'(x) <= 0$ su $(x_0, x_0 + delta)$ $==>$ $x_0$ è *massimo locale*.
 
-*Teorema 2.6.1 (di Darboux).* Se $f$ è derivabile su un intervallo aperto $I$, allora $f'$ gode della proprietà dei valori intermedi anche se non è continua: se $ell = inf_(x in I) f'(x)$ e $m = sup_(x in I) f'(x)$, per ogni $y in (ell, m)$ esiste $xtilde in I$ tale che $f'(xtilde) = y$.
+*Teorema 2.6.1 (di Darboux).* Se $f$ è derivabile su un intervallo aperto $I$, allora $f'$ gode della proprietà dei valori intermedi anche se non è continua: se $ell = inf_(x in I) f'(x)$ e $m = sup_(x in I) f'(x)$, per ogni $y in (ell, m)$ esiste $c in I$ tale che $f'(c) = y$. _(In pratica, una funzione derivata $f'$ non può mai avere discontinuità di tipo salto.)_
 
-#nota-attenzione(titolo: "Attenzione — Intervalli di monotonia (virgole, mai unione) e segno di somme")[
+#nota-attenzione(titolo: "Attenzione — Intervalli di monotonia (virgole, mai unione) e segno di somme", tag: [Feedback 22/01/2025 · 07/02/2025 · 13/06/2025])[
   1. Gli intervalli di monotonia vanno *elencati esplicitamente* (non basta lo schemino grafico) e separati con *virgole*, *mai con il simbolo $union$*: ad esempio $g(x) = 1/x$ è decrescente su $(-infinity, 0)$, $(0, +infinity)$, *non* su $(-infinity, 0) union (0, +infinity)$ (poiché $-1 < 1$ ma $g(-1) = -1 < 1 = g(1)$).
   2. Se una somma $A + B > 0$ ha $A >= 0$, *non* basta studiare $B > 0$: la somma può essere positiva anche dove $B < 0$.
 ]
-#tag-esame[Feedback 22/01/2025 · 07/02/2025 · 13/06/2025]
 
 // ============================================================
 == Teorema di de l'Hôpital e Teorema del tappabuchi
 // ============================================================
 
-Quando un rapporto $f(x)/g(x)$ genera una forma indeterminata $0/0$ o $infinity/infinity$, il Teorema di de l'Hôpital suggerisce di confrontare le velocità con cui $f$ e $g$ variano vicino a $x_0$ studiando il limite del quoziente delle derivate $(f'(x))/(g'(x))$. È però un teorema solo *sufficiente* (e condizionato all'esistenza di $lim f'/g'$): se il limite di $f'/g'$ non esiste, non si può concludere nulla su $lim f/g$.
+Quando un rapporto $f(x)/g(x)$ genera una forma indeterminata $0/0$ o $infinity/infinity$, il Teorema di de l'Hôpital suggerisce di confrontare le velocità con cui $f$ e $g$ variano vicino a $xbar$ studiando il limite del quoziente delle derivate $(f'(x))/(g'(x))$. È però un teorema solo *sufficiente* (e condizionato all'esistenza di $lim f'/g'$): se il limite di $f'/g'$ non esiste, non si può concludere nulla su $lim f/g$.
 
 #block(breakable: false)[
-  *Teorema 2.7.1 (di de l'Hôpital).* Siano $x_0 in Rbar$ e $f, g$ definite e derivabili in un intorno bucato $B(x_0) without {x_0}$ tali che:
-  1. #ipotesi[$lim_(x -> x_0) f(x) = lim_(x -> x_0) g(x) = 0$ oppure $lim_(x -> x_0) |f(x)| = lim_(x -> x_0) |g(x)| = +infinity$] (forma indeterminata $0/0$ o $infinity/infinity$),
-  2. #ipotesi[$g(x) != 0$ e $g'(x) != 0$] per ogni $x in B(x_0) without {x_0}$,
-  3. #ipotesi[esiste $lim_(x -> x_0) (f'(x)) / (g'(x)) = ell in Rbar$].
+  *Teorema 2.7.1 (di de l'Hôpital).* Siano $xbar in Rbar$ e $f, g$ definite e derivabili in un intorno bucato $B(xbar) without {xbar}$ tali che:
+  1. #ipotesi[$lim_(x -> xbar) f(x) = lim_(x -> xbar) g(x) = 0$ oppure $lim_(x -> xbar) |f(x)| = lim_(x -> xbar) |g(x)| = +infinity$] (forma indeterminata $0/0$ o $infinity/infinity$),
+  2. #ipotesi[$g(x) != 0$ e $g'(x) != 0$] per ogni $x in B(xbar) without {xbar}$,
+  3. #ipotesi[esiste $lim_(x -> xbar) (f'(x)) / (g'(x)) = ell in Rbar$].
   Allora esiste anche il limite del rapporto iniziale e vale:
   $
-    lim_(x -> x_0) (f(x)) / (g(x)) = ell.
+    lim_(x -> xbar) (f(x)) / (g(x)) = ell.
   $
 ]
-Il teorema resta valido anche per i limiti laterali ($x -> x_0^+$, $x -> x_0^-$) e per $x -> plus.minus infinity$, e può essere applicato iterativamente se la nuova espressione $(f'(x))/(g'(x))$ soddisfa ancora le ipotesi.
+Il teorema resta valido anche per i limiti laterali ($x -> xbar^+$, $x -> xbar^-$) e per $x -> plus.minus infinity$, e può essere applicato iterativamente se la nuova espressione $(f'(x))/(g'(x))$ soddisfa ancora le ipotesi.
 
-#nota-esame(titolo: [Nota d’esame — Uso consapevole di de l’Hôpital])[
+#nota-esame(titolo: [Nota d’esame — Uso consapevole di de l’Hôpital], tag: [Feedback 09/09/2025])[
   - Verificare sempre la forma indeterminata ($0/0$ o $infinity/infinity$); se $lim f'/g'$ non esiste, non si può concludere nulla su $lim f/g$ (es. $(sin x + x)/(3x + cos x) -> 1/3$ per $x -> +infinity$).
   - Evitare di applicare de l'Hôpital automaticamente quando un'identità algebrica elementare (ad es. semplificazione di potenze) risolve subito il limite.
 ]
-#tag-esame[Feedback 09/09/2025]
 
 Esaminiamo in dettaglio questo controesempio classico per non cadere in un errore molto comune. Consideriamo per $x -> +infinity$ il limite:
 $

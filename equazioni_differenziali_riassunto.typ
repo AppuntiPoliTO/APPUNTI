@@ -90,7 +90,7 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
       y(0) = 0.
     )
   $
-  La funzione $f(t, y) = root(3, y)$ è continua su tutto $RR^2$, ma *non è lipschitziana* in $y = 0$ (la sua derivata parziale rispetto a $y$ vale $+infinity$ in $y = 0$). Oltre alla soluzione costante nulla $phi.alt(t) equiv 0$, per ogni parametro $k >= 0$ anche tutte le funzioni «incollate» definite da
+  La funzione $f(t, y) = root(3, y)$ è continua su tutto $RR^2$, ma *non è lipschitziana* in $y = 0$ (la derivata $g'(y) = 1 / (3 root(3, y^2))$ tende a $+infinity$ per $y -> 0$, flesso a tangente verticale). Oltre alla soluzione costante nulla $phi.alt(t) equiv 0$, per ogni parametro $k >= 0$ anche tutte le funzioni «incollate» definite da
   $
     psi_(1,2)^k (t) = cases(
       0 & "se" t <= k,

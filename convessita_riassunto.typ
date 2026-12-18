@@ -100,7 +100,7 @@ Per capire subito se $Gamma(f)$ sta sopra o sotto la retta tangente in $x_0$, ba
   Restano così provati tutti e cinque i punti del criterio.
 ]
 
-Prima di passare alla definizione globale su un intervallo, ricordiamo il significato geometrico di Taylor: quando $f''(x_0) > 0$, la parabola osculatrice volge la concavità verso l'alto e il grafico si adagia localmente al di sopra della retta tangente.
+Prima di passare alla definizione globale su un intervallo, ricordiamo il significato geometrico di Taylor: quando $f''(x_0) > 0$, la parabola di Taylor di grado $2$ volge la concavità verso l'alto e il grafico si adagia localmente al di sopra della retta tangente.
 
 Va però notato che la convessità locale in un *unico* punto è più debole di quella globale su un intervallo: non impedisce alla curva di cambiare concavità altrove (es. $f(x) = x^3 - 3x^2$ ha $f''(0) = -6 < 0$ ma diventa convessa su $(1, +infinity)$).
 // ============================================================

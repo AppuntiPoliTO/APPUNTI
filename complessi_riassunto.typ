@@ -143,7 +143,7 @@ La forma algebrica è ideale per sommare, ma diventa scomoda per calcolare poten
   columns: (0.95fr, 1.05fr),
 )
 
-Tra gli infiniti argomenti $theta + 2 k pi$ ($k in ZZ$) di $z != 0$, si chiama *argomento principale* l'unico rappresentante $op("Arg") z in (-pi, pi]$ (scelta convenzionale che presenta una discontinuità a salto lungo il semiasse reale negativo $(-infinity, 0)$, dove l'argomento passa da $pi$ nel semipiano superiore a valori prossimi a $-pi$ in quello inferiore).
+Tra gli infiniti argomenti $theta + 2 k pi$ ($k in ZZ$) di $z != 0$, si chiama *argomento principale* l'unico rappresentante $op("Arg") z in (-pi, pi]$ (scelta convenzionale che presenta una discontinuità a salto lungo il semiasse reale negativo $(-infinity, 0)$, dove l'argomento passa da $pi$ nel semipiano superiore a valori prossimi a $-pi$ in quello inferiore). Operativamente, nei calcoli si sceglie di volta in volta l'intervallo più comodo, spesso $(-pi, pi]$.
 
 Nel passaggio dalla forma algebrica $z = a + i b$ a quella trigonometrica bisogna fare molta attenzione al *quadrante*: conoscendo $cos theta = a / rho$ e $sin theta = b / rho$, l'angolo si trova sempre guardando i segni di *entrambi* $a$ e $b$, evitando di usare meccanicamente $arctan(b/a)$ quando $a < 0$ (che darebbe un angolo nel primo o quarto quadrante invece che nel secondo o terzo).
 
@@ -153,7 +153,7 @@ Nel passaggio dalla forma algebrica $z = a + i b$ a quella trigonometrica bisogn
 ]
 
 === Teorema di De Moivre
-In coordinate polari, *moltiplicare* due numeri complessi significa semplicemente *moltiplicarne i moduli e sommarne gli angoli* (geometricamente è una rotazione seguita da un'omotetia):
+In coordinate polari, *moltiplicare* due numeri complessi significa semplicemente *moltiplicarne i moduli e sommarne gli angoli* (geometricamente è una rotazione seguita da una dilatazione/riscalamento radiale):
 Siano $z = rho (cos theta + i sin theta)$ e $w = rho_1 (cos phi + i sin phi)$ (con $w != 0$ nel quoziente):
 1. *Prodotto:* $z dot w = rho rho_1 [cos(theta + phi) + i sin(theta + phi)]$;
 2. *Potenza ($n$-esima):* $forall n in NN$, $z^n = rho^n (cos n theta + i sin n theta)$;
@@ -293,8 +293,8 @@ viene trasformato nel settore circolare di raggi $r_1^n <= R <= r_2^n$ e ampiezz
 
 #domanda-esame(numero: 36)[Dimostrare che non esiste alcun numero naturale $n in NN$ tale che l'equazione $z^n = 1 - i sqrt(3)$ ammetta una soluzione immaginaria pura $z = i y$ ($y in RR without {0}$).]
 
-#dimostrazione(titolo: [Dimostrazione (assenza di soluzioni immaginarie pure per $z^n = 1 - i sqrt(3)$)])[
-  Supponiamo per assurdo che esistano $n in NN$ e $y in RR without {0}$ tali che $(i y)^n = 1 - i sqrt(3)$. Possiamo escludere tale uguaglianza sia per via trigonometrica (con gli argomenti) sia direttamente in forma algebrica:
+#dimostrazione(titolo: [Dimostrazione (assenza di soluzioni immaginarie pure per $z^n = 1 - i sqrt(3)$)], tag: [Esami 2019/20 · 2020/21])[
+  Supponiamo per assurdo che esistano $n in NN$ e $y in RR without {0}$ tali che $(i y)^n = 1 - i sqrt(3)$. Possiamo escludere tale uguaglianza sia per via trigonometrica sia per una via algebrica immediata:
 
   1. *Verifica tramite gli argomenti (forma esponenziale):* scriviamo entrambi i membri in forma polare. Poiché $1 - i sqrt(3)$ giace nel IV quadrante con modulo $2$ e argomento $-pi/3$, si ha $1 - i sqrt(3) = 2 e^(-i pi/3)$; d'altra parte $z = i y$ ha modulo $|y| > 0$ e argomento $+pi/2$ (se $y > 0$) oppure $-pi/2$ (se $y < 0$). Uguagliando gli argomenti di $z^n = 1 - i sqrt(3)$ modulo $2 pi$ segue:
      $
@@ -302,11 +302,10 @@ viene trasformato nel settore circolare di raggi $r_1^n <= R <= r_2^n$ e ampiezz
      $
      Questa congruenza è impossibile in $ZZ$: il membro sinistro $plus.minus 3 n$ è divisibile per $3$, mentre $-2 + 12 k$ dà resto $1$ (ossia $-2$) nella divisione per $3$.
 
-  2. *Verifica algebrica elementare:* per qualunque $y in RR$, la potenza $(i y)^n = i^n y^n$ è *reale* se $n$ è pari (poiché $i^(2k) = (-1)^k$) oppure *immaginaria pura* se $n$ è dispari (poiché $i^(2k+1) = (-1)^k i$); invece $1 - i sqrt(3)$ ha sia parte reale $1 != 0$ sia parte immaginaria $-sqrt(3) != 0$.
+  2. *Via rapida algebrica:* per qualunque $y in RR$, la potenza $(i y)^n = i^n y^n$ è *reale* se $n$ è pari (poiché $i^(2k) = (-1)^k$) oppure *immaginaria pura* se $n$ è dispari (poiché $i^(2k+1) = (-1)^k i$); invece $1 - i sqrt(3)$ ha sia parte reale $1 != 0$ sia parte immaginaria $-sqrt(3) != 0$.
 
   Non esiste quindi alcun $n in NN$ per cui $z^n = 1 - i sqrt(3)$ abbia soluzioni immaginarie pure.
 ]
-#tag-esame[Esami 2019/20 · 2020/21]
 
 // ============================================================
 == Teorema Fondamentale dell'Algebra

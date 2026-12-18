@@ -34,7 +34,7 @@ dove $QQ = {p / q : p, q in ZZ, space q != 0}$ raccoglie le frazioni (espansioni
 
 === Intervalli nella retta reale e retta reale estesa
 
-Per $a, b in RR$ con $a <= b$, i sottoinsiemi connessi di $RR$ si classificano in *intervalli limitati* (aperti $(a, b)$, chiusi $[a, b]$, semiaperti $(a, b]$ e $[a, b)$) e *intervalli illimitati* (semirette aperte $(-infinity, a)$ e $(a, +infinity)$, semirette chiuse $(-infinity, a]$ e $[a, +infinity)$, oltre all'intera retta $(-infinity, +infinity) = RR$).
+I sottoinsiemi di $RR$ privi di «buchi» (tali cioè che ogni numero compreso tra due loro elementi appartiene anch'esso all'insieme) si chiamano *intervalli* e si classificano in *intervalli limitati* — aperti $(a, b)$ e semiaperti $(a, b]$, $[a, b)$ per $a < b$, chiusi $[a, b]$ per $a <= b$ — e *intervalli illimitati* (semirette aperte $(-infinity, a)$ e $(a, +infinity)$, semirette chiuse $(-infinity, a]$ e $[a, +infinity)$, oltre all'intera retta $(-infinity, +infinity) = RR$).
 
 #nota-attenzione(titolo: [Attenzione — I simboli $plus.minus infinity$ non sono numeri reali])[
   I simboli $+infinity$ e $-infinity$ *non* appartengono a $RR$. Aggiungendoli a $RR$ si ottiene la *retta reale estesa* $Rbar = RR union {-infinity, +infinity}$, su cui si estende l'ordine convenendo che $-infinity < x < +infinity$ per ogni $x in RR$.
@@ -207,7 +207,7 @@ Le proprietà algebriche delle potenze e le regole di monotonia ($r < s ==> x^r 
 
 *Logaritmi.* Fissata una base $a in RR_+ without {1}$ e un argomento $b in RR_+$, esiste un *unico* esponente reale $x in RR$ tale che $a^x = b$: esso è il *logaritmo in base $a$ di $b$*, indicato con $log_a b$. Per $r in RR$, $x, y in RR_+$ e $a, b in RR_+ without {1}$ valgono le quattro proprietà operative:
 1. $log_a (x y) = log_a x + log_a y$; $quad$ 2. $log_a (1 / x) = -log_a x$;
-3. $log_a (x^r) = r log_a x$; $quad$ 4. *cambio di base:* $log_b x = (log_b a)(log_a x)$.
+3. $log_a (x^r) = r log_a x$; $quad$ 4. *cambio di base:* $log_a x = (log_b x) / (log_b a)$ (in particolare $log_a x = (log x) / (log a)$).
 
 Nel corso, salvo diversa indicazione esplicita della base, $log x = ln x = log_e x$ indica il *logaritmo naturale* in base $e approx 2","71828dots$ (numero di Nepero).
 
@@ -235,8 +235,8 @@ Data $f : A -> B$, si usano quattro operazioni fondamentali:
 
 Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi d'esame ricorrono tre funzioni reali definite a tratti:
 - *segno:* $sgn(x) = 1$ se $x > 0$, $sgn(0) = 0$, $sgn(x) = -1$ se $x < 0$ (immagine ${-1, 0, 1}$);
-- *parte intera:* $[x]$ (o equivalentemente $floor(x)$) indica il più grande intero $<= x$, ad es. $[2","7] = 2$ e $[-1","3] = -2$ (immagine $ZZ$);
-- *mantissa (o parte frazionaria):* $M(x) = x - [x] = x - floor(x)$, compresa in $[0, 1)$ per ogni $x in RR$ e $1$-periodica (immagine $[0, 1)$).
+- *parte intera:* $floor(x)$ (talvolta scritta anche $[x]$) indica il più grande intero $<= x$, ad es. $floor(2","7) = 2$ e $floor(-1","3) = -2$ (immagine $ZZ$);
+- *mantissa (o parte frazionaria):* $M(x) = x - floor(x)$, compresa in $[0, 1)$ per ogni $x in RR$ e $1$-periodica (immagine $[0, 1)$).
 
 #block(breakable: false)[
   #grid(
