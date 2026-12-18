@@ -65,7 +65,7 @@ Il *bilancio energetico* e il *rendimento* $eta$ valgono:
 $ P_i = P_u + P_(j a) + P_(j e) + P_"fe" + P_"av" , quad eta = P_u / P_i $
 Da *motore* $P_i = V_a I_a + P_(j e)$ e $P_u = C_u omega$; da *dinamo* $P_i = P_"mecc" + P_(j e)$ (l'eccitazione è sempre potenza entrante dissipata) e $P_u = V_a I_a$.
 
-#nota-attenzione(titolo: "Attenzione — Potenza nominale, eccitazione e costante di f.e.m.")[
+#nota-attenzione(titolo: "Attenzione — Potenza nominale, eccitazione e costante KΦ")[
   La potenza nominale $P_N = C_N omega_N$ è sempre la *potenza meccanica utile all'albero*, mai $V_(a N) I_(a N)$: la potenza elettrica totale entrante è $P_N \/ eta_N$, da cui va sottratta $P_(j e)$ per ottenere $V_(a N) I_(a N)$. Inoltre, conviene sempre ricavare $K Phi_u$ dalla f.e.m. ($K Phi_u = E \/ omega$) e non da $C_u \/ I_a$, che risente della corrente a vuoto $I_(a 0)$.
 ]
 

@@ -61,8 +61,8 @@ arcArrow(xR, yGen, rArcGen, -45, 45, ST_VOLT);
 arcArrow(cxV2, cyV2, rV2, 215, 145, ST_VOLT);
 
 // --- Etichette ---
-label("$overline(Z)''_(c c A)$", [-xZ, yTop + zThick / 2], { anchor: "above", dy: 0.18, size: 9, color: COL_MAIN });
-label("$overline(Z)''_(c c B)$", [xZ, yTop + zThick / 2], { anchor: "above", dy: 0.18, size: 9, color: COL_MAIN });
+label('$overline(Z)\'\'_("cc" A)$', [-xZ, yTop + zThick / 2], { anchor: "above", dy: 0.18, size: 9, color: COL_MAIN });
+label('$overline(Z)\'\'_("cc" B)$', [xZ, yTop + zThick / 2], { anchor: "above", dy: 0.18, size: 9, color: COL_MAIN });
 label("$overline(Z)_c$", [zThick / 2, yZc], { anchor: "right", dx: 0.18, size: 9, color: COL_MAIN });
 
 label("$overline(I)_(2 A)$", [-0.59, yTop], { anchor: "above", dy: 0.22, size: 9, color: COL_CURR });

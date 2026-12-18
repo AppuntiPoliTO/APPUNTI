@@ -68,7 +68,7 @@ label("Anelli di cortocircuito", 2.05, 0.35, { anchor: "center", size: 8.5, colo
 arrow([3.20, 3.30], [2.85, yC + 0.65], { stroke: C_RED, width: 0.65, headSize: 0.12 });
 label("Sbarre inclinate (skewing)", 3.25, 3.48, { anchor: "center", size: 8, color: C_RED });
 
-label("Albero", xR + 0.62, yC - 0.54, { anchor: "center", size: 8, color: C_GRAY });
+label("Albero", xR + 0.52, yC - 0.62, { anchor: "center", size: 8, color: C_GRAY });
 
 // Separatore verticale discreto
 line(6.15, 0.20, 6.15, 4.00, { stroke: "#cbd5e1", width: 0.6, dash: "dashed" });
@@ -77,13 +77,13 @@ line(6.15, 0.20, 6.15, 4.00, { stroke: "#cbd5e1", width: 0.6, dash: "dashed" });
 // PANNELLO DESTRO: Morsettiera statorica Y e Delta
 // ==========================================================
 function drawTerminalBoard(x0, y0, title, mode) {
-  const W = 2.65, H = 1.90;
+  const W = 2.95, H = 1.96;
   rect(x0, y0, W, H, { fill: C_BG, stroke: C_BLK, width: 0.8 });
   label(title, x0 + W / 2, y0 + H + 0.36, { anchor: "center", size: 8.5, color: C_BLK });
 
-  const xs = [x0 + 0.50, x0 + W / 2, x0 + W - 0.50];
-  const yTop = y0 + 1.38;
-  const yBot = y0 + 0.52;
+  const xs = [x0 + 0.54, x0 + 1.44, x0 + 2.34];
+  const yTop = y0 + 1.42;
+  const yBot = y0 + 0.56;
 
   // Barrette in rame (prima dei morsetti)
   if (mode === "Y") {
@@ -108,11 +108,11 @@ function drawTerminalBoard(x0, y0, title, mode) {
     circle(xs[i], yTop, 0.10, { fill: "white", stroke: C_BLK, width: 0.9 });
     circle(xs[i], yBot, 0.10, { fill: "white", stroke: C_BLK, width: 0.9 });
     label("$" + topNames[i] + "$", xs[i], yTop + 0.27, { anchor: "center", size: 8, color: C_BLK });
-    label("$" + botNames[i] + "$", xs[i] + 0.25, yBot - 0.22, { anchor: "center", size: 7.8, color: C_BLK });
+    label("$" + botNames[i] + "$", xs[i] + 0.28, yBot - 0.26, { anchor: "center", size: 7.8, color: C_BLK });
   }
 }
 
-label("Morsettiera statorica (6 morsetti)", 9.75, 3.85, { anchor: "center", size: 9, color: C_BLK });
-drawTerminalBoard(6.65, 1.15, "Stella ($Y$): $V_f = V / sqrt(3)$", "Y");
-drawTerminalBoard(10.05, 1.15, "Triangolo ($Delta$): $V_f = V$", "D");
+label("Morsettiera statorica (6 morsetti)", 9.95, 3.92, { anchor: "center", size: 9, color: C_BLK });
+drawTerminalBoard(6.60, 1.12, "Stella ($Y$): $V_f = V / sqrt(3)$", "Y");
+drawTerminalBoard(10.15, 1.12, "Triangolo ($Delta$): $V_f = V$", "D");
 ```)

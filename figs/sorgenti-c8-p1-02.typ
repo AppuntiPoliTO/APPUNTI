@@ -14,8 +14,8 @@ const xXs1 = 1.80;
 const xXs2 = 2.54;
 
 const xNode = 2.94;
-const ySplitBot = 0.32;
-const ySplitTop = 2.02;
+const ySplitBot = 0.28;
+const ySplitTop = 1.84;
 const xRfe = 2.42;
 const xXm = 3.46;
 const xEs = 3.96;
@@ -86,7 +86,7 @@ function drawTerminal(x, y) {
 }
 
 // --- Linea di costruzione traferro (Livello 1) ---
-line([xGap, yBot - 0.28], [xGap, yTop + 0.44], {
+line([xGap, yBot - 0.28], [xGap, yTop + 0.56], {
   width: 0.6,
   stroke: COL_DASH,
   dash: "dashed"
@@ -104,15 +104,15 @@ line([xNode, ySplitBot], [xNode, yBot], ST_WIRE);
 polyline([[xRfe, ySplitTop], [xXm, ySplitTop]], ST_WIRE);
 polyline([[xRfe, ySplitBot], [xXm, ySplitBot]], ST_WIRE);
 line([xRfe, ySplitTop], [xRfe, ySplitBot], ST_WIRE);
-line([xXm, ySplitTop], [xXm, 1.44], ST_WIRE);
-line([xXm, 0.72], [xXm, ySplitBot], ST_WIRE);
+line([xXm, ySplitTop], [xXm, 1.34], ST_WIRE);
+line([xXm, 0.64], [xXm, ySplitBot], ST_WIRE);
 
 // --- Componenti (Livello 3) ---
 const rsBox = drawResistorH((xRs1 + xRs2) / 2, yTop, xRs2 - xRs1, 0.22);
 drawInductor([xXs1, yTop], [xXs2, yTop]);
 
-const rfeBox = drawResistorV(xRfe, 1.08, 0.22, 0.68);
-drawInductor([xXm, 1.44], [xXm, 0.72]);
+const rfeBox = drawResistorV(xRfe, 0.99, 0.22, 0.62);
+drawInductor([xXm, 1.34], [xXm, 0.64]);
 
 drawInductor([xXr1, yTop], [xXr2, yTop]);
 const rrBox = drawResistorH((xRr1 + xRr2) / 2, yTop, xRr2 - xRr1, 0.22);
@@ -131,9 +131,9 @@ arrow([xVs, yBot + 0.14], [xVs, yTop - 0.14], { ...ARROW_OPTS, stroke: COL_VOLT 
 arrow([xEs, yBot + 0.14], [xEs, yTop - 0.14], { ...ARROW_OPTS, stroke: COL_VOLT });
 
 drawCurrentOnWire(xIs, yTop, 0.22, 0);
-drawCurrentOnWire(xNode, 2.31, 0, -0.22);
-drawCurrentOnWire(xRfe, 1.77, 0, -0.22);
-drawCurrentOnWire(xXm, 1.77, 0, -0.22);
+drawCurrentOnWire(xNode, 2.22, 0, -0.22);
+drawCurrentOnWire(xRfe, 1.59, 0, -0.22);
+drawCurrentOnWire(xXm, 1.59, 0, -0.22);
 drawCurrentOnWire(xIr, yTop, 0.22, 0);
 
 // --- Etichette (Livello 6) ---
@@ -143,15 +143,15 @@ label("$overline(I)_s$", [xIs, yTop], { anchor: "above", dy: 0.16, size: 9, colo
 label("$R_s$", rsBox.north, { anchor: "above", dy: 0.12, size: 9, color: "black" });
 label("$X_(d s)$", [(xXs1 + xXs2) / 2, yTop + 0.14], { anchor: "above", dy: 0.12, size: 9, color: "black" });
 
-label("$overline(I)_0$", [xNode, 2.31], { anchor: "right", dx: 0.14, size: 9, color: COL_CURR });
-label('$overline(I)_("fe")$', [xRfe, 1.77], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
+label("$overline(I)_0$", [xNode, 2.22], { anchor: "right", dx: 0.14, size: 9, color: COL_CURR });
+label('$overline(I)_("fe")$', [xRfe, 1.59], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
 label('$R_("fe")$', rfeBox.west, { anchor: "left", dx: -0.13, size: 9, color: "black" });
-label("$overline(I)_m$", [xXm, 1.77], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
-label("$X_m$", [xXm - 0.08, 1.08], { anchor: "left", dx: -0.13, size: 9, color: "black" });
+label("$overline(I)_m$", [xXm, 1.59], { anchor: "left", dx: -0.13, size: 9, color: COL_CURR });
+label("$X_m$", [xXm - 0.08, 0.99], { anchor: "left", dx: -0.13, size: 9, color: "black" });
 label("$overline(E)_s$", [xEs, (yBot + yTop) / 2], { anchor: "right", dx: 0.13, size: 9, color: COL_VOLT });
 
 label("$overline(I)'_r$", [xIr, yTop], { anchor: "above", dy: 0.16, size: 9, color: COL_CURR });
-label("traferro", [xGap, yTop + 0.48], { anchor: "above", dy: 0.08, size: 9, color: "black" });
+label("traferro", [xGap, yTop + 0.58], { anchor: "above", dy: 0.08, size: 9, color: "black" });
 label("$X'_(d r)$", [(xXr1 + xXr2) / 2, yTop + 0.14], { anchor: "above", dy: 0.12, size: 9, color: "black" });
 label("$R'_r$", rrBox.north, { anchor: "above", dy: 0.12, size: 9, color: "black" });
 label("$R'_r (1 - s)/s$", loadBox.east, { anchor: "right", dx: 0.14, size: 9, color: "black" });

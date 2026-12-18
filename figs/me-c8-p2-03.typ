@@ -14,9 +14,10 @@ const yMid = 2.40;
 const boxH = 1.00;
 const yLossEnd = 0.58;
 
-// --- Linea del traferro ---
+// --- Linea del traferro (spezzata attorno al box P_t per non tagliare il testo) ---
 const xGap = 5.75;
-line([xGap, 0.20], [xGap, 3.72], { stroke: C_DASH, width: 0.7, dash: "dashed" });
+line([xGap, 0.20], [xGap, yMid - boxH / 2], { stroke: C_DASH, width: 0.7, dash: "dashed" });
+line([xGap, yMid + boxH / 2], [xGap, 3.72], { stroke: C_DASH, width: 0.7, dash: "dashed" });
 label("Traferro", [xGap, 3.86], { anchor: "center", size: 8.5, color: C_DASH });
 
 // --- Etichette sezioni Statore / Rotore ---

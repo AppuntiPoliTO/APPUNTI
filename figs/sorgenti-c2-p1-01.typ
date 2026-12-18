@@ -111,10 +111,14 @@ axes(xMin, xMax, yMin, yMax, {
   headSize: 0.14
 });
 
-// --- Livello 4: curve del ciclo e prima magnetizzazione ---
+// --- Livello 4: curve del ciclo (senso antiorario) e prima magnetizzazione tratteggiata ---
 polyline(upperPts, ST_CURVE);
 polyline(lowerPts, ST_CURVE);
-polyline(initPts, ST_CURVE);
+polyline(initPts, { stroke: "#1f4e8c", width: 0.8, dash: "dashed" });
+
+// Frecce di percorrenza in senso antiorario sul ciclo chiuso
+arrow([Hdown(0.14), 0.14 * BM], [Hdown(0.36), 0.36 * BM], { stroke: C_CURVE, width: 0.95, headSize: 0.14, headAngle: 24 });
+arrow([Hup(-0.14), -0.14 * BM], [Hup(-0.36), -0.36 * BM], { stroke: C_CURVE, width: 0.95, headSize: 0.14, headAngle: 24 });
 
 // --- Livello 5: punti notevoli ---
 const axisDots = [

@@ -9,7 +9,7 @@ const COL_CORE = "#eef0f3";
 const COL_I = "#1f4e8c";
 const COL_V = "#8c3824";
 const COL_FLUX = "#5b3a8c";
-const COL_LEAK = "#16796f";
+const COL_LEAK = "#5b3a8c";
 
 const HEAD = 0.14;
 const ST_WIRE = { stroke: COL_MAIN, width: 1.3, cap: "round", join: "miter" };

@@ -49,7 +49,7 @@ function kloss(x, sk, yMax) {
 
   // Etichette curve
   label("$R'_(r 1)$", [x0 + 3.58, 1.48], { anchor: "right", dx: 0.08, size: 8, color: C_BLUE });
-  label("$R'_(r 2)$", [x0 + 2.32, 1.98], { anchor: "center", size: 8, color: C_GREEN });
+  label("$R'_(r 2)$", [x0 + 3.04, 1.46], { anchor: "center", size: 8, color: C_GREEN });
   label("$R'_(r 3)$", [x0 + 0.65, 1.50], { anchor: "center", size: 8, color: C_RED });
 
   label("$C_m$", [x0 - 0.12, H + 0.04], { anchor: "left", size: 9, color: C_AXIS });

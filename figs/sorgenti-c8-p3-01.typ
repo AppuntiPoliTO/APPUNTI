@@ -68,6 +68,7 @@ leftBrace(braceX, 0, yAv, braceW, ST_BRACE);
 leftBrace(braceX, yAv, yNom, braceW, ST_BRACE);
 
 // --- Etichette ---
+label('$P space ["W"]$', [0, yAxisMax - 0.04], { anchor: "right", dx: 0.14, size: 9.5, color: "#000000" });
 label("$0$", [0.16, 0], { anchor: "below", dy: -0.15, size: 9.5, color: "#000000" });
 label("$V_(s 0)$", [xAxisMax - 0.06, 0], { anchor: "above-left", dx: -0.05, dy: 0.16, size: 9.5, color: "#000000" });
 label('$V_(s 0, "min")$', [xMinMeas, 0], { anchor: "below", dy: -0.16, size: 9, color: "#475569" });

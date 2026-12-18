@@ -92,7 +92,7 @@ label("$C(omega)$", perp(pC0, pW0, 0.2, 0.6), {
   size: 9,
   color: COL_C
 });
-label("$I_a(omega)$", perp(pI0, pW0, -0.22, 0.52), {
+label("$I_a (omega)$", perp(pI0, pW0, -0.22, 0.52), {
   anchor: "below-left",
   size: 9,
   color: COL_I

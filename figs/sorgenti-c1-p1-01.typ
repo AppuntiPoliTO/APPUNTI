@@ -81,7 +81,7 @@ for (let i = 0; i < nCoils; i++) {
 }
 
 // --- Livello 5: vettore campo H, quota e richiamo ---
-arrow([xPathR - 0.55, yPathBot], [7.15, yPathBot], {
+arrow([xPathL + 0.55, yPathBot], [xPathR - 0.25, yPathBot], {
   stroke: C_FIELD, width: 0.95, headSize: HEAD_SIZE, headAngle: 25
 });
 
@@ -114,7 +114,7 @@ label("$ell$", [5.95, 3.05], {
   anchor: "above-right", dx: 0.06, dy: 0.04, size: 9, color: C_PATH
 });
 
-label("$H$", [6.45, yPathBot], {
-  anchor: "above", dy: 0.16, size: 9, color: C_FIELD
+label("$H$", [(xPathL + xPathR) / 2 + 0.15, yPathBot], {
+  anchor: "above", dy: 0.14, size: 9, color: C_FIELD
 });
 ```)
