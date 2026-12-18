@@ -5,13 +5,13 @@
 // ---------------------------------------------------------------
 // Palette unificata della collana (Analisi · ECM · Meccanica dei Fluidi)
 // ---------------------------------------------------------------
-#let c-primario           = rgb("#1e3a5f") // Blu ardesia: mappe, header tabelle, titoli note d'esame
-#let c-teorema            = rgb("#334155") // Ardesia scuro: dimostrazioni e note
+#let c-primario           = rgb("#1e3a5f") // Blu scuro: mappe, header tabelle, procedure
+#let c-teorema            = rgb("#1d4ed8") // Blu accademico: dimostrazioni rigorose
 #let c-attenzione         = rgb("#881337") // Bordeaux sobrio: attenzione / trappole d'esame
-#let c-esame              = rgb("#334155") // Ardesia scuro: bordo nota d'esame
-#let c-domanda            = rgb("#0c5a78") // Blu petrolio: badge, bordo sx e titolo domande d'esame
-#let c-domanda-bg         = rgb("#e9f1fb") // Sfondo azzurro traslucido per domande ricorrenti
-#let c-domanda-border     = rgb("#9ec6da") // Cornice sottile domande d'esame
+#let c-esame              = rgb("#1e3a5f") // Blu scuro: bordo nota d'esame e procedure
+#let c-domanda            = rgb("#0f766e") // Verde petrolio (teal): badge, bordo sx e titolo domande d'esame
+#let c-domanda-bg         = rgb("#f0fdfa") // Sfondo teal chiarissimo per domande ricorrenti
+#let c-domanda-border     = rgb("#99f6e4") // Cornice sottile domande d'esame
 #let c-neutro             = rgb("#475569") // Ardesia: didascalie, testatine, titoli esempi
 #let c-tabella-head       = rgb("#1e3a5f")
 #let c-tabella-head-text  = white
@@ -63,21 +63,88 @@
   body,
 )
 
+// Pillola compatta per data/sessione d'esame
+#let _tag-pill(label) = box(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  inset: (x: 5pt, y: 1.8pt),
+  radius: 2pt,
+  text(size: 7.5pt, style: "italic", weight: "regular", fill: rgb("#475569"), label),
+)
+
+// Intestazione unificata per riquadri con eventuale tag d'esame anti-orfano
+#let _box-header(titolo, col, tag: none) = block(
+  width: 100%,
+  above: 0pt,
+  below: 0.72em,
+  sticky: true,
+  if tag == none {
+    text(weight: "bold", fill: col)[#titolo.]
+  } else {
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      text(weight: "bold", fill: col)[#titolo.],
+      _tag-pill(tag),
+    )
+  },
+)
+
+// Inserisce il quadratino QED inline sull'ultima riga (senza orfani o righe vuote)
+#let _append-qed(body) = {
+  let mark = box($square.filled$)
+  if body.func() == [].func() and body.has("children") {
+    let ch = body.children
+    while ch.len() > 0 and (ch.last() == [ ] or ch.last() == parbreak()) {
+      ch = ch.slice(0, -1)
+    }
+    if ch.len() == 0 {
+      [#h(1fr)#mark]
+    } else {
+      let last = ch.last()
+      let rest = ch.slice(0, -1)
+      let f = last.func()
+      if f == math.equation and last.has("block") and last.block == true {
+        [
+          #for c in rest { c }
+          #block(breakable: false, width: 100%, above: 0.7em, below: 0pt)[
+            #last
+            #place(bottom + right, dy: -2pt)[#mark]
+          ]
+        ]
+      } else if f == list.item {
+        [
+          #for c in rest { c }
+          #list.item(_append-qed(last.body))
+        ]
+      } else if f == enum.item {
+        [
+          #for c in rest { c }
+          #if last.has("number") {
+            enum.item(last.number, _append-qed(last.body))
+          } else {
+            enum.item(_append-qed(last.body))
+          }
+        ]
+      } else {
+        [
+          #for c in rest { c }
+          #last~#h(1fr)#mark
+        ]
+      }
+    }
+  } else {
+    [#body~#h(1fr)#mark]
+  }
+}
+
 // Etichetta discreta allineata a destra alla fine di sezione o blocco
 #let tag-esame(label) = block(
   above: 0.15em,
   below: 0.55em,
   width: 100%,
-  align(
-    right,
-    box(
-      fill: rgb("#f1f5f9"),
-      stroke: 0.45pt + rgb("#cbd5e1"),
-      inset: (x: 5pt, y: 1.8pt),
-      radius: 2pt,
-      text(size: 7.5pt, style: "italic", fill: rgb("#475569"), label),
-    ),
-  ),
+  align(right, _tag-pill(label)),
 )
 
 // ---------------------------------------------------------------
@@ -85,7 +152,7 @@
 // ---------------------------------------------------------------
 
 // Box neutro: richiamo tecnico / osservazione matematica
-#let nota(body) = block(
+#let nota(tag: none, body) = block(
   above: 1.15em,
   below: 1.15em,
   width: 100%,
@@ -94,11 +161,17 @@
   inset: (x: 11pt, y: 10pt),
   radius: (right: 3pt),
   breakable: false,
-  body,
+  [
+    #body
+    #if tag != none {
+      v(0.25em)
+      align(right, _tag-pill(tag))
+    }
+  ],
 )
 
 // Box neutro con titolo: esempi svolti e controesempi
-#let esempio(titolo: "Esempio", breakable: false, body) = block(
+#let esempio(titolo: "Esempio", breakable: false, tag: none, body) = block(
   above: 1.15em,
   below: 1.15em,
   width: 100%,
@@ -108,12 +181,12 @@
   radius: (right: 3pt),
   breakable: breakable,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-neutro)[#titolo.])
+    #_box-header(titolo, c-neutro, tag: tag)
     #body
   ],
 )
 
-// Box ardesia: dimostrazioni rigorose (con QED finale e tag opzionale anti-orfano)
+// Box blu accademico: dimostrazioni rigorose (QED inline anti-orfano + tag in header)
 #let dimostrazione(titolo: "Dimostrazione", breakable: true, tag: none, body) = block(
   above: 1.15em,
   below: 1.15em,
@@ -124,26 +197,13 @@
   radius: (right: 3pt),
   breakable: breakable,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-teorema)[#titolo.])
-    #body #h(1fr) #qed
-    #if tag != none {
-      v(0.28em)
-      align(
-        right,
-        box(
-          fill: rgb("#f1f5f9"),
-          stroke: 0.45pt + rgb("#cbd5e1"),
-          inset: (x: 5pt, y: 1.8pt),
-          radius: 2pt,
-          text(size: 7.5pt, style: "italic", fill: rgb("#475569"), tag),
-        ),
-      )
-    }
+    #_box-header(titolo, c-teorema, tag: tag)
+    #_append-qed(body)
   ],
 )
 
-// Box ardesia/blu: nota d'esame, criteri di rigore e collegamenti alle prove
-#let nota-esame(titolo: "Nota d'esame", body) = block(
+// Box blu scuro: nota d'esame, criteri di rigore e collegamenti alle prove
+#let nota-esame(titolo: "Nota d'esame", tag: none, body) = block(
   above: 1.15em,
   below: 1.15em,
   width: 100%,
@@ -153,13 +213,13 @@
   radius: (right: 3pt),
   breakable: false,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-primario)[#titolo.])
+    #_box-header(titolo, c-primario, tag: tag)
     #body
   ],
 )
 
-// Box unificato ardesia/blu: procedura risolutiva
-#let nota-metodo(titolo: "Procedura risolutiva", body) = block(
+// Box blu scuro: procedura risolutiva
+#let nota-metodo(titolo: "Procedura risolutiva", tag: none, body) = block(
   above: 1.15em,
   below: 1.15em,
   width: 100%,
@@ -169,13 +229,13 @@
   radius: (right: 3pt),
   breakable: false,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-primario)[#titolo.])
+    #_box-header(titolo, c-primario, tag: tag)
     #body
   ],
 )
 
 // Box bordeaux sobrio: trappole d'esame ed errori frequenti (zero underline)
-#let nota-attenzione(titolo: "Attenzione — Trappola d'esame", body) = block(
+#let nota-attenzione(titolo: "Attenzione — Trappola d'esame", tag: none, body) = block(
   above: 1.15em,
   below: 1.15em,
   width: 100%,
@@ -185,11 +245,12 @@
   radius: (right: 3pt),
   breakable: false,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-attenzione)[#titolo.])
+    #_box-header(titolo, c-attenzione, tag: tag)
     #body
   ],
 )
-#let domanda-esame(numero: none, domanda) = block(
+
+#let domanda-esame(numero: none, tag: none, domanda) = block(
   above: 1.3em,
   below: 0.65em,
   width: 100%,
@@ -206,11 +267,16 @@
   sticky: true,
   [
     #let badge = if numero == none [DOMANDA D'ESAME] else [DOMANDA D'ESAME \##numero]
-    #box(
-      fill: c-domanda,
-      inset: (x: 5pt, y: 2pt),
-      radius: 2pt,
-      text(size: 7.2pt, weight: "bold", fill: white, badge),
+    #grid(
+      columns: (1fr, auto),
+      align: (left + horizon, right + horizon),
+      box(
+        fill: c-domanda,
+        inset: (x: 5pt, y: 2pt),
+        radius: 2pt,
+        text(size: 7.2pt, weight: "bold", fill: white, badge),
+      ),
+      if tag != none { _tag-pill(tag) },
     )
     #v(0.26em)
     #text(weight: "bold", fill: c-domanda)[#domanda]
@@ -298,7 +364,7 @@
       Questo volume raccoglie la trattazione completa di *Analisi Matematica*, integrando teoria, dimostrazioni rigorose, esempi e richiami diretti dai temi d'esame e dai feedback ufficiali del corso.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un teorema.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*ardesia*]) = _Dimostrazione / Nota d'esame / Procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*blu*]) = _Dimostrazione_; #swatch(c-domanda, [*verde petrolio*]) = _Domanda ricorrente d'esame_ (con pillola sessione nell'intestazione); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu scuro*]) = _Nota d'esame / Procedura / Mappa decisionale_.
       - *Codice cromatico delle figure:* #swatch(c-geo, [assi, pareti e quote]) · #swatch(c-norm, [curve $f(x)$ e grafici]) · #swatch(c-vel, [tangenti, asintoti e intorni]) · #swatch(c-forza, [confronti e intervalli]) · #swatch(c-fluido, [aree integrali]).
       - *Convenzioni di notazione:* $Rbar = RR union {-infinity, +infinity}$, $dom f$ dominio di $f$, $xbar$ punto di accumulazione nei limiti, $x_0$ punto di derivazione/sviluppo o singolarità, $B_delta (xbar)$ intorno di raggio $delta$, $log$ logaritmo naturale, $dif x$ differenziale diritto, $C^k (I)$ classe delle funzioni derivabili $k$ volte con derivata continua su $I$.
     ],
