@@ -38,7 +38,7 @@ $ theta (t) = theta_a + R_"th" P_d (1 - e^(-t \/ tau_"th")) $
 
 A $t = tau_"th"$ la sovratemperatura raggiunge il $63%$ del valore asintotico: dal profilo termico di una macchina avviata da temperatura ambiente in servizio S1 si può quindi stimare la *costante di tempo termica* $tau_"th"$. Per $t > 5 tau_"th"$ si supera il $99%$ e si raggiunge la *temperatura di regime termico* $theta_"reg" = theta_a + R_"th" P_d$, limite termico in servizio S1 ($theta_"reg" <= theta_"max"$). Valori tipici di $tau_"th"$ vanno da decine di minuti a poche ore e si riducono con ventilazione forzata.
 
-Nel *raffreddamento* ($P_d = 0$, $Delta theta_0 > 0$), a pari scambio termico, la sovratemperatura decade con la stessa $tau_"th"$:
+Nel *raffreddamento* ($P_d = 0$, $Delta theta_0 > 0$), a pari scambio termico, la sovratemperatura decade con la stessa $tau_"th"$ (nei motori *autoventilati* a macchina ferma lo scambio convettivo peggiora, quindi il raffreddamento è più lento: $tau'_"th" > tau_"th"$):
 $ Delta theta (t) = Delta theta_0 e^(-t \/ tau_"th") $
 
 == Tipi di servizio normalizzati
@@ -46,12 +46,16 @@ $ Delta theta (t) = Delta theta_0 e^(-t \/ tau_"th") $
 La norma CEI EN 60034-1 definisce nove tipi di servizio riferiti a $theta_a = 40 degree "C"$ (in assenza di indicazioni di targa, la potenza nominale è S1).
 
 - *Servizio S1 (continuo)*: carico costante per $t > 5 tau_"th"$ fino al regime termico ($theta_"reg" <= theta_"max"$).
-- *Servizio S2 (di durata limitata)*: carico costante per $Delta t_"ON" < 5 tau_"th"$ seguito da riposo $Delta t_"OFF" > 5 tau_"th"$ fino a $theta_a$. La macchina opera in *sovraccarico non ripetitivo* per un periodo limitato, con $P_(u "S2") > P_(u "S1")$ (nel limite di smagnetizzazione).
-- *Servizio S3 (intermittente periodico)*: cicli di periodo $T_C = Delta t_P + Delta t_R$ con carico $Delta t_P < 5 tau_"th"$ e riposo $Delta t_R < 5 tau_"th"$ (senza ritorno a $theta_a$), e *duty cycle* $delta = Delta t_P \/ T_C$. Grazie alle pause, la potenza erogabile è *superiore* a quella continuativa S1.
+- *Servizio S2 (di durata limitata)*: carico costante per $Delta t_"ON" < 5 tau_"th"$ seguito da riposo $Delta t_"OFF" > 5 tau_"th"$ fino a $theta_a$. La macchina opera in *sovraccarico non ripetitivo* per un periodo limitato (nel limite di smagnetizzazione); imponendo la stessa $Delta theta_"max"$ del servizio S1 a rendimento costante si ottiene la curva di sovraccaricabilità:
+  $ P_(u "S2") = P_(u "S1") / (1 - e^(-Delta t_"ON" \/ tau_"th")) > P_(u "S1") $
+- *Servizio S3 (intermittente periodico)*: cicli di periodo $T_C = Delta t_P + Delta t_R$ con carico $Delta t_P < 5 tau_"th"$ e riposo $Delta t_R < 5 tau_"th"$ (senza ritorno a $theta_a$), e *duty cycle* $delta = Delta t_P \/ T_C$. Grazie alle pause, la potenza erogabile è *superiore* a quella continuativa S1 (si calcola imponendo a sistema i due tratti esponenziali ON/OFF con picco pari a $theta_"max"$).
+
+#fig-safe(include "../../figs/me-c6-p1-03.typ", caption: [Profili qualitativi di potenza $P (t)$ e temperatura $theta (t)$ nei servizi normalizzati S1 (continuo), S2 (durata limitata con ritorno a $theta_a$) e S3 (intermittente periodico senza ritorno a $theta_a$).])
+
 - *Servizi S4 e S5*: intermittenti periodici con avviamenti ($Delta t_D$, S4) e frenature elettriche ($Delta t_F$, S5); duty cycle $(Delta t_D + Delta t_P) \/ T_C$ e $(Delta t_D + Delta t_P + Delta t_F) \/ T_C$.
 - *Servizi S6, S7 e S8*: ininterrotti periodici senza pause; S6 alterna carico e marcia a vuoto, S7 include avviamenti e frenature ($delta = 1$), S8 varia carico e velocità in modo correlato.
-- *Servizio S9*: variazioni non periodiche di carico e velocità con sovraccarichi; la sovratemperatura si stima dai valori efficaci $C_"eff"$ e $omega_"eff"$ rispetto al regime S1 a $65 degree "C"$:
-$ Delta theta = (65 degree "C") / P_(d N) [ (C_"eff" / C_N)^2 P_(d N) + (omega_"eff" / omega_b)^2 P_(d 0) ] $
+- *Servizio S9*: variazioni non periodiche di carico e velocità con sovraccarichi; la sovratemperatura si stima dai valori efficaci $C_"eff"$ e $omega_"eff"$ rispetto al regime S1 a $65 degree "C"$, scalando le perdite Joule nominali $P_(j N) = P_(d N) - P_(d 0)$ col quadrato della coppia e le perdite a vuoto $P_(d 0)$ col quadrato della velocità (nelle slide compare talvolta $P_(d N)$ nel primo termine approssimando $P_(d 0) << P_(d N)$, ma la forma coerente in condizioni nominali impiega $P_(j N)$):
+$ Delta theta = (65 degree "C") / P_(d N) [ (C_"eff" / C_N)^2 P_(j N) + (omega_"eff" / omega_b)^2 P_(d 0) ], quad C_"eff" = sqrt((sum_k C_k^2 t_k) / (sum_k t_k)), quad omega_"eff" = sqrt((sum_k omega_k^2 t_k) / (sum_k t_k)) $
 
 #nota-attenzione(titolo: "Attenzione — Perdite nel modello termico")[
   In $R_"th"$ vanno inserite le *perdite totali* $P_d$, mai la potenza utile; a flusso e velocità costanti $P_0 = P_"fe" + P_"av"$ resta fissa e variano le sole perdite Joule.
@@ -77,7 +81,7 @@ Applichiamo il modello termico a un caso d'esame su motore in CC a magneti perma
   #lead[*e) Corrente a $V'_a = 620 #u("V")$.*] A velocità e flusso costanti $E_a = V_(a N) - R_a I_(a N) = 582.4074 #u("V")$ non varia:
   $ I'_a = (V'_a - E_a) / R_a = (620 - 582.4074) / 0.95 = 39.5712 #u("A") $
 
-  #lead[*f) Temperatura dopo $20 #u("min")$.*] Con $P'_d = P_0 + R_a (I'_a)^2 = 2272.88 #u("W")$ e $t = 1200 #u("s")$:
+  #lead[*f) Temperatura dopo $20 #u("min")$.*] Con $P'_d = P_0 + R_a (I'_a)^2 = 2272.905 #u("W")$ e $t = 1200 #u("s")$:
   $ theta_"max" = theta_a + P'_d R_"th" (1 - e^(-t \/ tau_"th")) = 100.3198 #u("°C") $
 ]
 
