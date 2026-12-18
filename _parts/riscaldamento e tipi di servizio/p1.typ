@@ -28,13 +28,17 @@ $ C_"th" (dif Delta theta) / (dif t) + (Delta theta) / R_"th" = P_d $
 
 == Transitori di riscaldamento e raffreddamento
 
-Con perdite $P_d$ costanti a gradino e sovratemperatura iniziale $Delta theta_0 = theta_0 - theta_a$, la soluzione dell'equazione termica vale:
+#figrid(
+  [Con perdite $P_d$ costanti a gradino e sovratemperatura iniziale $Delta theta_0 = theta_0 - theta_a$, la soluzione dell'equazione termica vale:
 $ Delta theta (t) = Delta theta_0 e^(-t \/ tau_"th") + Delta theta_"reg" (1 - e^(-t \/ tau_"th")), quad Delta theta_"reg" = R_"th" P_d = P_d / (k S) $
 
 Da temperatura ambiente ($theta_0 = theta_a$, cioè $Delta theta_0 = 0$) si ha:
-$ theta (t) = theta_a + R_"th" P_d (1 - e^(-t \/ tau_"th")) $
+$ theta (t) = theta_a + R_"th" P_d (1 - e^(-t \/ tau_"th")) $],
+  [#include "../../figs/me-c6-p1-02.typ"],
+)
 
-#include "me-c6-p1-02"
+
+
 
 A $t = tau_"th"$ la sovratemperatura raggiunge il $63%$ del valore asintotico: dal profilo termico di una macchina avviata da temperatura ambiente in servizio S1 si può quindi stimare la *costante di tempo termica* $tau_"th"$. Per $t > 5 tau_"th"$ si supera il $99%$ e si raggiunge la *temperatura di regime termico* $theta_"reg" = theta_a + R_"th" P_d$, limite termico in servizio S1 ($theta_"reg" <= theta_"max"$). Valori tipici di $tau_"th"$ vanno da decine di minuti a poche ore e si riducono con ventilazione forzata.
 
