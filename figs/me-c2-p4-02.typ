@@ -1,5 +1,6 @@
+// Disegno creato con Studio di LocalTypst
+#import "@local/jsdraw:0.3.0": jsdraw
 // figura jsdraw (niente @preview/cetz: qui)
-#import "@local/jsdraw:0.2.0": jsdraw
 #jsdraw(unit: 1cm, ```js
 // Caratteristica di smagnetizzazione nel II quadrante B_m(H_m) e ciclo irreversibile a -> b -> a'
 const C_AXIS = "#000000";
@@ -117,5 +118,5 @@ label("Ginocchio", [Hk - 0.10, ptKnee[1] + 0.44], { anchor: "center", size: 8, c
 
 label("Retta di carico ($N I = 0$)", [-3.65, 4.30], { anchor: "right", dx: 0.10, size: 8, color: C_LOAD });
 label("Sovraccarico ($N I < 0$)", [-4.65, 3.92], { anchor: "left", dx: -0.06, size: 8, color: C_SHIFT });
-label("Retta di ritorno", [-3.30, 1.98], { anchor: "center", size: 8, color: C_REC });
+label("Retta di ritorno", [-2.80, 1.95], { anchor: "center", size: 8, color: C_REC });
 ```)
