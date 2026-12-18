@@ -296,20 +296,24 @@ Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi
 
 Per definire le inverse delle funzioni elementari non iniettive su tutto il dominio naturale, si restringe il dominio a un intervallo di stretta monotonia:
 
-#align(center)[
-  #table(
-    columns: (auto, auto, auto, 1fr),
-    fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
-    text(fill: c-tabella-head-text, weight: "bold")[Funzione],
-    text(fill: c-tabella-head-text, weight: "bold")[Dominio],
-    text(fill: c-tabella-head-text, weight: "bold")[Immagine],
-    text(fill: c-tabella-head-text, weight: "bold")[Restrizione invertita e proprietà chiave],
-    [$sqrt(x)$], [$[0, +infinity)$], [$[0, +infinity)$], [Inversa di $x^2$ su $[0, +infinity)$; strettamente crescente.],
-    [$log x$], [$(0, +infinity)$], [$RR$], [Inversa di $e^x$; strettamente crescente, $log(1) = 0$.],
-    [$arcsin x$], [$[-1, 1]$], [$[-pi/2, pi/2]$], [Inversa di $sin$ su $[-pi/2, pi/2]$; dispari, strett. crescente.],
-    [$arccos x$], [$[-1, 1]$], [$[0, pi]$], [Inversa di $cos$ su $[0, pi]$; strett. decrescente, $arccos x + arcsin x = pi/2$.],
-    [$arctan x$], [$RR$], [$(-pi/2, pi/2)$], [Inversa di $tan$ su $(-pi/2, pi/2)$; dispari, strett. crescente, limitata.],
-  )
+#block(breakable: false)[
+  #align(center)[
+    #table(
+      columns: (auto, auto, auto, 1fr),
+      fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+      table.header(
+        text(fill: c-tabella-head-text, weight: "bold")[Funzione],
+        text(fill: c-tabella-head-text, weight: "bold")[Dominio],
+        text(fill: c-tabella-head-text, weight: "bold")[Immagine],
+        text(fill: c-tabella-head-text, weight: "bold")[Restrizione invertita e proprietà chiave],
+      ),
+      [$sqrt(x)$], [$[0, +infinity)$], [$[0, +infinity)$], [Inversa di $x^2$ su $[0, +infinity)$; strettamente crescente.],
+      [$log x$], [$(0, +infinity)$], [$RR$], [Inversa di $e^x$; strettamente crescente, $log(1) = 0$.],
+      [$arcsin x$], [$[-1, 1]$], [$[-pi/2, pi/2]$], [Inversa di $sin$ su $[-pi/2, pi/2]$; dispari, strett. crescente.],
+      [$arccos x$], [$[-1, 1]$], [$[0, pi]$], [Inversa di $cos$ su $[0, pi]$; strett. decrescente, $arccos x + arcsin x = pi/2$.],
+      [$arctan x$], [$RR$], [$(-pi/2, pi/2)$], [Inversa di $tan$ su $(-pi/2, pi/2)$; dispari, strett. crescente, limitata.],
+    )
+  ]
 ]
 
 // ============================================================

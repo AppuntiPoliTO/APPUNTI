@@ -166,15 +166,6 @@ Anche se compaiono due simboli di integrale, si somma un'unica costante additiva
      $
 ]
 
-Quando invece compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $display(1 / (1 + sin x))$ o $display(1 / (sin x))$), risultano risolutive le *formule parametriche universali* poste tramite $t = tan(x / 2)$ ($x in (-pi, pi)$):
-$
-  sin x = frac(2 t, 1 + t^2), quad quad cos x = frac(1 - t^2, 1 + t^2), quad quad dif x = frac(2, 1 + t^2) dif t.
-$
-Ad esempio, per calcolare $display(integral frac(1, 1 + sin x) dif x)$ su $(-pi/2, pi)$ si sostituisce ottenendo una semplicissima funzione razionale in $t$:
-$
-  integral frac(1, 1 + frac(2t, 1 + t^2)) dot frac(2, 1 + t^2) dif t = integral frac(2, (1 + t)^2) dif t = - frac(2, 1 + t) + k = - frac(2, 1 + tan(x/2)) + k.
-$
-
 === Integrazione per parti
 
 La formula di integrazione per parti inverte esattamente la regola di Leibniz per la derivata del prodotto $(f g)' = f' g + f g'$: invece di integrare $f g'$, spostiamo la derivata sul fattore $f$, sperando che il nuovo integrale $integral f' g$ risulti più semplice di quello iniziale.
@@ -258,6 +249,15 @@ $
   8. $display(integral e^x log(1 + e^x) dif x)$: con $y = 1 + e^x$ ($dif y = e^x dif x$) ci si riconduce a $integral log y dif y = (1 + e^x) log(1 + e^x) - e^x + k$.
 ]
 
+*Formule parametriche universali (sostituzione $t = tan(x/2)$):* quando compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $display(1 / (1 + sin x))$ o $display(1 / (sin x))$), si pone $t = tan(x / 2)$ ($x in (-pi, pi)$):
+$
+  sin x = frac(2 t, 1 + t^2), quad quad cos x = frac(1 - t^2, 1 + t^2), quad quad dif x = frac(2, 1 + t^2) dif t.
+$
+Ad esempio, per calcolare $display(integral frac(1, 1 + sin x) dif x)$ su $(-pi/2, pi)$ ci si riconduce a una semplicissima funzione razionale in $t$:
+$
+  integral frac(1, 1 + frac(2t, 1 + t^2)) dot frac(2, 1 + t^2) dif t = integral frac(2, (1 + t)^2) dif t = - frac(2, 1 + t) + k = - frac(2, 1 + tan(x/2)) + k.
+$
+
 === Integrazione di funzioni razionali (fratti semplici)
 
 Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coefficienti reali) ammette sempre una primitiva elementare esprimibile mediante polinomi, logaritmi e arcotangenti. È fondamentale rispettare sempre l'*ordine gerarchico delle due fasi* seguenti: solo quando il numeratore ha grado *strettamente inferiore* al denominatore funziona la decomposizione in fratti semplici senza perdere il termine polinomiale!
@@ -289,13 +289,18 @@ Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coef
    $
      frac(R(x), B(x)) = sum_(i=1)^r sum_(ell=1)^(m_i) frac(A_(i,ell), (x - alpha_i)^ell) + sum_(j=1)^s sum_(t=1)^(n_j) frac(B_(j,t) x + C_(j,t), (x^2 + p_j x + q_j)^t).
    $
-   Dopo eventuale traslazione lineare e completamento del quadrato, ogni addendo di ordine $n >= 2$ si riduce a tre *frazioni «modello»* (con costante arbitraria $k in RR$):
-   - $display(integral frac(1, x^n) dif x = - frac(1, (n - 1) x^(n - 1)) + k)$ $quad (x != 0)$;
-   - $display(integral frac(x, (1 + x^2)^n) dif x = - frac(1, 2(n - 1)(1 + x^2)^(n - 1)) + k)$;
-   - per $I_n = display(integral frac(1, (1 + x^2)^n) dif x)$, integrando per parti $I_(n-1)$ con fattore finito $(1 + x^2)^(-(n-1))$ e fattore differenziale $1$, si ottiene la *formula ricorsiva*:
-     $
-       I_n = frac(x, 2(n - 1)(1 + x^2)^(n - 1)) + frac(2n - 3, 2n - 2) I_(n - 1) quad (n >= 2), quad quad "con " I_1 = arctan x + k.
-     $
+   Ad esempio, per un denominatore con una radice reale doppia e un trinomio irriducibile doppio si imposta:
+   $
+     frac(P(x), (x - 1)^2 (x^2 + 1)^2) = frac(A, x - 1) + frac(B, (x - 1)^2) + frac(C x + D, x^2 + 1) + frac(E x + F, (x^2 + 1)^2).
+   $
+   Dopo eventuale traslazione lineare e completamento del quadrato, ogni addendo di ordine $n >= 2$ si riduce a tre *frazioni «modello»* (con $k in RR$):
+   $
+     integral frac(1, x^n) dif x = - frac(1, (n - 1) x^(n - 1)) + k quad (x != 0), quad quad integral frac(x, (1 + x^2)^n) dif x = - frac(1, 2(n - 1)(1 + x^2)^(n - 1)) + k,
+   $
+   mentre per $I_n = integral (1 + x^2)^(-n) dif x$, integrando per parti $I_(n-1)$ con fattore finito $(1 + x^2)^(-(n-1))$ e fattore differenziale $1$, si ottiene la *formula ricorsiva*:
+   $
+     I_n = frac(x, 2(n - 1)(1 + x^2)^(n - 1)) + frac(2n - 3, 2n - 2) I_(n - 1) quad (n >= 2), quad quad "con " I_1 = arctan x + k.
+   $
 
 #esempio(titolo: "Esempi svolti di decomposizione in fratti semplici")[
   1. *Caso $Delta > 0$:* per $display(integral frac(1, x^2 - 1) dif x)$, scomponiamo $x^2 - 1 = (x - 1)(x + 1)$ e imponiamo $1/(x^2 - 1) = A/(x - 1) + B/(x + 1)$, ottenendo $A = 1/2, B = -1/2$:

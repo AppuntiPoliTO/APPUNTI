@@ -495,7 +495,7 @@ _(Si dimostra applicando il Teorema di Rolle alla funzione $h(x) = [g(b) - g(a)]
 
 #domanda-esame(numero: 20)[Dimostrare tramite il Teorema di Lagrange che se $f : RR -> RR$ è derivabile e $f'(x) < -3$ per ogni $x in RR$, allora $lim_(x -> +infinity) f(x) = -infinity$.]
 
-#dimostrazione(titolo: "Dimostrazione")[
+#dimostrazione(titolo: "Dimostrazione", tag: [Esame 2016/17])[
   Fissato $x > 0$, la funzione $f$ è continua su $[0, x]$ e derivabile su $(0, x)$ poiché derivabile su tutto $RR$. Applicando il Teorema di Lagrange all'intervallo $[0, x]$ esiste un punto $c_x in (0, x)$ tale che:
   $
     (f(x) - f(0)) / (x - 0) = f'(c_x).
@@ -506,7 +506,6 @@ _(Si dimostra applicando il Teorema di Rolle alla funzione $h(x) = [g(b) - g(a)]
   $
   Passando al limite per $x -> +infinity$, poiché $lim_(x -> +infinity) (f(0) - 3 x) = -infinity$, per il teorema del confronto si conclude che $lim_(x -> +infinity) f(x) = -infinity$.
 ]
-#tag-esame[Esame 2016/17]
 
 #domanda-esame(numero: 21)[Data una funzione $f in C^2 (RR)$, stabilire se è possibile che soddisfi simultaneamente le condizioni $f(0) = 5$, $f(2) = 9$, $f'(0) = 1$ e $f''(x) < 0$ per ogni $x >= 0$.]
 

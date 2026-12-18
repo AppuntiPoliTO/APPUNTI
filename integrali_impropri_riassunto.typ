@@ -268,7 +268,7 @@ In pratica conviene sostituire espressioni complicate con la loro *parte princip
 *Teorema 7.4.1 (Confronto asintotico su $[a, +infinity)$).* Siano $f, g$ localmente integrabili su $[a, +infinity)$:
 1. se #ipotesi[$f(x) >= 0, g(x) > 0$] su $[a, +infinity)$ e $f(x) asymp g(x)$ per $x -> +infinity$ (cioè $lim_(x -> +infinity) f(x)/g(x) = ell in (0, +infinity)$), allora $integral_a^(+infinity) f$ e $integral_a^(+infinity) g$ *hanno lo stesso comportamento*;
 2. se $f(x) >= 0$ e $f$ ha *ordine di infinitesimo $<= 1$* rispetto a $1/x$ per $x -> +infinity$, allora $integral_a^(+infinity) f$ *diverge positivamente*;
-3. se esiste $beta > 1$ tale che $f(x) in o(1/x^beta)$ per $x -> +infinity$ (o ordine $>= alpha > 1$ rispetto a $1/x$), allora $integral_a^(+infinity) f$ *converge assolutamente*.
+3. se esiste $alpha > 1$ tale che $f(x) in cal(O)(1/x^alpha)$ per $x -> +infinity$ — ossia $|f(x)| <= M / x^alpha$ definitivamente per un'opportuna costante $M > 0$ (in particolare se $f(x) in o(1/x^alpha)$ oppure se $f$ ha ordine di infinitesimo $>= alpha > 1$ rispetto a $1/x$) — allora $integral_a^(+infinity) f$ *converge assolutamente*.
 
 #dimostrazione(titolo: "Dimostrazione (Teorema 7.4.1)")[
   1. *Equivalenza asintotica:* fissato $epsilon = ell/2 > 0$, dalla definizione di limite esiste $b >= a$ tale che per ogni $x > b$ valga:
@@ -277,12 +277,10 @@ In pratica conviene sostituire espressioni complicate con la loro *parte princip
      $
      Applicando il criterio del confronto (Teorema 7.3.1) e l'invarianza dell'estremo inferiore (Prop. 7.2.1), $integral_a^(+infinity) f$ e $integral_a^(+infinity) g$ hanno lo stesso carattere (la Prop. 7.2.2 esclude l'indeterminatezza).
   2. *Ordine di infinitesimo $<= 1$:* se $f$ ha ordine $1$, si ha $f asymp 1/x$ e diverge per il punto 1; se ha ordine $< 1$, vale $f(x)/(1/x) -> +infinity$, sicché $f(x) > 1/x$ definitivamente e diverge per confronto.
-  3. *Ordine di infinitesimo $> 1$:* poiché $f(x) = o(1/x^beta)$ con $beta > 1$, definitivamente vale $|f(x)| < 1/x^beta$, il cui integrale converge; dunque converge $integral |f|$ e, per la Prop. 7.3.3, converge anche $integral f$.
+  3. *Decadimento almeno come $1/x^alpha$ ($alpha > 1$):* poiché $f(x) in cal(O)(1/x^alpha)$ con $alpha > 1$, esistono $M > 0$ e $b >= a$ tali che $|f(x)| <= M/x^alpha$ per ogni $x >= b$. Poiché $integral_b^(+infinity) M/x^alpha dif x$ converge, converge $integral_a^(+infinity) |f|$ e, per la Prop. 7.3.3, converge anche $integral_a^(+infinity) f$.
 
   Restano così provati tutti e tre i punti del criterio del confronto asintotico.
 ]
-
-*Corollario 7.4.2 (Criterio in notazione $cal(O)$ grande).* _Sia $f$ localmente integrabile su $[a, +infinity)$. Se esiste $alpha > 1$ tale che $f(x) in cal(O)(1 / x^alpha)$ per $x -> +infinity$ (ossia $|f(x)| <= M / x^alpha$ definitivamente per un'opportuna costante $M > 0$), allora $integral_a^(+infinity) f(x) dif x$ converge assolutamente. Analogamente, in un intorno destro (risp. sinistro) di una singolarità finita $c$, se esiste $alpha < 1$ tale che $f(x) in cal(O)(1 / abs(x - c)^alpha)$ per $x -> c$, allora l'integrale di seconda specie converge assolutamente._
 
 Quando l'integranda si annulla proprio come $1/x$ moltiplicata per una potenza di $log x$, il confronto con $1/x^beta$ non conclude perché $1/(x log x)$ sta strettamente tra $1/x$ e $1/x^(1+epsilon)$: il calcolo diretto della primitiva fornisce la scala logaritmica di riferimento.
 
@@ -309,13 +307,6 @@ Quando l'integranda si annulla proprio come $1/x$ moltiplicata per una potenza d
      poiché $log x -> +infinity$ accelera ulteriormente la decrescita oltre l'esponente $beta = 5/4 > 1$ (basta un qualsiasi esponente tra $1$ e $3/2$).
   4. $display(integral_2^(+infinity) 1/(sqrt(x) + sin x) dif x)$ *diverge*: per $x -> +infinity$ l'integranda è asintotica a $1/sqrt(x)$, di ordine $1/2 < 1$ rispetto a $1/x$.
 ]
-
-Conviene infine segnalare due cautele ricorrenti quando si applica il confronto asintotico con potenze e logaritmi:
-- *Cancellazione di singolarità apparenti:* in integrali come $display(integral_0^1 (sin x) / x^(3/2) dif x)$ non basta guardare solo il denominatore $x^(3/2)$! Vicino a $0^+$ si ha $sin x tilde x$, quindi l'integranda equivale a $x / x^(3/2) = 1 / x^(1/2)$, di ordine $1/2 < 1$ rispetto a $1/x$, e pertanto l'integrale *converge*.
-- *Scala logaritmica in seconda specie:* vicino a $x = 0^+$ sull'intervallo $(0, 1/2]$, mediante il cambio di variabile $u = -log x$ ($dif u = -(dif x) / x$, con $u -> +infinity$ quando $x -> 0^+$), si riconduce l'integrale campione logaritmico alla prima specie:
-  $
-    integral_t^(1/2) frac(1, x abs(log x)^alpha) dif x = integral_(log 2)^(-log t) 1 / u^alpha dif u ==> integral_0^(1/2) frac(1, x abs(log x)^alpha) dif x " converge" <==> alpha > 1.
-  $
 
 // ============================================================
 == Integrali su $(-infinity, a]$ e su $(-infinity, +infinity)$
@@ -412,7 +403,14 @@ Tutte le proposizioni della sezione 7.2, il criterio del confronto e la converge
 2. se $lim_(x -> b^-) |f(x)| = +infinity$:
    - se $f$ ha *ordine di infinito $>= 1$* rispetto a $1/(|x - b|)$ per $x -> b^-$ #ipotesi[e ha segno costante in un intorno sinistro di $b$] (es. $f >= 0$, oppure $f$ continua vicino a $b^-$), allora $integral_a^b f$ *diverge*;
    - se esiste $beta < 1$ (in particolare $beta in [0, 1)$) tale che $f(x) in cal(O)(1/(|x - b|^beta))$ per $x -> b^-$, allora $integral_a^b f$ *converge* (assolutamente).
-_(Regole identiche valgono su $(a, b]$ per $x -> a^+$ confrontando con $1/(|x - a|)$.)_
+_(Regole identiche valgono su $(a, b]$ per $x -> a^+$ confrontando con $1/(|x - a|)$; in particolare, se $f(x) in cal(O)(1 / abs(x - c)^alpha)$ vicino a una singolarità finita $c$ con $alpha < 1$, l'integrale converge assolutamente.)_
+
+Due cautele ricorrenti nel confronto asintotico di seconda specie:
+- *Cancellazione di singolarità apparenti:* in integrali come $display(integral_0^1 (sin x) / x^(3/2) dif x)$ non basta guardare solo il denominatore $x^(3/2)$! Vicino a $0^+$ si ha $sin x tilde x$, quindi l'integranda equivale a $x / x^(3/2) = 1 / x^(1/2)$, di ordine $1/2 < 1$ rispetto a $1/x$, e pertanto l'integrale *converge*.
+- *Scala logaritmica in seconda specie:* vicino a $x = 0^+$ sull'intervallo $(0, 1/2]$, mediante il cambio di variabile $u = -log x$ ($dif u = -(dif x) / x$, con $u -> +infinity$ quando $x -> 0^+$), si riconduce l'integrale campione logaritmico alla prima specie:
+  $
+    integral_t^(1/2) frac(1, x abs(log x)^alpha) dif x = integral_(log 2)^(-log t) 1 / u^alpha dif u ==> integral_0^(1/2) frac(1, x abs(log x)^alpha) dif x " converge" <==> alpha > 1.
+  $
 
 #esempio(titolo: "Esempi di seconda specie")[
   1. $integral_0^1 e^(1 slash x) dif x$: per $x -> 0^+$ si ha $e^(1 slash x) slash (1 slash x) -> +infinity$ (ordine $> 1$), quindi *diverge*. _(Invece $integral_(-1)^0 e^(1 slash x) dif x$ è un normale integrale di Riemann perché $lim_(x -> 0^-) e^(1 slash x) = 0$.)_

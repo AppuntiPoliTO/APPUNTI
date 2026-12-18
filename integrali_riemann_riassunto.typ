@@ -233,10 +233,9 @@ $ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
 #dida[Interpretazione geometrica della media integrale: se $f >= 0$ è continua su $[a, b]$, esiste $c in [a, b]$ tale che il rettangolo di base $b - a$ e altezza $f(c)$ ha la stessa area sottesa da $f$: $(b - a) f(c) = integral_a^b f(x) dif x$.]
 ]
 
-#nota-attenzione(titolo: "Attenzione — Media integrale in presenza di un salto")[
+#nota-attenzione(titolo: "Attenzione — Media integrale in presenza di un salto", tag: [Esami 2016/17 · 2017/18 · 12/06/2026])[
   La prima disuguaglianza $i <= m_f (a, b) <= s$ vale per ogni funzione limitata e integrabile, ma l'esistenza di $c in [a, b]$ tale che $f(c) = m_f (a, b)$ *richiede la continuità*: se $f$ presenta una discontinuità a salto, la media integrale può cadere proprio nel «buco» lasciato dall'immagine della funzione.
 ]
-#tag-esame[Esami 2016/17 · 2017/18 · 12/06/2026]
 
 Verifichiamo esplicitamente questo fenomeno su un controesempio semplice: se $f(x) = -1$ su $[-1, 0)$ e $f(x) = 1$ su $[0, 1]$, allora $f$ è continua a tratti su $[-1, 1]$ (quindi Riemann-integrabile) e il suo integrale si calcola spezzando in $x = 0$:
 $

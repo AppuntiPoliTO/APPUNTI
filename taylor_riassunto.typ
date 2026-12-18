@@ -185,7 +185,22 @@ Analogamente, per sviluppare $e^x$ centrato in $x_0 = 2$ conviene fattorizzare $
   Sappiamo così con certezza che $e^(0","1) in (1","105; 1","1055)$.
 ]
 
-#esempio(titolo: "Esempio 2: ordine massimo di Peano vs resto di Lagrange")[
+#esempio(titolo: "Esempio 2: scelta del grado minimo tramite il resto di Lagrange")[
+  Vogliamo approssimare $sin(0","2)$ con errore inferiore a $10^(-5)$ usando il polinomio di Maclaurin $P_n (0","2)$ di $f(x) = sin x$. Poiché tutte le derivate di $sin x$ valgono $plus.minus sin t$ oppure $plus.minus cos t$, si ha $|f^((n+1))(c)| <= 1$ ovunque, da cui la stima esplicita:
+  $
+    |R_n (0","2)| <= ((0","2)^(n+1)) / ((n + 1)!).
+  $
+  Controlliamo i primi gradi:
+  - per $n = 2$ (dove $P_2 (x) = x$), l'errore può arrivare fino a $(0","2)^3 / 6 approx 1","33 dot 10^(-3) > 10^(-5)$ (insufficiente);
+  - per $n = 3$, l'errore stimato è $(0","2)^4 / 24 approx 6","67 dot 10^(-5) > 10^(-5)$ (ancora insufficiente);
+  - per $n = 4$, il termine di grado $4$ di $sin x$ è nullo sicché $P_4 (x) = x - x^3/6$ coincide con $P_3 (x)$, ma il resto sale al quinto ordine:
+    $
+      |R_4 (0","2)| <= (0","2)^5 / (5!) = (3","2 dot 10^(-4)) / 120 approx 2","67 dot 10^(-6) < 10^(-5).
+    $
+  Basta dunque fermarsi al polinomio cubico $0","2 - (0","2)^3/6 approx 0","198667$ (che coincide con $P_4 (0","2)$ grazie alla simmetria dispari) per avere una precisione garantita migliore di $10^(-5)$.
+]
+
+#esempio(titolo: "Esempio 3: ordine massimo di Peano vs resto di Lagrange")[
   Calcoliamo la formula di Maclaurin di $f(x) = x^(10/3)$ fino al massimo ordine possibile:
   $
     f(0) = 0, quad f'(x) = 10/3 x^(7/3) => f'(0) = 0, \
@@ -370,31 +385,19 @@ Nell'algebra degli sviluppi conviene ricordare tre regole operative di precision
 
 Si apprezza così perché Taylor risulti di solito molto più rapido e sicuro di ripetute applicazioni della regola di de l'Hôpital: mentre derivare più volte prodotti o funzioni composte genera espressioni sempre più lunghe (con rischio di errori di calcolo), la sostituzione polinomiale di Maclaurin isola direttamente i coefficienti dominanti mediante algebra elementare e rende immediatamente visibile, attraverso il resto $o(x^k)$, se occorre aggiungere un termine ulteriore.
 
-=== Asintoti all'infinito e scelta del grado via Lagrange
+=== Asintoti all'infinito tramite Taylor
 
-Lo sviluppo di Taylor non serve soltanto nei limiti per $x -> 0$: con il cambio di variabile $t = 1/x -> 0$ si trasforma nello strumento più rapido e sicuro per determinare *asintoti obliqui* e *posizione del grafico* all'infinito ($x -> plus.minus infinity$), mentre la stima del resto di Lagrange consente di fissare *a priori* il grado minimo necessario a garantire una precisione numerica assegnata.
+Lo sviluppo di Taylor non serve soltanto nei limiti per $x -> 0$: con il cambio di variabile $t = 1/x -> 0$ si trasforma nello strumento più rapido e sicuro per determinare *asintoti obliqui* e *posizione del grafico* all'infinito ($x -> plus.minus infinity$).
 
-1. *Asintoto obliquo e posizione della curva per $x -> plus.minus infinity$:* consideriamo $f(x) = x e^(1/x)$ definita per $x != 0$. Quando $x -> plus.minus infinity$, l'argomento $t = 1/x$ tende a $0$, quindi possiamo applicare lo sviluppo di Maclaurin di $e^t$ al secondo ordine:
-   $
-     e^(1/x) = 1 + 1/x + 1 / (2 x^2) + o(1 / x^2) quad (x -> plus.minus infinity).
-   $
-   Moltiplicando per $x$ otteniamo immediatamente la decomposizione lineare più termine correttivo:
-   $
-     f(x) = x e^(1/x) = x + 1 + 1 / (2 x) + o(1 / x).
-   $
-   Senza calcolare separatamente i due limiti di $m$ e $q$, leggiamo subito che la retta $y = x + 1$ è asintoto obliquo *bilaterale* (sia per $x -> +infinity$ sia per $x -> -infinity$), poiché $f(x) - (x + 1) = 1/(2x) + o(1/x) -> 0$. Inoltre il primo termine residuo $1/(2x)$ ci rivela da che lato il grafico si avvicina all'asintoto: per $x -> +infinity$ vale $1/(2x) > 0$, quindi la curva sta *al di sopra* della retta; per $x -> -infinity$ vale $1/(2x) < 0$, quindi la curva sta *al di sotto*.
-2. *Scelta del grado minimo tramite il resto di Lagrange:* vogliamo approssimare $sin(0","2)$ con errore inferiore a $10^(-5)$ usando il polinomio di Maclaurin $P_n (0","2)$ di $f(x) = sin x$. Poiché tutte le derivate di $sin x$ valgono $plus.minus sin t$ oppure $plus.minus cos t$, si ha $|f^((n+1))(c)| <= 1$ ovunque, da cui la stima esplicita:
-   $
-     |R_n (0","2)| <= ((0","2)^(n+1)) / ((n + 1)!).
-   $
-   Controlliamo i primi gradi:
-   - per $n = 2$ (dove $P_2 (x) = x$), l'errore può arrivare fino a $(0","2)^3 / 6 approx 1","33 dot 10^(-3) > 10^(-5)$ (insufficiente);
-   - per $n = 3$, l'errore stimato è $(0","2)^4 / 24 approx 6","67 dot 10^(-5) > 10^(-5)$ (ancora insufficiente);
-   - per $n = 4$, il termine di grado $4$ di $sin x$ è nullo sicché $P_4 (x) = x - x^3/6$ coincide con $P_3 (x)$, ma il resto sale al quinto ordine:
-     $
-       |R_4 (0","2)| <= (0","2)^5 / (5!) = (3","2 dot 10^(-4)) / 120 approx 2","67 dot 10^(-6) < 10^(-5).
-     $
-   Basta dunque fermarsi al polinomio cubico $0","2 - (0","2)^3/6 approx 0","198667$ (che coincide con $P_4 (0","2)$ grazie alla simmetria dispari!) per avere una precisione garantita migliore di $10^(-5)$.
+Consideriamo ad esempio $f(x) = x e^(1/x)$ definita per $x != 0$. Quando $x -> plus.minus infinity$, l'argomento $t = 1/x$ tende a $0$, quindi possiamo applicare lo sviluppo di Maclaurin di $e^t$ al secondo ordine:
+$
+  e^(1/x) = 1 + 1/x + 1 / (2 x^2) + o(1 / x^2) quad (x -> plus.minus infinity).
+$
+Moltiplicando per $x$ otteniamo immediatamente la decomposizione lineare più termine correttivo:
+$
+  f(x) = x e^(1/x) = x + 1 + 1 / (2 x) + o(1 / x).
+$
+Senza calcolare separatamente i due limiti di $m$ e $q$, leggiamo subito che la retta $y = x + 1$ è asintoto obliquo *bilaterale* (sia per $x -> +infinity$ sia per $x -> -infinity$), poiché $f(x) - (x + 1) = 1/(2x) + o(1/x) -> 0$. Inoltre il primo termine residuo $1/(2x)$ ci rivela da che lato il grafico si avvicina all'asintoto: per $x -> +infinity$ vale $1/(2x) > 0$, quindi la curva sta *al di sopra* della retta; per $x -> -infinity$ vale $1/(2x) < 0$, quindi la curva sta *al di sotto*.
 
 // ============================================================
 == Segno locale e caratterizzazione dei punti critici

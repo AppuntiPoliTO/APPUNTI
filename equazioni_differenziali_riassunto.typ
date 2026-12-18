@@ -404,7 +404,7 @@ In base al segno di $Delta$ si presentano tre casi:
    $
 
 #nota[
-  *Estensione alle EDO lineari di ordine $n$.* Per $y^((n)) + a_1(t) y^((n-1)) + dots.c + a_n(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $n$ condizioni $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale della completa è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ soluzioni linearmente indipendenti dell'omogenea. Nel caso *a coefficienti costanti* ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$), tale base è generata dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ogni radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
+  *Estensione alle EDO lineari di ordine $n$.* Per $y^((n)) + a_(n-1)(t) y^((n-1)) + dots.c + a_0(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $n$ condizioni $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale della completa è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ soluzioni linearmente indipendenti dell'omogenea. Nel caso *a coefficienti costanti* ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$), tale base è generata dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ogni radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
 ]
 
 #dimostrazione(titolo: [Verifica del Caso 2 ($Delta = 0$): $phi.alt_2(t) = t e^(z_1 t)$ è soluzione], breakable: false)[
@@ -420,7 +420,7 @@ Conviene leggere fisicamente e strutturalmente il significato dei tre casi di $D
 - quando $Delta = 0$ (smorzamento critico), le due esponenziali collassano in una radice doppia e la seconda soluzione indipendente nasce moltiplicando per $t$, dando il ritorno più rapido verso lo zero senza rimbalzi;
 - quando $Delta < 0$ (smorzamento debole), la parte reale $alpha = -a/2 < 0$ governa l'inviluppo esponenziale $e^(alpha t)$ che smorza l'ampiezza, mentre la parte immaginaria $beta$ fissa la pulsazione delle oscillazioni $cos(beta t), sin(beta t)$ (che diventano pure oscillazioni armoniche periodiche quando $a = 0$, ossia $alpha = 0$).
 
-In tutti e tre i casi, l'insieme delle soluzioni della completa forma uno *spazio affine* di dimensione $2$: fissata una qualsiasi soluzione particolare $y_p$, ogni altra soluzione si ottiene traslando di $y_p$ lo spazio vettoriale bidimensionale delle soluzioni dell'omogenea (le quali dipendono da due costanti libere $c_1, c_2$ scelte alla fine per soddisfare $(y(t_0), y'(t_0))$).
+In tutti e tre i casi, l'insieme delle soluzioni della completa forma uno *spazio affine* di dimensione $2$ (cioè uno spazio vettoriale traslato di $y_p$): fissata una qualsiasi soluzione particolare $y_p$, ogni altra soluzione si ottiene sommando a $y_p$ lo spazio vettoriale bidimensionale delle soluzioni dell'omogenea (le quali dipendono da due costanti libere $c_1, c_2$ scelte alla fine per soddisfare $(y(t_0), y'(t_0))$).
 
 === Metodo di somiglianza per l'equazione completa
 
@@ -428,7 +428,7 @@ Quando il termine noto $f(t)$ è un polinomio, un esponenziale, una combinazione
 
 Per trovare una soluzione particolare $y_p (t)$ di $y'' + a y' + b y = f(t)$:
 1. *$f(t) = P_n (t) e^(alpha t)$* ($P_n$ polinomio di grado $n$): cerca $y_p (t) = t^m Q_n (t) e^(alpha t)$, dove $Q_n$ è un polinomio generico di grado $n$ e $m in {0, 1, 2}$ è la *molteplicità di $alpha$ come radice* dell'equazione caratteristica $z^2 + a z + b = 0$ ($m = 0$ se non è radice).
-2. *$f(t) = e^(alpha t) (P_n (t) cos(beta t) + Q_m (t) sin(beta t))$* con $d = max{n, m}$: cerca $y_p (t) = t^mu e^(alpha t) (R_d (t) cos(beta t) + S_d (t) sin(beta t))$, dove $mu = 0$ se $alpha + i beta$ non è radice caratteristica, oppure $mu = 1$ se $alpha + i beta$ è radice.
+2. *$f(t) = e^(alpha t) (P_n (t) cos(beta t) + Q_m (t) sin(beta t))$* con $d = max{n, m}$: cerca $y_p (t) = t^mu e^(alpha t) (R_d (t) cos(beta t) + S_d (t) sin(beta t))$, dove $mu = 0$ se $alpha + i beta$ non è radice caratteristica, oppure $mu = 1$ se $alpha + i beta$ è radice _(al 2° ordine le radici complesse vanno a coppie coniugate, quindi la molteplicità è al più $mu = 1$)_.
 
 #esempio(titolo: "Esempio 1: Problema di Cauchy del secondo ordine (senza risonanza)")[
   Risolviamo il Problema di Cauchy del secondo ordine:
