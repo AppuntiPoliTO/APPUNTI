@@ -116,7 +116,7 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
   L'integrale può quindi soltanto convergere a un valore non negativo oppure divergere a $+infinity$.
 ]
 
-#domanda-esame(numero: 32)[Dimostrare che se $f >= 0$, gli integrali impropri $integral_0^(+infinity) f(x) dif x$ (di prima specie) e $integral_0^1 f(x) dif x$ (di seconda specie, con singolarità in $0^+$) non possono essere indeterminati. Fornire inoltre un esempio di funzione continua $f : [1, +infinity) -> RR$ con $lim_(x -> +infinity) f(x) = +infinity$ tale che $integral_1^(+infinity) e^(-f(x)) dif x$ diverga.]
+#domanda-esame(numero: 32, tag: [Esami 2014/15 · 2022/23])[Dimostrare che se $f >= 0$, gli integrali impropri $integral_0^(+infinity) f(x) dif x$ (di prima specie) e $integral_0^1 f(x) dif x$ (di seconda specie, con singolarità in $0^+$) non possono essere indeterminati. Fornire inoltre un esempio di funzione continua $f : [1, +infinity) -> RR$ con $lim_(x -> +infinity) f(x) = +infinity$ tale che $integral_1^(+infinity) e^(-f(x)) dif x$ diverga.]
 
 #dimostrazione(titolo: [Dimostrazione (esistenza del limite per $f >= 0$ e controesempio)])[
   1. *Prima specie ($integral_0^(+infinity) f(x) dif x$):* per la Proposizione 7.2.2, $F(t) = integral_0^t f(x) dif x$ è crescente su $[0, +infinity)$, sicché $lim_(t -> +infinity) F(t) = sup_(t >= 0) F(t) in [0, +infinity]$ esiste sempre.
@@ -135,7 +135,6 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
 
   Entrambe le proprietà e il controesempio richiesto risultano così dimostrati.
 ]
-#tag-esame[Esami 2014/15 · 2022/23]
 
 #block(breakable: false)[
   *Proposizione 7.2.3 (Test di divergenza).* Sia $f$ localmente integrabile su $[a, +infinity)$:
@@ -191,7 +190,7 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
 
 Nella maggior parte degli esercizi non è possibile determinare una primitiva elementare di $f$: per stabilire se l'integrale improprio converge o diverge, si confronta quindi $f$ con integrali campione di comportamento noto. Per funzioni *non negative*, se il grafico di $f$ sta al di sotto di quello di una funzione $g$ ad area finita, anche l'area di $f$ è finita; se invece sta sopra una funzione ad area infinita, diverge anch'essa.
 
-#domanda-esame(numero: 33)[Enunciare e dimostrare il Criterio del confronto per integrali impropri ed enunciare il Criterio del confronto asintotico (richiamando le definizioni delle Sez. 7.1 e 7.6).]
+#domanda-esame(numero: 33, tag: [Esami 22/01/2025 · 21/01/2026 · 06/02/2026])[Enunciare e dimostrare il Criterio del confronto per integrali impropri ed enunciare il Criterio del confronto asintotico (richiamando le definizioni delle Sez. 7.1 e 7.6).]
 
 *Teorema 7.3.1 (Criterio del confronto).* Siano $f, g : [a, +infinity) -> RR$ localmente integrabili tali che:
 $
@@ -218,7 +217,6 @@ Allora:
 
   Restano così provati entrambi i punti del criterio del confronto.
 ]
-#tag-esame[Esami 22/01/2025 · 21/01/2026 · 06/02/2026]
 
 #esempio(titolo: "Esempi sul criterio del confronto")[
   - Per $display(integral_1^(+infinity) 1/(x^2 + x) dif x)$: per ogni $x >= 1$ si ha $0 <= 1/(x^2 + x) <= 1/x^2$, e poiché $integral_1^(+infinity) 1/x^2 dif x = 1$, l'integrale converge a $ell <= 1$.

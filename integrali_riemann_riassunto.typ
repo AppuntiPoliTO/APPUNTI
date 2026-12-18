@@ -179,9 +179,9 @@ $
 - se $f$ è *pari*, $integral_(-a)^a f(x) dif x = 2 integral_0^a f(x) dif x$ (le due metà su $[-a, 0]$ e $[0, a]$ contribuiscono in modo uguale);
 - se $f$ è *dispari*, $integral_(-a)^a f(x) dif x = 0$ (i contributi su $[-a, 0]$ e $[0, a]$ sono opposti e si annullano esattamente).
 
-#domanda-esame(numero: 27)[Dimostrare che per ogni funzione continua e pari $f : [-3, 3] -> RR$ si ha $integral_(-3)^3 f(x) sin x dif x = 0$. Dimostrare inoltre che se $g : [-3, 3] -> RR$ è continua, non negativa e soddisfa $g(0) > 0$, allora $integral_(-3)^3 g(x) dif x > 0$.]
+#domanda-esame(numero: 27, tag: [Esame 2018/19])[Dimostrare che per ogni funzione continua e pari $f : [-3, 3] -> RR$ si ha $integral_(-3)^3 f(x) sin x dif x = 0$. Dimostrare inoltre che se $g : [-3, 3] -> RR$ è continua, non negativa e soddisfa $g(0) > 0$, allora $integral_(-3)^3 g(x) dif x > 0$.]
 
-#dimostrazione(titolo: [Dimostrazione (simmetria dispari e positività stretta su $[-3, 3]$)], tag: [Esame 2018/19])[
+#dimostrazione(titolo: [Dimostrazione (simmetria dispari e positività stretta su $[-3, 3]$)])[
   1. *Annullamento per simmetria:* poniamo $h(x) = f(x) sin x$ su $[-3, 3]$. Essendo prodotto di funzioni continue, $h$ è continua (dunque integrabile) su $[-3, 3]$; inoltre, poiché $f$ è pari e $sin$ è dispari:
      $
        h(-x) = f(-x) sin(-x) = f(x)(-sin x) = -h(x) quad forall x in [-3, 3].
@@ -245,7 +245,7 @@ Eppure $f$ assume esclusivamente i valori $-1$ e $1$: l'immagine $f([-1, 1]) = {
 
 Geometricamente, se $f >= 0$ descrive il profilo di un liquido contenuto su $[a, b]$, $m_f (a, b)$ è il livello orizzontale costante che il liquido raggiunge spianandosi sull'intera base $b - a$; quando $f$ è continua la curva deve attraversare questo livello d'equilibrio almeno in un punto $c in [a, b]$, mentre una discontinuità a salto permette di scavalcarlo senza mai intersecarlo.
 
-#domanda-esame(numero: 29)[Sia $h : RR -> RR$ strettamente decrescente tale che $integral_(-2)^5 h(t) dif t = 14$. Determinare quante soluzioni ha l'equazione $3 h(x) - 6 = 0$ nell'intervallo $[-2, 5]$ se $h$ è continua; costruire poi un controesempio che mostri cosa può accadere se $h$ ha una discontinuità a salto.]
+#domanda-esame(numero: 29, tag: [Esame 12/06/2026])[Sia $h : RR -> RR$ strettamente decrescente tale che $integral_(-2)^5 h(t) dif t = 14$. Determinare quante soluzioni ha l'equazione $3 h(x) - 6 = 0$ nell'intervallo $[-2, 5]$ se $h$ è continua; costruire poi un controesempio che mostri cosa può accadere se $h$ ha una discontinuità a salto.]
 
 Risolviamo i due casi separatamente, notando che l'equazione equivale a $h(x) = 2$ e che su $[-2, 5]$ (ampiezza $5 - (-2) = 7$) la media integrale di $h$ vale:
 $
@@ -267,7 +267,6 @@ $
        &= [6 t - t^2 / 4]_(-2)^0 + [t / 2 - (3 t^2) / 50]_0^5 = 13 + 1 = 14.
      $
    - *Numero di soluzioni:* per ogni $x < 0$ risulta $h(x) > 6 > 2$, mentre per ogni $x >= 0$ risulta $h(x) <= 1/2 < 2$; il livello $2$ cade interamente nel salto in $0$, quindi $3 h(x) - 6 = 0$ non ammette *nessuna* soluzione.
-#tag-esame[Esame 12/06/2026]
 
 // ============================================================
 == Funzioni integrali e Teorema Fondamentale
@@ -542,9 +541,9 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
   #dida[Corrispondenza grafica tra l'integranda $g(t) = e^(-t^2)(t^2 - 1)$ e la funzione integrale $G(x) = integral_0^x g(t) dif t$: gli zeri $plus.minus 1$ di $g$ danno gli estremi di $G$, mentre gli estremi $0, plus.minus sqrt(2)$ di $g$ danno i flessi di $G$.]
 ]
 
-#domanda-esame(numero: 31)[Dimostrare che se $g : RR -> RR$ è continua e positiva, allora la funzione $G(x) = integral_2^x g(t) dif t$ ammette limite per $x -> +infinity$.]
+#domanda-esame(numero: 31, tag: [Esami 2017/18 · 2021/22])[Dimostrare che se $g : RR -> RR$ è continua e positiva, allora la funzione $G(x) = integral_2^x g(t) dif t$ ammette limite per $x -> +infinity$.]
 
-#dimostrazione(titolo: [Dimostrazione (esistenza del limite di $G(x)$ per $x -> +infinity$)], tag: [Esami 2017/18 · 2021/22])[
+#dimostrazione(titolo: [Dimostrazione (esistenza del limite di $G(x)$ per $x -> +infinity$)])[
   1. *Derivabilità tramite il Teorema Fondamentale del Calcolo Integrale:* poiché $g$ è continua su tutto l'intervallo aperto $RR$ e $x_0 = 2 in RR$, per il Teorema 6.6.3 la funzione integrale $G$ è derivabile su tutto $RR$ e soddisfa:
      $
        G'(x) = g(x) quad forall x in RR.

@@ -138,7 +138,7 @@ I tre teoremi seguenti precisano quando un Problema di Cauchy del primo ordine �
 == Equazioni del primo ordine a variabili separabili
 // ============================================================
 
-#domanda-esame(numero: 37)[Dare la definizione di soluzione dell'equazione differenziale a variabili separabili $y' = g(x) h(y)$ su un intervallo $I$ e descrivere la procedura risolutiva di un Problema di Cauchy.]
+#domanda-esame(numero: 37, tag: [Esame 21/01/2026])[Dare la definizione di soluzione dell'equazione differenziale a variabili separabili $y' = g(x) h(y)$ su un intervallo $I$ e descrivere la procedura risolutiva di un Problema di Cauchy.]
 
 Un'equazione differenziale del $1 degree$ ordine si dice *a variabili separabili* se la derivata prima si fattorizza nel prodotto di una funzione della sola variabile indipendente per una funzione della sola incognita:
 $ y' = f(t) dot g(y), $
@@ -156,7 +156,6 @@ Prima di dividere per $g(y)$ occorre sempre cercare eventuali zeri di $g$: se in
 
   Ciò dimostra l'equivalenza caratteristica delle soluzioni costanti.
 ]
-#tag-esame[Esame 21/01/2026]
 
 === Metodo risolutivo pratico
 
@@ -234,7 +233,7 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
   ]
 ]
 
-#domanda-esame(numero: 38)[Che cos'è un'equazione differenziale autonoma $y' = h(y)$? Dimostrare che se $y(x)$ è soluzione su un intervallo $I$, allora per ogni $k in RR$ la funzione traslata $y_k (x) = y(x + k)$ è ancora soluzione (sull'intervallo traslato). Spiegare infine come determinare la retta tangente al grafico di una soluzione in un punto $(x_0, y_0)$ e la natura di un eventuale punto critico ($y'(x_0) = 0$) senza integrare la EDO.]
+#domanda-esame(numero: 38, tag: [Esami 2016/17 · 2019/20 · 2023/24 · 21/01/2026])[Che cos'è un'equazione differenziale autonoma $y' = h(y)$? Dimostrare che se $y(x)$ è soluzione su un intervallo $I$, allora per ogni $k in RR$ la funzione traslata $y_k (x) = y(x + k)$ è ancora soluzione (sull'intervallo traslato). Spiegare infine come determinare la retta tangente al grafico di una soluzione in un punto $(x_0, y_0)$ e la natura di un eventuale punto critico ($y'(x_0) = 0$) senza integrare la EDO.]
 
 Un'equazione differenziale ordinaria del primo ordine in forma normale $y' = f(x, y)$ si dice *autonoma* quando il secondo membro *non dipende esplicitamente dalla variabile indipendente $x$*, ossia ha la forma $y' = h(y)$ con $h : J -> RR$.
 
@@ -261,7 +260,6 @@ Per quanto riguarda lo *studio qualitativo puntuale senza risolvere esplicitamen
   - $y''(x_0) > 0 ==> x_0$ è punto di *minimo locale*; $quad y''(x_0) < 0 ==> x_0$ è punto di *massimo locale*;
   - se $y''(x_0) = 0$ occorre calcolare le derivate successive $y^((k))(x_0)$ fino alla prima non nulla (Criterio 4.3.1);
   - se l'equazione è *autonoma* ($y' = h(y)$ con $h in C^1$) e vale $h(y_0) = 0$, allora $y equiv y_0$ è soluzione costante e, per l'unicità di Picard-Lindelöf, nessuna soluzione non costante può avere derivata nulla (mentre per una EDO non autonoma come $y' = (x - 1) e^y$ con $y(1) = 0$, derivando implicitamente si trova $y'' = e^y + (x - 1) e^y y' ==> y''(1) = e^0 = 1 > 0$, quindi $x_0 = 1$ è un *minimo locale*).
-#tag-esame[Esami 2016/17 · 2019/20 · 2023/24 · 21/01/2026]
 
 // ============================================================
 == Equazioni differenziali lineari del primo ordine
@@ -350,7 +348,7 @@ con $a(t), b(t), f(t)$ definite su un intervallo $I subset.eq RR$ (*omogenea* se
 
 Perché lo spazio delle soluzioni dell'equazione omogenea del secondo ordine ha dimensione $2$? L'intuizione viene dal Teorema 9.5.1: una soluzione è univocamente fissata da una coppia di numeri reali $(y_0, y_1)$ — esattamente *due gradi di libertà*. Se quindi riusciamo a trovare due soluzioni «non proporzionali» (*linearmente indipendenti*), tutte le altre soluzioni dell'omogenea saranno combinazioni lineari di quelle due.
 
-#domanda-esame(numero: 39)[Dimostrare che se $phi.alt_1, phi.alt_2$ sono soluzioni di un'equazione differenziale lineare omogenea del secondo ordine, ogni loro combinazione lineare $c_1 phi.alt_1 + c_2 phi.alt_2$ è soluzione, e definire l'integrale generale.]
+#domanda-esame(numero: 39, tag: [Esami 2017/18 · 09/09/2025])[Dimostrare che se $phi.alt_1, phi.alt_2$ sono soluzioni di un'equazione differenziale lineare omogenea del secondo ordine, ogni loro combinazione lineare $c_1 phi.alt_1 + c_2 phi.alt_2$ è soluzione, e definire l'integrale generale.]
 
 Due funzioni $phi.alt_1, phi.alt_2$ definite su $I$ si dicono *linearmente indipendenti* su $I$ se l'unica combinazione lineare identicamente nulla è quella con tutti i coefficienti nulli:
 $
@@ -375,12 +373,10 @@ Coppie linearmente indipendenti tipiche su $RR$ sono $(e^(a t), e^(b t))$ per $a
 
   Restano così provate le proprietà strutturali delle equazioni lineari del secondo ordine a coefficienti continui.
 ]
-#tag-esame[Esami 2017/18 · 09/09/2025]
 
-#nota-esame(titolo: [Nota d’esame — Significato di «integrale generale»])[
+#nota-esame(titolo: [Nota d’esame — Significato di «integrale generale»], tag: [Feedback 09/09/2025])[
   Quando la traccia chiede di determinare l'*integrale generale* di una EDO, si riferisce alla famiglia di *tutte* le soluzioni dell'equazione al variare delle costanti arbitrarie (ad es. $y(t) = c_1 + c_2 e^t$, $c_1, c_2 in RR$, per $y'' - y' = 0$), *non* a una sola soluzione particolare.
 ]
-#tag-esame[Feedback 09/09/2025]
 
 === Equazioni omogenee a coefficienti costanti
 
