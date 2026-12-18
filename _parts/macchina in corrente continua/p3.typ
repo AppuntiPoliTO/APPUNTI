@@ -31,7 +31,7 @@ Le caratteristiche nominali sono quindi molto *ripide*, ma alimentando il motore
 $ I_(a,"sp") / I_(a N) = V_(a N) / (R_a I_(a N)) approx 10 div 20 $
 Tali sovracorrenti causano sovraccarichi termici e, nei motori a magneti permanenti, rischiano la *smagnetizzazione irreversibile* (limite transitorio $I_"max"$). Per limitare $I_(a,"sp")$ senza convertitori si inserisce un *reostato di avviamento* $R_"avv"$ in serie all'armatura (escluso gradualmente al crescere di $omega$). A $V_a$ costante, una resistenza in serie riduce $I_(a,"sp")$ e $C_"sp"$ lasciando invariata $omega_0$: la regolazione reostatica *ruota* quindi la caratteristica $C (omega)$ attorno a $omega_0$ (cambiandone la pendenza) anziché traslarla, con forti perdite Joule.
 
-Nel motore ad *eccitazione serie* ($I_e = I_a$), in regime lineare ($Phi_u = M I_a$), valgono $E = K_T I_a omega$ e $C = K_T I_a^2$ (con $K_T = K M$): la caratteristica $C (omega)$ è fortemente decrescente (quasi iperbolica), con coppia elevata alle basse velocità (adatta a spunti gravosi) ma tendenza alla *fuga* a vuoto ($C arrow.r 0$, $omega arrow.r infinity$).
+Nel motore ad *eccitazione serie* ($I_e = I_a$), in regime lineare ($Phi_u = M I_a$), valgono $E = K_s I_a omega$ e $C = K_s I_a^2$ (con $K_s = K M$ costante di eccitazione serie, in $"N·m/A"^2$, da non confondere con la costante di coppia lineare $K_T$ dell'eccitazione separata): la caratteristica $C (omega)$ è fortemente decrescente (quasi iperbolica), con coppia elevata alle basse velocità (adatta a spunti gravosi) ma tendenza alla *fuga* a vuoto ($C arrow.r 0$, $omega arrow.r infinity$).
 
 == Regolazione della velocità e azionamenti
 
@@ -77,18 +77,18 @@ La caratteristica utile $C_u (omega)$ trasla verso il basso di $C_0$ e taglia l'
 $ K_E = K Phi_u , quad K_T = K Phi_u (I_a - I_(a 0)) / I_a < K_E $
 
 #esempio-esame[Motore in corrente continua ad eccitazione serie][
-  Un motore in CC ad eccitazione serie ha dati nominali $V_(a N) = 180 "V"$, $I_(a N) = 100 "A"$, $n_N = 1500 "rpm"$. All'avviamento la corrente è limitata a $I_(a N)$ con un reostato $R_"avv" = 1.571 "Ω"$. Disinserito $R_"avv"$, il motore trascina un carico a $n = 1000 "rpm"$ con $C_u = 80 "N m"$ e $P_0 = 900 "W"$. Parametri termici: $tau_"th" = 900 "s"$, $R_"th" = 0.05 degree "C/W"$, $theta (0) = 0$. Il circuito equivalente a regime è una singola maglia serie con $V_a$, $R_T = R_a + R_e$ (più $R_"avv"$ allo spunto) ed $E = K_T I_a omega$.
+  Un motore in CC ad eccitazione serie ha dati nominali $V_(a N) = 180 "V"$, $I_(a N) = 100 "A"$, $n_N = 1500 "rpm"$. All'avviamento la corrente è limitata a $I_(a N)$ con un reostato $R_"avv" = 1.571 "Ω"$. Disinserito $R_"avv"$, il motore trascina un carico a $n = 1000 "rpm"$ con $C_u = 80 "N m"$ e $P_0 = 900 "W"$. Parametri termici: $tau_"th" = 900 "s"$, $R_"th" = 0.05 degree "C/W"$, $theta (0) = 0$. Il circuito equivalente a regime è una singola maglia serie con $V_a$, $R_T = R_a + R_e$ (più $R_"avv"$ allo spunto) ed $E = K_s I_a omega$.
 
-  #lead[*a) Resistenza totale $R_T$ e costante $K_T$.*] Allo spunto ($omega = 0$, $E = 0$) la corrente $I_(a N)$ è limitata da $R_T + R_"avv"$:
+  #lead[*a) Resistenza totale $R_T$ e costante $K_s$.*] Allo spunto ($omega = 0$, $E = 0$) la corrente $I_(a N)$ è limitata da $R_T + R_"avv"$:
   $ R_T = V_(a N) / I_(a N) - R_"avv" = 180 / 100 - 1.571 = 0.2290 #u("Ω") $
   A regime nominale $omega_N = pi n_N \/ 30 = 157.08 #u("rad/s")$ ed $E_(a N) = V_(a N) - R_T I_(a N) = 157.1 #u("V")$, da cui:
-  $ K_T = E_(a N) / (omega_N I_(a N)) = 157.1 / (157.08 dot 100) = 0.0100 #u("N m/A²") $
+  $ K_s = E_(a N) / (omega_N I_(a N)) = 157.1 / (157.08 dot 100) = 0.0100 #u("N·m/A²") $
 
-  #lead[*b) Coppia nominale.*] Usando il valore non arrotondato di $K_T$ in $C = K_T I_a^2$:
-  $ C_N = K_T I_(a N)^2 = 100.013 #u("N m") $
+  #lead[*b) Coppia nominale.*] Poiché il testo assegna le perdite a vuoto $P_0 = 900 "W"$ solo per il punto di lavoro a $1000 "rpm"$ (e non a $1500 "rpm"$), qui si calcola la *coppia elettromagnetica* nominale usando il valore non arrotondato di $K_s$ in $C = K_s I_a^2$:
+  $ C_N = K_s I_(a N)^2 = 100.013 #u("N·m") $
 
-  #lead[*c) Nuova tensione di armatura.*] A $n = 1000 "rpm"$ ($omega = 104.72 #u("rad/s")$), le perdite $P_0$ danno $C_0 = P_0 \/ omega = 8.594 #u("N m")$; corrente, f.e.m. e tensione valgono:
-  $ I_a = sqrt((C_u + C_0) / K_T) = 94.12 #u("A") , quad E = K_T I_a omega = 98.57 #u("V") , quad V_a = R_T I_a + E = 120.13 #u("V") $
+  #lead[*c) Nuova tensione di armatura.*] A $n = 1000 "rpm"$ ($omega = 104.72 #u("rad/s")$), le perdite $P_0$ danno $C_0 = P_0 \/ omega = 8.594 #u("N·m")$; corrente, f.e.m. e tensione valgono:
+  $ I_a = sqrt((C_u + C_0) / K_s) = 94.12 #u("A") , quad E = K_s I_a omega = 98.57 #u("V") , quad V_a = R_T I_a + E = 120.13 #u("V") $
 
   #lead[*d) Rendimento.*] Con $P_u = C_u omega = 8377.6 #u("W")$ e $P_i = V_a I_a = 11306.1 #u("W")$:
   $ eta = (C_u omega) / (V_a I_a) = 8377.6 / 11306.1 = 74.10% $

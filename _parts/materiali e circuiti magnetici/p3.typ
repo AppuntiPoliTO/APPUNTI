@@ -67,6 +67,13 @@ dove $L_d = N^2 \/ cal(R)_d$ è l'*induttanza di dispersione*. Poiché $Phi_d$ s
   ],
 )
 
+=== Energia, coenergia magnetica e principio dei lavori virtuali
+
+In un materiale magnetico lineare di permeabilità $mu$, la densità di energia accumulata nel campo vale $w_m = 1 / 2 B H = B^2 / (2 mu) = 1 / 2 mu H^2 quad ["J/m"^3]$. In un circuito magnetico con traferro ($mu_"Fe" >> mu_0$), la gran parte dell'energia risiede nel volume d'aria del traferro; integrando sull'intero circuito con $lambda = L I$ si ritrova:
+$ W_m = 1 / 2 (B^2 / mu_"Fe" "Vol"_"Fe" + B^2 / mu_0 "Vol"_"aria") = 1 / 2 lambda I = 1 / 2 L I^2 quad ["J"] $
+Nei materiali non lineari si distinguono *energia* $w_m = integral_0^(B_"max") H dif B$ e *coenergia* $w'_m = integral_0^(H_"max") B dif H$ ($w_m != w'_m$). Dal *principio dei lavori virtuali* si ricavano forze e coppie agenti sulle parti mobili del circuito magnetico:
+$ F = - (partial W_m) / (partial x) = + (partial W'_m) / (partial x), quad C = - (partial W_m) / (partial theta) = + (partial W'_m) / (partial theta) $
+
 #nota-esame(titolo: "Quiz d'esame")[
   - *20.* L'induttanza di dispersione di una bobina avvolta su un nucleo ferromagnetico percorsa da corrente $I$ è: → _Indipendente dalla saturazione del nucleo_;
   - *22.* Nell'analogia circuiti magnetici–circuiti elettrici sono valide queste analogie: → _Tensione ↔ FMM; Corrente ↔ flusso magnetico_;

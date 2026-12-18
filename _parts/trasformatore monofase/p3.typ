@@ -5,7 +5,7 @@
 
 In regime sinusoidale permanente il trasformatore reale si analizza nel dominio dei fasori dal circuito a T con carico resistivo-induttivo ($R$-$L$) di impedenza $overline(Z)_c$. Partendo dal secondario con $overline(V)_2$ e $overline(I)_2$ in ritardo di $phi_2$, sommando la caduta resistiva $R_2 overline(I)_2$ (in fase con $overline(I)_2$) e reattiva $j X_2 overline(I)_2$ (in anticipo di $90 degree$) si ottiene:
 $ overline(E)_2 = overline(V)_2 + (R_2 + j X_2) overline(I)_2 = overline(V)_2 + Delta overline(V)_2 $
-Il trasformatore ideale non introduce sfasamenti: $overline(E)_1 = t overline(E)_2$ e $overline(I)_2' = overline(I)_2 \/ t$. Per Faraday $overline(Phi)$ è in quadratura in ritardo su $overline(E)_1$; con $overline(I)_m = overline(E)_1 \/ (j X_m)$ in fase con $overline(Phi)$ e $overline(I)_"fe" = overline(E)_1 \/ R_"fe"$ in fase con $overline(E)_1$ si ha $overline(I)_(1 0) = overline(I)_m + overline(I)_"fe"$, quindi $overline(I)_1 = overline(I)_2' + overline(I)_(1 0)$ e $overline(V)_1 = overline(E)_1 + (R_1 + j X_1) overline(I)_1 = overline(E)_1 + Delta overline(V)_1$.
+Il trasformatore ideale non introduce sfasamenti: $overline(E)_1 = t overline(E)_2$ e $overline(I)'_2 = overline(I)_2 \/ t$. Per Faraday $overline(Phi)$ è in quadratura in ritardo su $overline(E)_1$; con $overline(I)_m = overline(E)_1 \/ (j X_m)$ in fase con $overline(Phi)$ e $overline(I)_"fe" = overline(E)_1 \/ R_"fe"$ in fase con $overline(E)_1$ si ha $overline(I)_(1 0) = overline(I)_m + overline(I)_"fe"$, quindi $overline(I)_1 = overline(I)'_2 + overline(I)_(1 0)$ e $overline(V)_1 = overline(E)_1 + (R_1 + j X_1) overline(I)_1 = overline(E)_1 + Delta overline(V)_1$.
 
 #figure(include "../../figs/sorgenti-c3-p3-01.typ", caption: [Diagramma fasoriale del trasformatore reale con carico $R$-$L$ e scomposizione di $overline(I)_(1 0)$.]) /* figura sorgenti-c3-p3-01, pagina 4: Tenere il diagramma fasoriale del trasformatore reale con carico R-L a sinistra e il detta */
 
@@ -15,17 +15,17 @@ Poiché i parametri parassiti sono resistivo-induttivi, risulta $phi_1 > phi_2$;
 
 Nel circuito a T le impedenze longitudinali $overline(Z)_1 = R_1 + j X_1$ e $overline(Z)_2 = R_2 + j X_2$ sono separate dal ramo trasversale $overline(Z)_0 = R_"fe" parallel j X_m$. #ipotesi[Ipotizzando i parametri longitudinali al primario molto minori di quelli trasversali] ($|overline(Z)_1| << |overline(Z)_0|$), a vuoto risulta $|overline(E)_1| approx |overline(V)_1|$ e $overline(Z)_0$ si sposta a monte di $overline(Z)_1$, in parallelo a $overline(V)_1$.
 
-Trasferendo poi $overline(Z)_1$ al secondario per conservazione delle potenze ($R_1 (I_2')^2 = R_1'' I_2^2$ con $I_2' \/ I_2 = 1 \/ t$), i parametri primari riportati al secondario risultano inversamente proporzionali a $t^2$:
-$ R_1'' = R_1 / t^2 , quad X_1'' = X_1 / t^2 $
-Dualmente, riportando $overline(Z)_2$ al primario si moltiplica per $t^2$: $R_2' = t^2 R_2$, $X_2' = t^2 X_2$.
+Trasferendo poi $overline(Z)_1$ al secondario per conservazione delle potenze ($R_1 (I'_2)^2 = R''_1 I_2^2$ con $I'_2 \/ I_2 = 1 \/ t$), i parametri primari riportati al secondario risultano inversamente proporzionali a $t^2$:
+$ R''_1 = R_1 / t^2 , quad X''_1 = X_1 / t^2 $
+Dualmente, riportando $overline(Z)_2$ al primario si moltiplica per $t^2$: $R'_2 = t^2 R_2$, $X'_2 = t^2 X_2$.
 
 #figrid(
   [
-    Sommando $overline(Z)_1''$ e $overline(Z)_2$ al secondario si ottiene l'*impedenza di cortocircuito* al secondario:
-    $ overline(Z)_"cc"'' = R_"cc"'' + j X_"cc"'' = (R_1'' + R_2) + j (X_1'' + X_2) $
-    (al primario vale $overline(Z)_"cc"' = t^2 overline(Z)_"cc"''$). Il *circuito equivalente a L* dipende da soli quattro parametri ($R_"fe", X_m, R_"cc", X_"cc"$) e disaccoppia le correnti:
-    $ overline(I)_(1 0) = overline(V)_1 / overline(Z)_0 , quad overline(I)_2 = overline(V)_1 / (t (overline(Z)_"cc"'' + overline(Z)_c)) $
-    In cortocircuito ($overline(Z)_c = 0$) la corrente è limitata solo da $overline(Z)_"cc"''$: $I_"cc" = E_2 \/ |overline(Z)_"cc"''|$.
+    Sommando $overline(Z)''_1$ e $overline(Z)_2$ al secondario si ottiene l'*impedenza di cortocircuito* al secondario:
+    $ overline(Z)''_"cc" = R''_"cc" + j X''_"cc" = (R''_1 + R_2) + j (X''_1 + X_2) $
+    (al primario vale $overline(Z)'_"cc" = t^2 overline(Z)''_"cc"$). Il *circuito equivalente a L* dipende da soli quattro parametri ($R_"fe", X_m, R_"cc", X_"cc"$) e disaccoppia le correnti:
+    $ overline(I)_(1 0) = overline(V)_1 / overline(Z)_0 , quad overline(I)_2 = overline(V)_1 / (t (overline(Z)''_"cc" + overline(Z)_c)) $
+    In cortocircuito ($overline(Z)_c = 0$) la corrente è limitata solo da $overline(Z)''_"cc"$: $I_"cc" = E_2 \/ |overline(Z)''_"cc"|$.
   ],
   [
     #fig-safe(include "../../figs/sorgenti-c3-p3-02.typ") /* figura sorgenti-c3-p3-02, pagina 11: Circuito equivalente a L del trasformatore monofase con impedenza di cortocircuito riporta */

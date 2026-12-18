@@ -21,8 +21,9 @@ A $f = 50 "Hz"$ e $p = 2$ si ha $Omega_s = 50 pi approx 157 "rad/s"$ ($n_s = 150
 
 Integrando la fondamentale di induzione su un passo polare ($0 <= alpha <= pi \/ p$), con raggio al traferro $R_t$ e lunghezza attiva $l_a$, si ricava il *flusso di macchina* (utile per polo):
 $ hat(Phi)_u = integral_0^(pi / p) hat(B)_t sin (p alpha) R_t l_a dif alpha = (2 R_t l_a) / p hat(B)_t $
-Il flusso rotante induce negli avvolgimenti fissi *f.e.m. mozionali*, con flussi concatenati a $120 degree$ elettrici: $lambda_a (t) = N_1^* hat(Phi)_u cos (omega t)$ (e $lambda_b, lambda_c$ a $-2 pi \/ 3, -4 pi \/ 3$). Distribuendo le $N_1$ spire in $q$ cave per polo per fase ($N_"cave" = 6 p q$, passo $beta = pi \/ (3 q)$), si ottiene il *coefficiente di avvolgimento* $K_d <= 1$:
-$ K_d = (sin (q beta / 2)) / (q sin (beta / 2)) = (sin (pi / 6)) / (q sin (pi / (6 q))), wide N'_1 = K_d dot 2 / pi dot N_1 / p $
+Distribuendo le $N_1$ spire di fase in $q$ cave per polo per fase ($N_"cave" = 6 p q$, passo angolare elettrico $beta = pi \/ (3 q)$), si definisce il *coefficiente di avvolgimento* (o di distribuzione) $K_d <= 1$:
+$ K_d = (sin (q beta / 2)) / (q sin (beta / 2)) = (sin (pi / 6)) / (q sin (pi / (6 q))), wide N_1^* = K_d N_1, wide N'_1 = K_d dot 2 / pi dot N_1 / p $
+dove $N_1^* = K_d N_1$ sono le *spire efficaci di fase* ai fini del concatenamento di flusso e delle f.e.m. indotte, distinte dalle *spire equivalenti di f.m.m.* per polo $N'_1$. Il flusso rotante induce così negli avvolgimenti fissi *f.e.m. mozionali*, con flussi concatenati sinusoidali a $120 degree$ elettrici: $lambda_a (t) = N_1^* hat(Phi)_u cos (omega t)$ (e $lambda_b, lambda_c$ a $-2 pi \/ 3, -4 pi \/ 3$).
 Per $q = 3$ vale $K_d = 0.9598$: si attenuano le armoniche spaziali e la coppia è più regolare.
 
 #nota-esame(titolo: "Quiz d'esame")[

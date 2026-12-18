@@ -18,7 +18,7 @@ Nei materiali ferromagnetici $mu_r$ dipende dal punto di lavoro: la struttura cr
 
 #figrid(
   [
-    Riducendo $H$ da $+H_M$ a zero permane un'*induzione residua* $B_r$; per annullarla occorre un campo opposto pari al *campo coercitivo* $-H_c$. In eccitazione alternata simmetrica tra $-H_M$ e $+H_M$ il punto di lavoro percorre il *ciclo di isteresi*, la cui area rappresenta l'energia dissipata per unità di volume in un periodo.
+    Riducendo $H$ da $+H_M$ a zero permane un'*induzione residua* $B_r$; per annullarla occorre un campo opposto pari al *campo coercitivo* $-H_c$. In eccitazione alternata simmetrica tra $-H_M$ e $+H_M$ il punto di lavoro percorre il *ciclo di isteresi*: l'area azzurra interna rappresenta l'energia dissipata per unità di volume in un periodo, mentre i due triangoli grigi tratteggiati tra la curva di discesa e l'asse $B$ corrispondono all'energia magnetica restituita dal materiale in fase di diseccitazione. Il luogo dei vertici $(H_M, B_M)$ dei cicli simmetrici al variare dell'ampiezza definisce la *curva normale* $B(H)$ in c.a. (ad esempio, per un lamierino Fe-Si a $50 "Hz"$ la permeabilità relativa $mu_r$ cala da circa $6000$ a $0.3 "T"$ fino a circa $220$ a $1.7 "T"$).
   ],
   [
     #include "../../figs/sorgenti-c2-p1-01.typ" /* figura sorgenti-c2-p1-01, pagina 18: Ciclo di isteresi simmetrico nel piano H-B con curva di prima magnetizzazione dall'origine */
@@ -37,6 +37,7 @@ In un nucleo eccitato in corrente alternata a frequenza $f$ ($omega = 2 pi f$) c
 
 Riferite all'unità di massa, le perdite specifiche totali nel ferro valgono:
 $ p_"tot" = K_i f hat(B)^eta + K_"cp" f^2 hat(B)^2 quad ["W/kg"] $
+Per confrontare i lamierini commerciali si definisce la *cifra di perdita*: la potenza specifica (in $"W/kg"$) dissipata in $1 "kg"$ di lamiera sottoposta a magnetizzazione sinusoidale a $f = 50 "Hz"$ con induzione di picco $hat(B) = 1.5 "T"$.
 
 #figrid(
   [
