@@ -210,10 +210,12 @@ da cui si leggono subito modulo e parti reale e immaginaria: $|e^z| = e^a = e^(R
    $
    in particolare $e^z != 0$ per ogni $z in CC$ (poiché $|e^z| = e^(Re z) > 0$), $e^(i theta)$ descrive la circonferenza unitaria e l'esponenziale complesso è periodica di periodo $2 pi i$: $e^(z + 2 pi i) = e^z$.
 2. *Compatibilità con il coniugato:* $e^(overline(z)) = overline((e^z))$ $quad forall z in CC$;
-3. *Formule di Eulero* ($y in RR$):
-   $
-     cos y = (e^(i y) + e^(-i y)) / 2, quad quad sin y = (e^(i y) - e^(-i y)) / (2 i).
-   $
+3. #block(breakable: false)[
+     *Formule di Eulero* ($y in RR$):
+     $
+       cos y = (e^(i y) + e^(-i y)) / 2, quad quad sin y = (e^(i y) - e^(-i y)) / (2 i).
+     $
+   ]
 
 #dimostrazione(titolo: "Dimostrazione (Proprietà dell'esponenziale e formule di Eulero)", breakable: false)[
   1. Dati $z_1 = a_1 + i b_1$ e $z_2 = a_2 + i b_2$, per la regola del prodotto in forma trigonometrica si ha:
@@ -371,7 +373,7 @@ Un'applicazione molto richiesta alle prove scritte riguarda infine lo studio del
 
 #block(breakable: false)[
   #align(center)[
-    #cetz.canvas(length: 1.0cm, {
+    #cetz.canvas(length: 0.85cm, {
       import cetz.draw: *
       let r1 = 0.85
       let r2 = 1.70

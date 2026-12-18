@@ -312,7 +312,7 @@ Per le funzioni elementari possiamo valutare i limiti per continuità oppure ana
 
 Nel calcolo dei limiti tramite cambio di variabile $y = f(x)$, è naturale chiedersi quando valga la sostituzione $lim_(x -> xbar) g(f(x)) = lim_(y -> y_0) g(y)$. In realtà serve una cautela precisa: la definizione di limite di $g(y)$ in $y_0$ *non controlla il valore $g(y_0)$*.
 
-Ad esempio, se $g(y) = 0$ per $y != 0$ e $g(0) = 1$, mentre $f(x) equiv 0$, si ha $lim_(x -> 0) f(x) = 0$ e $lim_(y -> 0) g(y) = 0$, ma $g(f(x)) = g(0) = 1 --> 1 != 0$! A escludere questa anomalia serve l'ipotesi tecnica del punto 3 seguente.
+Ad esempio, se $g(y) = 0$ per $y != 0$ e $g(0) = 1$, mentre $f(x) equiv 0$, si ha $lim_(x -> 0) f(x) = 0$ e $lim_(y -> 0) g(y) = 0$, ma $g(f(x)) = g(0) = 1 --> 1 != 0$. A escludere questa anomalia serve l'ipotesi tecnica del punto 3 seguente.
 
 *Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$ e $g : dom g -> RR$ tali che $xbar$ sia punto di accumulazione di $dom(g compose f)$. Se:
 1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$;
@@ -673,9 +673,9 @@ _(Utilizzo in negativo: se si individuano due successioni $x_n -> xbar$ e $y_n -
 
 === Limiti laterali di funzioni monotone
 
-Per una funzione $f : A -> RR$ monotona su un semintorno forato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con $sup$ o $inf$ su $U without {xbar}$ secondo lo schema seguente:
-
 #block(breakable: false)[
+  Per una funzione $f : A -> RR$ monotona su un semintorno forato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con $sup$ o $inf$ su $U without {xbar}$ secondo lo schema seguente:
+  #v(0.4em)
   #table(
     columns: (auto, 1fr, 1fr),
     align: (left, center, center),
@@ -724,14 +724,16 @@ Una funzione monotona *non può quindi oscillare* né avere discontinuità di se
 == Limiti notevoli
 // ============================================================
 
-Dal limite fondamentale del numero $e$ e dal teorema del limite sequenziale si ricavano i tre limiti fondamentali che governano le forme $1^infinity$:
-$
-  lim_(n -> +infinity) (1 + 1/n)^n = e ==> cases(
-    display(lim_(x -> +infinity) (1 + 1/x)^x = e),
-    display(lim_(x -> -infinity) (1 + 1/x)^x = e),
-    display(lim_(x -> 0) (1 + x)^(1/x) = e).
-  )
-$
+#block(breakable: false)[
+  Dal limite fondamentale del numero $e$ e dal teorema del limite sequenziale si ricavano i tre limiti fondamentali che governano le forme $1^infinity$:
+  $
+    lim_(n -> +infinity) (1 + 1/n)^n = e ==> cases(
+      display(lim_(x -> +infinity) (1 + 1/x)^x = e),
+      display(lim_(x -> -infinity) (1 + 1/x)^x = e),
+      display(lim_(x -> 0) (1 + x)^(1/x) = e).
+    )
+  $
+]
 
 #dimostrazione(titolo: [Dimostrazione per $x -> -infinity$], breakable: false)[
   Poniamo $t = -x$, quindi per $x -> -infinity$ si ha $t -> +infinity$:
@@ -1200,4 +1202,4 @@ Come esempio tipico d'esame in cui questi risultati garantiscono l'esistenza del
 $
   lim_(x -> -infinity) (x + e^x) = -infinity, quad quad lim_(x -> +infinity) (x + e^x) = +infinity,
 $
-quindi per il Teorema dei valori intermedi l'immagine coincide con l'intero asse reale $f(RR) = RR$. Esiste dunque una funzione inversa globale $f^(-1) : RR -> RR$, anch'essa continua e strettamente crescente su tutto $RR$, pur non potendo risolvere algebricamente l'equazione $x + e^x = y$ rispetto a $x$. (Nel Cap. 2 impareremo anche a calcolarne la derivata puntuale senza conoscerne la formula esplicita!)
+quindi per il Teorema dei valori intermedi l'immagine coincide con l'intero asse reale $f(RR) = RR$. Esiste dunque una funzione inversa globale $f^(-1) : RR -> RR$, anch'essa continua e strettamente crescente su tutto $RR$, pur non potendo risolvere algebricamente l'equazione $x + e^x = y$ rispetto a $x$. (Nel Cap. 2 impareremo anche a calcolarne la derivata puntuale senza conoscerne la formula esplicita.)

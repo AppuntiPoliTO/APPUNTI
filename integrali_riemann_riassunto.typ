@@ -282,8 +282,8 @@ $
 $
 
 *Proposizione 6.6.2.*
-+ Se $f : I -> RR$ è localmente integrabile su $I$, allora $F(x) = integral_(x_0)^x f(t) dif t$ è sempre *continua* su $I$ (anche se $f$ presenta salti o discontinuità!).
-+ Se inoltre $f(x) >= 0$ su $I$, allora $F$ è *crescente* su $I$, con $F(x) >= 0$ per $x >= x_0$ e $F(x) <= 0$ per $x <= x_0$ (attenzione al segno opposto quando l'integrale orientato procede all'indietro verso $x < x_0$!).
++ Se $f : I -> RR$ è localmente integrabile su $I$, allora $F(x) = integral_(x_0)^x f(t) dif t$ è sempre *continua* su $I$ (anche se $f$ presenta salti o discontinuità).
++ Se inoltre $f(x) >= 0$ su $I$, allora $F$ è *crescente* su $I$, con $F(x) >= 0$ per $x >= x_0$ e $F(x) <= 0$ per $x <= x_0$ (attenzione al segno opposto quando l'integrale orientato procede all'indietro verso $x < x_0$).
 
 #domanda-esame(numero: 30)[Enunciare e dimostrare il Teorema Fondamentale del Calcolo Integrale, dedurre il Teorema di Torricelli-Barrow e spiegare come si studia una funzione integrale.]
 
@@ -430,7 +430,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
    $
      integral_(-pi/2)^(pi/2) frac(x^3 cos x + sin x, 1 + x^4) dif x = 0,
    $
-   senza calcolare alcuna primitiva! Infatti il denominatore $1 + x^4$ è strettamente positivo e *pari*, mentre entrambi gli addendi a numeratore ($x^3 cos x$ prodotto di dispari per pari, e $sin x$) sono *dispari*; dunque l'intera frazione è continua e dispari su $[-pi/2, pi/2]$ e i contributi su $[-pi/2, 0]$ e $[0, pi/2]$ si elidono esattamente.
+   senza calcolare alcuna primitiva. Infatti il denominatore $1 + x^4$ è strettamente positivo e *pari*, mentre entrambi gli addendi a numeratore ($x^3 cos x$ prodotto di dispari per pari, e $sin x$) sono *dispari*; dunque l'intera frazione è continua e dispari su $[-pi/2, pi/2]$ e i contributi su $[-pi/2, 0]$ e $[0, pi/2]$ si elidono esattamente.
 3. *Studio dei punti critici di una funzione integrale composta:* consideriamo $H(x) = integral_0^(x^2 - 2x) e^(-t^2) dif t$ su $RR$. Anche se non conosciamo una primitiva elementare di $f(t) = e^(-t^2)$, ponendo $F(u) = integral_0^u e^(-t^2) dif t$ ($F'(u) = e^(-u^2) > 0$) e $g(x) = x^2 - 2x$, abbiamo $H(x) = F(g(x))$. Per la regola di derivazione composta:
    $
      H'(x) = e^(-(x^2 - 2x)^2) dot (2x - 2).
@@ -441,7 +441,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
   Nelle prove scritte (`13/06/2025`, `06/02/2026`), lo studio di $G(x) = integral_(x_0)^x g(t) dif t$ (spesso costruita a partire dal prolungamento continuo $g$ di una funzione $f$ studiata in precedenza) segue quattro passi essenziali:
   1. *Dominio e continuità:* $G$ è definita (e continua) sul più ampio intervallo contenente $x_0$ in cui $g$ è localmente integrabile (eventualmente esteso tramite integrabilità impropria agli estremi);
   2. *Zeri e segno:* $G(x_0) = 0$; confrontare il segno di $g(t)$ su $(x_0, x)$ e $(x, x_0)$ tenendo conto dell'orientamento dell'integrale;
-  3. *Derivata, punti critici ed estremi:* dove $g$ è continua, per il TFC $G'(x) = g(x)$ (se $g$ è un prolungamento continuo su tutto $RR$, $G'(x) = g(x)$ su tutto $RR$!); studiando il segno di $g$ dal grafico già tracciato di $f$ si determinano subito punti critici, monotonia ed estremi di $G$;
+  3. *Derivata, punti critici ed estremi:* dove $g$ è continua, per il TFC $G'(x) = g(x)$ (se $g$ è un prolungamento continuo su tutto $RR$, $G'(x) = g(x)$ su tutto $RR$); studiando il segno di $g$ dal grafico già tracciato di $f$ si determinano subito punti critici, monotonia ed estremi di $G$;
   4. *Convessità e limiti agli estremi:* dove $g$ è derivabile, si ha immediatamente $G''(x) = g'(x)$ per studiare concavità e flessi di $G$; eventuali asintoti o limiti di $G(x)$ verso i bordi aperti o all'infinito si analizzano infine come integrali impropri (Cap. 7).
 ]
 

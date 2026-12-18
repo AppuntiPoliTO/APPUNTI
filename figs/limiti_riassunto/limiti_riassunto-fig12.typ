@@ -8,7 +8,7 @@
   let x3 = 3.7
   let y0 = 1.45
   plot.plot(
-    size: (7.2, 4.0),
+    size: (6.8, 3.2),
     axis-style: "school-book",
     x-min: -0.2, x-max: 4.5,
     y-min: -0.2, y-max: 2.65,

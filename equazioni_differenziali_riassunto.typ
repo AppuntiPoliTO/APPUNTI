@@ -206,7 +206,7 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
     $
       y(t) = - 2 / (t^2 - 2) quad "con asintoti verticali in " t = plus.minus sqrt(2),
     $
-    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unica componente connessa $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito!).
+    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unica componente connessa $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito).
 ]
 
 #esempio(titolo: [Esempio 2: $y' = y(1 - y)$ (curve integrali che non si intersecano)], breakable: true)[
@@ -293,7 +293,7 @@ Sia $A(t) = integral a(t) dif t$ una qualsiasi primitiva di $a(t)$ su $I$:
    $ y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t = C e^(-A(t)) + y_p (t) quad (C in RR), $
    che mostra la struttura fondamentale *integrale generale dell'omogenea associata + una soluzione particolare $y_p (t)$*. _(Attenzione al segno: se l'equazione è scritta nella forma $y' = a(t) y + b(t)$ anziché $y' + a(t) y = b(t)$, i segni davanti ad $A(t)$ si invertono!)_
 
-#dimostrazione(titolo: "Dimostrazione (Omogenea, variazione delle costanti e unicità)")[
+#dimostrazione(titolo: "Dimostrazione (Omogenea, variazione delle costanti e unicità)", breakable: false)[
   1. *Equazione omogenea ($b equiv 0$):* per $y != 0$, separando le variabili si ottiene:
      $
        integral 1 / y dif y = - integral a(t) dif t ==> log |y| = -A(t) + k ==> |y(t)| = tilde(C) e^(-A(t)) quad (tilde(C) > 0).
@@ -452,7 +452,7 @@ Per trovare una soluzione particolare $y_p (t)$ di $y'' + a y' + b y = f(t)$:
 #esempio(titolo: "Esempio 2: caso di risonanza con radice caratteristica semplice")[
   Cerchiamo l'integrale generale di $y'' - 3 y' + 2 y = 4 e^t$.
   - *Omogenea associata:* $z^2 - 3 z + 2 = (z - 1)(z - 2) = 0$ ha radici $z_1 = 1, z_2 = 2$, quindi $y_0 (t) = c_1 e^t + c_2 e^(2t)$.
-  - *Soluzione particolare (risonanza):* qui $f(t) = 4 e^(1 dot t)$ con $alpha = 1$, che è radice *semplice* ($m = 1$) dell'equazione caratteristica! Un tentativo della forma $k e^t$ verrebbe annullato dall'omogenea; cerchiamo pertanto $y_p (t) = k t e^t$. Calcolando $y'_p = k(1 + t) e^t$ e $y''_p = k(2 + t) e^t$ e sostituendo:
+  - *Soluzione particolare (risonanza):* qui $f(t) = 4 e^(1 dot t)$ con $alpha = 1$, che è radice *semplice* ($m = 1$) dell'equazione caratteristica. Un tentativo della forma $k e^t$ verrebbe annullato dall'omogenea; cerchiamo pertanto $y_p (t) = k t e^t$. Calcolando $y'_p = k(1 + t) e^t$ e $y''_p = k(2 + t) e^t$ e sostituendo:
     $
       [k(2 + t) - 3 k(1 + t) + 2 k t] e^t = 4 e^t ==> -k e^t = 4 e^t ==> k = -4.
     $
@@ -476,19 +476,21 @@ Concludiamo con due svolgimenti completi passo per passo che riassumono rispetti
    $
    Imponendo il dato iniziale in $t_0 = 0$ otteniamo $y(0) = C / 1 = 3 ==> C = 3$, quindi l'unica soluzione su $RR$ è $y(t) = (t + 3)/(1 + t^2)$ (la quale soddisfa inoltre $lim_(t -> plus.minus infinity) y(t) = 0$).
 
-2. *Secondo ordine con risonanza trigonometrica:* risolviamo il Problema di Cauchy
-   $
-     cases(
-       y'' + y = 2 cos t,
-       y(0) = 1,
-       y'(0) = 0.
-     )
-   $
+2. #block(breakable: false)[
+     *Secondo ordine con risonanza trigonometrica:* risolviamo il Problema di Cauchy
+     $
+       cases(
+         y'' + y = 2 cos t,
+         y(0) = 1,
+         y'(0) = 0.
+       )
+     $
+   ]
    - *Omogenea associata:* l'equazione caratteristica $z^2 + 1 = 0$ ha radici complesse coniugate $z_(1,2) = plus.minus i$ ($alpha = 0, beta = 1$), dunque:
      $
        y_0 (t) = c_1 cos t + c_2 sin t quad (c_1, c_2 in RR).
      $
-   - *Soluzione particolare con risonanza:* il termine noto $2 cos(1 dot t)$ corrisponde a $alpha + i beta = 0 + i dot 1 = i$, che *coincide* con una radice semplice dell'equazione caratteristica ($mu = 1$)! Se provassimo $A cos t + B sin t$, entrambi i termini verrebbero azzerati dal lato sinistro $y'' + y$; moltiplichiamo quindi l'ansatz per $t$:
+   - *Soluzione particolare con risonanza:* il termine noto $2 cos(1 dot t)$ corrisponde a $alpha + i beta = 0 + i dot 1 = i$, che *coincide* con una radice semplice dell'equazione caratteristica ($mu = 1$). Se provassimo $A cos t + B sin t$, entrambi i termini verrebbero azzerati dal lato sinistro $y'' + y$; moltiplichiamo quindi l'ansatz per $t$:
      $
        y_p (t) = t (A cos t + B sin t).
      $
@@ -518,7 +520,7 @@ Concludiamo con due svolgimenti completi passo per passo che riassumono rispetti
 
 #mappa-decisionale("Scelta rapida del metodo risolutivo per EDO")[
   - *$y' = f(t) g(y)$:* trova prima le soluzioni costanti $g(k) = 0$; poi separa le variabili e restringi al più ampio intervallo aperto contenente $t_0$.
-  - *$y' + a(t) y = b(t)$ (lineare $1 degree$ ordine):* calcola $A(t) = integral a(t) dif t$ e applica $y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t$ (verifica sempre il segno di $a(t)$!).
+  - *$y' + a(t) y = b(t)$ (lineare $1 degree$ ordine):* calcola $A(t) = integral a(t) dif t$ e applica $y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t$ (verifica sempre il segno di $a(t)$).
   - *$y'' + a y' + b y = f(t)$ (lineare $2 degree$ ordine a coeff. costanti):* risolvi $z^2 + a z + b = 0$ ($Delta > 0, = 0, < 0$) per $y_0(t)$, aggiungi $y_p (t)$ col metodo di somiglianza, e imponi $y(t_0), y'(t_0)$ *alla fine* sull'integrale generale completo.
 ]
 

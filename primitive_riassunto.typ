@@ -249,10 +249,12 @@ $
   8. $integral e^x log(1 + e^x) dif x$: con $y = 1 + e^x$ ($dif y = e^x dif x$) ci si riconduce a $integral log y dif y = (1 + e^x) log(1 + e^x) - e^x + k$.
 ]
 
-*Formule parametriche universali (sostituzione $t = tan(x/2)$):* quando compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $display(1 / (1 + sin x))$ o $display(1 / (sin x))$), si pone $t = tan(x / 2)$ ($x in (-pi, pi)$):
-$
-  sin x = frac(2 t, 1 + t^2), quad quad cos x = frac(1 - t^2, 1 + t^2), quad quad dif x = frac(2, 1 + t^2) dif t.
-$
+#block(breakable: false)[
+  *Formule parametriche universali (sostituzione $t = tan(x/2)$):* quando compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $1 / (1 + sin x)$ o $1 / sin x$), si pone $t = tan(x / 2)$ ($x in (-pi, pi)$):
+  $
+    sin x = frac(2 t, 1 + t^2), quad quad cos x = frac(1 - t^2, 1 + t^2), quad quad dif x = frac(2, 1 + t^2) dif t.
+  $
+]
 Ad esempio, per calcolare $display(integral frac(1, 1 + sin x) dif x)$ su $(-pi/2, pi)$ ci si riconduce a una semplicissima funzione razionale in $t$:
 $
   integral frac(1, 1 + frac(2t, 1 + t^2)) dot frac(2, 1 + t^2) dif t = integral frac(2, (1 + t)^2) dif t = - frac(2, 1 + t) + k = - frac(2, 1 + tan(x/2)) + k.
@@ -377,13 +379,15 @@ Negli esercizi d'esame raramente un integrale si risolve con un solo passaggio: 
 
 === Raccordo continuo di primitive per funzioni definite a tratti
 
-Concludiamo con una situazione tipica in cui torna decisiva la struttura per intervalli delle primitive: determinare *l'unica* primitiva $F$ su tutto $RR$ di una funzione definita a tratti che soddisfi una condizione iniziale assegnata. Consideriamo:
-$
-  f(x) = cases(
-    e^x & "se " x < 0,
-    frac(1, 1 + x^2) & "se " x >= 0,
-  )
-$
+#block(breakable: false)[
+  Concludiamo con una situazione tipica in cui torna decisiva la struttura per intervalli delle primitive: determinare *l'unica* primitiva $F$ su tutto $RR$ di una funzione definita a tratti che soddisfi una condizione iniziale assegnata. Consideriamo:
+  $
+    f(x) = cases(
+      e^x & "se " x < 0,
+      frac(1, 1 + x^2) & "se " x >= 0,
+    )
+  $
+]
 e imponiamo $F(1) = 2$. Si noti anzitutto che $lim_(x -> 0^-) e^x = 1 = lim_(x -> 0^+) 1/(1 + x^2)$, quindi $f$ è *continua su tutto $RR$* e ammette primitive su tutto $RR$.
 1. Integrando separatamente sui due intervalli aperti $(-infinity, 0)$ e $(0, +infinity)$, otteniamo *due* costanti additive potenzialmente distinte:
    $

@@ -227,7 +227,7 @@ Una *relazione* tra due insiemi $A$ e $B$ è un qualunque sottoinsieme $R subset
 
 Una *funzione* $f : A -> B$ è una particolare corrispondenza che associa a *ogni* elemento $x in A$ (*dominio* $dom f = A$) *uno e un solo* elemento $f(x) in B$ (*codominio*), detto *immagine* di $x$ tramite $f$. L'insieme di tutti i valori effettivamente assunti costituisce l'*immagine* della funzione: $op("Im") f = f(A) = {f(x) : x in A} subset.eq B$, mentre il *grafico* è il sottoinsieme di $A times B$ definito da $Gamma(f) = {(x, y) in A times B : y = f(x)}$. Più in generale, per ogni $I subset.eq A$ e $J subset.eq B$ si definiscono:
 - l'*immagine di $I$:* $f(I) = {f(x) : x in I} subset.eq B$;
-- la *controimmagine di $J$:* $f^(-1)(J) = {x in A : f(x) in J} subset.eq A$ (definita anche quando $f$ non è invertibile!).
+- la *controimmagine di $J$:* $f^(-1)(J) = {x in A : f(x) in J} subset.eq A$ (definita anche quando $f$ non è invertibile).
 
 Le proprietà di invertibilità di $f : A -> B$ dipendono dal numero di controimmagini in $A$ di ciascun elemento $y in B$:
 1. $f$ è *iniettiva* se $x != x' ==> f(x) != f(x')$ (ogni $y in B$ ha *al più una* controimmagine in $A$);

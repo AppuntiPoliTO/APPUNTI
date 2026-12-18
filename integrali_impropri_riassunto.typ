@@ -223,7 +223,7 @@ Allora:
   - Per $integral_2^(+infinity) 1/(log x) dif x$: poiché $0 < log x <= x$ per $x >= 2$, passando ai reciproci si ottiene $1/x <= 1/(log x)$, e poiché $integral_2^(+infinity) 1/x dif x$ diverge, anche l'integrale dato diverge.
 ]
 
-Quando $f$ oscilla o cambia segno, il criterio del confronto non è direttamente applicabile. La strategia standard consiste nello studiare l'integrale del modulo $|f|$ (che è sempre non negativo!): se converge la somma delle aree positive e negative prese in valore assoluto, a maggior ragione converge l'integrale con segno grazie a possibili cancellazioni.
+Quando $f$ oscilla o cambia segno, il criterio del confronto non è direttamente applicabile. La strategia standard consiste nello studiare l'integrale del modulo $|f|$ (che è sempre non negativo): se converge la somma delle aree positive e negative prese in valore assoluto, a maggior ragione converge l'integrale con segno grazie a possibili cancellazioni.
 
 *Definizione 7.3.2 (Convergenza assoluta).* Una funzione $f : [a, +infinity) -> RR$ localmente integrabile si dice *assolutamente integrabile* (o che l'integrale *converge assolutamente*) se $integral_a^(+infinity) |f(x)| dif x$ converge.
 
@@ -411,7 +411,7 @@ Tutte le proposizioni della sezione 7.2, il criterio del confronto e la converge
 _(Regole identiche valgono su $(a, b]$ per $x -> a^+$ confrontando con $1/(|x - a|)$; in particolare, se $f(x) in cal(O)(1 / abs(x - c)^alpha)$ vicino a una singolarità finita $c$ con $alpha < 1$, l'integrale converge assolutamente.)_
 
 Due cautele ricorrenti nel confronto asintotico di seconda specie:
-- *Cancellazione di singolarità apparenti:* in integrali come $display(integral_0^1 (sin x) / x^(3/2) dif x)$ non basta guardare solo il denominatore $x^(3/2)$! Vicino a $0^+$ si ha $sin x tilde x$, quindi l'integranda equivale a $x / x^(3/2) = 1 / x^(1/2)$, di ordine $1/2 < 1$ rispetto a $1/x$, e pertanto l'integrale *converge*.
+- *Cancellazione di singolarità apparenti:* in integrali come $display(integral_0^1 (sin x) / x^(3/2) dif x)$ non basta guardare solo il denominatore $x^(3/2)$: vicino a $0^+$ si ha $sin x tilde x$, quindi l'integranda equivale a $x / x^(3/2) = 1 / x^(1/2)$, di ordine $1/2 < 1$ rispetto a $1/x$, e pertanto l'integrale *converge*.
 - *Scala logaritmica in seconda specie:* vicino a $x = 0^+$ sull'intervallo $(0, 1/2]$, mediante il cambio di variabile $u = -log x$ ($dif u = -(dif x) / x$, con $u -> +infinity$ quando $x -> 0^+$), si riconduce l'integrale campione logaritmico alla prima specie:
   $
     integral_t^(1/2) frac(1, x abs(log x)^alpha) dif x = integral_(log 2)^(-log t) 1 / u^alpha dif u ==> integral_0^(1/2) frac(1, x abs(log x)^alpha) dif x " converge" <==> alpha > 1.
@@ -482,7 +482,7 @@ Per consolidare il metodo su situazioni più articolate delle prove scritte, seg
        alpha - 1 < 1 <==> alpha < 2.
      $
      (In particolare, per $alpha <= 1$ la funzione resta limitata attorno a $0^+$ ed è integrabile alla Riemann.)
-   - *Comportamento per $x -> +infinity$ (1ª specie):* qui $arctan x -> pi / 2$ (costante non nulla!) e $1 + x tilde x$, quindi:
+   - *Comportamento per $x -> +infinity$ (1ª specie):* qui $arctan x -> pi / 2$ (costante non nulla) e $1 + x tilde x$, quindi:
      $
        frac(arctan x, x^alpha (1 + x)) tilde frac(pi, 2 x^(alpha + 1)).
      $
@@ -496,7 +496,7 @@ Per consolidare il metodo su situazioni più articolate delle prove scritte, seg
    $
      J = integral_1^(+infinity) sin(x^2) dif x.
    $
-   Attenzione all'errore classico: poiché $lim_(x -> +infinity) sin(x^2)$ *non esiste*, non si può concludere che l'integrale diverga né che sia indeterminato (la condizione $f -> 0$ non è necessaria per la convergenza!). Effettuando su $[1, t]$ il cambio di variabile $u = x^2$ ($x = sqrt(u)$, $dif x = (dif u) / (2 sqrt(u))$), l'accelerazione delle oscillazioni si trasforma in un fattore decadente $1 / sqrt(u)$:
+   Attenzione all'errore classico: poiché $lim_(x -> +infinity) sin(x^2)$ *non esiste*, non si può concludere che l'integrale diverga né che sia indeterminato (la condizione $f -> 0$ non è necessaria per la convergenza). Effettuando su $[1, t]$ il cambio di variabile $u = x^2$ ($x = sqrt(u)$, $dif x = (dif u) / (2 sqrt(u))$), l'accelerazione delle oscillazioni si trasforma in un fattore decadente $1 / sqrt(u)$:
    $
      integral_1^t sin(x^2) dif x = 1/2 integral_1^(t^2) frac(sin u, sqrt(u)) dif u.
    $
@@ -520,7 +520,7 @@ $
   integral_2^(+infinity) frac(1, x^alpha (log x)^beta) dif x quad (alpha, beta in RR).
 $
 Sfruttando il fatto che ogni potenza positiva di $x$ batte qualsiasi potenza di $log x$ nella gerarchia degli infiniti per $x -> +infinity$:
-- se $alpha > 1$, si può scegliere un esponente intermedio $gamma in (1, alpha)$ tale che $1 / (x^alpha (log x)^beta) = o(1/x^gamma)$ per qualunque valore di $beta in RR$ (anche negativo!): dunque l'integrale *converge per ogni $beta in RR$*;
+- se $alpha > 1$, si può scegliere un esponente intermedio $gamma in (1, alpha)$ tale che $1 / (x^alpha (log x)^beta) = o(1/x^gamma)$ per qualunque valore di $beta in RR$ (anche negativo): dunque l'integrale *converge per ogni $beta in RR$*;
 - se $alpha < 1$, si può scegliere $gamma in (alpha, 1)$ tale che $1/x^gamma = o(1/(x^alpha (log x)^beta))$ per qualunque $beta in RR$: dunque l'integrale *diverge positivamente per ogni $beta in RR$*;
 - soltanto sul valore critico esatto $alpha = 1$ la potenza $x^1$ non basta a decidere, lasciando il verdetto all'esponente logaritmico $beta$: per il caso critico logaritmico della Sez. 7.4, l'integrale *converge se e solo se $beta > 1$*.
 

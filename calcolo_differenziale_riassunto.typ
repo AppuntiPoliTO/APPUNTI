@@ -7,7 +7,7 @@
   *Notazione del capitolo.* $x_0$ indica un punto interno al dominio $A = dom f$ in cui si studia la derivabilità (mentre $xbar in Rbar$ indica il punto di limite nei teoremi asintotici come de l'Hôpital), $B(x_0)$ un suo intorno, $B_delta^+(x_0) = [x_0, x_0 + delta)$ e $B_delta^-(x_0) = (x_0 - delta, x_0]$ gli intorni destro e sinistro. $Rbar = RR union {-infinity, +infinity}$ è la retta reale estesa e $log$ indica il logaritmo naturale.
 ]
 
-Se il concetto di limite permette di descrivere a quale valore si avvicina una funzione e la continuità garantisce l'assenza di strappi, il calcolo differenziale fa un passo decisivo in più: misura *quanto velocemente* varia la funzione e sostituisce localmente una curva qualunque con una retta — la retta tangente — aprendo così la strada allo studio di monotonia, estremi locali, forme indeterminate e approssimazioni polinomiali.
+Se il concetto di limite permette di descrivere a quale valore si avvicina una funzione e la continuità garantisce l'assenza di discontinuità, il calcolo differenziale fa un passo decisivo in più: misura *quanto velocemente* varia la funzione e sostituisce localmente una curva qualunque con una retta — la retta tangente — aprendo così la strada allo studio di monotonia, estremi locali, forme indeterminate e approssimazioni polinomiali.
 
 // ============================================================
 == Tangenti, Differenziabilità e Derivata
@@ -623,7 +623,7 @@ Questo quesito d'esame mette alla prova sia il calcolo diretto del rapporto incr
      $
        f'_+(pi) = lim_(x -> pi^+) (e^x tan x) = 0, quad quad f'_-(pi) = lim_(x -> pi^-) (-e^x tan x) = 0.
      $
-     _(Anche applicando il Tappabuchi e trovando $lim_(x -> pi^-) f'(x) = 0$ e $lim_(x -> pi^+) f'(x) = 0$, i due limiti coincidono — errore scrivere $0^- != 0^+$!)_ Dunque $f$ è *derivabile* in $x_0 = pi$ con $f'(pi) = 0$.
+     _(Anche applicando il teorema del tappabuchi e trovando $lim_(x -> pi^-) f'(x) = 0$ e $lim_(x -> pi^+) f'(x) = 0$, i due limiti coincidono: è errato scrivere $0^- != 0^+$.)_ Dunque $f$ è *derivabile* in $x_0 = pi$ con $f'(pi) = 0$.
 
   2. *Natura stazionaria (estremo locale):* studiamo il segno di $f(x)$ rispetto a $f(pi) = 0$ in un intorno di $pi$:
      - per $x in (pi, pi + pi/2)$ si ha $e^x > 0$, $|x - pi| > 0$ e $tan x > 0$, quindi $f(x) > 0 = f(pi)$;
@@ -634,7 +634,7 @@ Questo quesito d'esame mette alla prova sia il calcolo diretto del rapporto incr
 
 #mappa-decisionale([Scaletta rigorosa per lo studio di funzione (Es. 1 d’esame)])[
   1. *Dominio e simmetrie:* rispetta l'eventuale dominio dato dal testo; verifica parità/disparità e calcola *esplicitamente* limiti e asintoti su entrambi i lati.
-  2. *Continuità e derivabilità:* motiva la continuità sull'*intero* dominio; usa sempre $dom(f') subset.eq dom f$; verifica i punti di raccordo o non derivabilità tramite rapporto incrementale o tappabuchi (solo se continua!).
+  2. *Continuità e derivabilità:* motiva la continuità sull'*intero* dominio; usa sempre $dom(f') subset.eq dom f$; verifica i punti di raccordo o non derivabilità tramite rapporto incrementale o tappabuchi (solo se continua).
   3. *Monotonia ed estremi:* studia $f'(x) >= 0$; elenca gli intervalli separati da *virgole* (mai $union$); controlla tutte e tre le categorie di Fermat (stazionari, non derivabilità, frontiera).
 ]
 

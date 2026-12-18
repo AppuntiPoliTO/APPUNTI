@@ -118,7 +118,7 @@ $
   f(x) = f(0) + f'(0) x + (f''(0)) / (2!) x^2 + dots.c + (f^((n))(0)) / (n!) x^n + o(x^n) quad "per " x -> 0.
 $
 
-Qualsiasi polinomio di grado $<= n$ che approssimi $f(x)$ a meno di $o((x - x_0)^n)$ coincide necessariamente con il polinomio di Taylor calcolato con le derivate. Il teorema seguente risponde affermativamente, trasformando il calcolo degli sviluppi in una tecnica puramente algebrica.
+Qualsiasi polinomio di grado $<= n$ che approssimi $f(x)$ a meno di $o((x - x_0)^n)$ coincide necessariamente con il polinomio di Taylor calcolato con le derivate. Il teorema seguente dimostra questa proprietà di unicità, trasformando il calcolo degli sviluppi in una tecnica puramente algebrica.
 
 *Teorema 3.2.2 (Unicità del polinomio di Taylor).* _Sia $f$ derivabile $n$ volte in $x_0 in intA(dom f)$. Se esiste un polinomio $P_n (x) = a_0 + a_1 (x - x_0) + dots.c + a_n (x - x_0)^n$ di grado $<= n$ tale che $f(x) = P_n (x) + o((x - x_0)^n)$ per $x -> x_0$, allora $P_n$ coincide necessariamente con $P_(n,f)$, ossia $a_k = (f^((k))(x_0))/(k!)$ per ogni $k = 0, dots, n$._
 
@@ -167,8 +167,8 @@ $
 $
 
 Saper scegliere tra resto di Peano e resto di Lagrange è fondamentale nella pratica:
-- il *resto di Peano* richiede soltanto che $f$ sia derivabile $n$ volte nel punto $x_0$ (una volta di meno rispetto a Lagrange!) ed è lo strumento naturale per *calcolare limiti* in $x_0$ e *classificare punti critici*, dove conta il comportamento asintotico locale per $x -> x_0$;
-- il *resto di Lagrange* richiede la derivabilità fino all'ordine $n + 1$ su un *intero intorno* di $x_0$ (eccetto al più $x_0$ stesso), e serve ogni volta che occorra *stimare numericamente l'errore* commesso troncando la serie in un punto fissato $x != x_0$, oppure *dimostrare disuguaglianze* valide su un intervallo.
+- il *resto di Peano* richiede soltanto che $f$ sia derivabile $n$ volte nel punto $x_0$ (una volta di meno rispetto a Lagrange) ed è lo strumento naturale per *calcolare limiti* in $x_0$ e *classificare punti critici*, dove conta il comportamento asintotico locale per $x -> x_0$;
+- il *resto di Lagrange* richiede $f in C^n$ su un intorno di $x_0$ e la derivabilità fino all'ordine $n + 1$ sull'intorno forato $B(x_0) without {x_0}$, e serve ogni volta che occorra *stimare numericamente l'errore* commesso troncando lo sviluppo in un punto fissato $x != x_0$, oppure *dimostrare disuguaglianze* valide su un intervallo.
 
 In particolare, dal segno della derivata $(n+1)$-esima discendono disuguaglianze classiche usate negli studi di funzione: ad esempio, sviluppando $e^x$ al primo ordine attorno a $0$, per ogni $x in RR$ esiste $c$ tra $0$ e $x$ tale che $e^x = 1 + x + (e^c / 2) x^2 >= 1 + x$ (poiché $e^c / 2 x^2 >= 0$ ovunque).
 
@@ -367,7 +367,7 @@ Poiché $f(0) = 0$, l'argomento $t = f(x)$ tende a $0$ per $x -> 0$: possiamo qu
 ]
 
 Nell'algebra degli sviluppi conviene ricordare tre regole operative di precisione che evitano di perdere o sovrastimare il grado di accuratezza dei calcoli (per $x -> 0$):
-- *Assorbimento e prodotti:* vale $o(x^p) + o(x^q) = o(x^(min(p,q)))$ (il resto meno preciso vince), $x^m dot o(x^p) = o(x^(m+p))$ e $o(x^p) dot o(x^q) = o(x^(p+q))$.
+- *Assorbimento e prodotti:* vale $o(x^p) + o(x^q) = o(x^(min(p,q)))$ (prevale il resto di ordine inferiore), $x^m dot o(x^p) = o(x^(m+p))$ e $o(x^p) dot o(x^q) = o(x^(p+q))$.
 - *Elevamento a potenza di uno sviluppo:* se $f(x) = a x^r + dots + o(x^n)$ con $a != 0$ e $r >= 1$, elevando al quadrato il prodotto incrociato tra il termine dominante $a x^r$ e l'errore $o(x^n)$ produce un resto $o(x^(r + n))$. Ad esempio, $(x + o(x^3))^2 = x^2 + o(x^4)$ (e *non* $o(x^6)$!); tralasciare il doppio prodotto con $o(x^3)$ porterebbe a mantenere termini di grado superiore non giustificati dall'ordine del resto.
 - *Quozienti mediante Maclaurin:* dovendo sviluppare $1 / (1 + u)$ quando $u -> 0$, invece di forzare de l'Hôpital basta usare la serie geometrica $1/(1 + u) = 1 - u + u^2 - u^3 + dots + (-1)^m u^m + o(u^m)$ (caso $(1 + u)^(-1)$ della tavola); combinando poi con la moltiplicazione polinomiale si ricava facilmente, per esempio, lo sviluppo di $tan x = (sin x) / (cos x)$ oppure di $x / (e^x - 1)$.
 
@@ -447,87 +447,89 @@ $
   Ciò completa la caratterizzazione del punto critico $x_0$.
 ]
 
-#grid(
-  columns: (1fr, 1fr, 1fr),
-  column-gutter: 0.9em,
-  align: (center + top, center + top, center + top),
-  [
-    *Minimo locale* \
-    #cetz.canvas(length: 1cm, {
-      stile-plot(zero: false)
-      plot.plot(
-        size: (3.9, 3.0),
-        axis-style: "school-book",
-        x-min: -1.35, x-max: 1.35,
-        y-min: -0.25, y-max: 2.25,
-        x-tick-step: none, y-tick-step: none,
-        x-ticks: (),
-        x-label: $x$, y-label: none,
-        {
-          plot.add(domain: (-1.2, 1.2), samples: 150, style: (stroke: 1.45pt + c-norm), x => 0.5 + 1.05 * x * x)
-          plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 0.5)
-          punto-plot(((0, 0.5),), fill: c-vel, stroke: 0.8pt + c-vel)
-          plot.annotate(resize: false, {
-            draw.content((0.0, -0.06), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(size: 8.5pt)[$x_0$]), anchor: "north", padding: 3pt)
-          })
-        },
-      )
-    }) \
-    #text(size: 8.5pt, fill: c-neutro)[$k$ pari, $f^((k))(x_0) > 0$]
-  ],
-  [
-    *Massimo locale* \
-    #cetz.canvas(length: 1cm, {
-      stile-plot(zero: false)
-      plot.plot(
-        size: (3.9, 3.0),
-        axis-style: "school-book",
-        x-min: -1.35, x-max: 1.35,
-        y-min: -0.25, y-max: 2.25,
-        x-tick-step: none, y-tick-step: none,
-        x-ticks: (),
-        x-label: $x$, y-label: none,
-        {
-          plot.add(domain: (-1.2, 1.2), samples: 150, style: (stroke: 1.45pt + c-norm), x => 1.9 - 1.05 * x * x)
-          plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.9)
-          punto-plot(((0, 1.9),), fill: c-vel, stroke: 0.8pt + c-vel)
-          plot.annotate(resize: false, {
-            draw.content((0.0, -0.06), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(size: 8.5pt)[$x_0$]), anchor: "north", padding: 3pt)
-          })
-        },
-      )
-    }) \
-    #text(size: 8.5pt, fill: c-neutro)[$k$ pari, $f^((k))(x_0) < 0$]
-  ],
-  [
-    *Flesso orizzontale* \
-    #cetz.canvas(length: 1cm, {
-      stile-plot(zero: false)
-      plot.plot(
-        size: (3.9, 3.0),
-        axis-style: "school-book",
-        x-min: -1.35, x-max: 1.35,
-        y-min: -0.25, y-max: 2.25,
-        x-tick-step: none, y-tick-step: none,
-        x-ticks: (),
-        x-label: $x$, y-label: none,
-        {
-          plot.add(domain: (-1.12, 1.12), samples: 150, style: (stroke: 1.45pt + c-norm), x => 1.2 + 0.8 * x * x * x)
-          plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.2)
-          punto-plot(((0, 1.2),), fill: c-vel, stroke: 0.8pt + c-vel)
-          plot.annotate(resize: false, {
-            draw.content((0.0, -0.06), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(size: 8.5pt)[$x_0$]), anchor: "north", padding: 3pt)
-          })
-        },
-      )
-    }) \
-    #text(size: 8.5pt, fill: c-neutro)[$k$ dispari, $f^((k))(x_0) != 0$]
-  ],
-)
+#block(breakable: false, width: 100%, above: 0.8em, below: 0.8em)[
+  #grid(
+    columns: (1fr, 1fr, 1fr),
+    column-gutter: 0.9em,
+    align: (center + top, center + top, center + top),
+    [
+      *Minimo locale* \
+      #cetz.canvas(length: 1cm, {
+        stile-plot(zero: false)
+        plot.plot(
+          size: (3.9, 2.9),
+          axis-style: "school-book",
+          x-min: -1.35, x-max: 1.35,
+          y-min: 0, y-max: 2.25,
+          x-tick-step: none, y-tick-step: none,
+          x-ticks: (),
+          x-label: $x$, y-label: none,
+          {
+            plot.add(domain: (-1.2, 1.2), samples: 150, style: (stroke: 1.45pt + c-norm), x => 0.5 + 1.05 * x * x)
+            plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 0.5)
+            punto-plot(((0, 0.5),), fill: c-vel, stroke: 0.8pt + c-vel)
+            plot.annotate(resize: false, {
+              draw.content((0.0, -0.04), text(size: 8.5pt)[$x_0$], anchor: "north", padding: 4pt)
+            })
+          },
+        )
+      }) \
+      #text(size: 8.5pt, fill: c-neutro)[$k$ pari, $f^((k))(x_0) > 0$]
+    ],
+    [
+      *Massimo locale* \
+      #cetz.canvas(length: 1cm, {
+        stile-plot(zero: false)
+        plot.plot(
+          size: (3.9, 2.9),
+          axis-style: "school-book",
+          x-min: -1.35, x-max: 1.35,
+          y-min: 0, y-max: 2.25,
+          x-tick-step: none, y-tick-step: none,
+          x-ticks: (),
+          x-label: $x$, y-label: none,
+          {
+            plot.add(domain: (-1.2, 1.2), samples: 150, style: (stroke: 1.45pt + c-norm), x => 1.9 - 1.05 * x * x)
+            plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.9)
+            punto-plot(((0, 1.9),), fill: c-vel, stroke: 0.8pt + c-vel)
+            plot.annotate(resize: false, {
+              draw.content((0.0, -0.04), text(size: 8.5pt)[$x_0$], anchor: "north", padding: 4pt)
+            })
+          },
+        )
+      }) \
+      #text(size: 8.5pt, fill: c-neutro)[$k$ pari, $f^((k))(x_0) < 0$]
+    ],
+    [
+      *Flesso orizzontale* \
+      #cetz.canvas(length: 1cm, {
+        stile-plot(zero: false)
+        plot.plot(
+          size: (3.9, 2.9),
+          axis-style: "school-book",
+          x-min: -1.35, x-max: 1.35,
+          y-min: 0, y-max: 2.25,
+          x-tick-step: none, y-tick-step: none,
+          x-ticks: (),
+          x-label: $x$, y-label: none,
+          {
+            plot.add(domain: (-1.12, 1.12), samples: 150, style: (stroke: 1.45pt + c-norm), x => 1.2 + 0.8 * x * x * x)
+            plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.2)
+            punto-plot(((0, 1.2),), fill: c-vel, stroke: 0.8pt + c-vel)
+            plot.annotate(resize: false, {
+              draw.content((0.0, -0.04), text(size: 8.5pt)[$x_0$], anchor: "north", padding: 4pt)
+            })
+          },
+        )
+      }) \
+      #text(size: 8.5pt, fill: c-neutro)[$k$ dispari, $f^((k))(x_0) != 0$]
+    ],
+  )
+]
 
 Per fissare l'intuizione geometrica del Teorema 3.6.1 prima di esaminare un esempio numerico, si confrontino tre prototipi fondamentali centrati in $x_0 = 0$:
 - $f_1(x) = x^3$ ha $f'_1 (0) = f''_1 (0) = 0$ e $f'''_1 (0) = 6 != 0$ ($k = 3$ dispari): il segno di $x^3$ si inverte passando da $x < 0$ a $x > 0$, quindi la curva attraversa la retta tangente orizzontale $y = 0$ formando un flesso ascendente.
-- $f_2(x) = x^4$ ha $f'_2 (0) = f''_2 (0) = f'''_2 (0) = 0$ e $f_2^((4))(0) = 24 > 0$ ($k = 4$ pari, positivo): pur avendo concavità nulla in $0$, la quarta derivata positiva spinge il grafico sopra $y = 0$ su entrambi i lati, rendendo $x_0 = 0$ un minimo locale.
+- $f_2(x) = x^4$ ha $f'_2 (0) = f''_2 (0) = f'''_2 (0) = 0$ e $f_2^((4))(0) = 24 > 0$ ($k = 4$ pari, positivo): pur avendo concavità nulla in $0$, la quarta derivata positiva mantiene il grafico sopra $y = 0$ su entrambi i lati, rendendo $x_0 = 0$ un minimo locale.
 - $f_3(x) = -x^4$ ha anch'essa prime tre derivate nulle ma $f_3^((4))(0) = -24 < 0$ ($k = 4$ pari, negativo): il grafico resta al di sotto della tangente orizzontale su entrambi i lati e $x_0 = 0$ è un massimo locale.
 
 Non occorre dunque fermarsi al test della derivata seconda quando $f''(x_0) = 0$: basta proseguire nello sviluppo di Taylor fino al primo monomio non nullo, che da solo decide la geometria locale.
@@ -560,7 +562,7 @@ $
   e^(sin x) &= 1 + (x - x^3/6) + 1/2 (x^2 - x^4/3) + 1/6 x^3 + 1/24 x^4 + o(x^4) \
   &= 1 + x + 1/2 x^2 - 1/8 x^4 + o(x^4),
 $
-notando che i termini in $x^3$ ($-1/6 + 1/6 = 0$) si elidono esattamente! Questo stesso procedimento evita qualunque derivata quarta composta di $e^(sin x)$ e permette di calcolare immediatamente limiti ad alta cancellazione:
+notando che i termini in $x^3$ ($-1/6 + 1/6 = 0$) si elidono esattamente. Questo stesso procedimento evita qualunque derivata quarta composta di $e^(sin x)$ e permette di calcolare immediatamente limiti ad alta cancellazione:
 $
   lim_(x -> 0) frac(e^(sin x) - 1 - x - x^2 / 2, x^4) = lim_(x -> 0) frac(- 1/8 x^4 + o(x^4), x^4) = -1 / 8.
 $
