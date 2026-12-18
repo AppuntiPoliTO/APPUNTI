@@ -4,13 +4,30 @@
 = Limiti e Funzioni Continue
 
 #nota[
-  *Notazione del capitolo.* $xbar in Rbar$ indica il punto di accumulazione cui tende $x$ nei limiti; $xtilde$ il punto in cui si studia la continuità; $x_0$ un punto di discontinuità o singolarità. $B(xbar)$ indica un intorno generico di $xbar$, $B_delta (xbar) = (xbar - delta, xbar + delta)$ un intorno di raggio $delta > 0$, e $B_epsilon (ell) = (ell - epsilon, ell + epsilon)$ un intorno del limite $ell$. Inoltre $Rbar = RR union {-infinity, +infinity}$ è la retta reale estesa e $A = dom f$ è il dominio di $f$.
+  *Notazione del capitolo.* $xbar in Rbar$ indica il punto in cui si calcola un limite o si studia la continuità; $x_0$ un punto di discontinuità o singolarità. $B(xbar)$ indica un intorno generico di $xbar$, $B_delta (xbar) = (xbar - delta, xbar + delta)$ un intorno di raggio $delta > 0$, e $B_epsilon (ell) = (ell - epsilon, ell + epsilon)$ un intorno del limite $ell$. Inoltre $Rbar = RR union {-infinity, +infinity}$ è la retta reale estesa e $A = dom f$ è il dominio di $f$.
 ]
 
-Lo studio del comportamento locale e globale delle funzioni reali poggia su tre pilastri che attraversano l'intero capitolo: la nozione topologica di *vicinanza* (intorni e punti di accumulazione), la definizione rigorosa di *limite* come descrizione del comportamento di $f(x)$ vicino a un punto indipendentemente dal valore assunto nel punto stesso, e la *continuità*, che lega il limite al valore della funzione e consente di dedurre teoremi globali fondamentali su intervalli chiusi e limitati.
+In questo capitolo introduciamo prima il linguaggio della *vicinanza* su $RR$ (intorni e punti di accumulazione), poi la definizione rigorosa di *limite* e le tecniche di calcolo, e infine la *continuità* con i teoremi globali sugli intervalli.
 
 // ============================================================
+== Intorni e Topologia della Retta Reale
+// ============================================================
 
+Per dire che un numero reale $x$ è «vicino» a $xbar$, misuriamo la loro distanza con il valore assoluto $|x - xbar|$. Gli insiemi di punti che distano da $xbar$ meno di una soglia $r > 0$ sono gli *intorni*.
+
+*Definizione 1.1.1 (Intorni in $RR$ e in $Rbar$).*
+- Si chiama *intorno* (sferico) di centro $xbar in RR$ e raggio $r > 0$ l'intervallo aperto $B_r (xbar) = (xbar - r, xbar + r) = {x in RR : |x - xbar| < r}$ _(la lettera $B$ sta per «ball», palla aperta)_. Un *intorno bucato* è $B_r (xbar) without {xbar}$.
+- Si chiamano *intorno destro* e *intorno sinistro* di $xbar in RR$ gli intervalli $B_r^+ (xbar) = [xbar, xbar + r)$ e $B_r^- (xbar) = (xbar - r, xbar]$.
+- Si chiamano *intorni di $+infinity$* e *di $-infinity$* le semirette aperte $B(+infinity) = (M, +infinity)$ e $B(-infinity) = (-infinity, -M)$ con $M > 0$.
+
+#align(center)[
+  #include "figs/limiti_riassunto/limiti_riassunto-fig10.typ"
+]
+#dida[I quattro tipi principali di intorni sulla retta reale estesa $Rbar$.]
+
+#nota[
+  *Uno sguardo più ampio ($RR^n$ e spazi metrici).* La stessa idea di «palla aperta» di raggio $r$ si estende a $RR^n$ tramite la distanza euclidea $d(x, y) = sqrt(sum_(i=1)^n (x_i - y_i)^2)$ e, più in generale, a uno *spazio metrico* $(X, d)$, dove $d : X times X -> [0, +infinity)$ soddisfa positività ($d(x, y) = 0 <==> x = y$), simmetria ($d(x, y) = d(y, x)$) e disuguaglianza triangolare ($d(x, z) <= d(x, y) + d(y, z)$).
+]
 
 === Punti interni, isolati, di accumulazione e di frontiera
 
@@ -23,24 +40,30 @@ Dato un insieme $A subset.eq RR$ e un punto $xbar in Rbar$, la relazione geometr
     forall B(xbar), quad B(xbar) inter A without {xbar} != emptyset.
   $
   In questo caso esistono punti di $A$ arbitrariamente vicini a $xbar$, ma $xbar$ può non appartenere ad $A$. Analogamente, $xbar$ è *punto di accumulazione da destra* (risp. *da sinistra*) se ogni intorno destro $B_delta^+ (xbar)$ (risp. sinistro $B_delta^- (xbar)$) contiene punti di $A$ diversi da $xbar$.
-- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $cal(C) A = RR without A$ (o $A^c$), ovvero $A inter B(xbar) != emptyset$ e $cal(C) A inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$ (o equivalentemente $partial A$).
+- *Punto di frontiera:* $xbar in RR$ è un *punto di frontiera* per $A$ se ogni intorno $B(xbar)$ interseca sia $A$ sia il suo complementare $A^c = RR without A$, ovvero $A inter B(xbar) != emptyset$ e $A^c inter B(xbar) != emptyset$. L'insieme dei punti di frontiera si denota con $Fr(A)$ (o $partial A$).
 
-Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione finiti è $[0, 1]$ (si noti che $0 in.not A$ ma $0$ è comunque punto di accumulazione da destra di $A$). Per l'insieme $QQ$, invece, ogni numero reale è di accumulazione e ogni punto di $RR$ è anche di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali.
+Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione finiti è $[0, 1]$ ($0 in.not A$ ma è di accumulazione da destra).
 
-Conviene cogliere subito i legami logici tra queste quattro famiglie di punti: ogni punto interno appartiene necessariamente ad $A$ ed è automaticamente anche punto di accumulazione (ogni intorno contiene infatti un intero intervallo di punti di $A$), mentre un punto isolato appartiene sempre sia ad $A$ sia a $Fr(A)$ — giacché un suo intorno interseca $A$ in sé stesso e il complementare nei punti vicini — ma *non* è mai di accumulazione. Al contrario, i punti di accumulazione che non sono interni appartengono sempre alla frontiera e possono perfino trovarsi *fuori* dal dominio $A$ (come $0$ per $(0, 1]$ oppure $+infinity$): è proprio la situazione tipica delle singolarità e degli asintoti, dove vogliamo studiare il comportamento di $f(x)$ avvicinandoci a un punto in cui $f$ non è definita.
+#align(center)[
+  #include "figs/limiti_riassunto/limiti_riassunto-fig11.typ"
+]
+#dida[Classificazione topologica dei punti per l'insieme modello $A = (0, 1] union {2}$.]
 
-=== Insiemi aperti, chiusi, chiusura, compatti e insiemi localmente finiti
+Per l'insieme $QQ$, invece, ogni numero reale è sia di accumulazione sia di frontiera, poiché ogni intervallo aperto contiene sia razionali sia irrazionali. In sintesi:
+- ogni punto interno appartiene ad $A$ ed è automaticamente di accumulazione;
+- ogni punto isolato appartiene sia ad $A$ sia a $Fr(A)$, ma *non* è mai di accumulazione;
+- i punti di accumulazione non interni appartengono sempre a $Fr(A)$ e possono stare *fuori* dal dominio $A$ (come $0$ per $(0, 1]$ o $+infinity$), situazione tipica di singolarità e asintoti.
+
+=== Insiemi aperti, chiusi e chiusura
 
 Le nozioni puntuali appena introdotte permettono di classificare i sottoinsiemi $A subset.eq RR$:
 - *Insieme aperto:* $A$ è *aperto* se ogni suo punto è interno, ovvero $A = intA(A)$ (equivalente a $A inter Fr(A) = emptyset$). Sono aperti gli intervalli aperti $(a, b)$, $(-infinity, a)$, $(a, +infinity)$, $RR$ e $emptyset$; unioni arbitrarie e intersezioni *finite* di aperti sono ancora aperte.
-- *Insieme chiuso:* $A$ è *chiuso* se il suo complementare $RR without A$ è aperto (equivalente a contenere tutta la propria frontiera, $Fr(A) subset.eq A$, oppure tutti i propri punti di accumulazione finiti, $D(A) subset.eq A$, dove $D(A)$ è l'*insieme derivato* dei punti di accumulazione in $RR$). Sono chiusi $[a, b]$, $[a, +infinity)$, $(-infinity, a]$, i singoletti ${x_0}$, $ZZ$, $RR$ e $emptyset$ ($RR$ ed $emptyset$ sono gli unici sottoinsiemi contemporaneamente aperti e chiusi in $RR$; esistono però insiemi né aperti né chiusi, come $(0, 1]$ e $QQ$).
+- *Insieme chiuso:* $A$ è *chiuso* se il suo complementare $A^c = RR without A$ è aperto (equivalente a $Fr(A) subset.eq A$, oppure $D(A) subset.eq A$, dove $D(A)$ è l'*insieme derivato* dei punti di accumulazione in $RR$). Sono chiusi $[a, b]$, $[a, +infinity)$, $(-infinity, a]$, i singoletti ${x_0}$, $ZZ$, $RR$ e $emptyset$. _(Solo $RR$ ed $emptyset$ sono sia aperti sia chiusi; esistono insiemi né aperti né chiusi, come $(0, 1]$ e $QQ$.)_
 - *Chiusura e densità:* si chiama *chiusura* di $A$ il più piccolo chiuso contenente $A$, dato da:
   $
     overline(A) = A union Fr(A) = A union D(A).
   $
-  Un insieme $A subset.eq RR$ è *denso* in $RR$ se $overline(A) = RR$ (cioè ogni intorno aperto di qualunque reale contiene punti di $A$: per il Teorema 0.2.2, sia $QQ$ sia $RR without QQ$ sono densi in $RR$).
-- *Insieme compatto:* in $RR$ (Teorema di Heine-Borel) un insieme $K subset.eq RR$ è *compatto* se e solo se è *chiuso e limitato* (il prototipo è l'intervallo chiuso e limitato $[a, b]$).
-- *Insieme localmente finito:* un insieme $S subset.eq RR$ si dice *localmente finito* se ogni $x in RR$ possiede un intorno $B(x)$ tale che $S inter B(x)$ è finito (equivalentemente, $S inter [a, b]$ è finito per ogni intervallo chiuso e limitato $[a, b]$, ossia $S$ non possiede punti di accumulazione al finito, $D(S) = emptyset$). Ogni insieme finito è localmente finito, così come $ZZ$; al contrario ${1/n : n in NN_+}$ non è localmente finito perché $0$ è di accumulazione.
+  Un insieme $A subset.eq RR$ è *denso* in $RR$ se $overline(A) = RR$ (cioè ogni intervallo aperto interseca $A$: per il Teorema 0.2.2, sia $QQ$ sia $RR without QQ$ sono densi in $RR$).
 
 *Proposizione 1.1.2 (Punti di accumulazione e cardinalità).* _Se $A subset.eq RR$ possiede almeno un punto di accumulazione $xbar in Rbar$, allora $A$ è un insieme infinito._
 
@@ -79,6 +102,14 @@ La definizione $epsilon$-$delta$ si legge come una sfida: scelto un qualunque ma
 ]
 #dida[Significato geometrico della definizione $epsilon$-$delta$: per ogni striscia orizzontale $B_epsilon (ell)$, il grafico su $B_delta (xbar) without {xbar}$ resta confinato nella fascia.]
 
+#esempio(titolo: [Verifica numerica $epsilon$-$delta$])[
+  Verifichiamo dalla definizione che $lim_(x -> 2) (3x - 1) = 5$. Fissato un margine arbitrario $epsilon > 0$, imponiamo:
+  $
+    |(3x - 1) - 5| < epsilon <==> |3x - 6| < epsilon <==> 3 |x - 2| < epsilon <==> |x - 2| < epsilon / 3.
+  $
+  Scegliendo quindi il raggio $delta = epsilon / 3 > 0$, ogni $x$ con $0 < |x - 2| < delta$ soddisfa $|(3x - 1) - 5| < epsilon$, che dimostra il limite.
+]
+
 Quando una funzione si avvicina a $xbar$ in modo diverso da destra e da sinistra (o è definita solo su un lato), si restringe il dominio all'intorno destro o sinistro.
 
 *Limiti laterali:* sostituendo $B(xbar)$ con $B_delta^+ (xbar) = [xbar, xbar + delta)$ o $B_delta^- (xbar) = (xbar - delta, xbar]$ si ottengono il *limite destro* e il *limite sinistro*:
@@ -103,10 +134,10 @@ Prima di imparare a calcolare i limiti, occorrono tre proprietà strutturali gen
   in modo che gli intorni $B_epsilon (ell_1)$ e $B_epsilon (ell_2)$ siano disgiunti ($B_epsilon (ell_1) inter B_epsilon (ell_2) = emptyset$).
 
   Per la definizione di limite applicata rispettivamente a $ell_1$ e a $ell_2$:
-  - esiste $B^1 (xbar)$ tale che $x in B^1 (xbar) inter A without {xbar} ==> f(x) in B_epsilon (ell_1)$;
-  - esiste $B^2 (xbar)$ tale che $x in B^2 (xbar) inter A without {xbar} ==> f(x) in B_epsilon (ell_2)$.
+  - esiste $B_1 (xbar)$ tale che $x in B_1 (xbar) inter A without {xbar} ==> f(x) in B_epsilon (ell_1)$;
+  - esiste $B_2 (xbar)$ tale che $x in B_2 (xbar) inter A without {xbar} ==> f(x) in B_epsilon (ell_2)$.
 
-  Considerando l'intorno intersezione $B(xbar) = B^1 (xbar) inter B^2 (xbar)$, poiché $xbar$ è punto di accumulazione di $A$, l'insieme $B(xbar) inter A without {xbar}$ è non vuoto e per ogni suo elemento $x$ varrebbe:
+  Considerando l'intorno intersezione $B(xbar) = B_1 (xbar) inter B_2 (xbar)$, poiché $xbar$ è punto di accumulazione di $A$, l'insieme $B(xbar) inter A without {xbar}$ è non vuoto e per ogni suo elemento $x$ varrebbe:
   $
     f(x) in B_epsilon (ell_1) inter B_epsilon (ell_2) = emptyset,
   $
@@ -149,7 +180,9 @@ Si noti la differenza cruciale tra verso diretto e corollario: una disuguaglianz
 
 Un errore concettuale frequente consiste nel pensare che la permanenza del segno imponga qualcosa anche al valore assunto esattamente nel punto limite: poiché la definizione di limite esclude $xbar$, può benissimo accadere che $lim_(x -> xbar) f(x) = ell > 0$, quindi $f(x) > 0$ su tutto un intorno bucato $B(xbar) without {xbar}$, mentre nel punto singolo vale $f(xbar) <= 0$ (oppure $xbar in.not dom f$). Solo quando $f$ è *continua* in $xbar$ il valore puntuale $f(xbar) = ell$ eredita automaticamente lo stesso segno stretto del limite.
 
-Inoltre, le scelte delle costanti nelle dimostrazioni hanno una precisa ragione geometrica: il fattore $epsilon = ell / 2$ (andrebbe bene qualsiasi $epsilon in (0, ell)$) assicura che l'intorno $(ell - epsilon, ell + epsilon)$ resti separato da $0$ da un margine positivo; allo stesso modo, nell'unicità del limite si prende $epsilon = 1/3 |ell_1 - ell_2|$ anziché $1/2 |ell_1 - ell_2|$ affinché gli intorni $B_epsilon (ell_1)$ e $B_epsilon (ell_2)$ restino separati a distanza strettamente positiva anziché sfiorarsi al centro.
+#nota[
+  *Perché $epsilon = ell/2$ e $epsilon = 1/3 |ell_1 - ell_2|$?* Nella permanenza del segno, $epsilon = ell/2$ (o qualunque $epsilon in (0, ell)$) garantisce che l'intervallo $(ell - epsilon, ell + epsilon)$ resti separato da $0$ da un margine positivo. Nell'unicità del limite, $epsilon = 1/3 |ell_1 - ell_2|$ (anziché $1/2$) lascia una fascia di separazione netta tra $B_epsilon (ell_1)$ e $B_epsilon (ell_2)$.
+]
 
 *Proprietà di località e legame con il valore assoluto:*
 - *Località (restrizione):* se $B(xbar)$ è un intorno di $xbar$ e $S = A inter B(xbar) without {xbar}$, allora $lim_(x -> xbar) f(x) = ell <==> lim_(x -> xbar) f|_S (x) = ell$. Di conseguenza, due funzioni che coincidono in un intorno bucato di $xbar$ condividono esistenza e valore del limite (analogo risultato vale per i limiti destro e sinistro).
@@ -159,25 +192,25 @@ Inoltre, le scelte delle costanti nelle dimostrazioni hanno una precisa ragione 
 == Continuità in un punto
 // ============================================================
 
-Mentre il limite interroga solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xtilde$ e che non presenti strappi tra i valori circostanti e $f(xtilde)$.
+Mentre il limite interroga solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xbar$ e che non presenti strappi tra i valori circostanti e $f(xbar)$.
 
-*Definizione 1.3.1 (Continuità in $xtilde$).* Sia $f : A -> RR$ e sia #ipotesi[$xtilde in A = dom f$]. Diciamo che $f$ è *continua* in $xtilde$ se:
+*Definizione 1.3.1 (Continuità in $xbar$).* Sia $f : A -> RR$ e sia #ipotesi[$xbar in A = dom f$]. Diciamo che $f$ è *continua* in $xbar$ se:
 $
-  forall B(f(xtilde)) quad exists B(xtilde) quad : quad x in B(xtilde) inter A ==> f(x) in B(f(xtilde)),
+  forall B(f(xbar)) quad exists B(xbar) quad : quad x in B(xbar) inter A ==> f(x) in B(f(xbar)),
 $
 cioè, in forma $epsilon$-$delta$:
 $
-  forall epsilon > 0 quad exists delta > 0 quad "tale che" quad forall x in A, quad |x - xtilde| < delta ==> |f(x) - f(xtilde)| < epsilon.
+  forall epsilon > 0 quad exists delta > 0 quad "tale che" quad forall x in A, quad |x - xbar| < delta ==> |f(x) - f(xbar)| < epsilon.
 $
-Si noti che qui non compare la condizione $x != xtilde$, perché per $x = xtilde$ la disuguaglianza $|f(xtilde) - f(xtilde)| = 0 < epsilon$ è sempre banalmente vera. Ciò porta a distinguere due casi topologici:
-1. Se $xtilde$ è un *punto isolato* di $A$, $f$ è *automaticamente continua* in $xtilde$: basta prendere un intorno $B(xtilde)$ abbastanza piccolo da avere $B(xtilde) inter A = {xtilde}$, e la condizione $|f(x) - f(xtilde)| < epsilon$ diventa $0 < epsilon$.
-2. Se $xtilde$ è un *punto di accumulazione* di $A$, la condizione di continuità equivale esattamente alla coincidenza tra limite e valore della funzione:
+Si noti che qui non compare la condizione $x != xbar$, perché per $x = xbar$ la disuguaglianza $|f(xbar) - f(xbar)| = 0 < epsilon$ è sempre banalmente vera. Ciò porta a distinguere due casi topologici:
+1. Se $xbar$ è un *punto isolato* di $A$, $f$ è *automaticamente continua* in $xbar$: basta prendere un intorno $B(xbar)$ abbastanza piccolo da avere $B(xbar) inter A = {xbar}$, e la condizione $|f(x) - f(xbar)| < epsilon$ diventa $0 < epsilon$.
+2. Se $xbar$ è un *punto di accumulazione* di $A$, la condizione di continuità equivale esattamente alla coincidenza tra limite e valore della funzione:
    $
-     f " continua in " xtilde <==> lim_(x -> xtilde) f(x) = f(xtilde).
+     f " continua in " xbar <==> lim_(x -> xbar) f(x) = f(xbar).
    $
 Analogamente si definiscono la *continuità da destra* e *da sinistra*:
 $
-  lim_(x -> xtilde^+) f(x) = f(xtilde), quad quad lim_(x -> xtilde^-) f(x) = f(xtilde).
+  lim_(x -> xbar^+) f(x) = f(xbar), quad quad lim_(x -> xbar^-) f(x) = f(xbar).
 $
 
 #domanda-esame(numero: 1)[Sia $f : RR -> RR$ una funzione continua in un punto $a in RR$ che soddisfa la proprietà $(x - a)^3 f(x) > 0$ per ogni $x != a$. Esibire un esempio di funzione continua su $RR$ con tale proprietà e dimostrare che necessariamente $f(a) = 0$.]
@@ -188,7 +221,7 @@ $
 $
 Per mostrare che la condizione $f(a) = 0$ vale in generale, si combinano la continuità in $a$ con il corollario della permanenza del segno applicato separatamente a sinistra e a destra di $a$.
 
-#dimostrazione(titolo: "Dimostrazione")[
+#dimostrazione(titolo: "Dimostrazione", tag: [Esame 2019/20])[
   Analizziamo il segno di $f(x)$ nei due semintorni di $a$:
 
   - *Per $x < a$:* si ha $(x - a)^3 < 0$; poiché $(x - a)^3 f(x) > 0$, deve risultare necessariamente $f(x) < 0$. Essendo $f$ continua in $a$, per il corollario della permanenza del segno (applicato al limite sinistro):
@@ -203,7 +236,6 @@ Per mostrare che la condizione $f(a) = 0$ vale in generale, si combinano la cont
 
   Confrontando le due disuguaglianze $f(a) <= 0$ e $f(a) >= 0$, si conclude necessariamente che $f(a) = 0$.
 ]
-#tag-esame[Esame 2019/20]
 
 // ============================================================
 == Algebra dei limiti (schema rapido)
@@ -226,21 +258,23 @@ allora valgono le seguenti regole (salvo le *forme indeterminate*):
     lim_(x -> xbar) (f(x) dot g(x)) = ell_1 dot ell_2 quad ("forma indeterminata: " 0 dot infinity).
   $
 - *Reciproco:* se $g(x) != 0$ in un intorno bucato di $xbar$:
-  - se $ell_2 in RR without {0}$, allora $display(lim_(x -> xbar) 1 / g(x) = 1 / ell_2)$;
-  - se $ell_2 = plus.minus infinity$, allora $display(lim_(x -> xbar) 1 / g(x) = 0)$;
-  - se $ell_2 = 0$ e $g(x) > 0$ (risp. $g(x) < 0$) in $B(xbar) inter A without {xbar}$, il limite vale $+infinity$ (risp. $-infinity$); se invece $g$ cambia segno in ogni intorno bucato di $xbar$, il limite di $1/g(x)$ non esiste (vale comunque $lim_(x -> xbar) |1/g(x)| = +infinity$).
+  #block(above: 0.45em, below: 0.45em)[
+    #set list(spacing: 1.15em)
+    - se $ell_2 in RR without {0}$, allora $lim_(x -> xbar) 1 / g(x) = 1 / ell_2$;
+    - se $ell_2 = plus.minus infinity$, allora $lim_(x -> xbar) 1 / g(x) = 0$;
+    - se $ell_2 = 0$ e $g(x) > 0$ (risp. $g(x) < 0$) in $B(xbar) inter A without {xbar}$, il limite vale $+infinity$ (risp. $-infinity$); se invece $g$ cambia segno in ogni intorno bucato di $xbar$, il limite di $1/g(x)$ non esiste (vale comunque $lim_(x -> xbar) |1/g(x)| = +infinity$).
+  ]
 - *Rapporto:*
   $
     lim_(x -> xbar) f(x) / g(x) = ell_1 / ell_2 quad ("forme indeterminate: " 0 / 0 " e " infinity / infinity).
   $
 
-#nota-attenzione(titolo: [Attenzione — Limiti in $Rbar$ e ipotesi dell’Algebra dei limiti])[
+#nota-attenzione(titolo: [Attenzione — Limiti in $Rbar$ e ipotesi dell’Algebra dei limiti], tag: [Feedback 22/01/2025 · 07/02/2025])[
   1. Il limite di una funzione, se esiste, è un elemento di $Rbar = RR union {-infinity, +infinity}$: *non scrivere mai* $lim g(x) = 0^+$ o $lim g(x) = 0^-$ come valore del limite (ad esempio $0^- != 0^+$ è falso, entrambi i limiti valgono $0$!). Per studiare $1/g(x)$ quando $lim g(x) = 0$ va precisato separatamente il segno di $g(x)$ in un intorno bucato di $xbar$.
   2. La regola della somma $lim(f + g) = lim f + lim g$ vale *solo se esistono entrambi i limiti* (e non si ha $+infinity - infinity$): non si può spezzare la somma se uno dei due limiti non esiste (ad es. $lim_(x -> +infinity) (x^5 M(3x) + root(3, x))$, dove $M$ è la mantissa).
 ]
-#tag-esame[Feedback 22/01/2025 · 07/02/2025]
 
-*Corollario:* Somma, prodotto e rapporto (con denominatore diverso da $0$) di funzioni continue in $xtilde$ sono ancora funzioni continue in $xtilde$.
+*Corollario:* Somma, prodotto e rapporto (con denominatore diverso da $0$) di funzioni continue in $xbar$ sono ancora funzioni continue in $xbar$.
 
 === Perché esistono sette forme indeterminate
 
@@ -278,17 +312,18 @@ Per le funzioni elementari possiamo valutare i limiti per continuità oppure ana
 
 Nel calcolo dei limiti tramite cambio di variabile $y = f(x)$, è naturale chiedersi quando valga la sostituzione $lim_(x -> xbar) g(f(x)) = lim_(y -> y_0) g(y)$. In realtà serve una cautela precisa: la definizione di limite di $g(y)$ in $y_0$ *non controlla il valore $g(y_0)$*.
 
-Se $g$ presenta una discontinuità eliminabile in $y_0$ (cioè $lim_(y -> y_0) g(y) != g(y_0)$) e $f(x)$ assume infinite volte esattamente il valore $y_0$ vicino a $xbar$ (come $f(x) = x sin(1/x)$ attorno a $0$, o una funzione costante), allora $g(f(x))$ potrebbe valere $g(y_0)$ invece che $lim_(y -> y_0) g(y)$. A escludere questo inghippo serve l'ipotesi tecnica del punto 3 seguente.
+Ad esempio, se $g(y) = 0$ per $y != 0$ e $g(0) = 1$, mentre $f(x) equiv 0$, si ha $lim_(x -> 0) f(x) = 0$ e $lim_(y -> 0) g(y) = 0$, ma $g(f(x)) = g(0) = 1 --> 1 != 0$! A escludere questo inghippo serve l'ipotesi tecnica del punto 3 seguente.
 
-*Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$, $g : dom g -> RR$ con $op("Im") f subset.eq dom g$, e sia $xbar$ punto di accumulazione di $dom(g compose f)$. Supponiamo che:
-1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$ (con $y_0$ punto di accumulazione di $dom g$, *oppure* $y_0 in dom g$ e $g$ continua in $y_0$);
-2. $exists lim_(y -> y_0) g(y) = ell in Rbar$ (dove, se $g$ è continua in $y_0 in dom g$ ed esso è isolato in $dom g$, si intende $ell = g(y_0)$);
-3. #ipotesi[*Ipotesi tecnica:* o $g$ è continua in $y_0$, *oppure* esiste un intorno $B(xbar)$ tale che $f(x) != y_0$ per ogni $x in B(xbar) inter dom(g compose f) without {xbar}$].
+*Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$ e $g : dom g -> RR$ con $op("Im") f subset.eq dom g$, e sia $xbar$ punto di accumulazione di $dom(g compose f)$. Se:
+1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$;
+2. $exists lim_(y -> y_0) g(y) = ell in Rbar$;
+3. #ipotesi[*Ipotesi tecnica:* $g$ è continua in $y_0$, *oppure* esiste un intorno bucato di $xbar$ in cui $f(x) != y_0$];
 
-Allora:
+allora:
 $
   lim_(x -> xbar) g(f(x)) = lim_(x -> xbar) (g compose f)(x) = ell.
 $
+_Precisazione tecnica:_ nel punto 1 si assume che $y_0$ sia di accumulazione per $dom g$; se invece $y_0 in dom g$ è un punto isolato (dove $g$ è automaticamente continua), si intende $ell = g(y_0)$.
 #dimostrazione(titolo: "Dimostrazione (Teorema 1.5.1)")[
   Sia $B(ell)$ un intorno arbitrario di $ell$. Costruiamo l'intorno cercato di $xbar$ in tre passaggi:
 
@@ -322,16 +357,12 @@ $
   1^infinity, quad quad 0^0, quad quad infinity^0.
 $
 
-#esempio(titolo: "Esempio svolto: forma indeterminata esponenziale")[
-  Calcoliamo $display(lim_(x -> +infinity) (1 + 2/x)^x)$: la base tende a $1$ e l'esponente a $+infinity$ (forma $1^infinity$). Riscrivendo in base $e$:
+#esempio(titolo: [Esempio svolto: riscrittura esponenziale di $f(x)^(g(x))$])[
+  Calcoliamo $display(lim_(x -> +infinity) (3 + 1/x)^(2/x))$ riscrivendo in base $e$:
   $
-    (1 + 2/x)^x = e^(x log(1 + 2/x)).
+    (3 + 1/x)^(2/x) = e^((2/x) log(3 + 1/x)).
   $
-  Per $x -> +infinity$ si ha $t = 2/x -> 0$, quindi $log(1 + 2/x) = 2/x + o(1/x)$, da cui l'esponente diventa
-  $
-    x log(1 + 2/x) = x (2/x + o(1/x)) = 2 + o(1) --> 2.
-  $
-  Per continuità della funzione esponenziale $e^y$ in $y = 2$, segue che il limite iniziale vale $e^2$.
+  Per $x -> +infinity$ si ha $log(3 + 1/x) -> log 3 in RR$ e $2/x -> 0$, quindi l'esponente tende a $0 dot log 3 = 0$. Per continuità di $e^y$ in $y = 0$, il limite vale $e^0 = 1$. _(I casi indeterminati come $(1 + 2/x)^x$, forma $1^infinity$, si risolvono con i limiti notevoli della Sez. 1.8.)_
 ]
 
 // ============================================================
