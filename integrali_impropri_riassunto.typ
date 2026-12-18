@@ -119,7 +119,7 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
 #domanda-esame(numero: 32, tag: [Esami 2014/15 · 2022/23])[Dimostrare che se $f >= 0$, gli integrali impropri $integral_0^(+infinity) f(x) dif x$ (di prima specie) e $integral_0^1 f(x) dif x$ (di seconda specie, con singolarità in $0^+$) non possono essere indeterminati. Fornire inoltre un esempio di funzione continua $f : [1, +infinity) -> RR$ con $lim_(x -> +infinity) f(x) = +infinity$ tale che $integral_1^(+infinity) e^(-f(x)) dif x$ diverga.]
 
 #dimostrazione(titolo: [Dimostrazione (esistenza del limite per $f >= 0$ e controesempio)])[
-  1. *Prima specie ($integral_0^(+infinity) f(x) dif x$):* per la Proposizione 7.2.2, $F(t) = integral_0^t f(x) dif x$ è crescente su $[0, +infinity)$, sicché $lim_(t -> +infinity) F(t) = sup_(t >= 0) F(t) in [0, +infinity]$ esiste sempre.
+  1. *Prima specie ($integral_0^(+infinity) f(x) dif x$):* per la Proposizione 7.2.2, $F(t) = integral_0^t f(x) dif x$ è crescente su $[0, +infinity)$, quindi $lim_(t -> +infinity) F(t) = sup_(t >= 0) F(t) in [0, +infinity]$ esiste sempre.
   2. *Seconda specie ($integral_0^1 f(x) dif x$, illimitata in $0^+$):* per $t in (0, 1]$ definiamo $G(t) = integral_t^1 f(x) dif x >= 0$. Scelti $0 < t_1 <= t_2 <= 1$, per positività vale:
      $
        G(t_1) - G(t_2) = integral_(t_1)^(t_2) f(x) dif x >= 0 ==> G(t_1) >= G(t_2),
@@ -281,7 +281,7 @@ In pratica conviene sostituire espressioni complicate con la loro *parte princip
        0 < ell / 2 g(x) < f(x) < (3 ell) / 2 g(x).
      $
      Applicando il criterio del confronto (Teorema 7.3.1) e l'invarianza dell'estremo inferiore (Prop. 7.2.1), $integral_a^(+infinity) f$ e $integral_a^(+infinity) g$ hanno lo stesso carattere (la Prop. 7.2.2 esclude l'indeterminatezza).
-  2. *Ordine di infinitesimo $<= 1$:* se $f$ ha ordine $1$, si ha $f asymp 1/x$ e diverge per il punto 1; se ha ordine $< 1$, vale $f(x)/(1/x) -> +infinity$, sicché $f(x) > 1/x$ definitivamente e diverge per confronto.
+  2. *Ordine di infinitesimo $<= 1$:* se $f$ ha ordine $1$, si ha $f asymp 1/x$ e diverge per il punto 1; se ha ordine $< 1$, vale $f(x)/(1/x) -> +infinity$, quindi $f(x) > 1/x$ definitivamente e diverge per confronto.
   3. *Decadimento almeno come $1/x^alpha$ ($alpha > 1$):* poiché $f(x) in cal(O)(1/x^alpha)$ con $alpha > 1$, esistono $M > 0$ e $b >= a$ tali che $|f(x)| <= M/x^alpha$ per ogni $x >= b$. Poiché $integral_b^(+infinity) M/x^alpha dif x$ converge, converge $integral_a^(+infinity) |f|$ e, per la Prop. 7.3.3, converge anche $integral_a^(+infinity) f$.
 
   Restano così provati tutti e tre i punti del criterio del confronto asintotico.

@@ -60,7 +60,7 @@ Su un intervallo aperto $I$, ricordiamo le classi di regolarità: $C^0 (I)$ (con
 Come già visto nel Cap. 2 per $x |x| in C^1 (RR) without C^2 (RR)$, moltiplicando $|x|$ per potenze superiori di $x$ si guadagna un ordine di regolarità per volta:
 
 #esempio(titolo: [Esempio: funzione in $C^2 (RR)$ ma non in $C^3 (RR)$])[
-  Consideriamo $f(x) = x^2 |x|$ (pari a $x^3$ per $x >= 0$ e a $-x^3$ per $x < 0$). Le prime due derivate valgono $f'(x) = 3 x |x|$ e $f''(x) = 6 |x|$, entrambe continue su tutto $RR$ con $f'(0) = f''(0) = 0$: dunque $f in C^2 (RR)$. Tuttavia per $x != 0$ risulta $f'''(x) = 6$ per $x > 0$ e $f'''(x) = -6$ per $x < 0$: i limiti destro e sinistro di $f'''$ in $0$ differiscono, sicché $f'''(0)$ non esiste e $f in.not C^3 (RR)$.
+  Consideriamo $f(x) = x^2 |x|$ (pari a $x^3$ per $x >= 0$ e a $-x^3$ per $x < 0$). Le prime due derivate valgono $f'(x) = 3 x |x|$ e $f''(x) = 6 |x|$, entrambe continue su tutto $RR$ con $f'(0) = f''(0) = 0$: dunque $f in C^2 (RR)$. Tuttavia per $x != 0$ risulta $f'''(x) = 6$ per $x > 0$ e $f'''(x) = -6$ per $x < 0$: i limiti destro e sinistro di $f'''$ in $0$ differiscono, quindi $f'''(0)$ non esiste e $f in.not C^3 (RR)$.
 ]
 
 // ============================================================
@@ -69,7 +69,7 @@ Come già visto nel Cap. 2 per $x |x| in C^1 (RR) without C^2 (RR)$, moltiplican
 
 Generalizzando la costruzione del grado $2$ a un ordine arbitrario $n >= 1$, il coefficiente di $(x - x_0)^k$ deve compensare esattamente il fattore $k!$ che compare derivando $k$ volte la potenza $(x - x_0)^k$. È questa la proprietà che rende unico il polinomio di Taylor.
 
-#domanda-esame(numero: 23)[Definire il polinomio di Taylor di grado $n$ centrato in $x_0$, enunciare la Formula di Taylor con resto di Peano e dimostrarla per induzione.]
+#domanda-esame(numero: 23, tag: [Esami 07/02/2025 · 06/02/2026])[Definire il polinomio di Taylor di grado $n$ centrato in $x_0$, enunciare la Formula di Taylor con resto di Peano e dimostrarla per induzione.]
 
 #block(breakable: false)[
   *Definizione 3.2.1 (Polinomio di Taylor).* Sia $f$ #ipotesi[derivabile $n$ volte in un punto $x_0 in intA(dom f)$]. Si dice *polinomio di Taylor* di $f$ di grado $n$ centrato in $x_0$ il polinomio:
@@ -112,14 +112,13 @@ $
 
   Per il teorema di de l'Hôpital esiste anche il limite iniziale e vale $0$, il che conclude l'induzione.
 ]
-#tag-esame[Esami 07/02/2025 · 06/02/2026]
 
 La differenza $R_n (x) = f(x) - P_(n,f)(x) = o((x - x_0)^n)$ è detta *resto di Peano* di ordine $n$ centrato in $x_0$. Quando $x_0 = 0$, si parla di *formula di Maclaurin* di ordine $n$:
 $
   f(x) = f(0) + f'(0) x + (f''(0)) / (2!) x^2 + dots.c + (f^((n))(0)) / (n!) x^n + o(x^n) quad "per " x -> 0.
 $
 
-Un dubbio legittimo è se *qualsiasi* polinomio che approssimi $f(x)$ a meno di $o((x - x_0)^n)$ debba coincidere con il polinomio di Taylor calcolato con le derivate. Il teorema seguente risponde affermativamente, trasformando il calcolo degli sviluppi in una tecnica puramente algebrica.
+Qualsiasi polinomio di grado $<= n$ che approssimi $f(x)$ a meno di $o((x - x_0)^n)$ coincide necessariamente con il polinomio di Taylor calcolato con le derivate. Il teorema seguente risponde affermativamente, trasformando il calcolo degli sviluppi in una tecnica puramente algebrica.
 
 *Teorema 3.2.2 (Unicità del polinomio di Taylor).* _Sia $f$ derivabile $n$ volte in $x_0 in intA(dom f)$. Se esiste un polinomio $P_n (x) = a_0 + a_1 (x - x_0) + dots.c + a_n (x - x_0)^n$ di grado $<= n$ tale che $f(x) = P_n (x) + o((x - x_0)^n)$ per $x -> x_0$, allora $P_n$ coincide necessariamente con $P_(n,f)$, ossia $a_k = (f^((k))(x_0))/(k!)$ per ogni $k = 0, dots, n$._
 
@@ -169,7 +168,7 @@ $
 
 Saper scegliere tra resto di Peano e resto di Lagrange è fondamentale nella pratica:
 - il *resto di Peano* richiede soltanto che $f$ sia derivabile $n$ volte nel punto $x_0$ (una volta di meno rispetto a Lagrange!) ed è lo strumento naturale per *calcolare limiti* in $x_0$ e *classificare punti critici*, dove conta il comportamento asintotico locale per $x -> x_0$;
-- il *resto di Lagrange* richiede la derivabilità fino all'ordine $n + 1$ su un *intero intorno* di $x_0$ (eccetto al più $x_0$ stesso), e serve ogniqualvolta occorra *stimare numericamente l'errore* commesso troncando la serie in un punto fissato $x != x_0$, oppure *dimostrare disuguaglianze* valide su un intervallo.
+- il *resto di Lagrange* richiede la derivabilità fino all'ordine $n + 1$ su un *intero intorno* di $x_0$ (eccetto al più $x_0$ stesso), e serve ogni volta che occorra *stimare numericamente l'errore* commesso troncando la serie in un punto fissato $x != x_0$, oppure *dimostrare disuguaglianze* valide su un intervallo.
 
 In particolare, dal segno della derivata $(n+1)$-esima discendono disuguaglianze classiche usate negli studi di funzione: ad esempio, sviluppando $e^x$ al primo ordine attorno a $0$, per ogni $x in RR$ esiste $c$ tra $0$ e $x$ tale che $e^x = 1 + x + (e^c / 2) x^2 >= 1 + x$ (poiché $e^c / 2 x^2 >= 0$ ovunque).
 
@@ -195,7 +194,7 @@ Analogamente, per sviluppare $e^x$ centrato in $x_0 = 2$ conviene fattorizzare $
   Controlliamo i primi gradi:
   - per $n = 2$ (dove $P_2 (x) = x$), l'errore può arrivare fino a $(0","2)^3 / 6 approx 1","33 dot 10^(-3) > 10^(-5)$ (insufficiente);
   - per $n = 3$, l'errore stimato è $(0","2)^4 / 24 approx 6","67 dot 10^(-5) > 10^(-5)$ (ancora insufficiente);
-  - per $n = 4$, il termine di grado $4$ di $sin x$ è nullo sicché $P_4 (x) = x - x^3/6$ coincide con $P_3 (x)$, ma il resto sale al quinto ordine:
+  - per $n = 4$, il termine di grado $4$ di $sin x$ è nullo quindi $P_4 (x) = x - x^3/6$ coincide con $P_3 (x)$, ma il resto sale al quinto ordine:
     $
       |R_4 (0","2)| <= (0","2)^5 / (5!) = (3","2 dot 10^(-4)) / 120 approx 2","67 dot 10^(-6) < 10^(-5).
     $
@@ -323,7 +322,7 @@ Grazie al Teorema 3.2.2 di unicità, possiamo costruire nuovi sviluppi combinand
      da cui $log(1 + cos x) = log 2 - x^2/4 - x^4/96 + o(x^4)$.
 ]
 
-#nota-attenzione(titolo: "Attenzione — Regime di validità degli sviluppi di Taylor")[
+#nota-attenzione(titolo: "Attenzione — Regime di validità degli sviluppi di Taylor", tag: [Feedback 07/02/2025 · 13/06/2025])[
   1. Gli sviluppi notevoli di Maclaurin valgono *solo quando l'argomento $y$ tende a $0$*:
      - $log(1 + x^4) = x^4 + o(x^4)$ vale *solo per $x -> 0$*;
      - $arctan(1/x^2) = 1/x^2 + o(1/x^2)$ vale *solo per $x -> plus.minus infinity$* (dove $y = 1/x^2 -> 0$);
@@ -331,9 +330,8 @@ Grazie al Teorema 3.2.2 di unicità, possiamo costruire nuovi sviluppi combinand
      Non si possono *mai* combinare nello stesso calcolo sviluppi validi in regimi incompatibili ($x -> 0$ vs $x -> +infinity$).
   2. In un prodotto o rapporto, la trascurabilità di un addendo rispetto a un altro vale *all'interno della somma*, mai isolando i singoli fattori di un prodotto.
 ]
-#tag-esame[Feedback 07/02/2025 · 13/06/2025]
 
-#domanda-esame(numero: 24)[Sia $f : RR -> RR$ di classe $C^3 (RR)$ tale che $f(x) = 3x + x^2 + o(x^3)$ per $x -> 0$. Scrivere lo sviluppo di Maclaurin di ordine $3$ di $g(x) = (f(x))^2 - x cos f(x) + x$ e calcolare $g'''(0)$.]
+#domanda-esame(numero: 24, tag: [Esami 2018/19 · 06/02/2026])[Sia $f : RR -> RR$ di classe $C^3 (RR)$ tale che $f(x) = 3x + x^2 + o(x^3)$ per $x -> 0$. Scrivere lo sviluppo di Maclaurin di ordine $3$ di $g(x) = (f(x))^2 - x cos f(x) + x$ e calcolare $g'''(0)$.]
 
 Poiché $f(0) = 0$, l'argomento $t = f(x)$ tende a $0$ per $x -> 0$: possiamo quindi sostituire direttamente lo sviluppo noto di $f(x)$ nelle singole componenti e applicare infine il Teorema 3.2.2 di unicità per leggere $g'''(0)$ dal coefficiente di $x^3$.
 
@@ -362,11 +360,10 @@ Poiché $f(0) = 0$, l'argomento $t = f(x)$ tende a $0$ per $x -> 0$: possiamo qu
      $
   La stessa tecnica algebrica permette di trattare composizioni con $f(0) != 0$ (come $x + log f(x)$ quando $f(0) = 1$) riconducendo il logaritmo alla forma $log(1 + u)$.
 ]
-#tag-esame[Esami 2018/19 · 06/02/2026]
 
 Nell'algebra degli sviluppi conviene ricordare tre regole operative di precisione che evitano di perdere o sovrastimare il grado di accuratezza dei calcoli (per $x -> 0$):
 - *Assorbimento e prodotti:* vale $o(x^p) + o(x^q) = o(x^(min(p,q)))$ (il resto meno preciso vince), $x^m dot o(x^p) = o(x^(m+p))$ e $o(x^p) dot o(x^q) = o(x^(p+q))$.
-- *Elevamento a potenza di uno sviluppo:* se $f(x) = a x^r + dots + o(x^n)$ con $a != 0$ e $r >= 1$, elevando al quadrato il prodotto incrociato tra il termine dominante $a x^r$ e l'errore $o(x^n)$ produce un resto $o(x^(r + n))$. Ad esempio, $(x + o(x^3))^2 = x^2 + o(x^4)$ (e *non* $o(x^6)$!); tralasciare il doppio prodotto con $o(x^3)$ porterebbe a tenere termini fantasiosi di grado $5$ o $6$ privi di fondamento reale.
+- *Elevamento a potenza di uno sviluppo:* se $f(x) = a x^r + dots + o(x^n)$ con $a != 0$ e $r >= 1$, elevando al quadrato il prodotto incrociato tra il termine dominante $a x^r$ e l'errore $o(x^n)$ produce un resto $o(x^(r + n))$. Ad esempio, $(x + o(x^3))^2 = x^2 + o(x^4)$ (e *non* $o(x^6)$!); tralasciare il doppio prodotto con $o(x^3)$ porterebbe a mantenere termini di grado superiore non giustificati dall'ordine del resto.
 - *Quozienti mediante Maclaurin:* dovendo sviluppare $1 / (1 + u)$ quando $u -> 0$, invece di forzare de l'Hôpital basta usare la serie geometrica $1/(1 + u) = 1 - u + u^2 - u^3 + dots + (-1)^m u^m + o(u^m)$ (caso $(1 + u)^(-1)$ della tavola); combinando poi con la moltiplicazione polinomiale si ricava facilmente, per esempio, lo sviluppo di $tan x = (sin x) / (cos x)$ oppure di $x / (e^x - 1)$.
 
 === Applicazione al calcolo dei limiti
@@ -383,7 +380,7 @@ Nell'algebra degli sviluppi conviene ricordare tre regole operative di precision
      $
        lim_(x -> 0) ((x - x^3/6 + x^5/120 + o(x^5)) - x + x^3/6) / (x^5) = lim_(x -> 0) (x^5/120 + o(x^5)) / (x^5) = 1/120.
      $
-  2. In modo analogo, per $display(lim_(x -> 0) (tan x - sin x) / x^3)$, sviluppando al terzo ordine abbiamo $tan x = x + x^3/3 + o(x^3)$ e $sin x = x - x^3/6 + o(x^3)$, sicché la parte lineare $x$ si elide e resta $(1/3 + 1/6) x^3 / x^3 = 1/2$.
+  2. In modo analogo, per $display(lim_(x -> 0) (tan x - sin x) / x^3)$, sviluppando al terzo ordine abbiamo $tan x = x + x^3/3 + o(x^3)$ e $sin x = x - x^3/6 + o(x^3)$, quindi la parte lineare $x$ si elide e resta $(1/3 + 1/6) x^3 / x^3 = 1/2$.
   3. Quando il denominatore è esso stesso una somma con cancellazioni (ad esempio $x^2 (cos x - 1)$ oppure $sin^2 x$), conviene prima determinare l'ordine principale del denominatore separatamente. Nel limite $display(lim_(x -> 0) (e^(x^2) - 1 - x^2) / (x^2 sin^2 x))$, il denominatore vale $x^2 (x + o(x))^2 = x^4 + o(x^4)$, ossia ha parte principale di grado $4$; sviluppando quindi l'esponenziale con $t = x^2$ fino a $t^2 = x^4$:
      $
        lim_(x -> 0) ((1 + x^2 + x^4/2 + o(x^4)) - 1 - x^2) / (x^4 + o(x^4)) = lim_(x -> 0) (x^4/2 + o(x^4)) / (x^4 + o(x^4)) = 1/2.
@@ -421,7 +418,7 @@ Quando in un punto critico ($f'(x_0) = 0$) risulta anche $f''(x_0) = 0$, la conc
   $
     lim_(x -> x_0) (g(x)) / (a(x - x_0)^n) = lim_(x -> x_0) [ 1 + (o((x - x_0)^n)) / (a(x - x_0)^n) ] = 1 > 0.
   $
-  Per il teorema della permanenza del segno, esiste un intorno bucato $B_delta (x_0) without {x_0}$ su cui $(g(x)) / (a(x - x_0)^n) > 0$, ossia $g(x)$ e $a(x - x_0)^n$ hanno esattamente lo stesso segno.
+  Per il teorema della permanenza del segno, esiste un intorno forato $B_delta (x_0) without {x_0}$ su cui $(g(x)) / (a(x - x_0)^n) > 0$, ossia $g(x)$ e $a(x - x_0)^n$ hanno esattamente lo stesso segno.
 ]
 
 *Teorema 3.6.1 (Caratterizzazione dei punti critici).* _Sia $f$ #ipotesi[derivabile $n$ volte ($n >= 2$) in $x_0 in intA(dom f)$], e supponiamo che esista $k in {2, 3, dots, n}$ tale che:_
@@ -515,7 +512,7 @@ $
 )
 
 Per fissare l'intuizione geometrica del Teorema 3.6.1 prima di esaminare un esempio numerico, si confrontino tre prototipi fondamentali centrati in $x_0 = 0$:
-- $f_1(x) = x^3$ ha $f'_1 (0) = f''_1 (0) = 0$ e $f'''_1 (0) = 6 != 0$ ($k = 3$ dispari): il segno di $x^3$ si inverte passando da $x < 0$ a $x > 0$, sicché la curva attraversa la retta tangente orizzontale $y = 0$ formando un flesso ascendente.
+- $f_1(x) = x^3$ ha $f'_1 (0) = f''_1 (0) = 0$ e $f'''_1 (0) = 6 != 0$ ($k = 3$ dispari): il segno di $x^3$ si inverte passando da $x < 0$ a $x > 0$, quindi la curva attraversa la retta tangente orizzontale $y = 0$ formando un flesso ascendente.
 - $f_2(x) = x^4$ ha $f'_2 (0) = f''_2 (0) = f'''_2 (0) = 0$ e $f_2^((4))(0) = 24 > 0$ ($k = 4$ pari, positivo): pur avendo concavità nulla in $0$, la quarta derivata positiva spinge il grafico sopra $y = 0$ su entrambi i lati, rendendo $x_0 = 0$ un minimo locale.
 - $f_3(x) = -x^4$ ha anch'essa prime tre derivate nulle ma $f_3^((4))(0) = -24 < 0$ ($k = 4$ pari, negativo): il grafico resta al di sotto della tangente orizzontale su entrambi i lati e $x_0 = 0$ è un massimo locale.
 

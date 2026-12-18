@@ -43,7 +43,7 @@ $ integral_I f = underbrace(c_1, text("valore su ") (x_0, x_1)) dot underbrace((
 
 #esempio(titolo: "Esempi di funzioni a scala")[
   + Sia $f$ a scala su $[0, 2]$ con $f(x) = -3$ su $(0, 1/2)$, $f(x) = 1$ su $(1/2, 1)$ e $f(x) = 5$ su $(1, 2)$. Allora $integral_([0, 2]) f = (-3) dot 1/2 + 1 dot 1/2 + 5 dot 1 = 4$.
-  + La funzione parte intera $floor(x)$ è a scala su $[0, 4]$: vale $0$ su $(0,1)$, $1$ su $(1,2)$, $2$ su $(2,3)$, $3$ su $(3,4)$, sicché $integral_([0, 4]) floor(x) dif x = 0 dot 1 + 1 dot 1 + 2 dot 1 + 3 dot 1 = 6$.
+  + La funzione parte intera $floor(x)$ è a scala su $[0, 4]$: vale $0$ su $(0,1)$, $1$ su $(1,2)$, $2$ su $(2,3)$, $3$ su $(3,4)$, quindi $integral_([0, 4]) floor(x) dif x = 0 dot 1 + 1 dot 1 + 2 dot 1 + 3 dot 1 = 6$.
 ]
 
 // ============================================================
@@ -76,7 +76,7 @@ $ intinf_([a, b]) f <= intsup_([a, b]) f. $
      $
        integral_([a, b]) g <= integral_([a, b]) h.
      $
-  2. *Passaggio a estremo inferiore e superiore:* fissata $g in H_f^-$, l'insieme ${integral_([a, b]) h : h in H_f^+}$ è inferiormente limitato da $integral_([a, b]) g$ (e non vuoto, poiché contiene la costante $s$), sicché ammette estremo inferiore finito con:
+  2. *Passaggio a estremo inferiore e superiore:* fissata $g in H_f^-$, l'insieme ${integral_([a, b]) h : h in H_f^+}$ è inferiormente limitato da $integral_([a, b]) g$ (e non vuoto, poiché contiene la costante $s$), quindi ammette estremo inferiore finito con:
      $
        integral_([a, b]) g <= intsup_([a, b]) f in RR.
      $
@@ -108,8 +108,8 @@ Per verificare l'integrabilità in una dimostrazione teorica risulta molto più 
   La *funzione di Dirichlet* su $[0, 1]$, definita da $f(x) = 1$ se $x in QQ$ e $f(x) = 0$ se $x in RR without QQ$, è limitata ma *non* Riemann-integrabile su $[0, 1]$: in ogni sottointervallo $(x_(i-1), x_i)$ cadono sia razionali che irrazionali, quindi ogni maggiorante soddisfa $h >= 1$ e ogni minorante $g <= 0$, da cui $intinf_([0, 1]) f = 0 != 1 = intsup_([0, 1]) f$.
 ]
 
-Vale la pena capire perché la costruzione di Riemann fallisca sulla funzione di Dirichlet ma riesca per le funzioni dell'analisi elementare:
-- nella funzione di Dirichlet, per quanto sottile si scelga la partizione, la densità sia di $QQ$ sia di $RR without QQ$ mantiene l'oscillazione $s_i - i_i = 1$ su *ogni* rettangolo, sicché lo scarto tra area superiore e inferiore resta sempre almeno $(b - a) dot 1 = 1$;
+*Perché la costruzione di Riemann fallisce sulla funzione di Dirichlet ma riesce per funzioni continue o monotone:*
+- nella funzione di Dirichlet, per quanto sottile si scelga la partizione, la densità sia di $QQ$ sia di $RR without QQ$ mantiene l'oscillazione $s_i - i_i = 1$ su *ogni* rettangolo, quindi lo scarto tra area superiore e inferiore resta sempre almeno $(b - a) dot 1 = 1$;
 - per le *funzioni continue* su $[a, b]$, invece, la continuità sull'intervallo chiuso garantisce che su intervallini abbastanza stretti l'oscillazione $s_i - i_i$ diventa piccola ovunque;
 - per le *funzioni monotone*, infine, tutti gli scarti si sommano telescopicamente in un unico salto globale finito $f(b) - f(a)$.
 
@@ -234,7 +234,7 @@ $ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
 ]
 
 #nota-attenzione(titolo: "Attenzione — Media integrale in presenza di un salto", tag: [Esami 2016/17 · 2017/18 · 12/06/2026])[
-  La prima disuguaglianza $i <= m_f (a, b) <= s$ vale per ogni funzione limitata e integrabile, ma l'esistenza di $c in [a, b]$ tale che $f(c) = m_f (a, b)$ *richiede la continuità*: se $f$ presenta una discontinuità a salto, la media integrale può cadere proprio nel «buco» lasciato dall'immagine della funzione.
+  La prima disuguaglianza $i <= m_f (a, b) <= s$ vale per ogni funzione limitata e integrabile, ma l'esistenza di $c in [a, b]$ tale che $f(c) = m_f (a, b)$ *richiede la continuità*: se $f$ presenta una discontinuità a salto, la media integrale può cadere proprio nell'interruzione lasciata dal salto nell'immagine della funzione.
 ]
 
 Verifichiamo esplicitamente questo fenomeno su un controesempio semplice: se $f(x) = -1$ su $[-1, 0)$ e $f(x) = 1$ su $[0, 1]$, allora $f$ è continua a tratti su $[-1, 1]$ (quindi Riemann-integrabile) e il suo integrale si calcola spezzando in $x = 0$:

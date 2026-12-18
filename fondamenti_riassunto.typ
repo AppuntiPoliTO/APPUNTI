@@ -34,7 +34,7 @@ dove $QQ = {p / q : p, q in ZZ, space q != 0}$ raccoglie le frazioni (espansioni
 
 === Intervalli nella retta reale e retta reale estesa
 
-I sottoinsiemi di $RR$ privi di «buchi» (tali cioè che ogni numero compreso tra due loro elementi appartiene anch'esso all'insieme) si chiamano *intervalli* e si classificano in *intervalli limitati* — aperti $(a, b)$ e semiaperti $(a, b]$, $[a, b)$ per $a < b$, chiusi $[a, b]$ per $a <= b$ — e *intervalli illimitati* (semirette aperte $(-infinity, a)$ e $(a, +infinity)$, semirette chiuse $(-infinity, a]$ e $[a, +infinity)$, oltre all'intera retta $(-infinity, +infinity) = RR$).
+I sottoinsiemi di $RR$ privi di interruzioni (tali cioè che ogni numero compreso tra due loro elementi appartiene anch'esso all'insieme) si chiamano *intervalli* e si classificano in *intervalli limitati* — aperti $(a, b)$ e semiaperti $(a, b]$, $[a, b)$ per $a < b$, chiusi $[a, b]$ per $a <= b$ — e *intervalli illimitati* (semirette aperte $(-infinity, a)$ e $(a, +infinity)$, semirette chiuse $(-infinity, a]$ e $[a, +infinity)$, oltre all'intera retta $(-infinity, +infinity) = RR$).
 
 #nota-attenzione(titolo: [Attenzione — I simboli $plus.minus infinity$ non sono numeri reali])[
   I simboli $+infinity$ e $-infinity$ *non* appartengono a $RR$. Aggiungendoli a $RR$ si ottiene la *retta reale estesa* $Rbar = RR union {-infinity, +infinity}$, su cui si estende l'ordine convenendo che $-infinity < x < +infinity$ per ogni $x in RR$.
@@ -230,7 +230,7 @@ Le proprietà di invertibilità di $f : A -> B$ dipendono dal numero di controim
 2. $f$ è *suriettiva* se $f(A) = B$ (ogni $y in B$ ha *almeno una* controimmagine in $A$);
 3. $f$ è *biiettiva* se è iniettiva e suriettiva (ogni $y in B$ ha *esattamente una* controimmagine in $A$).
 
-_Esempio rapido:_ $f : RR -> RR$, $f(x) = x^2$ non è iniettiva ($f(-2) = f(2) = 4$, sicché $f^(-1)({4}) = {-2, 2}$ e $f^(-1)([0, 4]) = [-2, 2]$) né suriettiva ($f^(-1)({-1}) = emptyset$); ristretta a $[0, +infinity) -> [0, +infinity)$ diventa invece biiettiva.
+_Esempio rapido:_ $f : RR -> RR$, $f(x) = x^2$ non è iniettiva ($f(-2) = f(2) = 4$, quindi $f^(-1)({4}) = {-2, 2}$ e $f^(-1)([0, 4]) = [-2, 2]$) né suriettiva ($f^(-1)({-1}) = emptyset$); ristretta a $[0, +infinity) -> [0, +infinity)$ diventa invece biiettiva.
 
 Data $f : A -> B$, si usano quattro operazioni fondamentali:
 - *restrizione e prolungamento:* se $I subset.eq A$, la *restrizione* $f|_I : I -> B$ è definita da $f|_I (x) = f(x)$ per ogni $x in I$; viceversa, se $A subset.eq tilde(A)$, una funzione $tilde(f) : tilde(A) -> B$ tale che $tilde(f)|_A = f$ si dice *prolungamento* (o estensione) di $f$ ad $tilde(A)$;

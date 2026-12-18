@@ -16,7 +16,7 @@ In questo capitolo introduciamo prima il linguaggio della *vicinanza* su $RR$ (i
 Per dire che un numero reale $x$ è «vicino» a $xbar$, misuriamo la loro distanza con il valore assoluto $|x - xbar|$. Gli insiemi di punti che distano da $xbar$ meno di una soglia $r > 0$ sono gli *intorni*.
 
 *Definizione 1.1.1 (Intorni in $RR$ e in $Rbar$).*
-- Si chiama *intorno* (sferico) di centro $xbar in RR$ e raggio $r > 0$ l'intervallo aperto $B_r (xbar) = (xbar - r, xbar + r) = {x in RR : |x - xbar| < r}$ _(la lettera $B$ sta per «ball», palla aperta)_. Un *intorno bucato* è $B_r (xbar) without {xbar}$.
+- Si chiama *intorno* di centro $xbar in RR$ e raggio $r > 0$ l'intervallo aperto $B_r (xbar) = (xbar - r, xbar + r) = {x in RR : |x - xbar| < r}$. Un *intorno forato* (privato del centro) è $B_r (xbar) without {xbar}$.
 - Si chiamano *intorno destro* e *intorno sinistro* di $xbar in RR$ gli intervalli $B_r^+ (xbar) = [xbar, xbar + r)$ e $B_r^- (xbar) = (xbar - r, xbar]$.
 - Si chiamano *intorni di $+infinity$* e *di $-infinity$* le semirette aperte $B(+infinity) = (M, +infinity)$ e $B(-infinity) = (-infinity, -M)$ con $M > 0$.
 
@@ -26,7 +26,7 @@ Per dire che un numero reale $x$ è «vicino» a $xbar$, misuriamo la loro dista
 #dida[I quattro tipi principali di intorni sulla retta reale estesa $Rbar$.]
 
 #nota[
-  *Uno sguardo più ampio ($RR^n$ e spazi metrici).* La stessa idea di «palla aperta» di raggio $r$ si estende a $RR^n$ tramite la distanza euclidea $d(x, y) = sqrt(sum_(i=1)^n (x_i - y_i)^2)$ e, più in generale, a uno *spazio metrico* $(X, d)$, dove $d : X times X -> [0, +infinity)$ soddisfa positività ($d(x, y) = 0 <==> x = y$), simmetria ($d(x, y) = d(y, x)$) e disuguaglianza triangolare ($d(x, z) <= d(x, y) + d(y, z)$).
+  *Uno sguardo più ampio ($RR^n$ e spazi metrici).* In $RR^n$ l'intorno $B_r (xbar)$ (da _ball_, sfera aperta) è l'insieme dei punti a distanza euclidea $d(x, y) = sqrt(sum_(i=1)^n (x_i - y_i)^2) < r$ da $xbar$; più in generale, la nozione si estende a uno *spazio metrico* $(X, d)$, dove $d : X times X -> [0, +infinity)$ soddisfa positività ($d(x, y) = 0 <==> x = y$), simmetria ($d(x, y) = d(y, x)$) e disuguaglianza triangolare ($d(x, z) <= d(x, y) + d(y, z)$).
 ]
 
 === Punti interni, isolati, di accumulazione e di frontiera
@@ -72,14 +72,14 @@ Le nozioni puntuali appena introdotte permettono di classificare i sottoinsiemi 
 ]
 
 #esempio(titolo: [Analisi topologica completa di $A = {1 / n : n in NN_+}$])[
-  Sia $A = {1, 1/2, 1/3, dots} subset.eq RR$. Tutti i punti di $A$ sono *isolati* (per ogni $n >= 1$, l'intorno di raggio $r = 1/n - 1/(n+1)$ attorno a $1/n$ contiene solo $1/n$), quindi $intA(A) = emptyset$ ($A$ non è aperto). Inoltre $0 in.not A$ è l'unico punto di accumulazione di $A$ ($D(A) = {0}$), poiché ogni intorno $(-delta, delta)$ contiene $1/n$ per $n > 1/delta$ (proprietà archimedea). Pertanto $A$ *non è chiuso*, $Fr(A) = A union {0}$ e la chiusura è $overline(A) = A union {0}$, che è invece un insieme *compatto* (chiuso e limitato in $[0, 1]$).
+  Sia $A = {1, 1/2, 1/3, dots} subset.eq RR$. Tutti i punti di $A$ sono *isolati* (per ogni $n >= 1$, l'intorno di raggio $r = 1/n - 1/(n+1)$ attorno a $1/n$ contiene solo $1/n$), quindi $intA(A) = emptyset$ ($A$ non è aperto). Inoltre $0 in.not A$ è l'unico punto di accumulazione di $A$ ($D(A) = {0}$), poiché ogni intorno $(-delta, delta)$ contiene $1/n$ per $n > 1/delta$ (proprietà archimedea). Pertanto $A$ *non è chiuso*, $Fr(A) = A union {0}$ e la chiusura è $overline(A) = A union {0}$, che è invece un insieme *chiuso e limitato* in $[0, 1]$ (cioè compatto, v. Sez. 1.11.5).
 ]
 
 // ============================================================
 == Limiti di funzioni e teoremi generali
 // ============================================================
 
-Per poter interrogare $f(x)$ quando $x$ si avvicina a $xbar$, dobbiamo essere certi di poter trovare punti del dominio $A = dom f$ arbitrariamente prossimi a $xbar$ e distinti da $xbar$: è esattamente il motivo per cui nella definizione di limite si richiede che #ipotesi[$xbar$ sia punto di accumulazione di $A$]. Su un punto isolato il limite non ha senso, perché non ci si può avvicinare da nessun lato rimanendo nel dominio.
+Per studiare il comportamento di $f(x)$ quando $x$ si avvicina a $xbar$, dobbiamo essere certi di poter trovare punti del dominio $A = dom f$ arbitrariamente prossimi a $xbar$ e distinti da $xbar$: è esattamente il motivo per cui nella definizione di limite si richiede che #ipotesi[$xbar$ sia punto di accumulazione di $A$]. Su un punto isolato il limite non ha senso, perché non ci si può avvicinare da nessun lato rimanendo nel dominio.
 
 *Definizione 1.2.1 (Limite di funzione).* Siano $f : A subset.eq RR -> RR$ con $A = dom f != emptyset$, #ipotesi[$xbar in Rbar$ punto di accumulazione di $A$], ed $ell in Rbar$.
 Diciamo che $f$ ha *limite* $ell$ per $x$ che tende a $xbar$ se per ogni intorno $B(ell)$ esiste un intorno $B(xbar)$ tale che per ogni $x in B(xbar) inter A without {xbar}$ si ha $f(x) in B(ell)$:
@@ -122,7 +122,7 @@ $
 $
 Se i due limiti laterali esistono ma sono diversi, il limite globale non esiste.
 
-Prima di imparare a calcolare i limiti, occorrono tre proprietà strutturali generali: l'unicità (il risultato di un limite non può essere ambiguo), la limitatezza locale (una funzione che converge a un numero finito non può «esplodere» vicino a $xbar$) e la permanenza del segno (il segno stretto del limite si trasmette ai valori della funzione in un intorno bucato).
+Prima di imparare a calcolare i limiti, occorrono tre proprietà strutturali generali: l'unicità (il risultato di un limite non può essere ambiguo), la limitatezza locale (una funzione che converge a un numero finito non può «esplodere» vicino a $xbar$) e la permanenza del segno (il segno stretto del limite si trasmette ai valori della funzione in un intorno forato).
 
 *Teorema 1.2.1 (Unicità del limite).* Sia $f : A -> RR$, e sia $xbar in Rbar$ un punto di accumulazione di $A = dom f$. Se esiste $lim_(x -> xbar) f(x) = ell in Rbar$, allora $ell$ è unico.
 
@@ -155,7 +155,7 @@ allora esiste un intorno $B(xbar)$ tale che la restrizione $f|_(A inter B(xbar) 
   $
     ell - 1 < f(x) < ell + 1 ==> |f(x)| < |ell| + 1.
   $
-  Pertanto $f$ è localmente limitata in un intorno bucato di $xbar$ con costante $M = |ell| + 1$.
+  Pertanto $f$ è localmente limitata in un intorno forato di $xbar$ con costante $M = |ell| + 1$.
 ]
 
 *Teorema 1.2.3 (Permanenza del segno).* Se $xbar$ è punto di accumulazione di $A = dom f$ ed $exists lim_(x -> xbar) f(x) = ell > 0$ (o $ell = +infinity$), allora:
@@ -178,21 +178,21 @@ Si noti la differenza cruciale tra verso diretto e corollario: una disuguaglianz
   Ciò dimostra sia il teorema sia il suo corollario.
 ]
 
-Un errore concettuale frequente consiste nel pensare che la permanenza del segno imponga qualcosa anche al valore assunto esattamente nel punto limite: poiché la definizione di limite esclude $xbar$, può benissimo accadere che $lim_(x -> xbar) f(x) = ell > 0$, quindi $f(x) > 0$ su tutto un intorno bucato $B(xbar) without {xbar}$, mentre nel punto singolo vale $f(xbar) <= 0$ (oppure $xbar in.not dom f$). Solo quando $f$ è *continua* in $xbar$ il valore puntuale $f(xbar) = ell$ eredita automaticamente lo stesso segno stretto del limite.
+Un errore concettuale frequente consiste nel pensare che la permanenza del segno imponga qualcosa anche al valore assunto esattamente nel punto limite: poiché la definizione di limite esclude $xbar$, può benissimo accadere che $lim_(x -> xbar) f(x) = ell > 0$, quindi $f(x) > 0$ su tutto un intorno forato $B(xbar) without {xbar}$, mentre nel punto singolo vale $f(xbar) <= 0$ (oppure $xbar in.not dom f$). Solo quando $f$ è *continua* in $xbar$ il valore puntuale $f(xbar) = ell$ eredita automaticamente lo stesso segno stretto del limite.
 
 #nota[
   *Perché $epsilon = ell/2$ e $epsilon = 1/3 |ell_1 - ell_2|$?* Nella permanenza del segno, $epsilon = ell/2$ (o qualunque $epsilon in (0, ell)$) garantisce che l'intervallo $(ell - epsilon, ell + epsilon)$ resti separato da $0$ da un margine positivo. Nell'unicità del limite, $epsilon = 1/3 |ell_1 - ell_2|$ (anziché $1/2$) lascia una fascia di separazione netta tra $B_epsilon (ell_1)$ e $B_epsilon (ell_2)$.
 ]
 
 *Proprietà di località e legame con il valore assoluto:*
-- *Località (restrizione):* se $B(xbar)$ è un intorno di $xbar$ e $S = A inter B(xbar) without {xbar}$, allora $lim_(x -> xbar) f(x) = ell <==> lim_(x -> xbar) f|_S (x) = ell$. Di conseguenza, due funzioni che coincidono in un intorno bucato di $xbar$ condividono esistenza e valore del limite (analogo risultato vale per i limiti destro e sinistro).
+- *Località (restrizione):* se $B(xbar)$ è un intorno di $xbar$ e $S = A inter B(xbar) without {xbar}$, allora $lim_(x -> xbar) f(x) = ell <==> lim_(x -> xbar) f|_S (x) = ell$. Di conseguenza, due funzioni che coincidono in un intorno forato di $xbar$ condividono esistenza e valore del limite (analogo risultato vale per i limiti destro e sinistro).
 - *Limiti e valore assoluto:* per $ell in RR$, $lim_(x -> xbar) f(x) = ell <==> lim_(x -> xbar) |f(x) - ell| = 0$; in particolare, $lim_(x -> xbar) f(x) = 0 <==> lim_(x -> xbar) |f(x)| = 0$.
 
 // ============================================================
 == Continuità in un punto
 // ============================================================
 
-Mentre il limite interroga solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xbar$ e che non presenti strappi tra i valori circostanti e $f(xbar)$.
+Mentre il limite analizza solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xbar$ e che non presenti strappi tra i valori circostanti e $f(xbar)$.
 
 *Definizione 1.3.1 (Continuità in $xbar$).* Sia $f : A -> RR$ e sia #ipotesi[$xbar in A = dom f$]. Diciamo che $f$ è *continua* in $xbar$ se:
 $
@@ -213,7 +213,7 @@ $
   lim_(x -> xbar^+) f(x) = f(xbar), quad quad lim_(x -> xbar^-) f(x) = f(xbar).
 $
 
-#domanda-esame(numero: 1)[Sia $f : RR -> RR$ una funzione continua in un punto $a in RR$ che soddisfa la proprietà $(x - a)^3 f(x) > 0$ per ogni $x != a$. Esibire un esempio di funzione continua su $RR$ con tale proprietà e dimostrare che necessariamente $f(a) = 0$.]
+#domanda-esame(numero: 1, tag: [Esame 2019/20])[Sia $f : RR -> RR$ una funzione continua in un punto $a in RR$ che soddisfa la proprietà $(x - a)^3 f(x) > 0$ per ogni $x != a$. Esibire un esempio di funzione continua su $RR$ con tale proprietà e dimostrare che necessariamente $f(a) = 0$.]
 
 Un esempio immediato di funzione continua su tutto $RR$ che verifica la proprietà è $f(x) = x - a$: per ogni $x != a$ risulta infatti
 $
@@ -221,7 +221,7 @@ $
 $
 Per mostrare che la condizione $f(a) = 0$ vale in generale, si combinano la continuità in $a$ con il corollario della permanenza del segno applicato separatamente a sinistra e a destra di $a$.
 
-#dimostrazione(titolo: "Dimostrazione", tag: [Esame 2019/20])[
+#dimostrazione(titolo: "Dimostrazione")[
   Analizziamo il segno di $f(x)$ nei due semintorni di $a$:
 
   - *Per $x < a$:* si ha $(x - a)^3 < 0$; poiché $(x - a)^3 f(x) > 0$, deve risultare necessariamente $f(x) < 0$. Essendo $f$ continua in $a$, per il corollario della permanenza del segno (applicato al limite sinistro):
@@ -257,12 +257,12 @@ allora valgono le seguenti regole (salvo le *forme indeterminate*):
   $
     lim_(x -> xbar) (f(x) dot g(x)) = ell_1 dot ell_2 quad ("forma indeterminata: " 0 dot infinity).
   $
-- *Reciproco:* se $g(x) != 0$ in un intorno bucato di $xbar$:
+- *Reciproco:* se $g(x) != 0$ in un intorno forato di $xbar$:
   #block(above: 0.45em, below: 0.45em)[
     #set list(spacing: 1.15em)
     - se $ell_2 in RR without {0}$, allora $lim_(x -> xbar) 1 / g(x) = 1 / ell_2$;
     - se $ell_2 = plus.minus infinity$, allora $lim_(x -> xbar) 1 / g(x) = 0$;
-    - se $ell_2 = 0$ e $g(x) > 0$ (risp. $g(x) < 0$) in $B(xbar) inter A without {xbar}$, il limite vale $+infinity$ (risp. $-infinity$); se invece $g$ cambia segno in ogni intorno bucato di $xbar$, il limite di $1/g(x)$ non esiste (vale comunque $lim_(x -> xbar) |1/g(x)| = +infinity$).
+    - se $ell_2 = 0$ e $g(x) > 0$ (risp. $g(x) < 0$) in $B(xbar) inter A without {xbar}$, il limite vale $+infinity$ (risp. $-infinity$); se invece $g$ cambia segno in ogni intorno forato di $xbar$, il limite di $1/g(x)$ non esiste (vale comunque $lim_(x -> xbar) |1/g(x)| = +infinity$).
   ]
 - *Rapporto:*
   $
@@ -270,7 +270,7 @@ allora valgono le seguenti regole (salvo le *forme indeterminate*):
   $
 
 #nota-attenzione(titolo: [Attenzione — Limiti in $Rbar$ e ipotesi dell’Algebra dei limiti], tag: [Feedback 22/01/2025 · 07/02/2025])[
-  1. Il limite di una funzione, se esiste, è un elemento di $Rbar = RR union {-infinity, +infinity}$: *non scrivere mai* $lim g(x) = 0^+$ o $lim g(x) = 0^-$ come valore del limite (ad esempio $0^- != 0^+$ è falso, entrambi i limiti valgono $0$!). Per studiare $1/g(x)$ quando $lim g(x) = 0$ va precisato separatamente il segno di $g(x)$ in un intorno bucato di $xbar$.
+  1. Il limite di una funzione, se esiste, è un elemento di $Rbar = RR union {-infinity, +infinity}$: *non scrivere mai* $lim g(x) = 0^+$ o $lim g(x) = 0^-$ come valore del limite (ad esempio $0^- != 0^+$ è falso, entrambi i limiti valgono $0$!). Per studiare $1/g(x)$ quando $lim g(x) = 0$ va precisato separatamente il segno di $g(x)$ in un intorno forato di $xbar$.
   2. La regola della somma $lim(f + g) = lim f + lim g$ vale *solo se esistono entrambi i limiti* (e non si ha $+infinity - infinity$): non si può spezzare la somma se uno dei due limiti non esiste (ad es. $lim_(x -> +infinity) (x^5 M(3x) + root(3, x))$, dove $M$ è la mantissa).
 ]
 
@@ -312,12 +312,12 @@ Per le funzioni elementari possiamo valutare i limiti per continuità oppure ana
 
 Nel calcolo dei limiti tramite cambio di variabile $y = f(x)$, è naturale chiedersi quando valga la sostituzione $lim_(x -> xbar) g(f(x)) = lim_(y -> y_0) g(y)$. In realtà serve una cautela precisa: la definizione di limite di $g(y)$ in $y_0$ *non controlla il valore $g(y_0)$*.
 
-Ad esempio, se $g(y) = 0$ per $y != 0$ e $g(0) = 1$, mentre $f(x) equiv 0$, si ha $lim_(x -> 0) f(x) = 0$ e $lim_(y -> 0) g(y) = 0$, ma $g(f(x)) = g(0) = 1 --> 1 != 0$! A escludere questo inghippo serve l'ipotesi tecnica del punto 3 seguente.
+Ad esempio, se $g(y) = 0$ per $y != 0$ e $g(0) = 1$, mentre $f(x) equiv 0$, si ha $lim_(x -> 0) f(x) = 0$ e $lim_(y -> 0) g(y) = 0$, ma $g(f(x)) = g(0) = 1 --> 1 != 0$! A escludere questa anomalia serve l'ipotesi tecnica del punto 3 seguente.
 
 *Teorema 1.5.1 (Limite della funzione composta).* Siano $f : dom f -> RR$ e $g : dom g -> RR$ tali che $xbar$ sia punto di accumulazione di $dom(g compose f)$. Se:
 1. $exists lim_(x -> xbar) f(x) = y_0 in Rbar$;
 2. $exists lim_(y -> y_0) g(y) = ell in Rbar$;
-3. #ipotesi[*Ipotesi tecnica:* $g$ è continua in $y_0$, *oppure* esiste un intorno bucato di $xbar$ in cui $f(x) != y_0$];
+3. #ipotesi[*Ipotesi tecnica:* $g$ è continua in $y_0$, *oppure* esiste un intorno forato di $xbar$ in cui $f(x) != y_0$];
 
 allora:
 $
@@ -391,7 +391,7 @@ allora $ell_1 <= ell_2$.
   $
     g(x) < ell_2 + epsilon < ell_1 - epsilon < f(x),
   $
-  in contraddizione con l'ipotesi $f(x) <= g(x)$ in un intorno bucato di $xbar$.
+  in contraddizione con l'ipotesi $f(x) <= g(x)$ in un intorno forato di $xbar$.
 ]
 
 #esempio[
@@ -401,13 +401,13 @@ allora $ell_1 <= ell_2$.
   ]
 ]
 
-*Caso infinito:* se $f(x) >= g(x)$ in un intorno bucato di $xbar$ e $lim_(x -> xbar) g(x) = +infinity$, allora anche $f$ viene spinta verso l'alto e si ha $lim_(x -> xbar) f(x) = +infinity$. Analogamente, se $f(x) <= g(x)$ e $lim_(x -> xbar) g(x) = -infinity$, allora $lim_(x -> xbar) f(x) = -infinity$. In questo caso basta dunque una sola disuguaglianza.
+*Caso infinito:* se $f(x) >= g(x)$ in un intorno forato di $xbar$ e $lim_(x -> xbar) g(x) = +infinity$, allora anche $f$ viene spinta verso l'alto e si ha $lim_(x -> xbar) f(x) = +infinity$. Analogamente, se $f(x) <= g(x)$ e $lim_(x -> xbar) g(x) = -infinity$, allora $lim_(x -> xbar) f(x) = -infinity$. In questo caso basta dunque una sola disuguaglianza.
 
 === Secondo teorema del confronto (dei due carabinieri)
 
 A differenza del Primo teorema del confronto — che richiede come ipotesi l'esistenza di entrambi i limiti — il Teorema dei due carabinieri è uno strumento *costruttivo di esistenza*: anche se a priori non sappiamo se $g(x)$ abbia limite, il fatto che resti intrappolata tra due funzioni convergenti allo *stesso* valore $ell$ la costringe a convergere a sua volta ad $ell$.
 
-#domanda-esame(numero: 2)[Enunciare e dimostrare il Teorema del confronto (dei due carabinieri) nel caso di limite finito, ed enunciare la versione per il limite $+infinity$.]
+#domanda-esame(numero: 2, tag: [Esami 2017/18 · 22/01/2025])[Enunciare e dimostrare il Teorema del confronto (dei due carabinieri) nel caso di limite finito, ed enunciare la versione per il limite $+infinity$.]
 
 *Teorema 1.6.2 (dei due carabinieri).* Siano $f, g, h : A -> RR$ e $xbar in Rbar$ punto di accumulazione di $A$. Supponiamo che:
 1. esistano #ipotesi[uguali] i limiti delle funzioni «esterne»:
@@ -433,9 +433,8 @@ _(Caso $+infinity$: se $g(x) >= f(x)$ in $B(xbar) inter A without {xbar}$ e $lim
   $
   Poiché ciò vale per ogni $epsilon > 0$, è provata l'esistenza e l'uguaglianza $lim_(x -> xbar) g(x) = ell$.
 ]
-#tag-esame[Esami 2017/18 · 22/01/2025]
 
-In pratica la funzione $g$ è compressa tra le due funzioni $f$ e $h$, che si toccano in corrispondenza del limite: non le resta alcuno spazio per oscillare. Ne discende subito uno degli strumenti più usati nel calcolo dei limiti (*infinitesima per limitata*): se $lim_(x -> xbar) f(x) = 0$ e $g$ è limitata in un intorno bucato di $xbar$ (cioè $|g(x)| <= M$), allora $-M|f(x)| <= f(x)g(x) <= M|f(x)|$, e poiché entrambi gli estremi tendono a $0$, per i due carabinieri segue:
+In pratica la funzione $g$ è compressa tra le due funzioni $f$ e $h$, che si toccano in corrispondenza del limite: non le resta alcuno spazio per oscillare. Ne discende subito uno degli strumenti più usati nel calcolo dei limiti (*infinitesima per limitata*): se $lim_(x -> xbar) f(x) = 0$ e $g$ è limitata in un intorno forato di $xbar$ (cioè $|g(x)| <= M$), allora $-M|f(x)| <= f(x)g(x) <= M|f(x)|$, e poiché entrambi gli estremi tendono a $0$, per i due carabinieri segue:
 $
   lim_(x -> xbar) f(x) g(x) = 0.
 $
@@ -445,14 +444,13 @@ $
 ]
 #dida[Schiacciamento bilaterale: $f(x) <= g(x) <= h(x)$ con $lim_(x -> xbar) f(x) = lim_(x -> xbar) h(x) = ell$.]
 
-#nota-attenzione(titolo: "Attenzione — Il Teorema dei Carabinieri non prova mai la non esistenza")[
+#nota-attenzione(titolo: "Attenzione — Il Teorema dei Carabinieri non prova mai la non esistenza", tag: [Feedback 22/01/2025])[
   Da una disuguaglianza $f(x) <= g(x) <= h(x)$ con $lim f(x) != lim h(x)$ (ad es. $0 <= M(x) <= 1$ per la mantissa) *non* si può dedurre che $lim g(x)$ non esista: il teorema fornisce solo l'implicazione verso l'esistenza ($lim f = lim h = ell ==> lim g = ell$). Per dimostrare che un limite non esiste occorre il *teorema del limite sequenziale* esibendo due successioni con limiti distinti.
 ]
-#tag-esame[Feedback 22/01/2025]
 
 Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali del corso, seguiamo passo dopo passo come si costruiscono le maggiorazioni dall'alto e dal basso:
 
-1. *Prodotto infinitesima per limitata ($lim_(x -> 0) x sin(1/x) = 0$):* per $x -> 0$ il fattore $sin(1/x)$ oscilla infinitamente tra $-1$ e $1$ e quindi *non* ammette limite, sicché l'algebra dei limiti non è applicabile. Tuttavia per ogni $x != 0$ vale $-1 <= sin(1/x) <= 1$; moltiplicando per $|x| > 0$ otteniamo la catena esplicita di disuguaglianze:
+1. *Prodotto infinitesima per limitata ($lim_(x -> 0) x sin(1/x) = 0$):* per $x -> 0$ il fattore $sin(1/x)$ oscilla infinitamente tra $-1$ e $1$ e quindi *non* ammette limite, quindi l'algebra dei limiti non è applicabile. Tuttavia per ogni $x != 0$ vale $-1 <= sin(1/x) <= 1$; moltiplicando per $|x| > 0$ otteniamo la catena esplicita di disuguaglianze:
    $
      -|x| <= x sin(1/x) <= |x| quad (forall x in RR without {0}).
    $
@@ -512,9 +510,9 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
   #dida[Confronto geometrico sulla circonferenza goniometrica per $x in (0, pi/2)$: $"Area"(O A P) < "Area"("settore" O A P) < "Area"(O A T)$, da cui $sin x < x < tan x$.]
 ]
 
-#domanda-esame(numero: 3)[Siano $f, g$ definite in un intorno bucato di $xbar in Rbar$ con $f$ limitata e $lim_(x -> xbar) g(x) = +infinity$. Cosa si può affermare sui limiti di $f + g$, $f dot g$ e $f / g$? Dimostrare inoltre con i teoremi del confronto che se $lim_(x -> +infinity) h(x) = 0$ allora $lim_(x -> +infinity) h(x) M(x) = 0$, e se $lim_(x -> +infinity) h(x) = +infinity$ allora $lim_(x -> +infinity) (h(x) + M(x)) = +infinity$, dove $M$ è la mantissa.]
+#domanda-esame(numero: 3, tag: [Esami 2017/18 · 2020/21 · Feedback 22/01/2025])[Siano $f, g$ definite in un intorno forato di $xbar in Rbar$ con $f$ limitata e $lim_(x -> xbar) g(x) = +infinity$. Cosa si può affermare sui limiti di $f + g$, $f dot g$ e $f / g$? Dimostrare inoltre con i teoremi del confronto che se $lim_(x -> +infinity) h(x) = 0$ allora $lim_(x -> +infinity) h(x) M(x) = 0$, e se $lim_(x -> +infinity) h(x) = +infinity$ allora $lim_(x -> +infinity) (h(x) + M(x)) = +infinity$, dove $M$ è la mantissa.]
 
-Poiché $f$ è limitata, esiste $K > 0$ tale che $-K <= f(x) <= K$ nell'intorno bucato considerato. Non possiamo applicare l'algebra dei limiti perché $f$ non ha necessariamente limite, ma i teoremi del confronto danno subito risposte nette:
+Poiché $f$ è limitata, esiste $K > 0$ tale che $-K <= f(x) <= K$ nell'intorno forato considerato. Non possiamo applicare l'algebra dei limiti perché $f$ non ha necessariamente limite, ma i teoremi del confronto danno subito risposte nette:
 
 - *Somma $f + g$:* dalla disuguaglianza $f(x) + g(x) >= -K + g(x)$ e dal fatto che $-K + g(x) -> +infinity$, per il primo teorema del confronto segue $lim_(x -> xbar) (f(x) + g(x)) = +infinity$.
 - *Quoziente $f / g$:* per $g(x) > 0$ (definitivamente in un intorno di $xbar$), vale la stima bilaterale
@@ -541,7 +539,6 @@ Poiché $f$ è limitata, esiste $K > 0$ tale che $-K <= f(x) <= K$ nell'intorno 
 
   Si noti come il risultato valga senza spezzare mai il limite mediante l'algebra dei limiti, che non sarebbe applicabile proprio perché $lim_(x -> +infinity) M(x)$ non esiste.
 ]
-#tag-esame[Esami 2017/18 · 2020/21 · Feedback 22/01/2025]
 
 // ============================================================
 == Successioni, Criteri e Numero $e$
@@ -652,12 +649,12 @@ $
 $
 _(Utilizzo in negativo: se si individuano due successioni $x_n -> xbar$ e $y_n -> xbar$ tali che $f(x_n)$ e $f(y_n)$ tendono a limiti diversi, oppure una successione per cui $f(x_n)$ non ha limite, allora $lim_(x -> xbar) f(x)$ non esiste.)_
 
-#domanda-esame(numero: 4)[Fornire la definizione di funzione periodica $g : RR -> RR$ e dimostrare che per una funzione periodica non costante (es. la mantissa $M(x)$ o $M(2x)$) non esiste $lim_(x -> +infinity) g(x)$.]
+#domanda-esame(numero: 4, tag: [Esame 22/01/2025])[Fornire la definizione di funzione periodica $g : RR -> RR$ e dimostrare che per una funzione periodica non costante (es. la mantissa $M(x)$ o $M(2x)$) non esiste $lim_(x -> +infinity) g(x)$.]
 
 *Definizione 1.7.2 (Funzione periodica) e non esistenza del limite.* Una funzione $g : RR -> RR$ si dice *periodica* di periodo $T > 0$ se $g(x + T) = g(x)$ per ogni $x in RR$ (da cui per induzione $g(x + n T) = g(x)$ per ogni $n in NN$). \
 *Proposizione:* Se $g : RR -> RR$ è periodica di periodo $T > 0$ e #ipotesi[non costante] su $RR$, allora $lim_(x -> +infinity) g(x)$ *non esiste*.
 
-#dimostrazione(titolo: "Dimostrazione", tag: [Esame 22/01/2025])[
+#dimostrazione(titolo: "Dimostrazione")[
   1. *Scelta di due valori distinti:* poiché $g$ non è costante su $RR$, esistono due punti $x_1, x_2 in RR$ tali che $g(x_1) != g(x_2)$.
 
   2. *Costruzione delle due successioni:* definiamo $a_n = x_1 + n T$ e $b_n = x_2 + n T$. Per $n -> +infinity$ entrambe divergono a $+infinity$, ma per periodicità risultano costanti con valori distinti:
@@ -674,7 +671,7 @@ _(Utilizzo in negativo: se si individuano due successioni $x_n -> xbar$ e $y_n -
 
 === Limiti laterali di funzioni monotone
 
-Per una funzione $f : A -> RR$ monotona su un semintorno bucato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con uno degli estremi $sup$ o $inf$:
+Per una funzione $f : A -> RR$ monotona su un semintorno forato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con uno degli estremi $sup$ o $inf$:
 - *da sinistra o a $+infinity$ ($x -> xbar^-$ oppure $x -> +infinity$):* vale $sup_(x in U without {xbar}) f(x)$ se $f$ è crescente, e $inf_(x in U without {xbar}) f(x)$ se $f$ è decrescente;
 - *da destra o a $-infinity$ ($x -> xbar^+$ oppure $x -> -infinity$):* vale $inf_(x in U without {xbar}) f(x)$ se $f$ è crescente, e $sup_(x in U without {xbar}) f(x)$ se $f$ è decrescente.
 
@@ -686,9 +683,9 @@ Una funzione monotona *non può quindi oscillare* né avere discontinuità di se
 
 *Corollario (Limite di funzione monotona da una sola successione).* _Se $f$ è monotona in un intorno laterale di $xbar$ ed esiste una successione $(x_n)$ convergente a $xbar$ da quel lato ($x_n != xbar$) tale che $lim_(n -> +infinity) f(x_n) = ell in Rbar$, allora $lim_(x -> xbar^plus.minus) f(x) = ell$._ _(Infatti il limite laterale di $f$ esiste a priori per monotonia, e per il teorema ponte deve coincidere con il limite lungo $(x_n)$.)_
 
-#domanda-esame(numero: 5)[Dimostrare che se $f$ è crescente su $(0, 1]$, allora $lim_(x -> 1^-) f(x) <= f(1)$, e mostrare che la disuguaglianza stretta $<$ è falsa in generale. Esibire poi un controesempio a «$f$ strettamente decrescente e positiva su $(0, 1) ==> lim_(x -> 1^-) f(x) > 0$» e dimostrare che se $f$ è crescente su $(3, 5)$, allora $lim_(x -> 3^+) f(x)$ non può essere $+infinity$.]
+#domanda-esame(numero: 5, tag: [Esami 2015/16 · 2017/18])[Dimostrare che se $f$ è crescente su $(0, 1]$, allora $lim_(x -> 1^-) f(x) <= f(1)$, e mostrare che la disuguaglianza stretta $<$ è falsa in generale. Esibire poi un controesempio a «$f$ strettamente decrescente e positiva su $(0, 1) ==> lim_(x -> 1^-) f(x) > 0$» e dimostrare che se $f$ è crescente su $(3, 5)$, allora $lim_(x -> 3^+) f(x)$ non può essere $+infinity$.]
 
-#dimostrazione(titolo: "Dimostrazione e controesempi", tag: [Esami 2015/16 · 2017/18])[
+#dimostrazione(titolo: "Dimostrazione e controesempi")[
   1. *Funzione crescente su $(0, 1]$:* poiché $f$ è crescente, esiste certamente $lim_(x -> 1^-) f(x) in Rbar$; inoltre per ogni $x in (0, 1)$ vale la maggiorazione $f(x) <= f(1)$. Passando al limite per $x -> 1^-$ (corollario della permanenza del segno / confronto) si ottiene:
      $
        lim_(x -> 1^-) f(x) <= f(1).
@@ -843,7 +840,7 @@ $
   Il P.E.T.T. si applica ai singoli *addendi* rispetto alla parte dominante della somma ($x + log x = x + o(x)$ per $x -> +infinity$), *mai nei prodotti* ($lim (x log x)/x = lim log x = +infinity != 1$), e *non* può essere applicato sostituendo separatamente i termini di una somma in cui i termini dominanti si cancellano ($f tilde f_1, g tilde g_1$ non implica $f + g tilde f_1 + g_1$).
 ]
 
-Vale la pena chiarire perché l'uso ingenuo dell'equivalenza asintotica $tilde$ dentro una differenza porti a errori fatali nei limiti. Si consideri ad esempio il limite per $x -> 0$:
+*Perché la sostituzione asintotica fallisce nelle somme:* consideriamo per $x -> 0$ il limite:
 $
   lim_(x -> 0) (e^x - 1 - x) / x^2.
 $
@@ -853,7 +850,7 @@ Scrivere invece correttamente $e^x - 1 = x + o(x)$ produce il rapporto $o(x) / x
 
 === Proprietà degli $o$-piccoli e somma di infinitesimi
 
-#domanda-esame(numero: 7)[Date due funzioni $f, g$ infinitesime dello stesso ordine rispetto a $phi.alt (x)$ per $x -> xbar$, è vero o falso che la somma $f + g$ è sempre un infinitesimo dello stesso ordine? Dimostrare inoltre che per $x -> +infinity$ e $k in ZZ$, se $f(x) = o(x^k)$ allora $f(x) = o(x^(k+1))$, e stabilire se da $f(x) = o(2x^2 - 1)$ per $x -> +infinity$ segue $e^(f(x)) = o(e^(2x^2 - 1))$.]
+#domanda-esame(numero: 7, tag: [Esami 2016/17 · 2020/21 · 2021/22])[Date due funzioni $f, g$ infinitesime dello stesso ordine rispetto a $phi.alt (x)$ per $x -> xbar$, è vero o falso che la somma $f + g$ è sempre un infinitesimo dello stesso ordine? Dimostrare inoltre che per $x -> +infinity$ e $k in ZZ$, se $f(x) = o(x^k)$ allora $f(x) = o(x^(k+1))$, e stabilire se da $f(x) = o(2x^2 - 1)$ per $x -> +infinity$ segue $e^(f(x)) = o(e^(2x^2 - 1))$.]
 
 La prima affermazione è *falsa*, perché nella somma $f + g$ le parti principali possono elidersi esattamente lasciando sopravvivere un resto di ordine superiore (o la funzione nulla).
 
@@ -863,7 +860,7 @@ $
 $
 sono entrambe infinitesime di ordine $1$ (risultando $f(x)/x -> 1$ e $g(x)/x -> -1$), ma la loro somma è $(f + g)(x) = 2x^2$, che ha ordine $2 != 1$.
 
-#dimostrazione(titolo: "Dimostrazione delle due proprietà con gli o-piccoli", tag: [Esami 2016/17 · 2020/21 · 2021/22])[
+#dimostrazione(titolo: "Dimostrazione delle due proprietà con gli o-piccoli")[
   1. *Scala delle potenze ($o(x^k) ==> o(x^(k+1))$ per $x -> +infinity$):* per ipotesi vale
      $
        lim_(x -> +infinity) f(x) / x^k = 0.
@@ -926,15 +923,15 @@ Sia $f : A -> RR$:
 
 === Punti di discontinuità e singolarità
 
-#domanda-esame(numero: 8)[Dare la definizione di punto di discontinuità e di singolarità, classificarne le tipologie (eliminabile, salto, seconda specie) e definire il prolungamento per continuità.]
+#domanda-esame(numero: 8, tag: [Esami 2017/18 · 22/01/2025 · 13/06/2025])[Dare la definizione di punto di discontinuità e di singolarità, classificarne le tipologie (eliminabile, salto, seconda specie) e definire il prolungamento per continuità.]
 
 È essenziale distinguere se il punto critico appartiene o meno al dominio assegnato di $f$:
 - Un punto $x_0 in A = dom f$ (di accumulazione per $A$) si dice *punto di discontinuità* se $lim_(x -> x_0) f(x) != f(x_0)$ oppure il limite non esiste.
-- Un punto $x_0 in.not A$ tale che un intorno bucato $(x_0 - delta, x_0) union (x_0, x_0 + delta)$ sia contenuto in $A$ per qualche $delta > 0$ si dice *singolarità* di $f$ (la funzione non è definita in $x_0$, ma lo è subito a destra e a sinistra).
+- Un punto $x_0 in.not A$ tale che un intorno forato $(x_0 - delta, x_0) union (x_0, x_0 + delta)$ sia contenuto in $A$ per qualche $delta > 0$ si dice *singolarità* di $f$ (la funzione non è definita in $x_0$, ma lo è subito a destra e a sinistra).
 
 In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due limiti laterali:
 
-1. *Discontinuità / singolarità eliminabile:* esiste finito $lim_(x -> x_0) f(x) = m in RR$ (con $m != f(x_0)$ se $x_0 in A$, oppure con $x_0 in.not A$). In tal caso l'anomalia riguarda un solo punto ed è possibile «ripararla» definendo il *prolungamento per continuità*:
+1. *Discontinuità / singolarità eliminabile:* esiste finito $lim_(x -> x_0) f(x) = m in RR$ (con $m != f(x_0)$ se $x_0 in A$, oppure con $x_0 in.not A$). In tal caso l'anomalia riguarda un solo punto ed è possibile eliminarla definendo il *prolungamento per continuità*:
    $
      tilde(f)(x) = cases(
        f(x) & "se " x in A without {x_0},
@@ -955,9 +952,9 @@ In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due 
   [
     2. *Discontinuità / singolarità di prima specie (o di tipo salto):* $x_0$ è punto di accumulazione da destra e da sinistra ed esistono finiti entrambi i limiti laterali, ma risultano diversi:
        $
-         lim_(x -> x_0^+) f(x) = ell_1 in RR, quad lim_(x -> x_0^-) f(x) = ell_2 in RR, quad ell_1 != ell_2.
+         lim_(x -> x_0^-) f(x) = ell_- in RR, quad lim_(x -> x_0^+) f(x) = ell_+ in RR, quad ell_- != ell_+.
        $
-       La quantità con segno $[f]_(x_0) = ell_1 - ell_2 != 0$ (di ampiezza $|ell_1 - ell_2| > 0$) misura il *salto* di $f$ in $x_0$. _(Un salto non è mai eliminabile cambiando $f$ nel solo punto $x_0$.)_
+       La quantità con segno $[f]_(x_0) = ell_+ - ell_- != 0$ (di ampiezza $|ell_+ - ell_-| > 0$) misura il *salto* di $f$ in $x_0$. _(Un salto non è mai eliminabile cambiando $f$ nel solo punto $x_0$.)_
   ],
   include "figs/limiti_riassunto/limiti_riassunto-fig06.typ",
   columns: (0.95fr, 1.05fr),
@@ -973,13 +970,11 @@ In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due 
   include "figs/limiti_riassunto/limiti_riassunto-fig07.typ",
   columns: (0.95fr, 1.05fr),
 )
-#tag-esame[Esami 2017/18 · 22/01/2025 · 13/06/2025]
-
 #mappa-decisionale([Classificazione rapida di discontinuità e singolarità in $x_0$])[
-  Calcola $lim_(x -> x_0^-) f(x) = ell_2$ e $lim_(x -> x_0^+) f(x) = ell_1$:
-  - $ell_1 = ell_2 = m in RR$: *eliminabile* ($x_0 in dom f$ con $f(x_0) != m$ è discontinuità; $x_0 in.not dom f$ è singolarità).
-  - $ell_1, ell_2 in RR$ con $ell_1 != ell_2$: *prima specie (salto)* di ampiezza $|ell_1 - ell_2|$.
-  - almeno uno tra $ell_1, ell_2$ vale $plus.minus infinity$ oppure non esiste: *seconda specie*.
+  Calcola $lim_(x -> x_0^-) f(x) = ell_-$ e $lim_(x -> x_0^+) f(x) = ell_+$:
+  - $ell_- = ell_+ = m in RR$: *eliminabile* ($x_0 in dom f$ con $f(x_0) != m$ è discontinuità; $x_0 in.not dom f$ è singolarità).
+  - $ell_-, ell_+ in RR$ con $ell_- != ell_+$: *prima specie (salto)* di ampiezza $|ell_+ - ell_-|$.
+  - almeno uno tra $ell_-, ell_+$ vale $plus.minus infinity$ oppure non esiste: *seconda specie*.
 ]
 
 === Continuità su intervalli e funzioni continue a tratti
@@ -1014,22 +1009,22 @@ Pertanto $f$ ammette una singolarità *eliminabile* in $x_0 = 0$ se e solo se $b
 === Teorema degli zeri e Teorema dei valori intermedi
 Un punto $xbar in A$ si dice *zero* di $f$ se $f(xbar) = 0$, e *punto fisso* se $f(xbar) = xbar$. Quando una funzione continua attraversa l'asse delle ascisse su un intervallo senza salti, deve necessariamente toccarlo almeno una volta.
 
-#domanda-esame(numero: 9)[Enunciare il Teorema di esistenza degli zeri e dimostrarlo (metodo di bisezione), precisando perché nessuna ipotesi può essere omessa.]
+#domanda-esame(numero: 9, tag: [Esami 2017/18 · 2019/20 · 2020/21])[Enunciare il Teorema di esistenza degli zeri e dimostrarlo (metodo di bisezione), precisando perché nessuna ipotesi può essere omessa.]
 
 *Teorema 1.11.1 (Esistenza degli zeri).* Sia #ipotesi[$f : [a, b] -> RR$ continua su tutto $[a, b]$]. Se #ipotesi[$f(a) dot f(b) < 0$] (segni discordi agli estremi), allora esiste almeno un punto $c in (a, b)$ tale che $f(c) = 0$.
 
-Tutte e tre le ipotesi — continuità su tutto il chiuso $[a, b]$, dominio intervallare (senza buchi) e discordanza di segno agli estremi — sono essenziali. Se manca la continuità, una funzione a salto può cambiare segno senza mai annullarsi; se il dominio è sconnesso (es. $1/x$ su $[-1, 1] without {0}$) il passaggio da negativo a positivo avviene attraversando la singolarità; inoltre il teorema garantisce l'esistenza ma *non* l'unicità dello zero (come mostrato nella figura seguente, dove compaiono tre zeri; l'unicità segue aggiungendo la stretta monotonia).
+Tutte e tre le ipotesi — continuità su tutto il chiuso $[a, b]$, dominio intervallare (privo di interruzioni) e discordanza di segno agli estremi — sono essenziali. Se manca la continuità, una funzione a salto può cambiare segno senza mai annullarsi; se il dominio è sconnesso (es. $1/x$ su $[-1, 1] without {0}$) il passaggio da negativo a positivo avviene attraversando la singolarità; inoltre il teorema garantisce l'esistenza ma *non* l'unicità dello zero (come mostrato nella figura seguente, dove compaiono tre zeri; l'unicità segue aggiungendo la stretta monotonia).
 
 #align(center)[
   #include "figs/limiti_riassunto/limiti_riassunto-fig08.typ"
 ]
 #dida[Teorema degli zeri: la continuità su $[a, b]$ garantisce almeno un attraversamento dell'asse $x$.]
 
-La dimostrazione per bisezione non è soltanto teorica, ma fornisce anche un algoritmo numerico concreto per approssimare la radice: ad ogni passo si dimezza l'intervallo mantenendo la discordanza di segno ai nuovi estremi, e gli intervalli incapsulati collassano su un unico punto $c$.
+La dimostrazione per bisezione non è soltanto teorica, ma fornisce anche un algoritmo numerico concreto per approssimare la radice: ad ogni passo si dimezza l'intervallo mantenendo la discordanza di segno ai nuovi estremi, e gli intervalli inscatolati si restringono a un unico punto $c$.
 
-Negli esercizi d'esame, il Teorema degli zeri si applica spesso anche su intervalli *illimitati* come $RR$ o $(0, +infinity)$: se $f : RR -> RR$ è continua e soddisfa $lim_(x -> -infinity) f(x) < 0$ e $lim_(x -> +infinity) f(x) > 0$, esistono due numeri reali $a < b$ tali che $f(a) < 0$ e $f(b) > 0$, sicché il teorema applicato a $[a, b]$ assicura almeno uno zero su $RR$.
+Negli esercizi d'esame, il Teorema degli zeri si applica spesso anche su intervalli *illimitati* come $RR$ o $(0, +infinity)$: se $f : RR -> RR$ è continua e soddisfa $lim_(x -> -infinity) f(x) < 0$ e $lim_(x -> +infinity) f(x) > 0$, esistono due numeri reali $a < b$ tali che $f(a) < 0$ e $f(b) > 0$, quindi il teorema applicato a $[a, b]$ assicura almeno uno zero su $RR$.
 
-Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo, che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) ed è somma di due funzioni strettamente crescenti ($e^x$ e $x$), sicché è strettamente crescente e lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
+Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo, che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) ed è somma di due funzioni strettamente crescenti ($e^x$ e $x$), quindi è strettamente crescente e lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
 
 #dimostrazione(titolo: "Dimostrazione (metodo di bisezione)")[
   Supponiamo $f(a) < 0$ e $f(b) > 0$ (il caso opposto segue applicando il ragionamento a $-f$), e poniamo $a_0 = a$, $b_0 = b$.
@@ -1058,11 +1053,10 @@ Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$
 
   Infine $c != a$ e $c != b$ poiché $f(a) < 0$ e $f(b) > 0$, dunque $c in (a, b)$ ed è lo zero cercato.
 ]
-#tag-esame[Esami 2017/18 · 2019/20 · 2020/21]
 
 Il Teorema dei valori intermedi generalizza immediatamente il risultato dagli zeri a qualsiasi livello intermedio $y_0$: graficamente significa che una funzione continua trasforma intervalli in intervalli, senza mai «saltare» alcuna quota compresa tra i valori assunti.
 
-#domanda-esame(numero: 10)[Enunciare il Teorema dei valori intermedi e giustificarne il legame con il Teorema degli zeri e con la trasformazione di intervalli.]
+#domanda-esame(numero: 10, tag: [Esami 2021/22 · 2022/23])[Enunciare il Teorema dei valori intermedi e giustificarne il legame con il Teorema degli zeri e con la trasformazione di intervalli.]
 
 *Teorema 1.11.2 (dei valori intermedi).* Se #ipotesi[$f : [a, b] -> RR$ è continua], allora assume tutti i valori compresi tra $f(a)$ e $f(b)$: per ogni $y_0$ compreso tra $f(a)$ e $f(b)$ esiste $c in [a, b]$ tale che $f(c) = y_0$. Più in generale, se $f$ è continua su un intervallo $I$, la sua immagine $f(I)$ è un intervallo.
 
@@ -1077,7 +1071,6 @@ Il Teorema dei valori intermedi generalizza immediatamente il risultato dagli ze
 
   _(Se cade la continuità il teorema è falso: ad esempio $f(x) = x$ su $[0, 1)$ e $f(x) = 3x$ su $[1, 2]$ ha immagine $[0, 1) union [3, 6]$, che non è un intervallo.)_
 ]
-#tag-esame[Esami 2021/22 · 2022/23]
 
 - *Corollario (esistenza di punti fissi):* ogni funzione continua $f : [a, b] -> [a, b]$ ammette almeno un punto fisso $c in [a, b]$ (basta applicare il Teorema degli zeri a $g(x) = f(x) - x$, osservando che $g(a) = f(a) - a >= 0$ e $g(b) = f(b) - b <= 0$).
 - *Corollario (radice reale dei polinomi di grado dispari):* ogni polinomio a coefficienti reali di grado dispari ammette almeno una radice reale (poiché i limiti per $x -> plus.minus infinity$ hanno segni opposti).
@@ -1085,9 +1078,9 @@ Il Teorema dei valori intermedi generalizza immediatamente il risultato dagli ze
 
 === Teorema di Weierstrass e Limitatezza locale
 
-In $RR$ un sottoinsieme *chiuso e limitato* si dice *compatto* (Teorema di Heine-Borel; il prototipo è l'intervallo $[a, b]$). Mentre il Teorema dei valori intermedi assicura che l'immagine $f(I)$ è un intervallo (senza buchi), il Teorema di Weierstrass garantisce che su un compatto $[a, b]$ l'immagine abbia anche un punto minimo e un punto massimo effettivamente raggiunti dalla funzione, cioè sia un intervallo chiuso $[m, M]$.
+In $RR$ un sottoinsieme *chiuso e limitato* si dice *compatto* (Teorema di Heine-Borel; il prototipo è l'intervallo $[a, b]$). Mentre il Teorema dei valori intermedi assicura che l'immagine $f(I)$ è un intervallo (privo di interruzioni), il Teorema di Weierstrass garantisce che su un compatto $[a, b]$ l'immagine abbia anche un punto minimo e un punto massimo effettivamente raggiunti dalla funzione, cioè sia un intervallo chiuso $[m, M]$.
 
-#domanda-esame(numero: 11)[Enunciare e dimostrare il Teorema di Weierstrass e mostrare con controesempi l'essenzialità di ciascuna ipotesi.]
+#domanda-esame(numero: 11, tag: [Esami 2015/16 · 2022/23])[Enunciare e dimostrare il Teorema di Weierstrass e mostrare con controesempi l'essenzialità di ciascuna ipotesi.]
 
 *Teorema 1.11.3 (Weierstrass).* Se #ipotesi[$f : [a, b] -> RR$ è continua] su un #ipotesi[intervallo chiuso e limitato $[a, b]$], allora $f$ ammette almeno un punto di *minimo assoluto* $x_m in [a, b]$ e almeno un punto di *massimo assoluto* $x_M in [a, b]$:
 $
@@ -1121,9 +1114,8 @@ La dimostrazione si articola in tre passaggi chiave: costruzione di una successi
 
 Questi tre controesempi chiariscono perché la dimostrazione sfrutti la *compattezza* di $[a, b]$:
 - la *limitatezza* impedisce alle successioni massimizzanti di scappare all'infinito lungo un asintoto orizzontale (come per $e^(-x)$ su $[0, +infinity)$);
-- la *chiusura* impedisce al punto limite $x_M$ di cadere sul bordo escluso (come in $x = 1$ per $(0, 1)$);
-- la *continuità* in $x_M$ impedisce che $f(x_M)$ «salti» bruscamente rendendo il valore estremo irraggiungibile.
-#tag-esame[Esami 2015/16 · 2022/23]
+- la *chiusura* impedisce al punto limite $x_M$ di appartenere alla frontiera esclusa dal dominio (come in $x = 1$ per $(0, 1)$);
+- la *continuità* in $x_M$ impedisce che $f$ presenti una discontinuità in $x_M$ rendendo il valore estremo irraggiungibile.
 
 #align(center)[
   #include "figs/limiti_riassunto/limiti_riassunto-fig09.typ"
@@ -1134,7 +1126,7 @@ Questi tre controesempi chiariscono perché la dimostrazione sfrutti la *compatt
 
 === Applicazioni teoriche su continuità, non iniettività e composti
 
-#domanda-esame(numero: 12)[1. Dimostrare che una funzione continua $f : [1, 3] -> RR$ tale che $f(1) = -3$, $f(2) = -2$ e $f(3) = -4$ non è iniettiva. 2. Se $f$ è continua su $[a, b]$ e $g$ è crescente su $RR$, dimostrare che $g compose f$ ha massimo e minimo assoluti su $[a, b]$. 3. Stabilire se il Teorema dei valori intermedi vale su un'unione disgiunta $[a, b] union [c, d]$.]
+#domanda-esame(numero: 12, tag: [Esami 2015/16 · 2021/22 · 2022/23])[1. Dimostrare che una funzione continua $f : [1, 3] -> RR$ tale che $f(1) = -3$, $f(2) = -2$ e $f(3) = -4$ non è iniettiva. 2. Se $f$ è continua su $[a, b]$ e $g$ è crescente su $RR$, dimostrare che $g compose f$ ha massimo e minimo assoluti su $[a, b]$. 3. Stabilire se il Teorema dei valori intermedi vale su un'unione disgiunta $[a, b] union [c, d]$.]
 
 Tutti e tre i quesiti combinano i teoremi globali sulle funzioni continue (Valori Intermedi, Zeri e Weierstrass) con l'ipotesi strutturale che il dominio sia un singolo intervallo chiuso e limitato.
 
@@ -1152,7 +1144,6 @@ Tutti e tre i quesiti combinano i teoremi globali sulle funzioni continue (Valor
 
   3. *Fallimento su unione disgiunta di intervalli:* su $[a, b] union [c, d]$ con $b < c$ il Teorema dei valori intermedi è *falso*, perché il dominio non è un intervallo. Ad esempio $f : [0, 1] union [2, 3] -> RR$ definita da $f(x) = 0$ su $[0, 1]$ e $f(x) = 1$ su $[2, 3]$ è continua sul proprio dominio, ma la sua immagine ${0, 1}$ non contiene alcun valore intermedio in $(0, 1)$.
 ]
-#tag-esame[Esami 2015/16 · 2021/22 · 2022/23]
 
 === Funzioni continue e funzioni inverse
 Sappiamo in generale che una funzione iniettiva su un insieme sconnesso può non essere monotona (ad esempio $1/x$ su $RR without {0}$). Quando però il dominio è un intervallo e la funzione è continua, il Teorema dei valori intermedi forza la monotonia stretta e assicura la continuità dell'inversa:
@@ -1174,4 +1165,4 @@ Come esempio tipico d'esame in cui questi risultati garantiscono l'esistenza del
 $
   lim_(x -> -infinity) (x + e^x) = -infinity, quad quad lim_(x -> +infinity) (x + e^x) = +infinity,
 $
-sicché per il Teorema dei valori intermedi l'immagine coincide con l'intero asse reale $f(RR) = RR$. Esiste quindi una funzione inversa globale $f^(-1) : RR -> RR$, anch'essa continua e strettamente crescente su tutto $RR$, pur non potendo risolvere algebricamente l'equazione $x + e^x = y$ rispetto a $x$. (Nel Cap. 2 impareremo anche a calcolarne la derivata puntuale senza conoscerne la formula esplicita!)
+quindi per il Teorema dei valori intermedi l'immagine coincide con l'intero asse reale $f(RR) = RR$. Esiste quindi una funzione inversa globale $f^(-1) : RR -> RR$, anch'essa continua e strettamente crescente su tutto $RR$, pur non potendo risolvere algebricamente l'equazione $x + e^x = y$ rispetto a $x$. (Nel Cap. 2 impareremo anche a calcolarne la derivata puntuale senza conoscerne la formula esplicita!)

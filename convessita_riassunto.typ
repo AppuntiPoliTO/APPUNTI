@@ -34,7 +34,7 @@ I *punti di flesso* riguardano esclusivamente punti interni $x_0 in intA(dom f)$
 
 === Significato geometrico
 
-La retta $y = f(x_0) + f'(x_0)(x - x_0)$ è la *retta tangente* al grafico $Gamma(f)$ in $P_0 (x_0, f(x_0))$. Nella convessità locale la differenza $g(x) = f(x) - [f(x_0) + f'(x_0)(x - x_0)]$ è $>= 0$ vicino a $x_0$, dunque $Gamma(f)$ sta localmente *al di sopra* della tangente; nella concavità vale $g(x) <= 0$ e $Gamma(f)$ sta *al di sotto*; in un punto di flesso $g(x)$ cambia segno attraversando $x_0$, sicché $Gamma(f)$ *attraversa* la tangente in $P_0$.
+La retta $y = f(x_0) + f'(x_0)(x - x_0)$ è la *retta tangente* al grafico $Gamma(f)$ in $P_0 (x_0, f(x_0))$. Nella convessità locale la differenza $g(x) = f(x) - [f(x_0) + f'(x_0)(x - x_0)]$ è $>= 0$ vicino a $x_0$, dunque $Gamma(f)$ sta localmente *al di sopra* della tangente; nella concavità vale $g(x) <= 0$ e $Gamma(f)$ sta *al di sotto*; in un punto di flesso $g(x)$ cambia segno attraversando $x_0$, quindi $Gamma(f)$ *attraversa* la tangente in $P_0$.
 
 #block(breakable: false)[
 #grid(
@@ -193,7 +193,7 @@ Conviene chiarire entrambe le trappole appena segnalate, perché compaiono spess
 == Derivate successive, estremi locali e flessi
 // ============================================================
 
-Quando in un punto $x_0 in intA(dom f)$ si annulla $f''(x_0) = 0$, la formula di Taylor permette ancora di classificare la geometria locale attorno a $x_0$ individuando la *prima derivata non nulla di ordine $k >= 2$*, indipendentemente dal fatto che $f'(x_0)$ si annulli oppure no. A differenza del Teorema 3.6.1 (dedicato ai punti critici con $f'(x_0) = 0$), qui si confronta il grafico con la retta tangente in $x_0$, potendo così individuare anche flessi a *tangente obliqua*: ad esempio, per $f(x) = x + x^3$ in $x_0 = 0$ si ha $f'(0) = 1 != 0$, $f''(0) = 0$ e $f'''(0) = 6 > 0$, sicché $x_0 = 0$ è un punto di flesso ascendente con tangente obliqua $y = x$.
+Quando in un punto $x_0 in intA(dom f)$ si annulla $f''(x_0) = 0$, la formula di Taylor permette ancora di classificare la geometria locale attorno a $x_0$ individuando la *prima derivata non nulla di ordine $k >= 2$*, indipendentemente dal fatto che $f'(x_0)$ si annulli oppure no. A differenza del Teorema 3.6.1 (dedicato ai punti critici con $f'(x_0) = 0$), qui si confronta il grafico con la retta tangente in $x_0$, potendo così individuare anche flessi a *tangente obliqua*: ad esempio, per $f(x) = x + x^3$ in $x_0 = 0$ si ha $f'(0) = 1 != 0$, $f''(0) = 0$ e $f'''(0) = 6 > 0$, quindi $x_0 = 0$ è un punto di flesso ascendente con tangente obliqua $y = x$.
 
 #block(breakable: false)[
   *Teorema 4.3.1 (Criterio generale delle derivate successive).* Sia $f$ #ipotesi[derivabile $n$ volte ($n >= 2$) in $x_0 in intA(dom f)$], ed esista $k in {2, 3, dots, n}$ tale che:
@@ -214,14 +214,14 @@ Quando in un punto $x_0 in intA(dom f)$ si annulla $f''(x_0) = 0$, la formula di
        g(x) = 1 / (k!) f^((k))(x_0)(x - x_0)^k + o((x - x_0)^k) quad "per " x -> x_0.
      $
 
-  2. *Analisi del segno tramite il Lemma 3.6.1:* poiché $(f^((k))(x_0)) / (k!) != 0$, esiste un intorno bucato $B_delta (x_0) without {x_0}$ su cui $g(x)$ ha lo stesso segno di $f^((k))(x_0)(x - x_0)^k$:
+  2. *Analisi del segno tramite il Lemma 3.6.1:* poiché $(f^((k))(x_0)) / (k!) != 0$, esiste un intorno forato $B_delta (x_0) without {x_0}$ su cui $g(x)$ ha lo stesso segno di $f^((k))(x_0)(x - x_0)^k$:
      - se $k$ è *pari*, $(x - x_0)^k > 0$ per ogni $x != x_0$: se $f^((k))(x_0) > 0$ si ha $g(x) > 0$, dunque il grafico sta strettamente sopra la tangente in $B_delta (x_0) without {x_0}$ (convessità locale stretta, e minimo locale stretto se $f'(x_0) = 0$); se $f^((k))(x_0) < 0$ si ha $g(x) < 0$ (concavità locale stretta, e massimo locale stretto se $f'(x_0) = 0$);
      - se $k$ è *dispari*, $(x - x_0)^k$ cambia segno attraversando $x_0$: se $f^((k))(x_0) > 0$ risulta $g(x) < 0$ su $(x_0 - delta, x_0)$ e $g(x) > 0$ su $(x_0, x_0 + delta)$ (*flesso ascendente*); se $f^((k))(x_0) < 0$ risulta $g(x) > 0$ a sinistra e $g(x) < 0$ a destra (*flesso discendente*).
 
   In ogni caso, il grafico si confronta direttamente con la tangente $y = f(x_0) + f'(x_0)(x - x_0)$, obliqua per $f'(x_0) != 0$ od orizzontale per $f'(x_0) = 0$.
 ]
 
-Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tutte le derivate successive in $x_0$ si annullano, sfrutta direttamente il cambio di segno di $f''$ in un intorno bucato di $x_0$.
+Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tutte le derivate successive in $x_0$ si annullano, sfrutta direttamente il cambio di segno di $f''$ in un intorno forato di $x_0$.
 
 #block(breakable: false)[
   *Proposizione 4.3.2 (Flessi e convessità via cambio di segno di $f''$).* Sia $f in C^1 (B(x_0))$ #ipotesi[derivabile due volte in $B(x_0) without {x_0}$] (senza richiedere l'esistenza di $f''(x_0)$).
@@ -257,7 +257,7 @@ Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tut
      - per $|x| > 1/sqrt(2)$ vale $h''(x) > 0$: dunque $h$ è *strettamente convessa* sulle due code esterne $(-infinity, -1/sqrt(2))$, $(1/sqrt(2), +infinity)$, consentendo al grafico di raccordarsi dolcemente dall'alto all'asintoto orizzontale $y = 0$;
      - nei punti simmetrici $x = plus.minus 1/sqrt(2)$ la derivata seconda si annulla cambiando segno: $(-1/sqrt(2), e^(-1/2))$ e $(1/sqrt(2), e^(-1/2))$ sono due *punti di flesso* a tangente obliqua (con pendenze $h'(plus.minus 1/sqrt(2)) = minus.plus sqrt(2) e^(-1/2)$).
 ]
-In chiusura, vale la pena notare un test rapido spesso utile per riconoscere al volo la *non convessità* di una funzione anche quando non è derivabile: nella Definizione 4.2.1, scegliendo $t = 1/2$ si ottiene la condizione del punto medio:
+In chiusura, vale la pena notare un test rapido spesso utile per verificare rapidamente la *non convessità* di una funzione anche quando non è derivabile: nella Definizione 4.2.1, scegliendo $t = 1/2$ si ottiene la condizione del punto medio:
 $
   f((x_1 + x_2) / 2) <= (f(x_1) + f(x_2)) / 2 quad forall x_1, x_2 in I.
 $

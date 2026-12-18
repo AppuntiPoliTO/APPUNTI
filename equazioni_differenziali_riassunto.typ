@@ -191,7 +191,7 @@ $
   )
 $
 Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0) = 1$ segue $k = -1$, da cui $y(t) = 1 / (1 - t)$:
-- la formula razionale $1/(1 - t)$ è algebricamente definita su $RR without {1}$, ma la soluzione che parte da $t_0 = 0$ può prolungarsi soltanto fino all'asintoto verticale in $t = 1$, sicché l'intervallo massimale è $I_m = (-infinity, 1)$ (mentre il ramo $(1, +infinity)$ appartiene a una traiettoria distinta);
+- la formula razionale $1/(1 - t)$ è algebricamente definita su $RR without {1}$, ma la soluzione che parte da $t_0 = 0$ può prolungarsi soltanto fino all'asintoto verticale in $t = 1$, quindi l'intervallo massimale è $I_m = (-infinity, 1)$ (mentre il ramo $(1, +infinity)$ appartiene a una traiettoria distinta);
 - se invece il dato iniziale fosse $y(0) = 0$, dividere per $y^2$ farebbe perdere l'unica soluzione costante $y(t) equiv 0$ definita su tutto $RR$.
 
 === Esempi svolti con studio qualitativo e intervallo massimale
@@ -201,8 +201,8 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
   $ integral 1/y^2 dif y = integral t dif t ==> -1/y = 1/2 t^2 + k ==> y(t) = - 2/(t^2 + c) quad (c = 2k in RR). $
   Esaminiamo come varia l'intervallo massimale al variare del dato iniziale in $t_0 = 0$:
   - se $y(0) = 0 ==> phi.alt(t) = 0$ su $I_m = RR$;
-  - se $y(0) = -1 ==> c = 2$, sicché $y(t) = -2/(t^2 + 2)$ non ha singolarità reali e vale su tutto $I_m = RR$;
-  - se $y(0) = 1 ==> c = -2$, sicché:
+  - se $y(0) = -1 ==> c = 2$, quindi $y(t) = -2/(t^2 + 2)$ non ha singolarità reali e vale su tutto $I_m = RR$;
+  - se $y(0) = 1 ==> c = -2$, quindi:
     $
       y(t) = - 2 / (t^2 - 2) quad "con asintoti verticali in " t = plus.minus sqrt(2),
     $
@@ -315,7 +315,7 @@ Sia $A(t) = integral a(t) dif t$ una qualsiasi primitiva di $a(t)$ su $I$:
 Se il termine noto è una somma $b(t) = b_1(t) + b_2(t)$, per linearità la somma di una soluzione di $y' + a(t)y = b_1(t)$ e di una soluzione di $y' + a(t)y = b_2(t)$ è soluzione dell'equazione con termine noto $b_1(t) + b_2(t)$.
 
 #esempio(titolo: "Esempi: equazioni lineari del primo ordine")[
-  1. $y' + a y = b$ ($a, b in RR, a != 0$): $A(t) = a t$, sicché:
+  1. $y' + a y = b$ ($a, b in RR, a != 0$): $A(t) = a t$, quindi:
      $
        y(t) = e^(-a t) integral e^(a t) b dif t = b/a + C e^(-a t) quad (C in RR, space t in RR).
      $
@@ -413,7 +413,7 @@ In base al segno di $Delta$ si presentano tre casi:
 
 Conviene leggere fisicamente e strutturalmente il significato dei tre casi di $Delta$ sull'oscillatore meccanico smorzato $y'' + a y' + b y = 0$ ($a, b > 0$):
 - quando $Delta > 0$ (smorzamento forte, o regime *sovrasmorzato*), entrambe le radici reali $z_1, z_2$ sono negative e il sistema ritorna all'equilibrio in modo esponenziale senza compiere oscillazioni;
-- quando $Delta = 0$ (smorzamento critico), le due esponenziali collassano in una radice doppia e la seconda soluzione indipendente nasce moltiplicando per $t$, dando il ritorno più rapido verso lo zero senza rimbalzi;
+- quando $Delta = 0$ (smorzamento critico), le due esponenziali coincidono in una radice doppia e la seconda soluzione indipendente nasce moltiplicando per $t$, dando il ritorno più rapido verso lo zero senza oscillazioni;
 - quando $Delta < 0$ (smorzamento debole), la parte reale $alpha = -a/2 < 0$ governa l'inviluppo esponenziale $e^(alpha t)$ che smorza l'ampiezza, mentre la parte immaginaria $beta$ fissa la pulsazione delle oscillazioni $cos(beta t), sin(beta t)$ (che diventano pure oscillazioni armoniche periodiche quando $a = 0$, ossia $alpha = 0$).
 
 In tutti e tre i casi, l'insieme delle soluzioni della completa forma uno *spazio affine* di dimensione $2$ (cioè uno spazio vettoriale traslato di $y_p$): fissata una qualsiasi soluzione particolare $y_p$, ogni altra soluzione si ottiene sommando a $y_p$ lo spazio vettoriale bidimensionale delle soluzioni dell'omogenea (le quali dipendono da due costanti libere $c_1, c_2$ scelte alla fine per soddisfare $(y(t_0), y'(t_0))$).
@@ -449,7 +449,7 @@ Per trovare una soluzione particolare $y_p (t)$ di $y'' + a y' + b y = f(t)$:
 
 #esempio(titolo: "Esempio 2: caso di risonanza con radice caratteristica semplice")[
   Cerchiamo l'integrale generale di $y'' - 3 y' + 2 y = 4 e^t$.
-  - *Omogenea associata:* $z^2 - 3 z + 2 = (z - 1)(z - 2) = 0$ ha radici $z_1 = 1, z_2 = 2$, sicché $y_0 (t) = c_1 e^t + c_2 e^(2t)$.
+  - *Omogenea associata:* $z^2 - 3 z + 2 = (z - 1)(z - 2) = 0$ ha radici $z_1 = 1, z_2 = 2$, quindi $y_0 (t) = c_1 e^t + c_2 e^(2t)$.
   - *Soluzione particolare (risonanza):* qui $f(t) = 4 e^(1 dot t)$ con $alpha = 1$, che è radice *semplice* ($m = 1$) dell'equazione caratteristica! Un tentativo della forma $k e^t$ verrebbe annullato dall'omogenea; cerchiamo pertanto $y_p (t) = k t e^t$. Calcolando $y'_p = k(1 + t) e^t$ e $y''_p = k(2 + t) e^t$ e sostituendo:
     $
       [k(2 + t) - 3 k(1 + t) + 2 k t] e^t = 4 e^t ==> -k e^t = 4 e^t ==> k = -4.
@@ -472,7 +472,7 @@ Concludiamo con due svolgimenti completi passo per passo che riassumono rispetti
    $
      y(t) = frac(1, 1 + t^2) integral (1 + t^2) dot frac(1, 1 + t^2) dif t = frac(1, 1 + t^2) (t + C) = frac(t + C, 1 + t^2) quad (C in RR).
    $
-   Imponendo il dato iniziale in $t_0 = 0$ otteniamo $y(0) = C / 1 = 3 ==> C = 3$, sicché l'unica soluzione su $RR$ è $y(t) = (t + 3)/(1 + t^2)$ (la quale soddisfa inoltre $lim_(t -> plus.minus infinity) y(t) = 0$).
+   Imponendo il dato iniziale in $t_0 = 0$ otteniamo $y(0) = C / 1 = 3 ==> C = 3$, quindi l'unica soluzione su $RR$ è $y(t) = (t + 3)/(1 + t^2)$ (la quale soddisfa inoltre $lim_(t -> plus.minus infinity) y(t) = 0$).
 
 2. *Secondo ordine con risonanza trigonometrica:* risolviamo il Problema di Cauchy
    $
@@ -522,7 +522,7 @@ Concludiamo con due svolgimenti completi passo per passo che riassumono rispetti
 
 === Controlli finali di verifica su qualsiasi soluzione
 
-Al termine di uno svolgimento scritto sulle equazioni differenziali, tre rapidi controlli consentono di scovare quasi ogni errore di calcolo o di dominio prima di consegnare:
+Al termine di uno svolgimento scritto sulle equazioni differenziali, tre rapidi controlli consentono di individuare i più frequenti errori di calcolo o di dominio prima di consegnare:
 1. *Verifica per sostituzione diretta:* derivare la funzione trovata $phi.alt(t)$ e sostituire $phi.alt$, $phi.alt'$ (e $phi.alt''$ nel secondo ordine) nell'equazione differenziale di partenza, controllando poi che i dati iniziali in $t_0$ siano soddisfatti esattamente (è particolarmente utile nei casi di risonanza o nei segni della variazione delle costanti).
 2. *Controllo dell'intervallo massimale connesso:* assicurarsi che l'intervallo dichiarato contenga $t_0$, sia un *unico intervallo aperto* privo di interruzioni, ed escluda tanto eventuali punti di discontinuità dei coefficienti (come $t = 0$ in $y' + (1/t) y = t^2$) quanto gli asintoti verticali nati nella soluzione stessa.
 3. *Coerenza con gli equilibri e i segni:* in un'equazione del primo ordine, controllare che nessuna traiettoria non costante incroci le rette di equilibrio dove vale l'unicità di Picard-Lindelöf, e che nei tratti in cui $y'(t) > 0$ la soluzione effettivamente cresca.

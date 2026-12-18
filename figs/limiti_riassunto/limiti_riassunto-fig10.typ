@@ -19,7 +19,7 @@
   content((3.7, 1.15), text(size: 8.2pt)[$xbar + r$])
   content((2.4, 2.02), text(size: 8.6pt, weight: "bold", fill: c-norm)[Intorno $B_r (xbar)$])
 
-  // 2) Intorno bucato B_r(xbar) \ {xbar}
+  // 2) Intorno forato B_r(xbar) \ {xbar}
   draw-axis(6.4, 1.55, 5.2)
   line((7.5, 1.55), (10.1, 1.55), stroke: 2.2pt + c-norm)
   circle((7.5, 1.55), radius: 0.075, fill: white, stroke: 1.05pt + c-norm)
@@ -28,7 +28,7 @@
   content((7.5, 1.15), text(size: 8.2pt)[$xbar - r$])
   content((8.8, 1.15), text(size: 8.5pt, fill: c-vel)[$xbar$ (escluso)])
   content((10.1, 1.15), text(size: 8.2pt)[$xbar + r$])
-  content((8.8, 2.02), text(size: 8.6pt, weight: "bold", fill: c-norm)[Intorno bucato $B_r (xbar) without {xbar}$])
+  content((8.8, 2.02), text(size: 8.6pt, weight: "bold", fill: c-norm)[Intorno forato $B_r (xbar) without {xbar}$])
 
   // 3) Intorno destro B_r^+(xbar)
   draw-axis(0, 0, 5.2)
