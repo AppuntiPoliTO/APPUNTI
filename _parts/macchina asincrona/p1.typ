@@ -46,7 +46,7 @@ Eliminato il trasformatore ideale, $R'_r / s$ assorbe l'intera potenza al trafer
     Il circuito completo include $R_"fe"$ in parallelo a $X_m$ per le perdite nel ferro di statore; #ipotesi[le perdite nel ferro di rotore si trascurano] perché allo scorrimento nominale ($s approx 3% - 5%$) si ha $s f << f$. Per la presenza del traferro, la corrente magnetizzante $I_m$ è minore ma *significativa* rispetto a $I_N$ ($30% - 60%$).
   ],
   [
-    #fig-safe(include "../../figs/sorgenti-c8-p1-02.typ") /* figura sorgenti-c8-p1-02, pagina 58: Circuito equivalente monofase completo della macchina asincrona: tensione di fase V_s, cor */
+    #include "../../figs/sorgenti-c8-p1-02.typ" /* figura sorgenti-c8-p1-02, pagina 58: Circuito equivalente monofase completo della macchina asincrona: tensione di fase V_s, cor */
   ],
 )
 
