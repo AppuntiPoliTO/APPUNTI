@@ -10,32 +10,7 @@
 Lo studio del comportamento locale e globale delle funzioni reali poggia su tre pilastri che attraversano l'intero capitolo: la nozione topologica di *vicinanza* (intorni e punti di accumulazione), la definizione rigorosa di *limite* come descrizione del comportamento di $f(x)$ vicino a un punto indipendentemente dal valore assunto nel punto stesso, e la *continuità*, che lega il limite al valore della funzione e consente di dedurre teoremi globali fondamentali su intervalli chiusi e limitati.
 
 // ============================================================
-== Intorni e Topologia di base
-// ============================================================
 
-La nozione di «vicinanza» tra due punti $x, y$ in un insieme $A$ si formalizza mediante uno *spazio metrico* $(A, d)$, ossia una coppia formata da un insieme $A$ e da una funzione *distanza* $d : A times A -> [0, +infinity)$ tale che per ogni $x, y, z in A$: (1) $d(x, y) = 0 <==> x = y$; (2) $d(x, y) = d(y, x)$ (simmetria); (3) $d(x, z) <= d(x, y) + d(y, z)$ (disuguaglianza triangolare). Su $RR^n$ la metrica standard è la *distanza euclidea*:
-$
-  d(x, y) = sqrt((x_1 - y_1)^2 + dots.c + (x_n - y_n)^2),
-$
-che in dimensione $n = 1$ si riduce al valore assoluto $d(x, y) = |x - y|$. Per estendere il linguaggio della vicinanza anche agli estremi infiniti, introduciamo gli intorni sulla retta reale estesa $Rbar$. Geometricamente, un intorno di un punto finito è un piccolo intervallo aperto centrato nel punto, mentre agli estremi infiniti la vicinanza si esprime mediante semirette illimitate.
-
-*Definizione 1.1.1 (Intorno).* Si chiama *intorno* di centro $xbar in RR$ e raggio $r > 0$ l'intervallo aperto $B_r (xbar) = (xbar - r, xbar + r)$. Infatti:
-$
-  (xbar - r, xbar + r) &= {x in RR : xbar - r < x < xbar + r} \
-  &= {x in RR : -r < x - xbar < r} \
-  &= {x in RR : |x - xbar| < r}.
-$
-Indichiamo un intorno generico di un punto $xbar$ con $B(xbar)$, e con
-$
-  B(+infinity) = (M, +infinity), quad quad B(-infinity) = (-infinity, -M) quad (M > 0)
-$
-gli intorni di $+infinity$ e $-infinity$. Si chiama *intorno destro* di $xbar$ di raggio $r$ l'intervallo $B_r^+ (xbar) = [xbar, xbar + r)$, mentre si chiama *intorno sinistro* l'intervallo $B_r^- (xbar) = (xbar - r, xbar]$.
-
-Va osservato con attenzione che gli intorni destri e sinistri non sono intorni completi in senso topologico, poiché $xbar$ ne è un estremo e non un punto interno. Inoltre, nella definizione di limite ha un ruolo cruciale anche l'*intorno bucato* $B(xbar) without {xbar}$, ottenuto escludendo il centro $xbar$.
-
-#nota[
-  Non confondere il concetto di intorno di $xbar$ (che richiede che esista un intervallo aperto centrato in $xbar$ interamente contenuto nell'insieme) con quello più generale di insieme contenente $xbar$.
-]
 
 === Punti interni, isolati, di accumulazione e di frontiera
 
