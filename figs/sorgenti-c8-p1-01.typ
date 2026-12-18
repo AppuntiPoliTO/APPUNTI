@@ -65,10 +65,10 @@ label("Rotore a gabbia di scoiattolo", (xL + xR) / 2, 3.85, { anchor: "center", 
 arrow([1.65, 0.55], [xL + 0.05, yC - ry + 0.10], { stroke: C_BLUE, width: 0.65, headSize: 0.12 });
 label("Anelli di cortocircuito", 2.05, 0.35, { anchor: "center", size: 8.5, color: C_BLUE });
 
-arrow([3.70, 3.45], [3.05, yC + 0.58], { stroke: C_RED, width: 0.65, headSize: 0.12 });
-label("Sbarre inclinate (skewing)", 3.80, 3.50, { anchor: "right", dx: 0.05, size: 8, color: C_RED });
+arrow([3.20, 3.30], [2.85, yC + 0.65], { stroke: C_RED, width: 0.65, headSize: 0.12 });
+label("Sbarre inclinate (skewing)", 3.25, 3.48, { anchor: "center", size: 8, color: C_RED });
 
-label("Albero", xR + 0.55, yC - 0.48, { anchor: "center", size: 8, color: C_GRAY });
+label("Albero", xR + 0.62, yC - 0.54, { anchor: "center", size: 8, color: C_GRAY });
 
 // Separatore verticale discreto
 line(6.15, 0.20, 6.15, 4.00, { stroke: "#cbd5e1", width: 0.6, dash: "dashed" });
@@ -108,7 +108,7 @@ function drawTerminalBoard(x0, y0, title, mode) {
     circle(xs[i], yTop, 0.10, { fill: "white", stroke: C_BLK, width: 0.9 });
     circle(xs[i], yBot, 0.10, { fill: "white", stroke: C_BLK, width: 0.9 });
     label("$" + topNames[i] + "$", xs[i], yTop + 0.27, { anchor: "center", size: 8, color: C_BLK });
-    label("$" + botNames[i] + "$", xs[i], yBot - 0.28, { anchor: "center", size: 8, color: C_BLK });
+    label("$" + botNames[i] + "$", xs[i] + 0.25, yBot - 0.22, { anchor: "center", size: 7.8, color: C_BLK });
   }
 }
 

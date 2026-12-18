@@ -95,7 +95,7 @@ label("$overline(V)_1$", xIn, yMid, { ...LBL, anchor: "right", dx: 0.18, color: 
 label("$overline(I)_(1 0)$", xShunt, 2.85, { ...LBL, anchor: "right", dx: 0.18, color: C_CURR });
 label("$overline(Z)_0$", xShunt + wVertZ / 2, yZ0, { ...LBL, anchor: "right", dx: 0.16, color: C_BLK });
 
-label("$overline(I)_2'$", 2.80, yTop, { ...LBL, anchor: "above", dy: 0.18, color: C_CURR });
+label("$overline(I)'_2$", 2.80, yTop, { ...LBL, anchor: "above", dy: 0.18, color: C_CURR });
 label("$overline(E)_1$", xE1, 0.72, { ...LBL, anchor: "left", dx: -0.16, color: C_VOLT });
 
 label("$t$", (xT1 + xT2) / 2, yBot, { ...LBL, anchor: "center", color: C_BLK });

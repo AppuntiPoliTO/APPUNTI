@@ -123,7 +123,7 @@ label("$overline(I)'_r$", 5.1, yTop, {
   size: 9,
   color: colCurr
 });
-label("$X'_r$", (xXr0 + xXr1) / 2, yTop + hRes / 2, {
+label("$X'_(d r)$", (xXr0 + xXr1) / 2, yTop + hRes / 2, {
   anchor: "above",
   dy: 0.16,
   size: 9,

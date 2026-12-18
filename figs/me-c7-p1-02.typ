@@ -111,7 +111,7 @@ function drawDiagram(cx, isTimeZero) {
     label("$-omega$", polar(0.58, -144, c), { anchor: "left", size: 9, color: "#000000" });
     label("$omega$", polar(0.58, -36, c), { anchor: "right", size: 9, color: "#000000" });
 
-    label("$t = t_1\ (omega t_1 = theta)$", [cx + 0.95, -1.35], {
+    label("$t = t_1 space (omega t_1 = theta)$", [cx + 0.85, -1.35], {
       anchor: "below-right",
       size: 8.5,
       color: "#000000",

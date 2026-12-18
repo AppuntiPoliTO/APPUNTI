@@ -106,7 +106,7 @@ label("$0$", [0.16, -0.18], { anchor: "center", size: 8.5, color: C_AXIS });
 label("$B_r$", [0, Br], { anchor: "right", dx: 0.14, size: 9, color: C_CURVE });
 label("$B'_r$", [0, BrPrime], { anchor: "right", dx: 0.14, size: 9, color: C_REC });
 label("$-H_c$", [-Hc, 0], { anchor: "below", dy: -0.14, size: 9, color: C_CURVE });
-label("$N I / l_m$", [Hshift, 0], { anchor: "below", dy: -0.14, size: 8.5, color: C_SHIFT });
+label("$(N I) / l_m$", [Hshift, 0], { anchor: "below", dy: -0.14, size: 8.5, color: C_SHIFT });
 
 label("$a$", ptA, { anchor: "above-right", dx: 0.10, dy: 0.08, size: 9, color: C_LOAD });
 label("$b$", ptB, { anchor: "above-left", dx: -0.12, dy: 0.06, size: 9, color: C_SHIFT });
@@ -116,6 +116,6 @@ label("Plateau (reversibile)", [-1.55, 3.85], { anchor: "center", size: 8, color
 label("Ginocchio", [Hk - 0.10, ptKnee[1] + 0.42], { anchor: "center", size: 8, color: C_DASH });
 
 label("Retta di carico ($N I = 0$)", [-3.65, 4.30], { anchor: "right", dx: 0.10, size: 8, color: C_LOAD });
-label("Sovraccarico ($N I < 0$)", [-5.95, 3.65], { anchor: "right", dx: 0.08, size: 8, color: C_SHIFT });
-label("Retta di ritorno", [-3.35, 1.38], { anchor: "center", size: 8, color: C_REC });
+label("Sovraccarico ($N I < 0$)", [-4.65, 3.92], { anchor: "left", dx: -0.06, size: 8, color: C_SHIFT });
+label("Retta di ritorno", [-1.62, 1.85], { anchor: "center", size: 8, color: C_REC });
 ```)

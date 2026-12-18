@@ -87,7 +87,7 @@ arrow([xSync + 0.08, -1.35], [xSync + 1.15, -1.35], {
 // Etichette assi e punti
 label("$C_m$", 0, 2.65, { anchor: "left", dx: -0.14, size: 9, color: colBlack });
 label('$C_"max"$', 0, yPeak, { anchor: "left", dx: -0.14, size: 9, color: colBlack });
-label('$C_"avv"$', 0, yAvv, { anchor: "left", dx: -0.14, size: 9, color: colRed });
+label('$C_"avv"$', 0, yAvv, { anchor: "below-right", dx: 0.14, dy: -0.06, size: 9, color: colRed });
 label("$M$", xM, yPeak, { anchor: "above", dy: 0.14, size: 9, color: colBlack });
 label("$0$", 0, 0, { anchor: "below-right", dx: 0.12, dy: -0.12, size: 8.5, color: colBlack });
 label("$Omega_s = omega / p$", xSync, 0, {

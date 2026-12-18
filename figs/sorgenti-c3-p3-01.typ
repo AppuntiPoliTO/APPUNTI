@@ -148,7 +148,7 @@ label("$overline(Phi)$", P_dPhi, { ...LBL, anchor: "right", dx: 0.16, color: C_F
 // Correnti sinistra
 label("$overline(I)_(1 0)$", P_I10, { ...LBL, anchor: "right", dx: 0.16, dy: 0.02, color: C_CURR });
 label("$overline(I)_1$", P_I1, { ...LBL, anchor: "right", dx: 0.16, dy: -0.04, color: C_CURR });
-label("$overline(I)_2'$", P_I2p, { ...LBL, anchor: "above-left", dx: -0.10, dy: 0.08, color: C_CURR });
+label("$overline(I)'_2$", P_I2p, { ...LBL, anchor: "above-left", dx: -0.10, dy: 0.08, color: C_CURR });
 label("$overline(I)_2$", P_I2, { ...LBL, anchor: "right", dx: 0.15, dy: 0.04, color: C_CURR });
 
 // Correnti dettaglio destro
@@ -158,7 +158,7 @@ label("$overline(I)_(1 0)$", P_dI10, { ...LBL, anchor: "above-right", dx: 0.10, 
 
 // Tensioni e cadute sinistra
 label("$overline(V)_2$", mid(O, P_V2, 0.86), { ...LBL, anchor: "right", dx: 0.16, color: C_VOLT });
-label("$overline(E)_2$", [-0.14, hE2], { ...LBL, anchor: "left", dx: -0.14, color: C_VOLT });
+label("$overline(E)_2$", [-0.46, hE2], { ...LBL, anchor: "left", dx: -0.12, color: C_VOLT });
 label("$R_2 overline(I)_2$", mid(P_V2, P_C2), { ...LBL, anchor: "right", dx: 0.18, dy: -0.06, color: C_VOLT });
 label("$j X_2 overline(I)_2$", mid(P_C2, P_E2), { ...LBL, anchor: "above-right", dx: 0.12, dy: 0.10, color: C_VOLT });
 label("$Delta overline(V)_2$", L_DV2, { ...LBL, anchor: "left", dx: -0.10, color: C_VOLT });

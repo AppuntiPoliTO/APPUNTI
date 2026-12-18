@@ -33,9 +33,9 @@ function kloss(x, sk, yMax) {
   line([x0, yPeak], [x0 + xSync, yPeak], { stroke: C_DASH, width: 0.55, dash: "dashed" });
 
   const sks = [
-    [0.18, C_BLUE, "$R'_{r 1}$"],
-    [0.42, C_GREEN, "$R'_{r 2}$"],
-    [0.82, C_RED, "$R'_{r 3}$"]
+    [0.18, C_BLUE, "$R'_(r 1)$"],
+    [0.42, C_GREEN, "$R'_(r 2)$"],
+    [0.82, C_RED, "$R'_(r 3)$"]
   ];
   for (const [sk, col] of sks) {
     plot(x => kloss(x - x0, sk, yPeak), x0, x0 + xSync, { samples: 160, stroke: col, width: 1.05 });
@@ -44,13 +44,13 @@ function kloss(x, sk, yMax) {
   }
 
   // Freccia aumento R'_r
-  arrow([x0 + 3.25, yPeak + 0.36], [x0 + 0.85, yPeak + 0.36], { stroke: C_RED, width: 0.75, headSize: 0.12 });
-  label("$R'_r$ crescente ($R'_{r 1} < R'_{r 2} < R'_{r 3}$)", [x0 + 2.15, yPeak + 0.56], { anchor: "center", size: 7.8, color: C_RED });
+  arrow([x0 + 3.25, yPeak + 0.34], [x0 + 0.85, yPeak + 0.34], { stroke: C_RED, width: 0.75, headSize: 0.12 });
+  label("$R'_r$ crescente ($R'_(r 1) < R'_(r 2) < R'_(r 3)$)", [x0 + 2.15, yPeak + 0.58], { anchor: "center", size: 7.6, color: C_RED });
 
   // Etichette curve
-  label("$R'_{r 1}$", [x0 + 3.35, 1.55], { anchor: "right", dx: 0.08, size: 8, color: C_BLUE });
-  label("$R'_{r 2}$", [x0 + 2.38, 1.85], { anchor: "center", size: 8, color: C_GREEN });
-  label("$R'_{r 3}$", [x0 + 0.72, 1.85], { anchor: "center", size: 8, color: C_RED });
+  label("$R'_(r 1)$", [x0 + 3.58, 1.48], { anchor: "right", dx: 0.08, size: 8, color: C_BLUE });
+  label("$R'_(r 2)$", [x0 + 2.32, 1.98], { anchor: "center", size: 8, color: C_GREEN });
+  label("$R'_(r 3)$", [x0 + 0.65, 1.50], { anchor: "center", size: 8, color: C_RED });
 
   label("$C_m$", [x0 - 0.12, H + 0.04], { anchor: "left", size: 9, color: C_AXIS });
   label('$C_"max"$', [x0 - 0.10, yPeak], { anchor: "left", size: 8.5, color: C_AXIS });
