@@ -13,7 +13,7 @@
     x-min: -0.2, x-max: 4.5,
     y-min: -0.2, y-max: 2.65,
     x-tick-step: none, y-tick-step: none,
-    x-ticks: ((x1, $x_1$), (1.22, text(fill: c-vel)[$c_1$]), (x2, $x_2$), (3.52, text(fill: c-vel)[$c_2$]), (x3, $x_3$)),
+    x-ticks: ((x1, $x_1$), (1.22, text(fill: c-vel)[$c_1$]), (x2, $x_2$), (3.49, text(fill: c-vel)[$c_2$]), (3.74, $x_3$)),
     y-ticks: ((y0, text(fill: c-vel)[$y_0$]),),
     x-label: $x$, y-label: $y$,
     {
