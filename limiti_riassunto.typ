@@ -552,42 +552,7 @@ Una *successione* è una funzione $a : NN -> RR$ (o definita su ${n in NN : n >=
 - *Proprietà definitiva e frequente:* una successione soddisfa una proprietà *definitivamente* se esiste $N in NN$ tale che la proprietà vale per ogni $n > N$ (i primi finiti termini non alterano mai il limite); la soddisfa *frequentemente* se per ogni $N in NN$ esiste almeno un indice $n > N$ in cui essa vale.
 - *Limitatezza e sottosuccessioni:* ogni successione *convergente* è necessariamente *limitata*. Una *sottosuccessione* $a_(n_k)$ è estratta tramite una successione strettamente crescente di indici $n_1 < n_2 < dots$: se $a_n -> ell in Rbar$, ogni sua sottosuccessione converge a $ell$; inoltre *ogni successione reale ammette almeno una sottosuccessione monotona*. Vale in particolare il *criterio pari/dispari*: $exists lim_(n -> +infinity) a_n = ell <==> lim_(k -> +infinity) a_(2k) = lim_(k -> +infinity) a_(2k+1) = ell$ (chiave per $(-1)^n$ e $q^n$ con $q <= -1$).
 - *Teorema di Bolzano-Weierstrass:* ogni successione *limitata* ammette almeno una sottosuccessione convergente. (Questo risultato sostituisce, sui numeri reali, l'assenza di limite quando una successione oscilla dentro un intervallo chiuso e limitato, ed è la chiave della dimostrazione di Weierstrass.)
-- *Successioni e funzioni monotone:* una successione monotona $(a_n)$ ammette sempre limite in $Rbar$ (uguale a $sup_(n in NN) a_n$ se crescente, a $inf_(n in NN) a_n$ se decrescente); in particolare, ogni successione (definitivamente) monotona e limitata converge.
-
-  Per le funzioni monotone su un intervallo $(a, b)$, in ogni punto interno $x_0 in (a, b)$ esistono finiti sia il limite sinistro $f(x_0^-)$ sia il limite destro $f(x_0^+)$, e vale sempre:
-  $
-    f(x_0^-) <= f(x_0) <= f(x_0^+).
-  $
-  Una funzione monotona *non può quindi oscillare* né avere discontinuità di seconda specie interne, ma solo al più salti dove $f(x_0^-) < f(x_0^+)$ (in quantità al più numerabile). Agli estremi $a^+$ e $b^-$ esistono sempre i limiti in $Rbar$, finiti se e solo se $f$ è limitata su $(a, b)$.
-
-Il risultato seguente crea il ponte fondamentale fra limiti di funzioni reali e limiti di successioni: in positivo è raramente comodo perché richiede la verifica su *tutte* le successioni convergenti a $xbar$, ma in negativo è lo strumento canonico per provare che un limite non esiste.
-
-*Teorema 1.7.1 (Limite sequenziale — Ponte tra funzioni e successioni).* Sia $f : A -> RR$ e $xbar in Rbar$ punto di accumulazione di $A$. Allora:
-$
-  lim_(x -> xbar) f(x) = ell <==> forall (x_n) subset.eq A without {xbar} " con " x_n -> xbar " si ha " f(x_n) -> ell.
-$
-_(Utilizzo in negativo: se si individuano due successioni $x_n -> xbar$ e $y_n -> xbar$ tali che $f(x_n)$ e $f(y_n)$ tendono a limiti diversi, oppure una successione per cui $f(x_n)$ non ha limite, allora $lim_(x -> xbar) f(x)$ non esiste.)_
-
-#domanda-esame(numero: 4)[Fornire la definizione di funzione periodica $g : RR -> RR$ e dimostrare che per una funzione periodica non costante (es. la mantissa $M(x)$ o $M(2x)$) non esiste $lim_(x -> +infinity) g(x)$.]
-
-*Definizione 1.7.2 (Funzione periodica) e non esistenza del limite.* Una funzione $g : RR -> RR$ si dice *periodica* di periodo $T > 0$ se $g(x + T) = g(x)$ per ogni $x in RR$ (da cui per induzione $g(x + n T) = g(x)$ per ogni $n in NN$). \
-*Proposizione:* Se $g : RR -> RR$ è periodica di periodo $T > 0$ e #ipotesi[non costante] su $RR$, allora $lim_(x -> +infinity) g(x)$ *non esiste*.
-
-#dimostrazione(titolo: "Dimostrazione")[
-  1. *Scelta di due valori distinti:* poiché $g$ non è costante su $RR$, esistono due punti $x_1, x_2 in RR$ tali che $g(x_1) != g(x_2)$.
-
-  2. *Costruzione delle due successioni:* definiamo $a_n = x_1 + n T$ e $b_n = x_2 + n T$. Per $n -> +infinity$ entrambe divergono a $+infinity$, ma per periodicità risultano costanti con valori distinti:
-     $
-       g(a_n) = g(x_1) quad "e" quad g(b_n) = g(x_2) quad forall n in NN.
-     $
-
-  3. *Conclusione sequenziale:* passando al limite sulle due successioni si ottiene
-     $
-       lim_(n -> +infinity) g(a_n) = g(x_1) != g(x_2) = lim_(n -> +infinity) g(b_n),
-     $
-     dunque per il Teorema 1.7.1 il limite $lim_(x -> +infinity) g(x)$ non esiste. _(Per la mantissa $M(alpha x)$ con $alpha > 0$ di periodo $T = 1/alpha$, basta scegliere $x_1 = 0$ e $x_2 = 1/(2 alpha)$, ottenendo $M(0) = 0 != 1/2 = M(1/2)$.)_
-]
-#tag-esame[Esame 22/01/2025]
+- *Successioni monotone:* una successione monotona $(a_n)$ ammette sempre limite in $Rbar$ (uguale a $sup_(n in NN) a_n$ se crescente, a $inf_(n in NN) a_n$ se decrescente); in particolare, ogni successione (definitivamente) monotona e limitata converge.
 
 *Proposizione (Limite della successione geometrica).* Sia $q in RR$. Al variare della base $q$ risulta:
 $
@@ -623,6 +588,14 @@ _(Se $ell = 1$ il criterio non dà informazioni: ad es. $a_n = n$ e $b_n = 1/n$ 
   Restano così dimostrati entrambi i casi del criterio.
 ]
 
+#esempio(titolo: [Esempio svolto (Criterio del rapporto)])[
+  Calcoliamo $display(lim_(n -> +infinity) 2^n / (n!))$. Poiché $a_n = 2^n / (n!) > 0$, studiamo il rapporto consecutivo:
+  $
+    a_(n+1) / a_n = (2^(n+1) / ((n+1)!)) dot (n! / 2^n) = 2 / (n + 1) --> 0 < 1 quad (n -> +infinity),
+  $
+  quindi per il criterio del rapporto $lim_(n -> +infinity) 2^n / (n!) = 0$.
+]
+
 === Criterio della radice
 Sia #ipotesi[$a_n >= 0$ definitivamente] e supponiamo che esista il limite:
 $
@@ -643,38 +616,13 @@ Allora:
   Ciò completa la dimostrazione del criterio.
 ]
 
-=== Limiti laterali di funzioni monotone
-
-#domanda-esame(numero: 5)[Dimostrare che se $f$ è crescente su $(0, 1]$, allora $lim_(x -> 1^-) f(x) <= f(1)$, e mostrare che la disuguaglianza stretta $<$ è falsa in generale. Esibire poi un controesempio a «$f$ strettamente decrescente e positiva su $(0, 1) ==> lim_(x -> 1^-) f(x) > 0$» e dimostrare che se $f$ è crescente su $(3, 5)$, allora $lim_(x -> 3^+) f(x)$ non può essere $+infinity$.]
-
-Per una funzione $f : A -> RR$ monotona su un semintorno bucato $U without {x_0} subset.eq A$ (dove $U$ è un intorno laterale di $x_0 in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con uno degli estremi $sup$ o $inf$:
-- *da sinistra o a $+infinity$ ($x -> x_0^-$ oppure $x -> +infinity$):* vale $sup_(x in U without {x_0}) f(x)$ se $f$ è crescente, e $inf_(x in U without {x_0}) f(x)$ se $f$ è decrescente;
-- *da destra o a $-infinity$ ($x -> x_0^+$ oppure $x -> -infinity$):* vale $inf_(x in U without {x_0}) f(x)$ se $f$ è crescente, e $sup_(x in U without {x_0}) f(x)$ se $f$ è decrescente.
-
-Inoltre, passando al limite, le disuguaglianze deboli restano valide ma le disuguaglianze strette possono indebolirsi nell'uguaglianza, e i valori all'interno dell'intervallo vincolano i possibili limiti infiniti agli estremi.
-
-*Corollario (Limite di funzione monotona da una sola successione).* _Se $f$ è monotona in un intorno laterale di $xbar$ ed esiste una successione $(x_n)$ convergente a $xbar$ da quel lato ($x_n != xbar$) tale che $lim_(n -> +infinity) f(x_n) = ell in Rbar$, allora $lim_(x -> xbar^plus.minus) f(x) = ell$._ _(Infatti il limite laterale di $f$ esiste a priori per monotonia, e per il teorema ponte deve coincidere con il limite lungo $(x_n)$.)_
-
-#dimostrazione(titolo: "Dimostrazione e controesempi")[
-  1. *Funzione crescente su $(0, 1]$:* poiché $f$ è crescente, esiste certamente $lim_(x -> 1^-) f(x) in Rbar$; inoltre per ogni $x in (0, 1)$ vale la maggiorazione $f(x) <= f(1)$. Passando al limite per $x -> 1^-$ (corollario della permanenza del segno / confronto) si ottiene:
-     $
-       lim_(x -> 1^-) f(x) <= f(1).
-     $
-     L'eventuale disuguaglianza stretta $<$ è *falsa* in generale: ad esempio per $f(x) = x$ (crescente e continua su $(0, 1]$) vale $lim_(x -> 1^-) x = 1 = f(1)$.
-
-  2. *Controesempio con stretta decrescenza e positività su $(0, 1)$:* la funzione $f(x) = 1 - x$ è strettamente decrescente e strettamente positiva ($1 - x > 0$) per ogni $x in (0, 1)$, ma
-     $
-       lim_(x -> 1^-) (1 - x) = 0,
-     $
-     quindi il limite non è strettamente positivo.
-
-  3. *Funzione crescente su $(3, 5)$ ed estremo sinistro:* essendo $f$ crescente su $(3, 5)$, esiste certamente $ell = lim_(x -> 3^+) f(x) in Rbar$. Fissato ad esempio $x_0 = 4 in (3, 5)$, per ogni $x in (3, 4)$ risulta $f(x) <= f(4)$. Passando al limite per $x -> 3^+$ segue:
-     $
-       lim_(x -> 3^+) f(x) <= f(4) in RR,
-     $
-     dunque $lim_(x -> 3^+) f(x)$ non può in alcun caso valere $+infinity$.
+#esempio(titolo: [Esempio svolto (Criterio della radice)])[
+  Calcoliamo $display(lim_(n -> +infinity) (n / (2n + 1))^n)$. Essendo $a_n >= 0$, la radice $n$-esima elimina subito l'esponente:
+  $
+    root(n, a_n) = n / (2n + 1) --> 1/2 < 1 quad (n -> +infinity),
+  $
+  dunque per il criterio della radice $lim_(n -> +infinity) (n / (2n + 1))^n = 0$.
 ]
-#tag-esame[Esami 2015/16 · 2017/18]
 
 === Il numero $e$ e Gerarchie degli infiniti
 La successione $a_n = (1 + 1/n)^n$ è strettamente crescente e limitata superiormente (compresa tra $2$ e $3$), quindi per il teorema sulle successioni monotone converge a un limite finito, il *numero di Nepero* $e$:
@@ -692,6 +640,72 @@ Dal confronto tra crescita logaritmica, polinomiale, esponenziale e fattoriale d
     $
       (log_a x)^p << x^q << c^x << x^x quad (a > 1, space p > 0, space q > 0, space c > 1).
     $
+]
+
+=== Teorema ponte e funzioni periodiche
+
+Il risultato seguente crea il ponte fondamentale fra limiti di funzioni reali e limiti di successioni: in positivo è raramente comodo perché richiede la verifica su *tutte* le successioni convergenti a $xbar$, ma in negativo è lo strumento canonico per provare che un limite non esiste.
+
+*Teorema 1.7.1 (Limite sequenziale — Ponte tra funzioni e successioni).* Sia $f : A -> RR$ e $xbar in Rbar$ punto di accumulazione di $A$. Allora:
+$
+  lim_(x -> xbar) f(x) = ell <==> forall (x_n) subset.eq A without {xbar} " con " x_n -> xbar " si ha " f(x_n) -> ell.
+$
+_(Utilizzo in negativo: se si individuano due successioni $x_n -> xbar$ e $y_n -> xbar$ tali che $f(x_n)$ e $f(y_n)$ tendono a limiti diversi, oppure una successione per cui $f(x_n)$ non ha limite, allora $lim_(x -> xbar) f(x)$ non esiste.)_
+
+#domanda-esame(numero: 4)[Fornire la definizione di funzione periodica $g : RR -> RR$ e dimostrare che per una funzione periodica non costante (es. la mantissa $M(x)$ o $M(2x)$) non esiste $lim_(x -> +infinity) g(x)$.]
+
+*Definizione 1.7.2 (Funzione periodica) e non esistenza del limite.* Una funzione $g : RR -> RR$ si dice *periodica* di periodo $T > 0$ se $g(x + T) = g(x)$ per ogni $x in RR$ (da cui per induzione $g(x + n T) = g(x)$ per ogni $n in NN$). \
+*Proposizione:* Se $g : RR -> RR$ è periodica di periodo $T > 0$ e #ipotesi[non costante] su $RR$, allora $lim_(x -> +infinity) g(x)$ *non esiste*.
+
+#dimostrazione(titolo: "Dimostrazione", tag: [Esame 22/01/2025])[
+  1. *Scelta di due valori distinti:* poiché $g$ non è costante su $RR$, esistono due punti $x_1, x_2 in RR$ tali che $g(x_1) != g(x_2)$.
+
+  2. *Costruzione delle due successioni:* definiamo $a_n = x_1 + n T$ e $b_n = x_2 + n T$. Per $n -> +infinity$ entrambe divergono a $+infinity$, ma per periodicità risultano costanti con valori distinti:
+     $
+       g(a_n) = g(x_1) quad "e" quad g(b_n) = g(x_2) quad forall n in NN.
+     $
+
+  3. *Conclusione sequenziale:* passando al limite sulle due successioni si ottiene
+     $
+       lim_(n -> +infinity) g(a_n) = g(x_1) != g(x_2) = lim_(n -> +infinity) g(b_n),
+     $
+     dunque per il Teorema 1.7.1 il limite $lim_(x -> +infinity) g(x)$ non esiste. _(Per la mantissa $M(alpha x)$ con $alpha > 0$ di periodo $T = 1/alpha$, basta scegliere $x_1 = 0$ e $x_2 = 1/(2 alpha)$, ottenendo $M(0) = 0 != 1/2 = M(1/2)$.)_
+]
+
+=== Limiti laterali di funzioni monotone
+
+Per una funzione $f : A -> RR$ monotona su un semintorno bucato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con uno degli estremi $sup$ o $inf$:
+- *da sinistra o a $+infinity$ ($x -> xbar^-$ oppure $x -> +infinity$):* vale $sup_(x in U without {xbar}) f(x)$ se $f$ è crescente, e $inf_(x in U without {xbar}) f(x)$ se $f$ è decrescente;
+- *da destra o a $-infinity$ ($x -> xbar^+$ oppure $x -> -infinity$):* vale $inf_(x in U without {xbar}) f(x)$ se $f$ è crescente, e $sup_(x in U without {xbar}) f(x)$ se $f$ è decrescente.
+
+In particolare, per una funzione monotona su un intervallo $(a, b)$, in ogni punto interno $xbar in (a, b)$ esistono *finiti* sia il limite sinistro $f(xbar^-)$ sia il limite destro $f(xbar^+)$, e vale:
+$
+  f(xbar^-) <= f(xbar) <= f(xbar^+) quad ("se " f " è crescente; versi opposti " f(xbar^-) >= f(xbar) >= f(xbar^+) " se " f " è decrescente").
+$
+Una funzione monotona *non può quindi oscillare* né avere discontinuità di seconda specie interne, ma solo al più salti dove $f(xbar^-) != f(xbar^+)$ (in quantità al più numerabile). Agli estremi $a^+$ e $b^-$ esistono sempre i limiti in $Rbar$, finiti se e solo se $f$ è limitata su $(a, b)$.
+
+*Corollario (Limite di funzione monotona da una sola successione).* _Se $f$ è monotona in un intorno laterale di $xbar$ ed esiste una successione $(x_n)$ convergente a $xbar$ da quel lato ($x_n != xbar$) tale che $lim_(n -> +infinity) f(x_n) = ell in Rbar$, allora $lim_(x -> xbar^plus.minus) f(x) = ell$._ _(Infatti il limite laterale di $f$ esiste a priori per monotonia, e per il teorema ponte deve coincidere con il limite lungo $(x_n)$.)_
+
+#domanda-esame(numero: 5)[Dimostrare che se $f$ è crescente su $(0, 1]$, allora $lim_(x -> 1^-) f(x) <= f(1)$, e mostrare che la disuguaglianza stretta $<$ è falsa in generale. Esibire poi un controesempio a «$f$ strettamente decrescente e positiva su $(0, 1) ==> lim_(x -> 1^-) f(x) > 0$» e dimostrare che se $f$ è crescente su $(3, 5)$, allora $lim_(x -> 3^+) f(x)$ non può essere $+infinity$.]
+
+#dimostrazione(titolo: "Dimostrazione e controesempi", tag: [Esami 2015/16 · 2017/18])[
+  1. *Funzione crescente su $(0, 1]$:* poiché $f$ è crescente, esiste certamente $lim_(x -> 1^-) f(x) in Rbar$; inoltre per ogni $x in (0, 1)$ vale la maggiorazione $f(x) <= f(1)$. Passando al limite per $x -> 1^-$ (corollario della permanenza del segno / confronto) si ottiene:
+     $
+       lim_(x -> 1^-) f(x) <= f(1).
+     $
+     L'eventuale disuguaglianza stretta $<$ è *falsa* in generale: ad esempio per $f(x) = x$ (crescente e continua su $(0, 1]$) vale $lim_(x -> 1^-) x = 1 = f(1)$.
+
+  2. *Controesempio con stretta decrescenza e positività su $(0, 1)$:* la funzione $f(x) = 1 - x$ è strettamente decrescente e strettamente positiva ($1 - x > 0$) per ogni $x in (0, 1)$, ma
+     $
+       lim_(x -> 1^-) (1 - x) = 0,
+     $
+     quindi il limite non è strettamente positivo.
+
+  3. *Funzione crescente su $(3, 5)$ ed estremo sinistro:* essendo $f$ crescente su $(3, 5)$, esiste certamente $ell = lim_(x -> 3^+) f(x) in Rbar$. Fissato ad esempio $x_0 = 4 in (3, 5)$, per ogni $x in (3, 4)$ risulta $f(x) <= f(4)$. Passando al limite per $x -> 3^+$ segue:
+     $
+       lim_(x -> 3^+) f(x) <= f(4) in RR,
+     $
+     dunque $lim_(x -> 3^+) f(x)$ non può in alcun caso valere $+infinity$.
 ]
 
 // ============================================================
@@ -742,6 +756,11 @@ Dalla gerarchia tra esponenziali, potenze e logaritmi (unita all'identità $A^B 
 $
   lim_(x -> -infinity) |x|^alpha a^x = 0, quad quad lim_(x -> 0^+) x^alpha log_a x = 0.
 $
+
+#esempio(titolo: "Esempi rapidi con i limiti notevoli")[
+  1. $display(lim_(x -> +infinity) (1 + 2/x)^x = e^2)$ (direttamente dalla formula $(1 + k/x)^x -> e^k$ con $k = 2$).
+  2. $display(lim_(x -> 0) frac(sin(3x), log(1 + 2x)) = lim_(x -> 0) frac(sin(3x), 3x) dot frac(2x, log(1 + 2x)) dot 3/2 = 1 dot 1 dot 3/2 = 3/2)$.
+]
 
 // ============================================================
 == Simboli di Landau, Ordini e Parte Principale
@@ -818,13 +837,12 @@ $
      $
        lim_(x -> +infinity) (e^x + o(e^x)) / (e^(2x) + o(e^(2x))) = lim_(x -> +infinity) e^x / e^(2x) = lim_(x -> +infinity) 1 / e^x = 0.
      $
-  2. Determiniamo ordine e parte principale per $x -> 0$ di $f(x) = sin(2x) - 2x + x^2$: poiché $sin(2x) = 2x - 4/3 x^3 + o(x^3)$, i termini di primo grado $2x$ si cancellano lasciando $f(x) = x^2 + o(x^2)$. Pertanto $f$ è un infinitesimo di ordine $alpha = 2$ con parte principale $p(x) = x^2$.
+  2. Determiniamo ordine e parte principale per $x -> 0$ di $f(x) = 1 - cos x + x^3$: dal limite notevole $1 - cos x = x^2 / 2 + o(x^2)$ e dal fatto che $x^3 = o(x^2)$, segue $f(x) = x^2 / 2 + o(x^2)$. Pertanto $f$ è un infinitesimo di ordine $alpha = 2$ con parte principale $p(x) = x^2 / 2$.
 ]
 
-#nota-attenzione(titolo: "Attenzione — P.E.T.T. nelle somme vs prodotti")[
+#nota-attenzione(titolo: "Attenzione — P.E.T.T. nelle somme vs prodotti", tag: [Feedback 13/06/2025])[
   Il P.E.T.T. si applica ai singoli *addendi* rispetto alla parte dominante della somma ($x + log x = x + o(x)$ per $x -> +infinity$), *mai nei prodotti* ($lim (x log x)/x = lim log x = +infinity != 1$), e *non* può essere applicato sostituendo separatamente i termini di una somma in cui i termini dominanti si cancellano ($f tilde f_1, g tilde g_1$ non implica $f + g tilde f_1 + g_1$).
 ]
-#tag-esame[Feedback 13/06/2025]
 
 Vale la pena chiarire perché l'uso ingenuo dell'equivalenza asintotica $tilde$ dentro una differenza porti a errori fatali nei limiti. Si consideri ad esempio il limite per $x -> 0$:
 $
@@ -832,7 +850,7 @@ $
 $
 Sostituendo meccanicamente $e^x - 1 tilde x$, si otterrebbe $(x - x)/x^2 = 0$, perdendo il termine quadratico reale $x^2 / 2$.
 
-Scrivere invece correttamente $e^x - 1 = x + o(x)$ produce il rapporto $o(x) / x^2$, che è indeterminato e segnala subito che l'arresto al primo ordine non è sufficiente. Scendendo allora al secondo ordine $e^x = 1 + x + x^2/2 + o(x^2)$ si ricava il risultato corretto $1/2$: il simbolo $o$-piccolo funge così da «spia automatica» della precisione raggiunta.
+Scrivere invece correttamente $e^x - 1 = x + o(x)$ produce il rapporto $o(x) / x^2$, che è indeterminato e segnala subito che l'arresto al primo ordine non è sufficiente. Sviluppando al secondo ordine $e^x = 1 + x + x^2/2 + o(x^2)$ _(anticipando la formula di Taylor del Cap. 3)_ si ricava il risultato corretto $1/2$: l'$o$-piccolo impedisce di perdere termini significativi dopo una cancellazione.
 
 === Proprietà degli $o$-piccoli e somma di infinitesimi
 
@@ -846,7 +864,7 @@ $
 $
 sono entrambe infinitesime di ordine $1$ (risultando $f(x)/x -> 1$ e $g(x)/x -> -1$), ma la loro somma è $(f + g)(x) = 2x^2$, che ha ordine $2 != 1$.
 
-#dimostrazione(titolo: "Dimostrazione delle due proprietà con gli o-piccoli")[
+#dimostrazione(titolo: "Dimostrazione delle due proprietà con gli o-piccoli", tag: [Esami 2016/17 · 2020/21 · 2021/22])[
   1. *Scala delle potenze ($o(x^k) ==> o(x^(k+1))$ per $x -> +infinity$):* per ipotesi vale
      $
        lim_(x -> +infinity) f(x) / x^k = 0.
@@ -868,7 +886,6 @@ sono entrambe infinitesime di ordine $1$ (risultando $f(x)/x -> 1$ e $g(x)/x -> 
 
   Entrambe le proprietà sugli ordini all'infinito restano così dimostrate.
 ]
-#tag-esame[Esami 2016/17 · 2020/21 · 2021/22]
 
 // ============================================================
 == Asintoti
@@ -897,7 +914,11 @@ Sia $f : A -> RR$:
   $
     q_+ = lim_(x -> +infinity) (sqrt(x^2 + 2x) - x) = lim_(x -> +infinity) (2x) / (sqrt(x^2 + 2x) + x) = 1.
   $
-  Dunque per $x -> +infinity$ il grafico ha asintoto obliquo $y = x + 1$. Per $x -> -infinity$, poiché $|x| = -x$, si ha invece $m_- = -1$ e $q_- = -1$, con asintoto obliquo distinto $y = -x - 1$.
+  Dunque per $x -> +infinity$ il grafico ha asintoto obliquo $y = x + 1$. Per $x -> -infinity$, poiché $sqrt(x^2) = |x| = -x$, si ha $m_- = lim_(x -> -infinity) (-x sqrt(1 + 2/x)) / x = -1$ e razionalizzando:
+  $
+    q_- = lim_(x -> -infinity) (sqrt(x^2 + 2x) + x) = lim_(x -> -infinity) (2x) / (sqrt(x^2 + 2x) - x) = lim_(x -> -infinity) (2x) / (-x sqrt(1 + 2/x) - x) = -1,
+  $
+  con asintoto obliquo distinto $y = -x - 1$.
 ]
 
 // ============================================================
@@ -964,7 +985,7 @@ In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due 
 
 === Continuità su intervalli e funzioni continue a tratti
 Una funzione $f : A -> RR$ si dice *continua su $A$* se è continua in ogni punto di $A$.
-In particolare, una funzione definita su un intervallo $I$ è *continua a tratti* su $I$ se è continua ovunque tranne al più in un numero finito (o localmente finito) di punti in cui ammette limiti destro e sinistro finiti (discontinuità a salto o eliminabili).
+In particolare, una funzione definita su un intervallo $I$ è *continua a tratti* su $I$ se è continua ovunque tranne al più in un insieme finito o *localmente finito* di punti (cioè tale che ogni intervallo chiuso e limitato $[a, b]$ ne contenga solo un numero finito, come $ZZ$) in cui ammette limiti destro e sinistro finiti (discontinuità a salto o eliminabili).
 
 === Esempio guidato: prolungamento continuo con parametri
 
@@ -972,7 +993,7 @@ Negli esercizi sulle singolarità eliminabili si chiede spesso di determinare un
 $
   f(x) = frac(e^(a x) - 1 - b x, x^2) quad (a, b in RR).
 $
-Sviluppando l'esponenziale per $x -> 0$ al secondo ordine $e^(a x) = 1 + a x + (a^2 / 2) x^2 + o(x^2)$, il numeratore diventa:
+Sviluppando l'esponenziale per $x -> 0$ al secondo ordine $e^(a x) = 1 + a x + (a^2 / 2) x^2 + o(x^2)$ _(anticipando la formula di Taylor del Cap. 3)_, il numeratore diventa:
 $
   e^(a x) - 1 - b x = (a - b) x + a^2 / 2 x^2 + o(x^2).
 $
@@ -1009,7 +1030,7 @@ La dimostrazione per bisezione non è soltanto teorica, ma fornisce anche un alg
 
 Negli esercizi d'esame, il Teorema degli zeri si applica spesso anche su intervalli *illimitati* come $RR$ o $(0, +infinity)$: se $f : RR -> RR$ è continua e soddisfa $lim_(x -> -infinity) f(x) < 0$ e $lim_(x -> +infinity) f(x) > 0$, esistono due numeri reali $a < b$ tali che $f(a) < 0$ e $f(b) > 0$, sicché il teorema applicato a $[a, b]$ assicura almeno uno zero su $RR$.
 
-Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo (ad es. $f'(x) > 0$ ovunque), che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) e $f'(x) = e^x + 1 > 0$, sicché lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
+Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo, che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) ed è somma di due funzioni strettamente crescenti ($e^x$ e $x$), sicché è strettamente crescente e lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
 
 #dimostrazione(titolo: "Dimostrazione (metodo di bisezione)")[
   Supponiamo $f(a) < 0$ e $f(b) > 0$ (il caso opposto segue applicando il ragionamento a $-f$), e poniamo $a_0 = a$, $b_0 = b$.
@@ -1065,7 +1086,7 @@ Il Teorema dei valori intermedi generalizza immediatamente il risultato dagli ze
 
 === Teorema di Weierstrass e Limitatezza locale
 
-Mentre il Teorema dei valori intermedi assicura che l'immagine $f(I)$ è un intervallo (senza buchi), il Teorema di Weierstrass garantisce che su un intervallo *chiuso e limitato* l'immagine abbia anche un punto minimo e un punto massimo effettivamente raggiunti dalla funzione, cioè sia un intervallo chiuso $[m, M]$.
+In $RR$ un sottoinsieme *chiuso e limitato* si dice *compatto* (Teorema di Heine-Borel; il prototipo è l'intervallo $[a, b]$). Mentre il Teorema dei valori intermedi assicura che l'immagine $f(I)$ è un intervallo (senza buchi), il Teorema di Weierstrass garantisce che su un compatto $[a, b]$ l'immagine abbia anche un punto minimo e un punto massimo effettivamente raggiunti dalla funzione, cioè sia un intervallo chiuso $[m, M]$.
 
 #domanda-esame(numero: 11)[Enunciare e dimostrare il Teorema di Weierstrass e mostrare con controesempi l'essenzialità di ciascuna ipotesi.]
 
