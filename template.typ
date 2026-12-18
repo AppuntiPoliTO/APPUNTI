@@ -331,7 +331,7 @@
       #text(size: 10.5pt, weight: "bold", fill: black)[Guida alla lettura e convenzioni del corso]
       #v(0.25em)
       #set text(size: 9pt)
-      Questo volume raccoglie in forma compatta il *Modulo di Macchine Elettriche*: dalle slide e dalle lezioni del corso, con i quiz d'esame (risposta giusta in fondo a ogni parte) e un esercizio d'esame risolto per gli argomenti degli esercizi: trasformatore, macchina in corrente continua con il riscaldamento, macchina asincrona. La prova scritta ha 4 domande a risposta multipla e 2 esercizi.
+      Questo volume raccoglie in forma compatta il *Modulo di Macchine Elettriche*: dalle slide e dalle lezioni del corso, con i quiz d'esame (risposta giusta indicata inline dopo →) e un esercizio d'esame risolto per gli argomenti degli esercizi: trasformatore, macchina in corrente continua con il riscaldamento, macchina asincrona. La prova scritta ha 4 domande a risposta multipla e 2 esercizi.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un risultato.
       - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota_; #swatch(c-teorema, [*ardesia*]) = _Procedura_; #swatch(c-primario, [*blu scuro*]) = _Esempio d'esame_ e _Quiz d'esame_; #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_.
