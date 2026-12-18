@@ -387,8 +387,7 @@
     },
   )
 
-  set text(size: 11pt, lang: "it", region: "IT", fill: black
-)}
+  set text(size: 11pt, lang: "it", region: "IT", fill: black)
   set par(justify: true, leading: 0.66em)
   set list(spacing: 0.6em, indent: 0.4em)
   set enum(spacing: 0.6em, indent: 0.4em)
