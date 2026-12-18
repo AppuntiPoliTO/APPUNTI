@@ -122,7 +122,7 @@ $
 $
 Se i due limiti laterali esistono ma sono diversi, il limite globale non esiste.
 
-Prima di imparare a calcolare i limiti, occorrono tre proprietà strutturali generali: l'unicità (il risultato di un limite non può essere ambiguo), la limitatezza locale (una funzione che converge a un numero finito non può «esplodere» vicino a $xbar$) e la permanenza del segno (il segno stretto del limite si trasmette ai valori della funzione in un intorno forato).
+Prima di imparare a calcolare i limiti, occorrono tre proprietà strutturali generali: l'unicità (il risultato di un limite non può essere ambiguo), la limitatezza locale (una funzione che converge a un numero finito non può diventare illimitata vicino a $xbar$) e la permanenza del segno (il segno stretto del limite si trasmette ai valori della funzione in un intorno forato).
 
 *Teorema 1.2.1 (Unicità del limite).* Sia $f : A -> RR$, e sia $xbar in Rbar$ un punto di accumulazione di $A = dom f$. Se esiste $lim_(x -> xbar) f(x) = ell in Rbar$, allora $ell$ è unico.
 
@@ -192,7 +192,7 @@ Un errore concettuale frequente consiste nel pensare che la permanenza del segno
 == Continuità in un punto
 // ============================================================
 
-Mentre il limite analizza solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xbar$ e che non presenti strappi tra i valori circostanti e $f(xbar)$.
+Mentre il limite analizza solo i punti *vicini* a $xbar$, la continuità richiede che la funzione sia definita *nel* punto $xbar$ e che non presenti discontinuità tra i valori circostanti e $f(xbar)$.
 
 *Definizione 1.3.1 (Continuità in $xbar$).* Sia $f : A -> RR$ e sia #ipotesi[$xbar in A = dom f$]. Diciamo che $f$ è *continua* in $xbar$ se:
 $
@@ -241,7 +241,7 @@ Per mostrare che la condizione $f(a) = 0$ vale in generale, si combinano la cont
 == Algebra dei limiti (schema rapido)
 // ============================================================
 
-Quando due funzioni tendono entrambe a limiti noti, ci si chiede se si possa calcolare il limite della loro somma, prodotto o quoziente combinando direttamente i due limiti. La risposta è positiva ogni volta che l'operazione su $Rbar$ è ben definita; nei pochi casi in cui i contributi si «scontrano» (le *forme indeterminate*), il risultato dipende dal comportamento fine delle singole funzioni.
+Quando due funzioni tendono entrambe a limiti noti, ci si chiede se si possa calcolare il limite della loro somma, prodotto o quoziente combinando direttamente i due limiti. La risposta è positiva ogni volta che l'operazione su $Rbar$ è ben definita; nei pochi casi in cui i contributi competono o si compensano (le *forme indeterminate*), il risultato dipende dal comportamento fine delle singole funzioni.
 
 Siano $f, g$ definite su un dominio comune $A = dom f inter dom g$ e $xbar in Rbar$ punto di accumulazione di $A$. Se #ipotesi[esistono entrambi i limiti]
 $
@@ -292,7 +292,7 @@ Ancora più istruttive sono le tre forme indeterminate esponenziali: riscrivendo
 - in $1^infinity$ si ha $f(x) -> 1$ (quindi $log f(x) -> 0$) e $g(x) -> plus.minus infinity$: confrontando $(1 + 1/x)^x -> e$, $(1 + 1/x)^(x^2) -> +infinity$ e $(1 + 1/x^2)^x -> 1$ per $x -> +infinity$, l'esito dipende dall'equilibrio tra base ed esponente;
 - in $0^0$ si ha $f(x) -> 0^+$ ($log f(x) -> -infinity$) e $g(x) -> 0$; in $infinity^0$ si ha $f(x) -> +infinity$ ($log f(x) -> +infinity$) e $g(x) -> 0$.
 
-Al contrario, espressioni come $0^(+infinity) = 0$ (la base piccola viene elevata a potenza enorme) oppure $(+infinity)^(+infinity) = +infinity$ o $(1/2)^(+infinity) = 0$ *non* sono forme indeterminate perché i due contributi spingono nello stesso verso. Prima di avviare qualsiasi scomposizione o sviluppo asintotico, il primo passo è dunque sempre verificare se si tratti di una forma determinata oppure indeterminata.
+Al contrario, espressioni come $0^(+infinity) = 0$ (la base piccola viene elevata a potenza enorme) oppure $(+infinity)^(+infinity) = +infinity$ o $(1/2)^(+infinity) = 0$ *non* sono forme indeterminate perché i due contributi agiscono nella stessa direzione. Prima di avviare qualsiasi scomposizione o sviluppo asintotico, il primo passo è dunque sempre verificare se si tratti di una forma determinata oppure indeterminata.
 
 // ============================================================
 == Limite di funzione composta e funzioni $f(x)^(g(x))$
@@ -401,7 +401,7 @@ allora $ell_1 <= ell_2$.
   ]
 ]
 
-*Caso infinito:* se $f(x) >= g(x)$ in un intorno forato di $xbar$ e $lim_(x -> xbar) g(x) = +infinity$, allora anche $f$ viene spinta verso l'alto e si ha $lim_(x -> xbar) f(x) = +infinity$. Analogamente, se $f(x) <= g(x)$ e $lim_(x -> xbar) g(x) = -infinity$, allora $lim_(x -> xbar) f(x) = -infinity$. In questo caso basta dunque una sola disuguaglianza.
+*Caso infinito:* se $f(x) >= g(x)$ in un intorno forato di $xbar$ e $lim_(x -> xbar) g(x) = +infinity$, allora anche $f$ diverge a $+infinity$, cioè $lim_(x -> xbar) f(x) = +infinity$. Analogamente, se $f(x) <= g(x)$ e $lim_(x -> xbar) g(x) = -infinity$, allora $lim_(x -> xbar) f(x) = -infinity$. In questo caso basta dunque una sola disuguaglianza.
 
 === Secondo teorema del confronto (dei due carabinieri)
 
@@ -450,7 +450,7 @@ $
 
 Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali del corso, seguiamo passo dopo passo come si costruiscono le maggiorazioni dall'alto e dal basso:
 
-1. *Prodotto infinitesima per limitata ($lim_(x -> 0) x sin(1/x) = 0$):* per $x -> 0$ il fattore $sin(1/x)$ oscilla infinitamente tra $-1$ e $1$ e quindi *non* ammette limite, quindi l'algebra dei limiti non è applicabile. Tuttavia per ogni $x != 0$ vale $-1 <= sin(1/x) <= 1$; moltiplicando per $|x| > 0$ otteniamo la catena esplicita di disuguaglianze:
+1. *Prodotto infinitesima per limitata ($lim_(x -> 0) x sin(1/x) = 0$):* per $x -> 0$ il fattore $sin(1/x)$ oscilla infinitamente tra $-1$ e $1$ e quindi *non* ammette limite; perciò l'algebra dei limiti non è applicabile. Tuttavia per ogni $x != 0$ vale $-1 <= sin(1/x) <= 1$; moltiplicando per $|x| > 0$ otteniamo la catena esplicita di disuguaglianze:
    $
      -|x| <= x sin(1/x) <= |x| quad (forall x in RR without {0}).
    $
@@ -835,8 +835,8 @@ Sia $A$ il dominio comune alle funzioni considerate e ai loro reciproci, e sia $
 #domanda-esame(numero: 6, tag: [Esame 07/02/2025])[Definire cosa si intende per ordine di infinitesimo (o di infinito) e parte principale di una funzione $f$ rispetto a una funzione campione $g$ per $x -> xbar$.]
 
 Per misurare quantitativamente l'ordine rispetto a una scala fissa scegliamo una funzione campione $g(x)$ dipendente dal punto limite $xbar$:
-1. per $xbar in RR$: infinitesimo campione $g(x) = |x - xbar|$ (oppure $x - xbar$ quando $alpha in NN_+$), infinito campione $g(x) = 1 / |x - xbar|$;
-2. per $xbar = plus.minus infinity$: infinitesimo campione $g(x) = 1 / |x|$, infinito campione $g(x) = |x|$.
+1. per $xbar in RR$: infinitesimo campione $g(x) = abs(x - xbar)$ (oppure $x - xbar$ quando $alpha in NN_+$), infinito campione $g(x) = 1 / abs(x - xbar)$;
+2. per $xbar = plus.minus infinity$: infinitesimo campione $g(x) = 1 / abs(x)$, infinito campione $g(x) = abs(x)$.
 
 *Definizione 1.9.1 (Ordine e parte principale).* Siano $f, g in o(1)$ per $x -> xbar$ (oppure entrambe infinite per $x -> xbar$), con $g(x) > 0$ in un intorno forato di $xbar$ quando $alpha in.not ZZ$. Se esiste $alpha > 0$ tale che:
 $
@@ -1056,7 +1056,7 @@ La dimostrazione per bisezione non è soltanto teorica, ma fornisce anche un alg
 
 Negli esercizi d'esame, il Teorema degli zeri si applica spesso anche su intervalli *illimitati* come $RR$ o $(0, +infinity)$: se $f : RR -> RR$ è continua e soddisfa $lim_(x -> -infinity) f(x) < 0$ e $lim_(x -> +infinity) f(x) > 0$, esistono due numeri reali $a < b$ tali che $f(a) < 0$ e $f(b) > 0$, quindi il teorema applicato a $[a, b]$ assicura almeno uno zero su $RR$.
 
-Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo, che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) ed è somma di due funzioni strettamente crescenti ($e^x$ e $x$), quindi è strettamente crescente e lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
+Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$ sull'intervallo, che implica l'iniettività. Ad esempio, $f(x) = e^x + x$ è continua su $RR$ con limiti $minus.plus infinity$ agli estremi (quindi ammette uno zero) ed è somma di due funzioni strettamente crescenti ($e^x$ e $x$); perciò è strettamente crescente e lo zero $c in (-1, 0)$ è *unico*. *(Corollario di intersezione: se $f, g$ sono continue su $[a, b]$ con $f(a) < g(a)$ e $f(b) > g(b)$, applicando il Teorema 1.11.1 a $h = f - g$ si ottiene almeno un punto $c in (a, b)$ tale che $f(c) = g(c)$.)*
 
 #dimostrazione(titolo: "Dimostrazione (metodo di bisezione)")[
   Supponiamo $f(a) < 0$ e $f(b) > 0$ (il caso opposto segue applicando il ragionamento a $-f$), e poniamo $a_0 = a$, $b_0 = b$.
@@ -1086,7 +1086,7 @@ Per dimostrarne poi l'*unicità*, basta verificare la *stretta monotonia* di $f$
   Infine $c != a$ e $c != b$ poiché $f(a) < 0$ e $f(b) > 0$, dunque $c in (a, b)$ ed è lo zero cercato.
 ]
 
-Il Teorema dei valori intermedi generalizza immediatamente il risultato dagli zeri a qualsiasi livello intermedio $y_0$: graficamente significa che una funzione continua trasforma intervalli in intervalli, senza mai «saltare» alcuna quota compresa tra i valori assunti.
+Il Teorema dei valori intermedi generalizza immediatamente il risultato dagli zeri a qualsiasi livello intermedio $y_0$: graficamente significa che una funzione continua trasforma intervalli in intervalli, senza mai omettere alcun valore intermedio tra quelli assunti.
 
 #domanda-esame(numero: 10, tag: [Esami 2021/22 · 2022/23])[Enunciare il Teorema dei valori intermedi e giustificarne il legame con il Teorema degli zeri e con la trasformazione di intervalli.]
 
@@ -1200,4 +1200,4 @@ Come esempio tipico d'esame in cui questi risultati garantiscono l'esistenza del
 $
   lim_(x -> -infinity) (x + e^x) = -infinity, quad quad lim_(x -> +infinity) (x + e^x) = +infinity,
 $
-quindi per il Teorema dei valori intermedi l'immagine coincide con l'intero asse reale $f(RR) = RR$. Esiste quindi una funzione inversa globale $f^(-1) : RR -> RR$, anch'essa continua e strettamente crescente su tutto $RR$, pur non potendo risolvere algebricamente l'equazione $x + e^x = y$ rispetto a $x$. (Nel Cap. 2 impareremo anche a calcolarne la derivata puntuale senza conoscerne la formula esplicita!)
+quindi per il Teorema dei valori intermedi l'immagine coincide con l'intero asse reale $f(RR) = RR$. Esiste dunque una funzione inversa globale $f^(-1) : RR -> RR$, anch'essa continua e strettamente crescente su tutto $RR$, pur non potendo risolvere algebricamente l'equazione $x + e^x = y$ rispetto a $x$. (Nel Cap. 2 impareremo anche a calcolarne la derivata puntuale senza conoscerne la formula esplicita!)

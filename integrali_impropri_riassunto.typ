@@ -361,7 +361,7 @@ Quando l'intervallo di integrazione è *limitato* ma la funzione diventa *illimi
   Non si possono far tendere gli estremi insieme in modo simmetrico: $integral_(-1)^1 1/x dif x$ *non converge* perché $integral_(-1)^0 1/x dif x = -infinity$ e $integral_0^1 1/x dif x = +infinity$. Calcolare $lim_(t -> 0^+) (integral_(-1)^(-t) 1/x dif x + integral_t^1 1/x dif x) = 0$ (valore principale) *non* dimostra la convergenza dell'integrale improprio.
 ]
 
-*Perché le soglie si invertono tra prima e seconda specie?* Il grafico seguente mette a confronto le tre curve $1/x^(1/2)$, $1/x$ e $1/x^2$: vicino a $x = 0^+$ (seconda specie), $1/x^(1/2)$ è la curva più *bassa* (esplode più lentamente e racchiude area finita contro l'asintoto verticale!), mentre $1/x^2$ esplode più rapidamente; all'infinito (prima specie), invece, le posizioni si scambiano esattamente e $1/x^2$ decresce verso zero più rapidamente più velocemente.
+*Perché le soglie si invertono tra prima e seconda specie?* Il grafico seguente mette a confronto le tre curve $1/x^(1/2)$, $1/x$ e $1/x^2$: vicino a $x = 0^+$ (seconda specie), $1/x^(1/2)$ è la curva più *bassa* (diverge più lentamente e racchiude area finita contro l'asintoto verticale), mentre $1/x^2$ diverge più rapidamente; all'infinito (prima specie), invece, le posizioni si scambiano esattamente e $1/x^2$ decresce verso zero più rapidamente.
 
 #block(breakable: false)[
 #grid(
@@ -507,7 +507,7 @@ Per consolidare il metodo su situazioni più articolate delle prove scritte, seg
    Quando $t -> +infinity$, il termine finito $(cos(t^2))/t -> 0$, mentre l'integrale residuo converge *assolutamente* perché $abs((cos u)/u^(3/2)) <= 1/u^(3/2)$ con $3/2 > 1$: pertanto l'integrale $integral_1^(+infinity) sin(x^2) dif x$ *converge*!
 
 #mappa-decisionale("Sintesi parametrica per gli integrali impropri")[
-  1. *Individua tutti i punti impropri* (estremi $plus.minus infinity$ e punti in cui $|f|$ esplode) e spezza l'integrale se sono più d'uno.
+  1. *Individua tutti i punti impropri* (estremi $plus.minus infinity$ e punti in cui $f$ è illimitata) e spezza l'integrale se sono più d'uno.
   2. *Prima specie ($x -> plus.minus infinity$):* confronta con $1 / abs(x)^alpha$ (oppure $1 / (x log^alpha x)$) $==>$ *converge per $alpha > 1$*, diverge per $alpha <= 1$.
   3. *Seconda specie ($x -> x_0^plus.minus$):* confronta con $1 / abs(x - x_0)^alpha$ $==>$ *converge per $alpha < 1$*, diverge per $alpha >= 1$.
   4. *Segno variabile:* verifica $|f|$ (convergenza assoluta) oppure integra per parti (tipo Dirichlet).

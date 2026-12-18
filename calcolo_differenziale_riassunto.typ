@@ -36,7 +36,7 @@ rappresenta la *velocità media* nell'intervallo $[t_0, t]$, mentre il suo limit
 
 Da questa costruzione emerge perché la derivabilità sia una proprietà *locale* su un intorno intero di $x_0$: per ruotare la retta secante fino alla tangente occorre scegliere punti $x$ sia a destra sia a sinistra di $x_0$. Inoltre, la secante converge a una retta non verticale *solo* se $Delta y = f(x) - f(x_0)$ tende a $0$ almeno con la rapidità di $Delta x = x - x_0$.
 
-Questa osservazione anticipa l'implicazione tra derivabilità e continuità, chiarendo anche perché il viceversa sia falso: una curva continua può presentare uno «spigolo» (pendenze finite ma diverse a destra e sinistra, come $|x|$) oppure un tratto istantaneamente verticale (come $root(3, x)$), casi in cui la continuità sussiste ma manca un'unica retta tangente non verticale.
+Questa osservazione anticipa l'implicazione tra derivabilità e continuità, chiarendo anche perché il viceversa sia falso: una curva continua può presentare un punto angoloso (pendenze finite ma diverse a destra e sinistra, come $|x|$) oppure un tratto istantaneamente verticale (come $root(3, x)$), casi in cui la continuità sussiste ma manca un'unica retta tangente non verticale.
 
 === Definizione di differenziabilità e derivata
 
@@ -140,7 +140,7 @@ Un punto $x_0$ interno a $dom f$ in cui $f$ è #ipotesi[continua ma non derivabi
 
 #figrid(
   [
-    *1. Punto angoloso:* esistono i limiti destro e sinistro del rapporto incrementale ma risultano diversi ($f'_+(x_0) != f'_-(x_0)$), entrambi finiti oppure uno finito e l'altro infinito ($plus.minus infinity$). Geometricamente, arrivando da sinistra e da destra il grafico forma un vero «spigolo» con due semirette tangenti distinte. \
+    *1. Punto angoloso:* esistono i limiti destro e sinistro del rapporto incrementale ma risultano diversi ($f'_+(x_0) != f'_-(x_0)$), entrambi finiti oppure uno finito e l'altro infinito ($plus.minus infinity$). Geometricamente, arrivando da sinistra e da destra il grafico forma un angolo netto con due semirette tangenti distinte. \
     _Esempio:_ $f(x) = |x|$ in $x_0 = 0$, dove $f'_-(0) = -1 != 1 = f'_+(0)$.
   ],
   include "figs/calcolo_differenziale_riassunto/calcolo_differenziale_riassunto-fig02.typ",
@@ -482,7 +482,7 @@ $
   [g(b) - g(a)] f'(c) = [f(b) - f(a)] g'(c).
 $
 #dimostrazione(titolo: "Dimostrazione (Teorema 2.5.3)", breakable: false)[
-  Applichiamo il Teorema di Rolle alla funzione ausiliaria $h(x) = [g(b) - g(a)] f(x) - [f(b) - f(a)] g(x)$, continua su $[a, b]$ e derivabile su $(a, b)$. Poiché $h(a) = g(b) f(a) - f(b) g(a) = h(b)$, esiste $c in (a, b)$ tale che $h'(c) = 0$, ossia $[g(b) - g(a)] f'(c) = [f(b) - f(a)] g'(c)$. Se inoltre $g'(x) != 0$ su $(a, b)$, segue $g(b) != g(a)$ per Rolle e si può dividere ottenendo $(f(b) - f(a)) / (g(b) - g(a)) = f'(c) / g'(c)$.
+  Applichiamo il Teorema di Rolle alla funzione ausiliaria $h(x) = [g(b) - g(a)] f(x) - [f(b) - f(a)] g(x)$, continua su $[a, b]$ e derivabile su $(a, b)$. Poiché $h(a) = g(b) f(a) - f(b) g(a) = h(b)$, esiste $c in (a, b)$ tale che $h'(c) = 0$, ossia $[g(b) - g(a)] f'(c) = [f(b) - f(a)] g'(c)$. Se inoltre $g'(x) != 0$ su $(a, b)$, segue $g(b) != g(a)$ per Rolle e si può dividere ottenendo $(f(b) - f(a)) / (g(b) - g(a)) = (f'(c)) / (g'(c))$.
 ]
 
 === Conseguenze e applicazioni d'esame del Teorema di Lagrange
@@ -604,12 +604,12 @@ Come applicazione diretta di de l'Hôpital al rapporto incrementale $(f(x) - f(x
 *Proposizione 2.7.3 (Discontinuità di $f'$).* _Sia $f$ derivabile su un intorno completo $B(x_0)$. Se $f'$ è discontinua in $x_0$, allora almeno uno dei due limiti laterali $lim_(x -> x_0^-) f'(x)$ o $lim_(x -> x_0^+) f'(x)$ *non esiste* (esclusi anche $plus.minus infinity$)._
 
 #dimostrazione(titolo: "Dimostrazione", breakable: false)[
-  Se per assurdo esistessero entrambi i limiti laterali $ell_1, ell_2 in Rbar$, per il Teorema del tappabuchi i limiti sinistro e destro del rapporto incrementale in $x_0$ varrebbero rispettivamente $ell_1$ e $ell_2$. Poiché $f$ è *derivabile* in $x_0$, tali limiti devono essere finiti e coincidere con $f'(x_0) in RR$, da cui seguirebbe $ell_1 = ell_2 = f'(x_0)$, rendendo $f'$ continua in $x_0$: contraddizione.
+  Se per assurdo esistessero entrambi i limiti laterali $ell_-, ell_+ in Rbar$, per il teorema del tappabuchi i limiti sinistro e destro del rapporto incrementale in $x_0$ varrebbero rispettivamente $ell_-$ e $ell_+$. Poiché $f$ è *derivabile* in $x_0$, tali limiti devono essere finiti e coincidere con $f'(x_0) in RR$, da cui seguirebbe $ell_- = ell_+ = f'(x_0)$, rendendo $f'$ continua in $x_0$: contraddizione.
 ]
 
 #domanda-esame(numero: 22, tag: [Esame e Feedback 07/02/2025])[Data la funzione $f(x) = (e^x tan x) dot |x - pi|$, stabilire se $f$ è derivabile in $x_0 = pi$ e se $x_0 = pi$ è un punto di estremo locale (massimo o minimo), motivando rigorosamente la risposta.]
 
-Questo quesito d'esame mette alla prova sia il calcolo diretto del rapporto incrementale (o il corretto uso del Tappabuchi senza cadere nell'errore «$0^- != 0^+$») sia la definizione di estremo locale tramite studio del segno attorno a $x_0 = pi$.
+Questo quesito d'esame mette alla prova sia il calcolo diretto del rapporto incrementale (o il corretto uso del teorema del tappabuchi senza cadere nell'errore «$0^- != 0^+$») sia la definizione di estremo locale tramite studio del segno attorno a $x_0 = pi$.
 
 #dimostrazione(titolo: "Svolgimento rigoroso")[
   1. *Derivabilità in $x_0 = pi$:* poiché $cos pi = -1 != 0$, la funzione è definita e continua in un intorno di $pi$, con $f(pi) = 0$. Calcoliamo il rapporto incrementale per $x != pi$ distinguendo il lato destro e sinistro:

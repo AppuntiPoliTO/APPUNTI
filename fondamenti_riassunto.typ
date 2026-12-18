@@ -131,7 +131,7 @@ Per l'insieme vuoto si conviene $sup emptyset = -infinity$ e $inf emptyset = +in
   Poiché il quadrato di un dispari è dispari, tanto $p$ quanto $q$ risultano pari, contraddicendo l'ipotesi che $p$ e $q$ siano primi tra loro.
 ]
 
-La lacuna lasciata in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmato dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
+La lacuna lasciata in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmata dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
 
 #block(breakable: false)[
   *Assioma di Completezza (o di continuità) di $RR$.* _Siano $A, B subset.eq RR$ due sottoinsiemi non vuoti tali che $a <= b$ per ogni $a in A$ e ogni $b in B$. Allora esiste almeno un *elemento separatore* $c in RR$ tale che $a <= c <= b$ per ogni $a in A$ e ogni $b in B$._
@@ -302,7 +302,7 @@ Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi
           circle((k, 0), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, 1), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((-0.18, 1.06), box(fill: white, inset: (x: 1.5pt, y: 0.5pt), text(size: 7.5pt)[$1$]), anchor: "east")
+        content((-0.26, 1.04), box(fill: white, inset: (x: 1.5pt, y: 0.5pt), text(size: 7.5pt)[$1$]), anchor: "east")
       })
       #v(2pt)
       #text(size: 8.5pt)[*$M(x) = x - floor(x)$*]
@@ -364,7 +364,7 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
           text(fill: c-tabella-head-text, weight: "bold")[$g$ pari],
           text(fill: c-tabella-head-text, weight: "bold")[$g$ dispari],
         ),
-        [*$f$ pari*], [pari (anche per $g$ qualunque)], [pari (anche per $g$ qualunque)],
+        [*$f$ pari*], table.cell(colspan: 2, align: center)[pari (per qualunque $g$)],
         [*$f$ dispari*], [pari], [dispari],
       )
     ]

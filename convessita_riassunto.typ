@@ -101,7 +101,7 @@ Per capire subito se $Gamma(f)$ sta sopra o sotto la retta tangente in $x_0$, ba
   Restano così provati tutti e cinque i punti del criterio.
 ]
 
-Prima di passare alla definizione globale su un intervallo, ricordiamo il significato geometrico di Taylor: quando $f''(x_0) > 0$, la parabola di Taylor di grado $2$ volge la concavità verso l'alto e il grafico si adagia localmente al di sopra della retta tangente.
+Prima di passare alla definizione globale su un intervallo, ricordiamo il significato geometrico di Taylor: quando $f''(x_0) > 0$, la parabola di Taylor di grado $2$ volge la concavità verso l'alto e il grafico si dispone localmente al di sopra della retta tangente.
 
 Va però notato che la convessità locale in un *unico* punto è più debole di quella globale su un intervallo: non impedisce alla curva di cambiare concavità altrove (es. $f(x) = x^3 - 3x^2$ ha $f''(0) = -6 < 0$ ma diventa convessa su $(1, +infinity)$).
 // ============================================================
@@ -254,10 +254,10 @@ Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tut
      $
      Poiché $h'(x) = 0 <==> x = 0$ (massimo assoluto $h(0) = 1$), lo studio della convessità dipende dal fattore quadratico $2x^2 - 1$:
      - per $|x| < 1/sqrt(2)$, ossia $x in (-1/sqrt(2), 1/sqrt(2))$, vale $h''(x) < 0$: la curva a campana è *strettamente concava* in tutta la fascia centrale attorno al massimo;
-     - per $|x| > 1/sqrt(2)$ vale $h''(x) > 0$: dunque $h$ è *strettamente convessa* sulle due code esterne $(-infinity, -1/sqrt(2))$, $(1/sqrt(2), +infinity)$, consentendo al grafico di raccordarsi dolcemente dall'alto all'asintoto orizzontale $y = 0$;
+     - per $|x| > 1/sqrt(2)$ vale $h''(x) > 0$: dunque $h$ è *strettamente convessa* sulle due code esterne $(-infinity, -1/sqrt(2))$, $(1/sqrt(2), +infinity)$, consentendo al grafico di tendere asintoticamente dall'alto all'asintoto orizzontale $y = 0$;
      - nei punti simmetrici $x = plus.minus 1/sqrt(2)$ la derivata seconda si annulla cambiando segno: $(-1/sqrt(2), e^(-1/2))$ e $(1/sqrt(2), e^(-1/2))$ sono due *punti di flesso* a tangente obliqua (con pendenze $h'(plus.minus 1/sqrt(2)) = minus.plus sqrt(2) e^(-1/2)$).
 ]
-In chiusura, vale la pena notare un test rapido spesso utile per verificare rapidamente la *non convessità* di una funzione anche quando non è derivabile: nella Definizione 4.2.1, scegliendo $t = 1/2$ si ottiene la condizione del punto medio:
+*Test del punto medio per escludere la convessità:* nella Definizione 4.2.1, scegliendo $t = 1/2$ si ottiene la condizione del punto medio:
 $
   f((x_1 + x_2) / 2) <= (f(x_1) + f(x_2)) / 2 quad forall x_1, x_2 in I.
 $
@@ -290,7 +290,7 @@ Concludiamo illustrando come la conoscenza simultanea dei segni di $f'$ e $f''$ 
    $
      f''(x) = frac(2 x (x^2 - 3), (1 + x^2)^3).
    $
-   Il segno del numeratore cambia in $x = -sqrt(3)$, $x = 0$ e $x = sqrt(3)$: su $(0, sqrt(3))$ la curva è *concava* (scende verso l'asse passando per il massimo in $1$), poi in $x = sqrt(3)$ cambia concavità diventando *convessa* su $(sqrt(3), +infinity)$ per adagiarsi dall'alto sull'asintoto orizzontale $y = 0$; per disparità lo stesso raccordo avviene a sinistra passando per il flesso di simmetria $x = 0$ (con retta tangente $y = x$) e $x = -sqrt(3)$.
+   Il segno del numeratore cambia in $x = -sqrt(3)$, $x = 0$ e $x = sqrt(3)$: su $(0, sqrt(3))$ la curva è *concava* (scende verso l'asse passando per il massimo in $1$), poi in $x = sqrt(3)$ cambia concavità diventando *convessa* su $(sqrt(3), +infinity)$ per tendere asintoticamente dall'alto all'asintoto orizzontale $y = 0$; per disparità lo stesso raccordo avviene a sinistra passando per il flesso di simmetria $x = 0$ (con retta tangente $y = x$) e $x = -sqrt(3)$.
 
 #block(breakable: false)[
   #align(center)[
