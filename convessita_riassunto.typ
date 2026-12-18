@@ -303,7 +303,7 @@ Concludiamo illustrando come la conoscenza simultanea dei segni di $f'$ e $f''$ 
       content((0.18, 1.78), text(size: 8.5pt)[$y$])
 
       line((-0.65, -0.65 * sy), (0.65, 0.65 * sy), stroke: (paint: c-vel, dash: "dashed", thickness: 0.85pt))
-      content((0.30, 1.42), text(size: 7.5pt, fill: c-vel)[$y = x$])
+      content((-0.48, -1.35), text(size: 7.5pt, fill: c-vel)[$y = x$])
 
       let pts = range(0, 161).map(i => { let x = -4.2 + i * 8.4 / 160; (x, sy * x / (1 + x * x)) })
       line(..pts, stroke: 1.5pt + c-norm)

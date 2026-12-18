@@ -8,8 +8,9 @@
     axis-style: "school-book",
     x-min: -0.3, x-max: 3.1,
     y-min: -0.2, y-max: 2.3,
-    x-tick-step: none, y-tick-step: 0.5,
+    x-tick-step: none, y-tick-step: none,
     x-ticks: ((1.5, text(size: 8.5pt)[$xbar$]),),
+    y-ticks: ((1.1, text(size: 8.5pt)[$ell$]),),
     x-label: $x$, y-label: $y$,
     legend: "inner-north-east",
     {
@@ -37,7 +38,6 @@
       plot.annotate(resize: false, {
         draw.line((1.5, 0), (1.5, 1.1), stroke: (paint: c-aux, dash: "dotted", thickness: 0.75pt))
         draw.line((0, 1.1), (1.5, 1.1), stroke: (paint: c-aux, dash: "dotted", thickness: 0.75pt))
-        etichetta((-0.18, 1.1), [$ell$], anchor: "east", col: c-geo)
       })
       punto-plot(((1.5, 1.1),), fill: c-geo, stroke: 0.8pt + c-geo)
     },

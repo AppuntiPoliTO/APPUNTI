@@ -155,7 +155,14 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
 ]
 
 #nota[
-  La condizione $lim_(x -> +infinity) f(x) = 0$ è *né sufficiente* ($1/x -> 0$, ma l'integrale diverge) *né necessaria* (esistono funzioni continue non negative con «picchi» di altezza $1$ e base via via più stretta, ad esempio di area $1/n^2$ centrati negli interi $n$, il cui integrale converge a $sum 1/n^2 < +infinity$ pur non esistendo il limite all'infinito).
+  La condizione $lim_(x -> +infinity) f(x) = 0$ è *né sufficiente* ($1/x -> 0$, ma l'integrale diverge) *né necessaria* (esistono funzioni continue non negative con «picchi» triangolari di altezza $1$ e base $2/n^2$ centrati negli interi $n$, il cui integrale converge a $sum 1/n^2 < +infinity$ pur non esistendo il limite all'infinito).
+]
+
+#block(breakable: false)[
+  #align(center)[
+    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig06.typ"
+  ]
+  #dida[Funzione continua a «picchi» di altezza $1$ e base $2/n^2$: l'area totale è finita, ma $f(x)$ non tende a $0$ per $x -> +infinity$.]
 ]
 
 *Proposizione 7.2.4 (Linearità e algebra).* Siano $f, g$ localmente integrabili su $[a, +infinity)$:

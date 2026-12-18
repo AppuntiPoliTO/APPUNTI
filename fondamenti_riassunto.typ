@@ -7,7 +7,7 @@
   *Notazione del capitolo.* Indichiamo con $NN = {0, 1, 2, dots}$ l'insieme dei numeri naturali (e $NN_+ = NN without {0}$), $ZZ$ gli interi, $QQ$ i razionali, $RR$ i reali, $RR_+ = (0, +infinity)$, $RR_- = (-infinity, 0)$, $Rbar = RR union {-infinity, +infinity}$ la retta reale estesa e $CC$ i numeri complessi. Per una funzione $f : A -> B$, $dom f = A$ indica il dominio, $op("Im") f = f(A)$ l'immagine e $Gamma(f)$ il grafico.
 ]
 
-Questo capitolo introduttivo fissa il linguaggio formale, le proprietà strutturali dei numeri reali (a partire dall'Assioma di Completezza) e i concetti fondamentali su relazioni e funzioni reali di variabile reale usati in tutta la trattazione successiva.
+Questo capitolo funge da *prontuario di prerequisiti*: fissa il linguaggio formale, le proprietà strutturali dei numeri reali (a partire dall'Assioma di Completezza) e i concetti fondamentali su funzioni reali usati nei capitoli successivi. In prima lettura può essere consultato selettivamente come riferimento rapido.
 
 // ============================================================
 == Insiemi, numeri reali, intervalli e logica
@@ -150,12 +150,16 @@ Operativamente, $sup A$ e $inf A$ si individuano e si usano nelle dimostrazioni 
 
 === Proprietà archimedea e densità di $QQ$ in $RR$
 
-Dall'Assioma di Completezza discende che i numeri naturali non sono limitati superiormente in $RR$ (*Proprietà archimedea*: per ogni $x in RR$ esiste $n in NN_+$ tale che $n > x$; equivalentemente, per ogni $epsilon > 0$ esiste $n in NN_+$ con $1/n < epsilon$). Su questa proprietà poggiano il limite di $1/n$ e la distribuzione capillare dei razionali lungo tutta la retta reale:
+Dall'Assioma di Completezza discende che i numeri naturali non sono limitati superiormente in $RR$ (*Proprietà archimedea*: per ogni $x in RR$ esiste $n in NN_+$ tale che $n > x$; equivalentemente, per ogni $epsilon > 0$ esiste $n in NN_+$ con $1/n < epsilon$). Da questa proprietà discendono il limite di $1/n$ e la densità di $QQ$ in $RR$:
 
 *Teorema 0.2.2 (Densità di $QQ$ in $RR$).* _Per ogni coppia di reali $x < y$, esiste almeno un numero razionale $q in QQ$ tale che $x < q < y$._
 
 #dimostrazione(titolo: "Dimostrazione (Densità di Q in R e esempio su inf)")[
-  1. *Esistenza di $q in QQ$ in $(x, y)$:* poiché $y - x > 0$, per la proprietà archimedea esiste $n in NN_+$ tale che $n (y - x) > 1$, ossia $1 / n < y - x$. Sempre per la proprietà archimedea (applicata a $|n x|$), esiste un intero $m in ZZ$ tale che $m - 1 <= n x < m$ (scegliendo il più piccolo intero strettamente maggiore di $n x$). Dividendo per $n > 0$ si ottiene $x < m / n <= x + 1 / n < x + (y - x) = y$, quindi $q = m / n in QQ$ soddisfa $x < q < y$.
+  1. *Esistenza di $q in QQ$ in $(x, y)$:* poiché $y - x > 0$, per la proprietà archimedea esiste $n in NN_+$ tale che $n (y - x) > 1$, ossia $1 / n < y - x$. Scelto poi il più piccolo intero $m in ZZ$ strettamente maggiore di $n x$, vale $m - 1 <= n x < m$. Dividendo per $n > 0$:
+     $
+       x < m / n <= x + 1 / n < x + (y - x) = y,
+     $
+     quindi $q = m / n in QQ$ soddisfa $x < q < y$.
   2. *Esempio applicativo ($inf {1 / n : n in NN_+} = 0$):* l'insieme $S = {1 / n : n in NN_+}$ è limitato inferiormente da $0$ ($1/n > 0$ per ogni $n$). Fissato qualunque $epsilon > 0$, per la proprietà archimedea esiste $n in NN_+$ con $1 / n < epsilon = 0 + epsilon$: per la caratterizzazione con $epsilon$, risulta esattamente $inf S = 0$.
 ]
 
@@ -226,6 +230,8 @@ Le proprietà di invertibilità di $f : A -> B$ dipendono dal numero di controim
 2. $f$ è *suriettiva* se $f(A) = B$ (ogni $y in B$ ha *almeno una* controimmagine in $A$);
 3. $f$ è *biiettiva* se è iniettiva e suriettiva (ogni $y in B$ ha *esattamente una* controimmagine in $A$).
 
+_Esempio rapido:_ $f : RR -> RR$, $f(x) = x^2$ non è iniettiva ($f(-2) = f(2) = 4$, sicché $f^(-1)({4}) = {-2, 2}$ e $f^(-1)([0, 4]) = [-2, 2]$) né suriettiva ($f^(-1)({-1}) = emptyset$); ristretta a $[0, +infinity) -> [0, +infinity)$ diventa invece biiettiva.
+
 Data $f : A -> B$, si usano quattro operazioni fondamentali:
 - *restrizione e prolungamento:* se $I subset.eq A$, la *restrizione* $f|_I : I -> B$ è definita da $f|_I (x) = f(x)$ per ogni $x in I$; viceversa, se $A subset.eq tilde(A)$, una funzione $tilde(f) : tilde(A) -> B$ tale che $tilde(f)|_A = f$ si dice *prolungamento* (o estensione) di $f$ ad $tilde(A)$;
 - *composizione:* date $f : A -> B$ e $g : C -> D$, la funzione composta $g compose f$ è definita sul *massimo dominio di composizione* $dom(g compose f) = {x in A : f(x) in C} = A inter f^(-1)(C)$ tramite $(g compose f)(x) = g(f(x))$ (se $f(A) subset.eq C$, allora $dom(g compose f) = A$);
@@ -244,52 +250,58 @@ Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi
     column-gutter: 0.8em,
     align: center,
     [
-      #cetz.canvas(length: 0.65cm, {
+      #cetz.canvas(length: 0.78cm, {
         import cetz.draw: *
-        line((-2.2, 0), (2.2, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((0, -1.5), (0, 1.5), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((-2.0, -1), (0, -1), stroke: 1.4pt + c-norm)
-        line((0, 1), (2.0, 1), stroke: 1.4pt + c-norm)
+        line((-2.2, 0), (2.3, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -1.5), (0, 1.6), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        content((2.42, -0.18), text(size: 7.5pt)[$x$])
+        content((0.20, 1.62), text(size: 7.5pt)[$y$])
+        line((-2.0, -1), (0, -1), stroke: 1.45pt + c-norm)
+        line((0, 1), (2.0, 1), stroke: 1.45pt + c-norm)
         circle((0, -1), radius: 0.08, fill: white, stroke: 0.9pt + c-norm)
         circle((0, 1), radius: 0.08, fill: white, stroke: 0.9pt + c-norm)
         circle((0, 0), radius: 0.08, fill: c-norm, stroke: 0.9pt + c-norm)
-        content((0.35, 1.2), text(size: 7.5pt)[$1$])
-        content((-0.48, -1.2), text(size: 7.5pt)[$-1$])
+        content((-0.25, 1.0), text(size: 7.5pt)[$1$], anchor: "east")
+        content((0.22, -1.0), text(size: 7.5pt)[$-1$], anchor: "west")
       })
       #v(2pt)
       #text(size: 8.5pt)[*$sgn(x)$*]
     ],
     [
-      #cetz.canvas(length: 0.62cm, {
+      #cetz.canvas(length: 0.72cm, {
         import cetz.draw: *
-        line((-2.3, 0), (2.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((0, -2.2), (0, 2.3), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((-2.3, 0), (2.6, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -2.2), (0, 2.4), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        content((2.72, -0.22), text(size: 7.5pt)[$x$])
+        content((0.22, 2.42), text(size: 7.5pt)[$y$])
         for k in (-2, -1, 0, 1) {
-          line((k, k), (k + 1, k), stroke: 1.35pt + c-norm)
+          line((k, k), (k + 1, k), stroke: 1.4pt + c-norm)
           circle((k, k), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, k), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((1, -0.34), text(size: 7pt)[$1$])
-        content((-0.3, 1), text(size: 7pt)[$1$])
+        content((1, -0.34), text(size: 7.5pt)[$1$])
+        content((-0.25, 1), text(size: 7.5pt)[$1$], anchor: "east")
       })
       #v(2pt)
-      #text(size: 8.5pt)[*$[x] = floor(x)$*]
+      #text(size: 8.5pt)[*$floor(x)$*]
     ],
     [
-      #cetz.canvas(length: 0.65cm, {
+      #cetz.canvas(length: 0.78cm, {
         import cetz.draw: *
-        line((-2.3, 0), (2.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((0, -0.5), (0, 1.5), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((-2.3, 0), (2.6, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -0.5), (0, 1.6), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        content((2.72, -0.18), text(size: 7.5pt)[$x$])
+        content((0.20, 1.62), text(size: 7.5pt)[$y$])
         line((-2.0, 1), (2.2, 1), stroke: (paint: c-aux, dash: "dotted", thickness: 0.6pt))
         for k in (-2, -1, 0, 1) {
-          line((k, 0), (k + 1, 1), stroke: 1.3pt + c-norm)
+          line((k, 0), (k + 1, 1), stroke: 1.35pt + c-norm)
           circle((k, 0), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, 1), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((-0.28, 1.15), text(size: 7pt)[$1$])
+        content((-0.26, 1.06), text(size: 7.5pt)[$1$], anchor: "east", padding: 3pt)
       })
       #v(2pt)
-      #text(size: 8.5pt)[*$M(x) = x - [x]$*]
+      #text(size: 8.5pt)[*$M(x) = x - floor(x)$*]
     ],
   )
 ]
@@ -344,7 +356,15 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 *Proposizione 0.5.2 (Periodi multipli e riscalamento).* _Se $f : A -> RR$ è $T$-periodica, allora $f$ è anche $(k T)$-periodica per ogni $k in NN_+$. Inoltre, per ogni $alpha != 0$, la funzione $g(x) = f(alpha x)$ definita su $A / alpha = {x in RR : alpha x in A}$ è periodica di periodo $T / abs(alpha)$ (e, se $T$ è il periodo minimo di $f$, allora $T / abs(alpha)$ è il periodo minimo di $g$)._
 
 #dimostrazione(titolo: "Dimostrazione", breakable: false)[
-  La proprietà $f(x + k T) = f(x)$ segue immediatamente per induzione su $k >= 1$ ($f(x + (k+1)T) = f((x + k T) + T) = f(x + k T) = f(x)$). Posto poi $T' = T / abs(alpha) > 0$, per ogni $x in A / alpha$ si ha $alpha x in A$, quindi $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (ossia $x plus.minus T' in A / alpha$) e $g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x)$. Se poi $g$ ammettesse un periodo $0 < tilde(T) < T'$, la stessa proprietà applicata a $f(y) = g(y / alpha)$ darebbe per $f$ il periodo $abs(alpha) tilde(T) < T$, impossibile quando $T$ è minimo.
+  - *Periodi multipli:* per induzione su $k >= 1$,
+    $
+      f(x + (k + 1) T) = f((x + k T) + T) = f(x + k T) = f(x).
+    $
+  - *Riscalamento $T' = T / abs(alpha) > 0$:* per ogni $x in A / alpha$ si ha $alpha x in A$, dunque $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (cioè $x plus.minus T' in A / alpha$) e:
+    $
+      g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x).
+    $
+  - *Minimalità:* se $g$ avesse un periodo $0 < T_1 < T'$, applicando il risultato a $f(y) = g(y / alpha)$ si otterrebbe per $f$ il periodo $abs(alpha) T_1 < T$, assurdo se $T$ è minimo.
 ]
 
 // ============================================================
@@ -354,85 +374,88 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A = dom f$), le operazioni algebriche sull'argomento $x$ o sul valore $f(x)$ producono trasformazioni geometriche dirette del grafico $Gamma(f)$:
 
 #block(breakable: false)[
+  #let c-base = rgb("#94a3b8")
   #table(
     columns: (auto, auto, 1fr, auto),
     align: (left, left, left, center + horizon),
     fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
-    text(fill: c-tabella-head-text, weight: "bold")[Espressione],
-    text(fill: c-tabella-head-text, weight: "bold")[Dominio],
-    text(fill: c-tabella-head-text, weight: "bold")[Effetto geometrico su $Gamma(f)$],
-    text(fill: c-tabella-head-text, weight: "bold")[Schema],
+    table.header(
+      text(fill: c-tabella-head-text, weight: "bold")[Espressione],
+      text(fill: c-tabella-head-text, weight: "bold")[Dominio],
+      text(fill: c-tabella-head-text, weight: "bold")[Effetto geometrico su $Gamma(f)$],
+      text(fill: c-tabella-head-text, weight: "bold")[Schema],
+    ),
     [$f(x) + k$], [$A$], [Traslazione verticale di $+k$ (alto se $k > 0$, basso se $k < 0$).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -0.7), (0, 1.5), stroke: 0.5pt + c-geo)
-      bezier((-1.1, 0.2), (1.1, 0.2), (0, -0.5), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-1.1, 0.9), (1.1, 0.9), (0, 0.2), stroke: 1.1pt + c-vel)
+      bezier((-1.1, 0.2), (1.1, 0.2), (0, -0.5), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-1.1, 0.9), (1.1, 0.9), (0, 0.2), stroke: 1.35pt + c-vel)
     })],
     [$f(x + k)$], [$A - k$], [Traslazione orizzontale di $-k$ (sinistra se $k > 0$, destra se $k < 0$).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.6, 0), (1.6, 0), stroke: 0.5pt + c-geo)
       line((0, -0.5), (0, 1.4), stroke: 0.5pt + c-geo)
-      bezier((-0.6, 0.9), (1.2, 0.9), (0.3, -0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-1.3, 0.9), (0.5, 0.9), (-0.4, -0.3), stroke: 1.1pt + c-vel)
+      bezier((-0.6, 0.9), (1.2, 0.9), (0.3, -0.3), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-1.3, 0.9), (0.5, 0.9), (-0.4, -0.3), stroke: 1.35pt + c-vel)
     })],
     [$k f(x)$ ($k > 0$)], [$A$], [Dilatazione ($k > 1$) o contrazione ($0 < k < 1$) verticale.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -0.5), (0, 1.5), stroke: 0.5pt + c-geo)
-      bezier((-1.1, 0.6), (1.1, 0.6), (0, -0.2), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-1.1, 1.3), (1.1, 1.3), (0, -0.2), stroke: 1.1pt + c-vel)
+      bezier((-1.1, 0.6), (1.1, 0.6), (0, -0.2), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-1.1, 1.3), (1.1, 1.3), (0, -0.2), stroke: 1.35pt + c-vel)
     })],
     [$f(k x)$ ($k > 0$)], [$A / k$], [Contrazione ($k > 1$) o dilatazione ($0 < k < 1$) orizzontale.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
       line((0, -0.5), (0, 1.4), stroke: 0.5pt + c-geo)
-      bezier((-1.3, 1.1), (1.3, 1.1), (0, -0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-0.7, 1.1), (0.7, 1.1), (0, -0.3), stroke: 1.1pt + c-vel)
+      bezier((-1.3, 1.1), (1.3, 1.1), (0, -0.3), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-0.7, 1.1), (0.7, 1.1), (0, -0.3), stroke: 1.35pt + c-vel)
     })],
     [$-f(x)$], [$A$], [Simmetria rispetto all'asse $x$ (ribaltamento alto-basso).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -1.2), (0, 1.2), stroke: 0.5pt + c-geo)
-      line((-1.1, 0.2), (1.1, 1.0), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((-1.1, -0.2), (1.1, -1.0), stroke: 1.1pt + c-vel)
+      line((-1.1, 0.2), (1.1, 1.0), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((-1.1, -0.2), (1.1, -1.0), stroke: 1.35pt + c-vel)
     })],
     [$f(-x)$], [$-A$], [Simmetria rispetto all'asse $y$ (ribaltamento destra-sinistra).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -0.6), (0, 1.3), stroke: 0.5pt + c-geo)
-      line((-0.4, 0.2), (1.2, 1.1), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((0.4, 0.2), (-1.2, 1.1), stroke: 1.1pt + c-vel)
+      line((-0.4, 0.2), (1.2, 1.1), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((0.4, 0.2), (-1.2, 1.1), stroke: 1.35pt + c-vel)
     })],
     [$-f(-x)$], [$-A$], [Simmetria centrale rispetto all'origine $(0, 0)$.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -1.2), (0, 1.2), stroke: 0.5pt + c-geo)
-      line((-0.2, 0.2), (1.1, 1.0), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((0.2, -0.2), (-1.1, -1.0), stroke: 1.1pt + c-vel)
+      line((-0.2, 0.2), (1.1, 1.0), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((0.2, -0.2), (-1.1, -1.0), stroke: 1.35pt + c-vel)
     })],
     [$|f(x)|$], [$A$], [Mantiene la parte $f >= 0$; ribalta rispetto all'asse $x$ la parte $f < 0$.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
       line((0, -1.0), (0, 1.2), stroke: 0.5pt + c-geo)
-      line((-1.2, -0.7), (0.1, 0.8), (1.2, -0.4), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((-1.2, 0.7), (-0.56, 0), (0.1, 0.8), (0.83, 0), (1.2, 0.4), stroke: 1.1pt + c-vel)
+      line((-1.2, -0.7), (0.1, 0.8), (1.2, -0.4), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((-1.2, 0.7), (-0.56, 0), (0.1, 0.8), (0.83, 0), (1.2, 0.4), stroke: 1.35pt + c-vel)
     })],
     [$f(|x|)$], [$A^+ union (-A^+)$], [Posto $A^+ = A inter [0, +infinity)$, conserva $f$ su $A^+$ e la riflette su $-A^+$.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
       line((0, -0.7), (0, 1.3), stroke: 0.5pt + c-geo)
-      line((-1.1, -0.4), (0, 0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((-1.1, 1.1), (0, 0.3), (1.1, 1.1), stroke: 1.1pt + c-vel)
+      line((-1.1, -0.4), (0, 0.3), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((-1.1, 1.1), (0, 0.3), (1.1, 1.1), stroke: 1.35pt + c-vel)
     })],
   )
 ]

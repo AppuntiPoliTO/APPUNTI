@@ -303,8 +303,9 @@ $ F'(x) = f(x) quad forall x in I. $
 
   2. *Applicazione del Teorema della Media Integrale:* poiché $f$ è continua sull'intervallo chiuso $I_h$ di estremi $x$ e $x + h$, per il Teorema 6.5.2 esiste almeno un punto $c_h$ compreso tra $x$ e $x + h$ tale che:
      $
-       1 / h integral_x^(x + h) f(t) dif t = f(c_h).
+       1 / h integral_x^(x + h) f(t) dif t = f(c_h)
      $
+     _(anche per $h < 0$, l'inversione degli estremi $integral_x^(x+h) = -integral_(x+h)^x$ e la divisione per $h = -|h|$ elidono i due segni meno)_.
 
   3. *Passaggio al limite per $h -> 0$:* sia per $h > 0$ sia per $h < 0$, il punto $c_h$ resta compreso fra $x$ e $x + h$, dunque per il teorema dei due carabinieri vale $c_h -> x$. Per la continuità di $f$ in $x$ si conclude:
      $
@@ -488,7 +489,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
       line((-3.4, y-top), (3.55, y-top), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
       line((0, y-top - 1.15), (0, y-top + 0.75), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
       content((3.7, y-top - 0.1), text(size: 8pt)[$t$])
-      content((0.68, y-top + 0.72), text(size: 8pt, weight: "bold", fill: c-norm)[$g(t) = G'(t)$])
+      content((0.96, y-top + 0.74), text(size: 8pt, weight: "bold", fill: c-norm)[$g(t) = G'(t)$])
 
       let pts-g = range(-N, N + 1).map(i => { let t = i * dx; (t, y-top + sy1 * g(t)) })
       line(..pts-g, stroke: 1.4pt + c-norm)
@@ -499,7 +500,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
       for (xv, yv) in ((-r2, g(-r2)), (0, -1), (r2, g(r2))) {
         circle((xv, y-top + sy1 * yv), radius: 0.055, fill: c-forza, stroke: none)
       }
-      content((-1.25, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
+      content((-1.05, y-top + 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
       content((1.21, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$1$])
       content((r2 + 0.34, y-top + sy1 * g(r2) + 0.2), text(size: 7pt, fill: c-forza)[$sqrt(2)$])
       content((-r2 - 0.42, y-top + sy1 * g(-r2) + 0.2), text(size: 7pt, fill: c-forza)[$-sqrt(2)$])

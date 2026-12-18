@@ -11,7 +11,7 @@
     x-min: -0.35, x-max: 5.45,
     y-min: -1.15, y-max: 2.95,
     x-tick-step: none, y-tick-step: none,
-    x-ticks: ((0.65, $x_0 = a$), (1.45, $x_1$), (2.25, box(fill: white, inset: (x: 1.5pt, y: 0.5pt))[$x_2$]), (3.05, box(fill: white, inset: (x: 1.5pt, y: 0.5pt))[$x_3$]), (3.90, $x_4$), (4.80, $x_5 = b$)),
+    x-ticks: ((0.65, $x_0 = a$), (1.45, $x_1$), (3.90, $x_4$), (4.80, $x_5 = b$)),
     x-label: $x$, y-label: $y$,
     {
       for (xa, xb, y) in segs {
@@ -25,6 +25,8 @@
           draw.line((xa, 0), (xa, y), stroke: (paint: c-aux, dash: "dashed", thickness: 0.55pt))
           draw.line((xb, 0), (xb, y), stroke: (paint: c-aux, dash: "dashed", thickness: 0.55pt))
         }
+        draw.content((2.25, 0.08), text(size: 8.5pt)[$x_2$], anchor: "south", padding: 3pt)
+        draw.content((3.05, 0.08), text(size: 8.5pt)[$x_3$], anchor: "south", padding: 3pt)
       })
     },
   )
