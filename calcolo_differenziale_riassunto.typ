@@ -481,7 +481,9 @@ Geometricamente esiste almeno un punto interno in cui la retta tangente al grafi
 $
   [g(b) - g(a)] f'(c) = [f(b) - f(a)] g'(c).
 $
-_(Si dimostra applicando il Teorema di Rolle alla funzione $h(x) = [g(b) - g(a)] f(x) - [f(b) - f(a)] g(x)$, che verifica $h(a) = g(b) f(a) - f(b) g(a) = h(b)$. Se inoltre $g'(x) != 0$ su $(a, b)$, segue $g(b) != g(a)$ per Rolle e si può dividere scrivendo $(f(b)-f(a))/(g(b)-g(a)) = (f'(c))/(g'(c))$.)_
+#dimostrazione(titolo: "Dimostrazione (Teorema 2.5.3)", breakable: false)[
+  Applichiamo il Teorema di Rolle alla funzione ausiliaria $h(x) = [g(b) - g(a)] f(x) - [f(b) - f(a)] g(x)$, continua su $[a, b]$ e derivabile su $(a, b)$. Poiché $h(a) = g(b) f(a) - f(b) g(a) = h(b)$, esiste $c in (a, b)$ tale che $h'(c) = 0$, ossia $[g(b) - g(a)] f'(c) = [f(b) - f(a)] g'(c)$. Se inoltre $g'(x) != 0$ su $(a, b)$, segue $g(b) != g(a)$ per Rolle e si può dividere ottenendo $(f(b) - f(a)) / (g(b) - g(a)) = f'(c) / g'(c)$.
+]
 
 === Conseguenze e applicazioni d'esame del Teorema di Lagrange
 - *Seconda formula dell'incremento finito:* se $f$ è derivabile su un intervallo $I$ e $x_0, x in I$, applicando Lagrange tra $x_0$ e $x$ esiste $c(x)$ compreso tra $x_0$ e $x$ tale che $f(x) = f(x_0) + f'(c(x))(x - x_0)$.

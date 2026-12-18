@@ -34,7 +34,7 @@ L'insieme $RR$ si identifica con il sottoinsieme di $CC$ formato dai numeri con 
   La parte immaginaria $Im z$ di $z = x + i y$ è il numero reale *$y$*, *non* $i y$! Inoltre su $CC$ non esiste alcuna relazione d'ordine compatibile con le operazioni: espressioni come $i y <= x$ o $z < w$ tra numeri complessi non reali sono prive di senso (ad es. $Im z <= Re z$ si traduce nella disequazione reale $y <= x$).
 ]
 
-È molto istruttivo verificare in tre righe *perché* su $CC$ non possa esistere un ordinamento totale $<$ compatibile con somma e prodotto come avviene su $RR$. In qualunque campo ordinato il quadrato di un elemento non nullo è sempre strettamente positivo (se $a > 0$, $a^2 > 0$; se $a < 0$, $-a > 0$ quindi $a^2 = (-a)^2 > 0$). Applicando questa regola a $1 != 0$ si dovrebbe avere $1 = 1^2 > 0$ (e quindi $-1 < 0$), mentre applicandola all'unità immaginaria $i != 0$ si dovrebbe ottenere $i^2 = -1 > 0$: contraddizione! Per questo motivo le disuguaglianze negli esercizi sui numeri complessi coinvolgono esclusivamente quantità reali estratte da $z$, quali $Re z$, $Im z$, il modulo $|z|$ oppure l'argomento $theta$.
+È molto istruttivo verificare in tre righe *perché* su $CC$ non possa esistere un ordinamento totale $<$ compatibile con somma e prodotto come avviene su $RR$. In qualunque campo ordinato il quadrato di un elemento non nullo è sempre strettamente positivo (se $a > 0$, $a^2 > 0$; se $a < 0$, $-a > 0$ quindi $a^2 = (-a)^2 > 0$). Applicando questa regola a #box($1 != 0$) si dovrebbe avere $1 = 1^2 > 0$ (e quindi $-1 < 0$), mentre applicandola all'unità immaginaria $i != 0$ si dovrebbe ottenere $i^2 = -1 > 0$: contraddizione! Per questo motivo le disuguaglianze negli esercizi sui numeri complessi coinvolgono esclusivamente quantità reali estratte da $z$, quali $Re z$, $Im z$, il modulo $|z|$ oppure l'argomento $theta$.
 
 === Il Piano di Gauss
 
@@ -179,11 +179,9 @@ Siano $z = rho (cos theta + i sin theta)$ e $w = rho_1 (cos phi + i sin phi)$ (c
 ]
 
 Questa lettura polare chiarisce il significato geometrico delle operazioni fondamentali su $CC$:
-- *moltiplicazione per $i = e^(i pi/2)$:* lascia invariato il modulo e aumenta l'argomento di $pi/2$, realizzando una *rotazione antioraria di $90 degree$* attorno all'origine (per questo $i^2 = -1$ corrisponde a due rotazioni di $90 degree$, ossia al ribaltamento di $180 degree$);
+- *moltiplicazione per $i = cos(pi/2) + i sin(pi/2)$:* lascia invariato il modulo e aumenta l'argomento di $pi/2$, realizzando una *rotazione antioraria di $90 degree$* attorno all'origine (per questo $i^2 = -1$ corrisponde a due rotazioni di $90 degree$, ossia al ribaltamento di $180 degree$);
 - *passaggio al coniugato $overline(z)$:* mantiene intatto il modulo e cambia segno all'argomento ($theta |-> -theta$), eseguendo una riflessione rispetto all'asse reale;
 - *inversione $1/z$:* manda la distanza $rho$ in $1/rho$ e l'angolo $theta$ in $-theta$ (un'inversione circolare seguita da riflessione).
-
-Nell'esponenziale complesso $e^(i theta) = cos theta + i sin theta$, infine, al variare continuo del parametro reale $theta$ il punto $e^(i theta)$ percorre in senso antiorario la circonferenza unitaria con velocità angolare unitaria: ciò spiega in maniera trasparente perché $e^(i theta_1) e^(i theta_2) = e^(i(theta_1 + theta_2))$ altro non sia che la composizione di due rotazioni sullo stesso cerchio goniometrico.
 
 #esempio(titolo: "Esempio: potenza elevata con De Moivre")[
   Calcoliamo $(2 + 2 sqrt(3) i)^3$: il modulo è $|2 + 2 sqrt(3) i| = sqrt(4 + 12) = 4$ e l'argomento (I quadrante, $cos theta = 1/2$) vale $theta = pi/3$. Per il Teorema di De Moivre:
@@ -298,7 +296,7 @@ viene trasformato nel settore circolare di raggi $r_1^n <= R <= r_2^n$ e ampiezz
      $
      Questa congruenza è impossibile in $ZZ$: il membro sinistro $plus.minus 3 n$ è divisibile per $3$, mentre $-2 + 12 k$ dà resto $1$ (ossia $-2$) nella divisione per $3$.
 
-  2. *Via rapida algebrica:* per qualunque $y in RR$, la potenza $(i y)^n = i^n y^n$ è *reale* se $n$ è pari (poiché $i^(2k) = (-1)^k$) oppure *immaginaria pura* se $n$ è dispari (poiché $i^(2k+1) = (-1)^k i$); invece $1 - i sqrt(3)$ ha sia parte reale $1 != 0$ sia parte immaginaria $-sqrt(3) != 0$.
+  2. *Via rapida algebrica:* per qualunque $y in RR$, la potenza $(i y)^n = i^n y^n$ è *reale* se $n$ è pari (poiché $i^(2k) = (-1)^k$) oppure *immaginaria pura* se $n$ è dispari (poiché $i^(2k+1) = (-1)^k i$); invece $1 - i sqrt(3)$ ha sia parte reale #box($1 != 0$) sia parte immaginaria $-sqrt(3) != 0$.
 
   Non esiste quindi alcun $n in NN$ per cui $z^n = 1 - i sqrt(3)$ abbia soluzioni immaginarie pure.
 ]

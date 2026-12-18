@@ -124,10 +124,14 @@ Se esiste in $A$ un elemento più grande (risp. più piccolo) di tutti gli altri
 Per l'insieme vuoto si conviene $sup emptyset = -infinity$ e $inf emptyset = +infinity$.
 
 #dimostrazione(titolo: [Incompletezza di $QQ$: $sqrt(2) in.not QQ$], breakable: false)[
-  Supponiamo per assurdo che esistano $p, q in ZZ$ con $q != 0$ primi tra loro (frazione ridotta ai minimi termini) tali che $(p / q)^2 = 2$, ossia $p^2 = 2 q^2$. Allora $p^2$ è pari, e quindi anche $p$ è pari (il quadrato di un dispari è dispari): scriviamo $p = 2 k$ con $k in ZZ$. Sostituendo si ottiene $4 k^2 = 2 q^2$, ossia $q^2 = 2 k^2$; dunque anche $q^2$ è pari e perciò $q$ è pari. Ciò contraddice l'ipotesi che $p$ e $q$ non abbiano fattori comuni diversi da $1$.
+  Supponiamo per assurdo che esistano $p, q in ZZ$ ($q != 0$) primi tra loro tali che $(p/q)^2 = 2$:
+  $
+    (p / q)^2 = 2 ==> p^2 = 2 q^2 ==> p = 2 k ==> 4 k^2 = 2 q^2 ==> q^2 = 2 k^2.
+  $
+  Poiché il quadrato di un dispari è dispari, tanto $p$ quanto $q$ risultano pari, contraddicendo l'ipotesi che $p$ e $q$ siano primi tra loro.
 ]
 
-Il «buco» lasciato in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmato dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
+La lacuna lasciata in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmato dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
 
 #block(breakable: false)[
   *Assioma di Completezza (o di continuità) di $RR$.* _Siano $A, B subset.eq RR$ due sottoinsiemi non vuoti tali che $a <= b$ per ogni $a in A$ e ogni $b in B$. Allora esiste almeno un *elemento separatore* $c in RR$ tale che $a <= c <= b$ per ogni $a in A$ e ogni $b in B$._
@@ -298,7 +302,7 @@ Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi
           circle((k, 0), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, 1), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((-0.26, 1.06), text(size: 7.5pt)[$1$], anchor: "east", padding: 3pt)
+        content((-0.18, 1.06), box(fill: white, inset: (x: 1.5pt, y: 0.5pt), text(size: 7.5pt)[$1$]), anchor: "east")
       })
       #v(2pt)
       #text(size: 8.5pt)[*$M(x) = x - floor(x)$*]
@@ -350,7 +354,20 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 
 - *parità e disparità:* se $A$ è simmetrico rispetto all'origine ($x in A ==> -x in A$), $f$ è *pari* se $f(-x) = f(x)$ (grafico simmetrico rispetto all'asse $y$) e *dispari* se $f(-x) = -f(x)$ (simmetrico rispetto all'origine). In particolare, se $f$ è *dispari e definita in $0$*, vale necessariamente $f(0) = -f(0) ==> f(0) = 0$.
   - *Algebra:* somma, differenza e combinazione lineare di funzioni pari sono pari (di dispari sono dispari); prodotto e quoziente di due funzioni con la *stessa* parità sono pari, mentre con parità *opposta* sono dispari.
-  - *Composizione:* supposto $op("Im") f subset.eq dom g$ (con domini simmetrici rispetto a $0$), se $f$ è *pari* allora $g compose f$ è *sempre pari* (qualunque sia $g$, poiché $g(f(-x)) = g(f(x))$); se invece $f$ è *dispari*, allora $g compose f$ è pari se $g$ è pari, ed è dispari se $g$ è dispari (nulla si può dire se $g$ non ha simmetrie, es. $e^x$).
+  - *Composizione $g compose f$* (supposto $op("Im") f subset.eq dom g$ con domini simmetrici rispetto a $0$):
+    #block(breakable: false, above: 0.4em, below: 0.4em)[
+      #table(
+        columns: (auto, 1fr, 1fr),
+        fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+        table.header(
+          text(fill: c-tabella-head-text, weight: "bold")[Interna $f$ \\ Esterna $g$],
+          text(fill: c-tabella-head-text, weight: "bold")[$g$ pari],
+          text(fill: c-tabella-head-text, weight: "bold")[$g$ dispari],
+        ),
+        [*$f$ pari*], [pari (anche per $g$ qualunque)], [pari (anche per $g$ qualunque)],
+        [*$f$ dispari*], [pari], [dispari],
+      )
+    ]
 - *periodicità:* dato $T > 0$, $f$ è *$T$-periodica* su $A$ se per ogni $x in A$ si ha $x plus.minus T in A$ e $f(x + T) = f(x)$. Il più piccolo $T > 0$ per cui ciò vale, se esiste, è detto *periodo minimo* (o *fondamentale*) di $f$ (la funzione costante o la funzione di Dirichlet non possiedono periodo minimo).
 
 *Proposizione 0.5.2 (Periodi multipli e riscalamento).* _Se $f : A -> RR$ è $T$-periodica, allora $f$ è anche $(k T)$-periodica per ogni $k in NN_+$. Inoltre, per ogni $alpha != 0$, la funzione $g(x) = f(alpha x)$ definita su $A / alpha = {x in RR : alpha x in A}$ è periodica di periodo $T / abs(alpha)$ (e, se $T$ è il periodo minimo di $f$, allora $T / abs(alpha)$ è il periodo minimo di $g$)._
@@ -374,7 +391,7 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A = dom f$), le operazioni algebriche sull'argomento $x$ o sul valore $f(x)$ producono trasformazioni geometriche dirette del grafico $Gamma(f)$:
 
 #block(breakable: false)[
-  #let c-base = rgb("#94a3b8")
+  #let c-base = luma(165)
   #table(
     columns: (auto, auto, 1fr, auto),
     align: (left, left, left, center + horizon),

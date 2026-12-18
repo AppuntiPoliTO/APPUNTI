@@ -97,10 +97,10 @@ $
 
 La definizione $epsilon$-$delta$ si legge come una sfida: scelto un qualunque margine di errore verticale $epsilon > 0$ attorno a $ell$ (la fascia orizzontale delimitata dalle rette bordeaux $ell plus.minus epsilon$ nel grafico), occorre esibire una finestra orizzontale $delta > 0$ attorno a $xbar$ tale che tutti i punti del dominio nella finestra (escluso al più $xbar$) abbiano immagine nella striscia. Se invece il limite è infinito o se $x -> plus.minus infinity$, gli intorni $B(ell)$ o $B(xbar)$ diventano semplicemente semirette: ad esempio $lim_(x -> xbar) f(x) = +infinity$ significa che per ogni soglia $M > 0$ esiste $delta > 0$ tale che $0 < |x - xbar| < delta, space x in A ==> f(x) > M$.
 
-#align(center)[
-  #include "figs/limiti_riassunto/limiti_riassunto-fig01.typ"
-]
-#dida[Significato geometrico della definizione $epsilon$-$delta$: per ogni striscia orizzontale $B_epsilon (ell)$, il grafico su $B_delta (xbar) without {xbar}$ resta confinato nella fascia.]
+#fig-plot(
+  include "figs/limiti_riassunto/limiti_riassunto-fig01.typ",
+  caption: [Significato geometrico della definizione $epsilon$-$delta$: per ogni striscia orizzontale $B_epsilon (ell)$, il grafico su $B_delta (xbar) without {xbar}$ resta confinato nella fascia.],
+)
 
 #esempio(titolo: [Verifica numerica $epsilon$-$delta$])[
   Verifichiamo dalla definizione che $lim_(x -> 2) (3x - 1) = 5$. Fissato un margine arbitrario $epsilon > 0$, imponiamo:
@@ -439,10 +439,10 @@ $
   lim_(x -> xbar) f(x) g(x) = 0.
 $
 
-#align(center)[
-  #include "figs/limiti_riassunto/limiti_riassunto-fig04.typ"
-]
-#dida[Schiacciamento bilaterale: $f(x) <= g(x) <= h(x)$ con $lim_(x -> xbar) f(x) = lim_(x -> xbar) h(x) = ell$.]
+#fig-plot(
+  include "figs/limiti_riassunto/limiti_riassunto-fig04.typ",
+  caption: [Schiacciamento bilaterale: $f(x) <= g(x) <= h(x)$ con $lim_(x -> xbar) f(x) = lim_(x -> xbar) h(x) = ell$.],
+)
 
 #nota-attenzione(titolo: "Attenzione — Il Teorema dei Carabinieri non prova mai la non esistenza", tag: [Feedback 22/01/2025])[
   Da una disuguaglianza $f(x) <= g(x) <= h(x)$ con $lim f(x) != lim h(x)$ (ad es. $0 <= M(x) <= 1$ per la mantissa) *non* si può dedurre che $lim g(x)$ non esista: il teorema fornisce solo l'implicazione verso l'esistenza ($lim f = lim h = ell ==> lim g = ell$). Per dimostrare che un limite non esiste occorre il *teorema del limite sequenziale* esibendo due successioni con limiti distinti.
@@ -594,13 +594,15 @@ _(Se $ell = 1$ il criterio non dà informazioni: ad es. $a_n = n$ e $b_n = 1/n$ 
 ]
 
 === Criterio della radice
-Sia #ipotesi[$a_n >= 0$ definitivamente] e supponiamo che esista il limite:
-$
-  lim_(n -> +infinity) root(n, a_n) = ell in Rbar.
-$
-Allora:
-- se $ell > 1 ==> lim_(n -> +infinity) a_n = +infinity$;
-- se $ell < 1 ==> lim_(n -> +infinity) a_n = 0$.
+#block(breakable: false)[
+  Sia #ipotesi[$a_n >= 0$ definitivamente] e supponiamo che esista il limite:
+  $
+    lim_(n -> +infinity) root(n, a_n) = ell in Rbar.
+  $
+  Allora:
+  - se $ell > 1 ==> lim_(n -> +infinity) a_n = +infinity$;
+  - se $ell < 1 ==> lim_(n -> +infinity) a_n = 0$.
+]
 
 #dimostrazione(titolo: "Dimostrazione (Criterio della radice)")[
   - *Caso $ell < 1$:* scegliamo $epsilon > 0$ tale che $q = ell + epsilon < 1$. Esiste $n_0$ tale che per ogni $n >= n_0$ vale $0 <= root(n, a_n) < q$, quindi:
@@ -671,9 +673,22 @@ _(Utilizzo in negativo: se si individuano due successioni $x_n -> xbar$ e $y_n -
 
 === Limiti laterali di funzioni monotone
 
-Per una funzione $f : A -> RR$ monotona su un semintorno forato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con uno degli estremi $sup$ o $inf$:
-- *da sinistra o a $+infinity$ ($x -> xbar^-$ oppure $x -> +infinity$):* vale $sup_(x in U without {xbar}) f(x)$ se $f$ è crescente, e $inf_(x in U without {xbar}) f(x)$ se $f$ è decrescente;
-- *da destra o a $-infinity$ ($x -> xbar^+$ oppure $x -> -infinity$):* vale $inf_(x in U without {xbar}) f(x)$ se $f$ è crescente, e $sup_(x in U without {xbar}) f(x)$ se $f$ è decrescente.
+Per una funzione $f : A -> RR$ monotona su un semintorno forato $U without {xbar} subset.eq A$ (dove $U$ è un intorno laterale di $xbar in RR$ oppure un intorno di $plus.minus infinity$), il limite laterale esiste sempre in $Rbar$ e coincide con $sup$ o $inf$ su $U without {xbar}$ secondo lo schema seguente:
+
+#block(breakable: false)[
+  #table(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+    table.header(
+      text(fill: c-tabella-head-text, weight: "bold")[Monotonia di $f$],
+      text(fill: c-tabella-head-text, weight: "bold")[Limite da sinistra ($x -> xbar^-$) o $x -> +infinity$],
+      text(fill: c-tabella-head-text, weight: "bold")[Limite da destra ($x -> xbar^+$) o $x -> -infinity$],
+    ),
+    [*Crescente*], [$sup f$], [$inf f$],
+    [*Decrescente*], [$inf f$], [$sup f$],
+  )
+]
 
 In particolare, per una funzione monotona su un intervallo $(a, b)$, in ogni punto interno $xbar in (a, b)$ esistono *finiti* sia il limite sinistro $f(xbar^-)$ sia il limite destro $f(xbar^+)$, e vale:
 $
@@ -755,8 +770,11 @@ $
 $
 
 #esempio(titolo: "Esempi rapidi con i limiti notevoli")[
-  1. $display(lim_(x -> +infinity) (1 + 2/x)^x = e^2)$ (direttamente dalla formula $(1 + k/x)^x -> e^k$ con $k = 2$).
-  2. $display(lim_(x -> 0) frac(sin(3x), log(1 + 2x)) = lim_(x -> 0) frac(sin(3x), 3x) dot frac(2x, log(1 + 2x)) dot 3/2 = 1 dot 1 dot 3/2 = 3/2)$.
+  1. $lim_(x -> +infinity) (1 + 2/x)^x = e^2$ (dalla formula $(1 + k/x)^x -> e^k$ con $k = 2$).
+  2. Per il rapporto tra seno e logaritmo per $x -> 0$:
+     $
+       lim_(x -> 0) frac(sin(3x), log(1 + 2x)) = lim_(x -> 0) frac(sin(3x), 3x) dot frac(2x, log(1 + 2x)) dot 3/2 = 1 dot 1 dot 3/2 = 3/2.
+     $
 ]
 
 // ============================================================
@@ -777,7 +795,21 @@ Sia $A$ il dominio comune alle funzioni considerate e ai loro reciproci, e sia $
    $
    *Relazioni strutturali, algebra di $cal(O)$ e $o$, Formula di Stirling:*
    - *Catena di implicazioni:* per $x -> xbar$, $f tilde g ==> f asymp g ==> f in cal(O)(g) <== f in o(g)$, e vale inoltre $f asymp g <==> (f in cal(O)(g) " e " g in cal(O)(f))$.
-   - *Proprietà algebriche:* $o(g) + o(g) = o(g)$; $cal(O)(g) + cal(O)(g) = cal(O)(g)$; $lambda dot o(g) = o(g)$, $lambda dot cal(O)(g) = cal(O)(g)$ ($lambda in RR$); $cal(O)(g_1) dot cal(O)(g_2) = cal(O)(g_1 g_2)$, $o(g_1) dot cal(O)(g_2) = o(g_1 g_2)$ e $f dot o(g) = o(f g)$. Valgono inoltre la transitività ($f_1 = o(f_2), f_2 = cal(O)(g) ==> f_1 = o(g)$) e la compatibilità di $tilde$ e $asymp$ con prodotti e quozienti.
+   - *Proprietà algebriche di $cal(O)$ e $o$:*
+     #block(breakable: false, above: 0.4em, below: 0.4em)[
+       #table(
+         columns: (auto, 1fr),
+         fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+         table.header(
+           text(fill: c-tabella-head-text, weight: "bold")[Operazione],
+           text(fill: c-tabella-head-text, weight: "bold")[Identità valide per $x -> xbar$ ($lambda in RR$)],
+         ),
+         [Somma e scalari], [$o(g) + o(g) = o(g)$, $quad cal(O)(g) + cal(O)(g) = cal(O)(g)$, $quad lambda dot o(g) = o(g)$, $quad lambda dot cal(O)(g) = cal(O)(g)$],
+         [Prodotti], [$cal(O)(g_1) dot cal(O)(g_2) = cal(O)(g_1 g_2)$, $quad o(g_1) dot cal(O)(g_2) = o(g_1 g_2)$, $quad f dot o(g) = o(f g)$],
+         [Transitività], [$f_1 = o(f_2) and f_2 = cal(O)(g) ==> f_1 = o(g)$],
+         [Compatibilità], [$tilde$ e $asymp$ sono compatibili con prodotti e quozienti (non con le somme con cancellazione)],
+       )
+     ]
    - *Cautela con l'esponenziale:* in generale da $f_1 tilde f_2$ *non* segue $e^(f_1) tilde e^(f_2)$ (es. $x + 1 tilde x$ per $x -> +infinity$, ma $e^(x+1) / e^x = e != 1$).
    - *Formula di Stirling ($n -> +infinity$):* $display(n! tilde sqrt(2 pi n) (n / e)^n)$.
 
@@ -1106,7 +1138,11 @@ La dimostrazione si articola in tre passaggi chiave: costruzione di una successi
 ]
 
 *Corollario 1:* $f : [a, b] -> RR$ continua è *limitata* su $[a, b]$ e la sua immagine è esattamente $f([a, b]) = [m, M]$. \
-*Corollario 2 (Variante di Weierstrass su intervalli aperti/illimitati $(a, b)$):* sia $f : (a, b) -> RR$ continua, con $-infinity <= a < b <= +infinity$. Se $lim_(x -> a^+) f(x) = lim_(x -> b^-) f(x) = +infinity$ (intendendo $x -> -infinity$ se $a = -infinity$, $x -> +infinity$ se $b = +infinity$), allora $f$ è limitata inferiormente e ammette almeno un punto di *minimo assoluto*; analogamente, se entrambi i limiti agli estremi valgono $-infinity$, $f$ è limitata superiormente e ammette almeno un punto di *massimo assoluto*. \
+*Corollario 2 (Variante di Weierstrass su intervalli aperti o illimitati $(a, b)$):* sia $f : (a, b) -> RR$ continua, con $-infinity <= a < b <= +infinity$ (intendendo $x -> -infinity$ se $a = -infinity$ e $x -> +infinity$ se $b = +infinity$):
+- se $lim_(x -> a^+) f(x) = lim_(x -> b^-) f(x) = +infinity$, allora $f$ è limitata inferiormente e ammette *minimo assoluto*;
+- se $lim_(x -> a^+) f(x) = lim_(x -> b^-) f(x) = -infinity$, allora $f$ è limitata superiormente e ammette *massimo assoluto*.
+
+
 *Essenzialità delle ipotesi (controesempi):*
 - se manca la *continuità*, $f(x) = x$ per $x in [0, 1)$ e $f(1) = 0$ su $[0, 1]$ ha $sup f = 1$ ma non ammette massimo assoluto;
 - se l'intervallo *non è chiuso*, $f(x) = log x$ su $(0, 1]$ è continua ma non è limitata inferiormente (manca il minimo); analogamente $f(x) = x$ su $(0, 1)$ è limitata ma priva sia di massimo sia di minimo;
@@ -1148,18 +1184,17 @@ Tutti e tre i quesiti combinano i teoremi globali sulle funzioni continue (Valor
 === Funzioni continue e funzioni inverse
 Sappiamo in generale che una funzione iniettiva su un insieme sconnesso può non essere monotona (ad esempio $1/x$ su $RR without {0}$). Quando però il dominio è un intervallo e la funzione è continua, il Teorema dei valori intermedi forza la monotonia stretta e assicura la continuità dell'inversa:
 - Una funzione continua e iniettiva su un intervallo $I$ è necessariamente *strettamente monotona* su $I$.
-- *Caratterizzazione della continuità per funzioni strettamente monotone:* se $f : I -> RR$ è strettamente monotona su un intervallo $I$, allora *$f$ è continua su $I$ se e solo se $f(I)$ è un intervallo* (l'eventuale discontinuità di salto di una funzione monotona apre necessariamente un «buco» nell'immagine).
-- *Continuità della funzione inversa:* se $f : I -> RR$ è continua e strettamente monotona su un intervallo $I$, allora la sua inversa
-  $
-    f^(-1) : f(I) -> I
-  $
-  è anch'essa *continua* e *strettamente monotona* (dello stesso tipo di $f$) sull'intervallo $J = f(I)$; inoltre $J$ contiene il proprio estremo sinistro (risp. destro) se e solo se $I$ contiene il proprio estremo sinistro (risp. destro) quando $f$ è strettamente crescente, ovvero l'estremo destro (risp. sinistro) quando $f$ è strettamente decrescente.
+- *Caratterizzazione della continuità per funzioni strettamente monotone:* se $f : I -> RR$ è strettamente monotona su un intervallo $I$, allora *$f$ è continua su $I$ se e solo se $f(I)$ è un intervallo* (una discontinuità a salto aprirebbe un'interruzione nell'immagine).
+- *Continuità della funzione inversa:* se $f : I -> RR$ è continua e strettamente monotona su un intervallo $I$, allora $f^(-1) : f(I) -> I$ è anch'essa *continua* e *strettamente monotona* (dello stesso verso di $f$) sull'intervallo $J = f(I)$.
 
-Per capire intuitivamente perché su un *intervallo* la continuità unita all'iniettività forzi la stretta monotonia, si ragiona per assurdo: se $f$ non fosse né crescente né decrescente, esisterebbero almeno tre punti $x_1 < x_2 < x_3$ in $I$ che formano una «gobba» o una «conca» (ad esempio $f(x_1) < f(x_2)$ e $f(x_2) > f(x_3)$). Scegliendo allora un livello $y_0$ tra $max(f(x_1), f(x_3))$ e $f(x_2)$, il Teorema dei valori intermedi garantirebbe un punto in $(x_1, x_2)$ e uno distinto in $(x_2, x_3)$ con la stessa quota $y_0$, contraddicendo l'iniettività.
+*Perché su un intervallo continuità + iniettività implicano stretta monotonia:* per assurdo, se $f$ non fosse monotona esisterebbero tre punti $x_1 < x_2 < x_3$ in $I$ che violano la monotonia (es. $f(x_1) < f(x_2)$ e $f(x_2) > f(x_3)$). Scelto un livello $y_0$ tra $max(f(x_1), f(x_3))$ e $f(x_2)$, il Teorema dei valori intermedi fornisce un punto in $(x_1, x_2)$ e uno distinto in $(x_2, x_3)$ con la stessa quota $y_0$, contraddicendo l'iniettività.
 
-Al contrario, se il dominio *non* è un intervallo (come $[0, 1) union [2, 3]$ o $RR without {0}$), una funzione continua e iniettiva può non essere monotona oppure avere un'inversa discontinua (si pensi a $f(x) = x$ su $[0, 1)$ e $f(x) = x - 1$ su $[2, 3)$, la cui inversa salta bruscamente in $y = 1$).
+#fig-plot(
+  include "figs/limiti_riassunto/limiti_riassunto-fig12.typ",
+  caption: [Dimostrazione per assurdo della stretta monotonia: se $f$ non è monotona su un intervallo, una retta orizzontale $y = y_0$ interseca il grafico in almeno due punti distinti, violando l'iniettività.],
+)
 
-Geometricamente, infine, il grafico della funzione inversa $f^(-1)$ si ottiene ribaltando il grafico di $f$ rispetto alla bisettrice del primo e terzo quadrante $y = x$: poiché la continuità di $f$ su un intervallo significa che il suo grafico è una curva priva di salti, il suo simmetrico rispetto a $y = x$ è anch'esso una curva priva di strappi su $f(I)$, ossia una funzione continua.
+Se invece il dominio *non* è un intervallo (come $[0, 1) union [2, 3]$ o $RR without {0}$), una funzione continua e iniettiva può non essere monotona o avere inversa discontinua (es. $f(x) = x$ su $[0, 1)$ e $f(x) = x - 1$ su $[2, 3)$, la cui inversa ha un salto in $y = 1$). Geometricamente, il grafico di $f^(-1)$ è il simmetrico di $Gamma(f)$ rispetto alla bisettrice $y = x$.
 
 Come esempio tipico d'esame in cui questi risultati garantiscono l'esistenza dell'inversa anche senza poterla scrivere in forma elementare, consideriamo $f(x) = x + e^x$ su tutto $RR$. Poiché sia $x$ sia $e^x$ sono funzioni continue e strettamente crescenti su $RR$, anche la loro somma $f$ è continua e strettamente crescente su $RR$ (e dunque iniettiva); inoltre:
 $

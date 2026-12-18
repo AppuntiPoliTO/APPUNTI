@@ -235,11 +235,16 @@ Prima di presentare la tavola degli sviluppi fondamentali attorno all'origine, o
 ]
 
 #dimostrazione(titolo: "Dimostrazione (Proposizione 3.4.1)")[
-  1. *Caso $f$ pari:* da $f(-x) = f(x)$ in $B(0)$, derivando ambo i membri con la regola della catena si ottiene $-f'(-x) = f'(x)$: dunque $f'$ è dispari e, valutata in $x = 0$, fornisce $f'(0) = 0$. Derivando nuovamente si ha $f''(-x) = f''(x)$ (pari). Per induzione tutte le derivate di ordine dispari sono funzioni dispari e si annullano in $0$: per $2k + 1 <= n$, il monomio di grado $2k + 1$ ha coefficiente nullo e lo sviluppo d'ordine $2k$ ha resto $o(x^(2k+1))$.
-
-  2. *Caso $f$ dispari:* analogamente da $f(-x) = -f(x)$ segue che $f'$ è pari e $f''$ è dispari; per induzione tutte le derivate di ordine pari sono dispari in $B(0)$ e quindi nulle in $x = 0$, lasciando solo le potenze dispari di $x$.
-
-  Restano così dimostrate le due proprietà di simmetria degli sviluppi di Maclaurin.
+  1. *Caso $f$ pari:* derivando $f(-x) = f(x)$ su $B(0)$ con la regola della catena:
+     $
+       f(-x) = f(x) ==> -f'(-x) = f'(x) quad ("dispari, quindi " f'(0) = 0) ==> f''(-x) = f''(x) quad ("pari").
+     $
+     Per induzione tutte le derivate di ordine dispari $2k + 1 <= n$ sono dispari e si annullano in $0$, quindi lo sviluppo d'ordine $2k$ ha resto $o(x^(2k+1))$.
+  2. *Caso $f$ dispari:* analogamente,
+     $
+       f(-x) = -f(x) ==> f'(-x) = f'(x) quad ("pari") ==> -f''(-x) = f''(x) quad ("dispari, quindi " f''(0) = 0).
+     $
+     Per induzione tutte le derivate di ordine pari $2k <= n$ si annullano in $0$, lasciando solo le potenze dispari di $x$.
 ]
 
 Ecco la tavola degli sviluppi di Maclaurin fondamentali per $x -> 0$, tutti espressi in formato pieno:
@@ -456,12 +461,15 @@ $
         x-min: -1.35, x-max: 1.35,
         y-min: -0.25, y-max: 2.25,
         x-tick-step: none, y-tick-step: none,
-        x-ticks: ((0, $x_0$),),
+        x-ticks: (),
         x-label: $x$, y-label: none,
         {
           plot.add(domain: (-1.2, 1.2), samples: 150, style: (stroke: 1.45pt + c-norm), x => 0.5 + 1.05 * x * x)
           plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 0.5)
           punto-plot(((0, 0.5),), fill: c-vel, stroke: 0.8pt + c-vel)
+          plot.annotate(resize: false, {
+            draw.content((0.0, -0.06), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(size: 8.5pt)[$x_0$]), anchor: "north", padding: 3pt)
+          })
         },
       )
     }) \
@@ -477,12 +485,15 @@ $
         x-min: -1.35, x-max: 1.35,
         y-min: -0.25, y-max: 2.25,
         x-tick-step: none, y-tick-step: none,
-        x-ticks: ((0, $x_0$),),
+        x-ticks: (),
         x-label: $x$, y-label: none,
         {
           plot.add(domain: (-1.2, 1.2), samples: 150, style: (stroke: 1.45pt + c-norm), x => 1.9 - 1.05 * x * x)
           plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.9)
           punto-plot(((0, 1.9),), fill: c-vel, stroke: 0.8pt + c-vel)
+          plot.annotate(resize: false, {
+            draw.content((0.0, -0.06), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(size: 8.5pt)[$x_0$]), anchor: "north", padding: 3pt)
+          })
         },
       )
     }) \
@@ -498,12 +509,15 @@ $
         x-min: -1.35, x-max: 1.35,
         y-min: -0.25, y-max: 2.25,
         x-tick-step: none, y-tick-step: none,
-        x-ticks: ((0, $x_0$),),
+        x-ticks: (),
         x-label: $x$, y-label: none,
         {
           plot.add(domain: (-1.12, 1.12), samples: 150, style: (stroke: 1.45pt + c-norm), x => 1.2 + 0.8 * x * x * x)
           plot.add(domain: (-0.95, 0.95), samples: 10, style: (stroke: (paint: c-vel, dash: "dashed", thickness: 1.0pt)), _ => 1.2)
           punto-plot(((0, 1.2),), fill: c-vel, stroke: 0.8pt + c-vel)
+          plot.annotate(resize: false, {
+            draw.content((0.0, -0.06), box(fill: white, inset: (x: 2pt, y: 0.5pt), text(size: 8.5pt)[$x_0$]), anchor: "north", padding: 3pt)
+          })
         },
       )
     }) \

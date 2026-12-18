@@ -219,8 +219,8 @@ Allora:
 ]
 
 #esempio(titolo: "Esempi sul criterio del confronto")[
-  - Per $display(integral_1^(+infinity) 1/(x^2 + x) dif x)$: per ogni $x >= 1$ si ha $0 <= 1/(x^2 + x) <= 1/x^2$, e poiché $integral_1^(+infinity) 1/x^2 dif x = 1$, l'integrale converge a $ell <= 1$.
-  - Per $display(integral_2^(+infinity) 1/(log x) dif x)$: poiché $0 < log x <= x$ per $x >= 2$, passando ai reciproci si ottiene $1/x <= 1/(log x)$, e poiché $integral_2^(+infinity) 1/x dif x$ diverge, anche l'integrale dato diverge.
+  - Per $integral_1^(+infinity) 1/(x^2 + x) dif x$: per ogni $x >= 1$ si ha $0 <= 1/(x^2 + x) <= 1/x^2$, e poiché $integral_1^(+infinity) 1/x^2 dif x = 1$, l'integrale converge a $ell <= 1$.
+  - Per $integral_2^(+infinity) 1/(log x) dif x$: poiché $0 < log x <= x$ per $x >= 2$, passando ai reciproci si ottiene $1/x <= 1/(log x)$, e poiché $integral_2^(+infinity) 1/x dif x$ diverge, anche l'integrale dato diverge.
 ]
 
 Quando $f$ oscilla o cambia segno, il criterio del confronto non è direttamente applicabile. La strategia standard consiste nello studiare l'integrale del modulo $|f|$ (che è sempre non negativo!): se converge la somma delle aree positive e negative prese in valore assoluto, a maggior ragione converge l'integrale con segno grazie a possibili cancellazioni.
@@ -300,17 +300,17 @@ Quando l'integranda si annulla proprio come $1/x$ moltiplicata per una potenza d
 ]
 
 #esempio(titolo: "Esempi con il confronto asintotico")[
-  1. $display(integral_1^(+infinity) e^(-x^2) dif x)$ *converge*: per la gerarchia degli infiniti, $e^(-x^2)$ decade più rapidamente di qualsiasi potenza inversa, quindi $e^(-x^2) in o(1/x^2)$ per $x -> +infinity$ (con $beta = 2 > 1$).
-  2. $display(integral_2^(+infinity) (x^3 + sin x)/(3 x^4 + cos x) dif x)$ *diverge*: poiché $sin x$ e $cos x$ restano limitati, per $x -> +infinity$ la parte principale al numeratore è $x^3$ e al denominatore $3 x^4$:
+  1. $integral_1^(+infinity) e^(-x^2) dif x$ *converge*: per la gerarchia degli infiniti, $e^(-x^2)$ decade più rapidamente di qualsiasi potenza inversa, quindi $e^(-x^2) in o(1/x^2)$ per $x -> +infinity$ (con $alpha = 2 > 1$).
+  2. $integral_2^(+infinity) (x^3 + sin x)/(3 x^4 + cos x) dif x$ *diverge*: poiché $sin x$ e $cos x$ restano limitati, per $x -> +infinity$ la parte principale al numeratore è $x^3$ e al denominatore $3 x^4$:
      $
        (x^3 + sin x) / (3 x^4 + cos x) tilde x^3 / (3 x^4) = 1 / (3 x) asymp 1 / x quad ==> quad "ordine " 1 " (diverge)".
      $
-  3. $display(integral_2^(+infinity) (sqrt(x) + e)/(x^2 log x) dif x)$ *converge*: raccogliendo le parti dominanti,
+  3. $integral_2^(+infinity) (sqrt(x) + e)/(x^2 log x) dif x$ *converge*: raccogliendo le parti dominanti,
      $
        (sqrt(x) + e) / (x^2 log x) tilde sqrt(x) / (x^2 log x) = 1 / (x^(3/2) log x) in o(1 / x^(5/4)) quad "per " x -> +infinity,
      $
-     poiché $log x -> +infinity$ accelera ulteriormente la decrescita oltre l'esponente $beta = 5/4 > 1$ (basta un qualsiasi esponente tra $1$ e $3/2$).
-  4. $display(integral_2^(+infinity) 1/(sqrt(x) + sin x) dif x)$ *diverge*: per $x -> +infinity$ l'integranda è asintotica a $1/sqrt(x)$, di ordine $1/2 < 1$ rispetto a $1/x$.
+     poiché $log x -> +infinity$ accelera ulteriormente la decrescita oltre l'esponente $alpha = 5/4 > 1$ (basta un qualsiasi esponente tra $1$ e $3/2$).
+  4. $integral_2^(+infinity) 1/(sqrt(x) + sin x) dif x$ *diverge*: per $x -> +infinity$ l'integranda è asintotica a $1/sqrt(x)$, di ordine $1/2 < 1$ rispetto a $1/x$.
 ]
 
 // ============================================================

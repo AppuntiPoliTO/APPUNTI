@@ -337,7 +337,7 @@ Da questo teorema discendono cinque corollari fondamentali, che unificano l'inte
 
 È essenziale cogliere il triangolo concettuale costruito dal Teorema 6.6.3 e dai suoi corollari, perché mette in relazione tre oggetti spesso confusi tra loro:
 1. l'*integrale definito* $integral_a^b f(x) dif x$ è un *numero reale* che misura l'area con segno tra $a$ e $b$ (non dipende dal nome della variabile muta $x$);
-2. la *funzione integrale* $F(x) = integral_(x_0)^x f(t) dif t$ è una *funzione* della variabile $x$ (l'estremo superiore mobile): essa è continua non appena $f$ è localmente integrabile, e laddove $f$ è continua risulta derivabile con $F'(x) = f(x)$, cioè l'integrazione *regolarizza* sempre di un gradino la funzione integranda;
+2. la *funzione integrale* $F(x) = integral_(x_0)^x f(t) dif t$ è una *funzione* della variabile $x$ (l'estremo superiore mobile): essa è continua non appena $f$ è localmente integrabile, e laddove $f$ è continua risulta derivabile con $F'(x) = f(x)$, cioè l'integrazione *incrementa di un ordine la regolarità* della funzione integranda (da integrabile a continua, da continua a $C^1$);
 3. l'*integrale indefinito* $G(x) + k$ è l'*intera famiglia* delle primitive di $f$: il TFC garantisce che ogni funzione continua ne ammetta una ($F(x)$ è proprio l'unica primitiva con $F(x_0) = 0$), mentre Torricelli-Barrow mostra che qualunque costante additiva $k$ si scelga in $G(x) + k$ scompare nella differenza $(G(b) + k) - (G(a) + k) = G(b) - G(a)$.
 
 // ============================================================

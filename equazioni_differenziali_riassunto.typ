@@ -400,7 +400,9 @@ In base al segno di $Delta$ si presentano tre casi:
    $
 
 #nota[
-  *Estensione alle EDO lineari di ordine $n$.* Per $y^((n)) + a_(n-1)(t) y^((n-1)) + dots.c + a_0(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $n$ condizioni $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale della completa è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ soluzioni linearmente indipendenti dell'omogenea. Nel caso *a coefficienti costanti* ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$), tale base è generata dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ogni radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
+  *Estensione alle EDO lineari di ordine $n$:*
+  1. *Esistenza, unicità e integrale generale:* per $y^((n)) + a_(n-1)(t) y^((n-1)) + dots.c + a_0(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ base dell'omogenea.
+  2. *Base a coefficienti costanti:* per $y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$, ogni radice reale $r$ di molteplicità $m$ di $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$; ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ ($k = 0, dots, m - 1$).
 ]
 
 #dimostrazione(titolo: [Verifica del Caso 2 ($Delta = 0$): $phi.alt_2(t) = t e^(z_1 t)$ è soluzione], breakable: false)[

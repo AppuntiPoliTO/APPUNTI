@@ -232,21 +232,21 @@ $
 - *Sostituzione inversa ($x = psi(t)$):* utile in presenza di radicali o esponenziali ($sqrt(a^2 - x^2)$, $sqrt(x + 1)$, $e^x$); si sceglie una funzione invertibile con $dif x = psi'(t) dif t$ che elimini la radice — in particolare, per radicali quadratici con $a > 0$: $sqrt(a^2 - x^2) |-> x = a sin t$, $sqrt(a^2 + x^2) |-> x = a sinh t$, $sqrt(x^2 - a^2) |-> x = a cosh t$ (oppure $t = sqrt(x + 1) ==> x = t^2 - 1$, $dif x = 2 t dif t$) — si calcola la primitiva in $t$ e si ritorna a $x$ tramite $t = psi^(-1)(x)$.
 
 #esempio(titolo: "Esempi di integrazione per sostituzione")[
-  1. $display(integral frac(log x, x) dif x)$: con $y = log x$ ($dif y = 1/x dif x$) diventa $integral y dif y = 1/2 log^2 x + k$.
-  2. $display(integral tan x dif x = integral frac(sin x, cos x) dif x)$: con $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-log |cos x| + k$.
-  3. $display(integral frac(2x, 1 + x^4) dif x)$: con $y = x^2$ ($dif y = 2x dif x$) diventa $display(integral frac(dif y, 1 + y^2) = arctan(x^2) + k)$.
-  4. $display(integral x^2 e^(-x^3) dif x)$: ponendo $y = -x^3$ ($dif y = -3 x^2 dif x$) segue $-1/3 e^(-x^3) + k$.
-  5. *Potenze dispari trigonometriche:* per $integral sin^5 x dif x$ si isola un fattore $sin x$ e si trasforma il resto con $sin^2 x = 1 - cos^2 x$:
+  1. $integral (log x) / x dif x$: con $y = log x$ ($dif y = 1/x dif x$) diventa $integral y dif y = 1/2 log^2 x + k$.
+  2. $integral tan x dif x = integral (sin x) / (cos x) dif x$: con $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-log |cos x| + k$.
+  3. $integral (2x) / (1 + x^4) dif x$: con $y = x^2$ ($dif y = 2x dif x$) diventa $integral (dif y) / (1 + y^2) = arctan(x^2) + k$.
+  4. $integral x^2 e^(-x^3) dif x$: ponendo $y = -x^3$ ($dif y = -3 x^2 dif x$) segue $-1/3 e^(-x^3) + k$.
+  5. *Potenze dispari trigonometriche:* per $integral sin^5 x dif x$ si isola $sin x$ e si usa $sin^2 x = 1 - cos^2 x$:
      $
        integral sin^5 x dif x = integral (1 - cos^2 x)^2 sin x dif x,
      $
      e posto $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-cos x + 2/3 cos^3 x - 1/5 cos^5 x + k$.
-  6. $display(integral frac(1, sqrt(5 - 2x)) dif x)$ ($x < 5/2$): con $y = 5 - 2x$ si ha $-sqrt(5 - 2x) + k$.
-  7. *Sostituzione inversa per eliminare una radice:* in $display(integral frac(x, sqrt(1 + x)) dif x)$ ($x > -1$) poniamo $t = sqrt(1 + x) > 0$, quindi $x = t^2 - 1$ e $dif x = 2 t dif t$; il fattore $t$ si semplifica col denominatore lasciando un semplice polinomio:
+  6. $integral 1 / sqrt(5 - 2x) dif x$ ($x < 5/2$): con $y = 5 - 2x$ si ha $-sqrt(5 - 2x) + k$.
+  7. *Sostituzione inversa per eliminare una radice:* in $integral x / sqrt(1 + x) dif x$ ($x > -1$) poniamo $t = sqrt(1 + x) > 0$, quindi $x = t^2 - 1$ e $dif x = 2 t dif t$; il fattore $t$ si semplifica col denominatore:
      $
        integral frac(t^2 - 1, t) dot 2 t dif t = 2 integral (t^2 - 1) dif t = 2/3 t^3 - 2 t + k = 2/3 (1 + x)^(3/2) - 2 sqrt(1 + x) + k.
      $
-  8. $display(integral e^x log(1 + e^x) dif x)$: con $y = 1 + e^x$ ($dif y = e^x dif x$) ci si riconduce a $integral log y dif y = (1 + e^x) log(1 + e^x) - e^x + k$.
+  8. $integral e^x log(1 + e^x) dif x$: con $y = 1 + e^x$ ($dif y = e^x dif x$) ci si riconduce a $integral log y dif y = (1 + e^x) log(1 + e^x) - e^x + k$.
 ]
 
 *Formule parametriche universali (sostituzione $t = tan(x/2)$):* quando compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $display(1 / (1 + sin x))$ o $display(1 / (sin x))$), si pone $t = tan(x / 2)$ ($x in (-pi, pi)$):
