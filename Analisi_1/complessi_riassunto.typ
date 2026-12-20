@@ -30,12 +30,11 @@ Due numeri complessi $w, z in CC$ sono uguali se e solo se coincidono separatame
 $ w = z <==> cases(Re w = Re z, Im w = Im z.) $
 L'insieme $RR$ si identifica con il sottoinsieme di $CC$ formato dai numeri con parte immaginaria nulla: $z in RR <==> Im z = 0$ (mentre $Re z = 0$ individua i numeri *immaginari puri*).
 
-#nota-attenzione(titolo: [Attenzione — $Im z$ è un numero reale e $CC$ non è ordinato])[
+#nota-attenzione(titolo: [Attenzione — $Im z$ è un numero reale e $CC$ non è ordinato], tag: [Feedback 13/06/2025])[
   La parte immaginaria $Im z$ di $z = x + i y$ è il numero reale *$y$*, *non* $i y$! Inoltre su $CC$ non esiste alcuna relazione d'ordine compatibile con le operazioni: espressioni come $i y <= x$ o $z < w$ tra numeri complessi non reali sono prive di senso (ad es. $Im z <= Re z$ si traduce nella disequazione reale $y <= x$).
 ]
-#tag-esame[Feedback 13/06/2025]
 
-È molto istruttivo verificare in tre righe *perché* su $CC$ non possa esistere un ordinamento totale $<$ compatibile con somma e prodotto come avviene su $RR$. In qualunque campo ordinato il quadrato di un elemento non nullo è sempre strettamente positivo (se $a > 0$, $a^2 > 0$; se $a < 0$, $-a > 0$ quindi $a^2 = (-a)^2 > 0$). Applicando questa regola a $1 != 0$ si dovrebbe avere $1 = 1^2 > 0$ (e quindi $-1 < 0$), mentre applicandola all'unità immaginaria $i != 0$ si dovrebbe ottenere $i^2 = -1 > 0$: contraddizione! Per questo motivo le disuguaglianze negli esercizi sui numeri complessi coinvolgono esclusivamente quantità reali estratte da $z$, quali $Re z$, $Im z$, il modulo $|z|$ oppure l'argomento $theta$.
+È molto istruttivo verificare in tre righe *perché* su $CC$ non possa esistere un ordinamento totale $<$ compatibile con somma e prodotto come avviene su $RR$. In qualunque campo ordinato il quadrato di un elemento non nullo è sempre strettamente positivo (se $a > 0$, $a^2 > 0$; se $a < 0$, $-a > 0$ quindi $a^2 = (-a)^2 > 0$). Applicando questa regola a #box($1 != 0$) si dovrebbe avere $1 = 1^2 > 0$ (e quindi $-1 < 0$), mentre applicandola all'unità immaginaria $i != 0$ si dovrebbe ottenere $i^2 = -1 > 0$: contraddizione. Per questo motivo le disuguaglianze negli esercizi sui numeri complessi coinvolgono esclusivamente quantità reali estratte da $z$, quali $Re z$, $Im z$, il modulo $|z|$ oppure l'argomento $theta$.
 
 === Il Piano di Gauss
 
@@ -95,14 +94,18 @@ Valgono le proprietà commutativa, associativa, distributiva, l'esistenza dell'e
 
 Il coniugio corrisponde alla riflessione rispetto all'asse reale ed è lo strumento algebrico che permette di «razionalizzare» i denominatori complessi sfruttando il fatto che $z dot overline(z) = a^2 + b^2 = |z|^2$ è sempre un numero reale non negativo.
 
-#domanda-esame(numero: 34)[Dare la definizione di complesso coniugato $overline(z)$ di $z in CC$ e dimostrare che per ogni $z, w in CC$ vale $overline(z dot w) = overline(z) dot overline(w)$ (e in particolare $overline(z^2) = (overline(z))^2$).]
+#domanda-esame(numero: 34, tag: [Esame 13/06/2025])[Dare la definizione di complesso coniugato $overline(z)$ di $z in CC$ e dimostrare che per ogni $z, w in CC$ vale $overline(z dot w) = overline(z) dot overline(w)$ (e in particolare $overline(z^2) = (overline(z))^2$).]
 
 *Definizione 8.3.1 (Complesso coniugato).* Dato $z = a + i b in CC$ ($a, b in RR$), si dice *complesso coniugato* di $z$ il numero $overline(z) = a - i b$ (il simmetrico di $z$ rispetto all'asse reale).
 
 *Proposizione 8.3.1 (Proprietà del coniugato).* Per ogni $z, w in CC$ valgono:
 1. $overline((overline(z))) = z$; $quad$ 2. $overline(z) = z <==> z in RR$; $quad$ 3. $z + overline(z) = 2 Re z$, $z - overline(z) = 2 i Im z$;
 4. $overline(z + w) = overline(z) + overline(w)$; $quad$ 5. $overline(z dot w) = overline(z) dot overline(w)$ (e $overline(z^n) = (overline(z))^n$); $quad$ 6. $|z| = |overline(z)|$;
-7. $z dot overline(z) = a^2 + b^2 = |z|^2$; $quad$ 8. $forall z != 0$: $display(1 / z = overline(z) / (|z|^2) = (a - i b) / (a^2 + b^2))$; $quad$ 9. $1 / overline(z) = overline((1 / z))$.
+7. $z dot overline(z) = a^2 + b^2 = |z|^2$; $quad$ 8. $1 / overline(z) = overline((1 / z))$ ($z != 0$);
+9. *formula del reciproco* ($forall z != 0$):
+   $
+     1 / z = overline(z) / (|z|^2) = (a - i b) / (a^2 + b^2).
+   $
 
 #dimostrazione(titolo: "Dimostrazione (Prodotto dei coniugati e reciproco)")[
   1. *Proprietà $overline(z dot w) = overline(z) dot overline(w)$:* siano $z = a + i b$ e $w = c + i d$ con #ipotesi[quattro parametri reali indipendenti] $a, b, c, d in RR$. Calcoliamo separatamente entrambi i membri:
@@ -119,12 +122,10 @@ Il coniugio corrisponde alla riflessione rispetto all'asse reale ed è lo strume
 
   Restano così dimostrate entrambe le proprietà del complesso coniugato.
 ]
-#tag-esame[Esame 13/06/2025]
 
-#nota-attenzione(titolo: [Attenzione — Dimostrazioni generali su $z$ e $w$])[
+#nota-attenzione(titolo: [Attenzione — Dimostrazioni generali su $z$ e $w$], tag: [Feedback 13/06/2025])[
   Per dimostrare un'identità valida $forall z, w in CC$ non basta verificarla su un esempio numerico, né si possono porre $z = x + i y$ e $w = x + i y$ con le *stesse* variabili (che forzerebbe $z = w$): occorrono quattro parametri reali indipendenti ($z = a + i b$, $w = c + i d$).
 ]
-#tag-esame[Feedback 13/06/2025]
 
 // ============================================================
 == Rappresentazione Trigonometrica e De Moivre
@@ -143,7 +144,7 @@ La forma algebrica è ideale per sommare, ma diventa scomoda per calcolare poten
   columns: (0.95fr, 1.05fr),
 )
 
-Tra gli infiniti argomenti $theta + 2 k pi$ ($k in ZZ$) di $z != 0$, si chiama *argomento principale* l'unico rappresentante $op("Arg") z in (-pi, pi]$ (scelta convenzionale che presenta una discontinuità a salto lungo il semiasse reale negativo $(-infinity, 0)$, dove l'argomento passa da $pi$ nel semipiano superiore a valori prossimi a $-pi$ in quello inferiore).
+Tra gli infiniti argomenti $theta + 2 k pi$ ($k in ZZ$) di $z != 0$, si chiama *argomento principale* l'unico rappresentante $op("Arg") z in (-pi, pi]$ (scelta convenzionale che presenta una discontinuità a salto lungo il semiasse reale negativo $(-infinity, 0)$, dove l'argomento passa da $pi$ nel semipiano superiore a valori prossimi a $-pi$ in quello inferiore). Operativamente, nei calcoli si sceglie di volta in volta l'intervallo più comodo, spesso $(-pi, pi]$.
 
 Nel passaggio dalla forma algebrica $z = a + i b$ a quella trigonometrica bisogna fare molta attenzione al *quadrante*: conoscendo $cos theta = a / rho$ e $sin theta = b / rho$, l'angolo si trova sempre guardando i segni di *entrambi* $a$ e $b$, evitando di usare meccanicamente $arctan(b/a)$ quando $a < 0$ (che darebbe un angolo nel primo o quarto quadrante invece che nel secondo o terzo).
 
@@ -153,7 +154,7 @@ Nel passaggio dalla forma algebrica $z = a + i b$ a quella trigonometrica bisogn
 ]
 
 === Teorema di De Moivre
-In coordinate polari, *moltiplicare* due numeri complessi significa semplicemente *moltiplicarne i moduli e sommarne gli angoli* (geometricamente è una rotazione seguita da un'omotetia):
+In coordinate polari, *moltiplicare* due numeri complessi significa semplicemente *moltiplicarne i moduli e sommarne gli angoli* (geometricamente è una rotazione seguita da una dilatazione/riscalamento radiale):
 Siano $z = rho (cos theta + i sin theta)$ e $w = rho_1 (cos phi + i sin phi)$ (con $w != 0$ nel quoziente):
 1. *Prodotto:* $z dot w = rho rho_1 [cos(theta + phi) + i sin(theta + phi)]$;
 2. *Potenza ($n$-esima):* $forall n in NN$, $z^n = rho^n (cos n theta + i sin n theta)$;
@@ -182,11 +183,9 @@ Siano $z = rho (cos theta + i sin theta)$ e $w = rho_1 (cos phi + i sin phi)$ (c
 ]
 
 Questa lettura polare chiarisce il significato geometrico delle operazioni fondamentali su $CC$:
-- *moltiplicazione per $i = e^(i pi/2)$:* lascia invariato il modulo e aumenta l'argomento di $pi/2$, realizzando una *rotazione antioraria di $90 degree$* attorno all'origine (per questo $i^2 = -1$ corrisponde a due rotazioni di $90 degree$, ossia al ribaltamento di $180 degree$);
+- *moltiplicazione per $i = cos(pi/2) + i sin(pi/2)$:* lascia invariato il modulo e aumenta l'argomento di $pi/2$, realizzando una *rotazione antioraria di $90 degree$* attorno all'origine (per questo $i^2 = -1$ corrisponde a due rotazioni di $90 degree$, ossia al ribaltamento di $180 degree$);
 - *passaggio al coniugato $overline(z)$:* mantiene intatto il modulo e cambia segno all'argomento ($theta |-> -theta$), eseguendo una riflessione rispetto all'asse reale;
 - *inversione $1/z$:* manda la distanza $rho$ in $1/rho$ e l'angolo $theta$ in $-theta$ (un'inversione circolare seguita da riflessione).
-
-Nell'esponenziale complesso $e^(i theta) = cos theta + i sin theta$, infine, al variare continuo del parametro reale $theta$ il punto $e^(i theta)$ percorre in senso antiorario la circonferenza unitaria con velocità angolare unitaria: ciò spiega in maniera trasparente perché $e^(i theta_1) e^(i theta_2) = e^(i(theta_1 + theta_2))$ altro non sia che la composizione di due rotazioni sullo stesso cerchio goniometrico.
 
 #esempio(titolo: "Esempio: potenza elevata con De Moivre")[
   Calcoliamo $(2 + 2 sqrt(3) i)^3$: il modulo è $|2 + 2 sqrt(3) i| = sqrt(4 + 12) = 4$ e l'argomento (I quadrante, $cos theta = 1/2$) vale $theta = pi/3$. Per il Teorema di De Moivre:
@@ -215,10 +214,12 @@ da cui si leggono subito modulo e parti reale e immaginaria: $|e^z| = e^a = e^(R
    $
    in particolare $e^z != 0$ per ogni $z in CC$ (poiché $|e^z| = e^(Re z) > 0$), $e^(i theta)$ descrive la circonferenza unitaria e l'esponenziale complesso è periodica di periodo $2 pi i$: $e^(z + 2 pi i) = e^z$.
 2. *Compatibilità con il coniugato:* $e^(overline(z)) = overline((e^z))$ $quad forall z in CC$;
-3. *Formule di Eulero* ($y in RR$):
-   $
-     cos y = (e^(i y) + e^(-i y)) / 2, quad quad sin y = (e^(i y) - e^(-i y)) / (2 i).
-   $
+3. #block(breakable: false)[
+     *Formule di Eulero* ($y in RR$):
+     $
+       cos y = (e^(i y) + e^(-i y)) / 2, quad quad sin y = (e^(i y) - e^(-i y)) / (2 i).
+     $
+   ]
 
 #dimostrazione(titolo: "Dimostrazione (Proprietà dell'esponenziale e formule di Eulero)", breakable: false)[
   1. Dati $z_1 = a_1 + i b_1$ e $z_2 = a_2 + i b_2$, per la regola del prodotto in forma trigonometrica si ha:
@@ -246,7 +247,7 @@ da cui si leggono subito modulo e parti reale e immaginaria: $|e^z| = e^a = e^(R
 
 Mentre in $RR$ un numero negativo non ha radici quadrate e un numero positivo ha al più due radici reali (o una sola radice cubica), nel campo complesso $CC$ l'equazione $z^n = w$ ($w != 0$, $n >= 1$) ammette *sempre esattamente $n$ soluzioni distinte*, disposte ai vertici di un poligono regolare.
 
-#domanda-esame(numero: 35)[Enunciare e dimostrare la formula delle radici $n$-esime di un numero complesso non nullo e descrivere come si trasformano moduli e argomenti (e gli insiemi del piano di Gauss) sotto la mappa $z |-> z^n$.]
+#domanda-esame(numero: 35, tag: [Esami 2020/21 · 13/06/2025])[Enunciare e dimostrare la formula delle radici $n$-esime di un numero complesso non nullo e descrivere come si trasformano moduli e argomenti (e gli insiemi del piano di Gauss) sotto la mappa $z |-> z^n$.]
 
 #block(breakable: false)[
   *Teorema 8.6.1 (Radici $n$-esime).* Dato #ipotesi[$w in CC without {0}$], espresso in forma trigonometrica $w = rho (cos phi + i sin phi)$, esistono esattamente $n$ numeri complessi distinti $z_0, z_1, dots, z_(n-1)$ tali che $(z_k)^n = w$:
@@ -259,7 +260,7 @@ Mentre in $RR$ un numero negativo non ha radici quadrate e un numero positivo ha
        cases(r^n = rho > 0, n theta = phi + 2 k pi quad (k in ZZ)) <==> cases(r = root(n, rho), theta_k = (phi + 2 k pi) / n quad (k in ZZ)).
      $
   2. *Distinzione delle $n$ radici ($k = 0, dots, n - 1$):* al variare di $k in {0, 1, dots, n - 1}$, gli angoli $theta_k$ coprono un arco di ampiezza totale $display((2(n - 1)pi)/n < 2pi)$ a passo costante $(2pi)/n$, individuando dunque $n$ punti distinti sulla circonferenza di raggio $root(n, rho)$.
-  3. *Periodicità per ogni altro intero:* dato un qualunque $h in ZZ$, la divisione euclidea $h = m n + k$ con resto $k in {0, dots, n - 1}$ fornisce $theta_h = theta_k + 2 m pi$, sicché ogni altro valore di $h$ replica una delle $n$ radici già trovate.
+  3. *Periodicità per ogni altro intero:* dato un qualunque $h in ZZ$, la divisione euclidea $h = m n + k$ con resto $k in {0, dots, n - 1}$ fornisce $theta_h = theta_k + 2 m pi$, quindi ogni altro valore di $h$ replica una delle $n$ radici già trovate.
 
   Esistono pertanto esattamente $n$ radici $n$-esime complesse distinte di $w$.
 ]
@@ -289,12 +290,11 @@ viene trasformato nel settore circolare di raggi $r_1^n <= R <= r_2^n$ e ampiezz
     ]
   ],
 )
-#tag-esame[Esami 2020/21 · 13/06/2025]
 
-#domanda-esame(numero: 36)[Dimostrare che non esiste alcun numero naturale $n in NN$ tale che l'equazione $z^n = 1 - i sqrt(3)$ ammetta una soluzione immaginaria pura $z = i y$ ($y in RR without {0}$).]
+#domanda-esame(numero: 36, tag: [Esami 2019/20 · 2020/21])[Dimostrare che non esiste alcun numero naturale $n in NN$ tale che l'equazione $z^n = 1 - i sqrt(3)$ ammetta una soluzione immaginaria pura $z = i y$ ($y in RR without {0}$).]
 
 #dimostrazione(titolo: [Dimostrazione (assenza di soluzioni immaginarie pure per $z^n = 1 - i sqrt(3)$)])[
-  Supponiamo per assurdo che esistano $n in NN$ e $y in RR without {0}$ tali che $(i y)^n = 1 - i sqrt(3)$. Possiamo escludere tale uguaglianza sia per via trigonometrica (con gli argomenti) sia direttamente in forma algebrica:
+  Supponiamo per assurdo che esistano $n in NN$ e $y in RR without {0}$ tali che $(i y)^n = 1 - i sqrt(3)$. Possiamo escludere tale uguaglianza sia per via trigonometrica sia per una via algebrica immediata:
 
   1. *Verifica tramite gli argomenti (forma esponenziale):* scriviamo entrambi i membri in forma polare. Poiché $1 - i sqrt(3)$ giace nel IV quadrante con modulo $2$ e argomento $-pi/3$, si ha $1 - i sqrt(3) = 2 e^(-i pi/3)$; d'altra parte $z = i y$ ha modulo $|y| > 0$ e argomento $+pi/2$ (se $y > 0$) oppure $-pi/2$ (se $y < 0$). Uguagliando gli argomenti di $z^n = 1 - i sqrt(3)$ modulo $2 pi$ segue:
      $
@@ -302,11 +302,10 @@ viene trasformato nel settore circolare di raggi $r_1^n <= R <= r_2^n$ e ampiezz
      $
      Questa congruenza è impossibile in $ZZ$: il membro sinistro $plus.minus 3 n$ è divisibile per $3$, mentre $-2 + 12 k$ dà resto $1$ (ossia $-2$) nella divisione per $3$.
 
-  2. *Verifica algebrica elementare:* per qualunque $y in RR$, la potenza $(i y)^n = i^n y^n$ è *reale* se $n$ è pari (poiché $i^(2k) = (-1)^k$) oppure *immaginaria pura* se $n$ è dispari (poiché $i^(2k+1) = (-1)^k i$); invece $1 - i sqrt(3)$ ha sia parte reale $1 != 0$ sia parte immaginaria $-sqrt(3) != 0$.
+  2. *Via rapida algebrica:* per qualunque $y in RR$, la potenza $(i y)^n = i^n y^n$ è *reale* se $n$ è pari (poiché $i^(2k) = (-1)^k$) oppure *immaginaria pura* se $n$ è dispari (poiché $i^(2k+1) = (-1)^k i$); invece $1 - i sqrt(3)$ ha sia parte reale #box($1 != 0$) sia parte immaginaria $-sqrt(3) != 0$.
 
   Non esiste quindi alcun $n in NN$ per cui $z^n = 1 - i sqrt(3)$ abbia soluzioni immaginarie pure.
 ]
-#tag-esame[Esami 2019/20 · 2020/21]
 
 // ============================================================
 == Teorema Fondamentale dell'Algebra
@@ -330,7 +329,7 @@ dove ogni fattore quadratico ha $Delta = p_i^2 - 4 q_i < 0$ e $sum h_i + 2 sum k
      $
        Q_2 (x) = (x - z_k)(x - overline(z_k)) = x^2 - 2 a x + (a^2 + b^2) in RR[x].
      $
-     Dividendo $P_n (x)$ per $Q_2 (x)$, il quoziente $R_(n-2)(x)$ ha anch'esso coefficienti reali: iterando il ragionamento per induzione su $R_(n-2)$ si deduce che ogni fattore $Q_2 (x)$ compare con la stessa potenza $m$, sicché $z_k$ e $overline(z_k)$ hanno la medesima molteplicità $m$.
+     Dividendo $P_n (x)$ per $Q_2 (x)$, il quoziente $R_(n-2)(x)$ ha anch'esso coefficienti reali: iterando il ragionamento per induzione su $R_(n-2)$ si deduce che ogni fattore $Q_2 (x)$ compare con la stessa potenza $m$, quindi $z_k$ e $overline(z_k)$ hanno la medesima molteplicità $m$.
 
   Raggruppando tutte le coppie coniugate e lasciando lineari le radici reali si ottiene la fattorizzazione su $RR$.
 ]
@@ -347,7 +346,7 @@ dove ogni fattore quadratico ha $Delta = p_i^2 - 4 q_i < 0$ e $sum h_i + 2 sum k
     $
 ]
 
-Per vedere concretamente come il punto (c) permetta di scomporre su $RR$ polinomi apparentemente irriducibili di grado superiore al secondo, consideriamo il polinomio $P(x) = x^4 + 4$: pur non avendo alcuna radice reale ($x^4 + 4 >= 4 > 0$ ovunque su $RR$), non è irriducibile su $RR$! Risolvendo in $CC$ l'equazione $z^4 = -4 = 4 (cos pi + i sin pi)$, troviamo quattro radici semplici di modulo $root(4, 4) = sqrt(2)$ e argomenti $theta_k = pi/4 + (k pi)/2$ ($k = 0, 1, 2, 3$):
+Per vedere concretamente come il punto (c) permetta di scomporre su $RR$ polinomi apparentemente irriducibili di grado superiore al secondo, consideriamo il polinomio $P(x) = x^4 + 4$: pur non avendo alcuna radice reale ($x^4 + 4 >= 4 > 0$ ovunque su $RR$), non è irriducibile su $RR$. Risolvendo in $CC$ l'equazione $z^4 = -4 = 4 (cos pi + i sin pi)$, troviamo quattro radici semplici di modulo $root(4, 4) = sqrt(2)$ e argomenti $theta_k = pi/4 + (k pi)/2$ ($k = 0, 1, 2, 3$):
 $
   z_0 = 1 + i, quad z_1 = -1 + i, quad z_2 = -1 - i, quad z_3 = 1 - i.
 $
@@ -356,13 +355,13 @@ $
   (x - (1 + i))(x - (1 - i)) &= (x - 1)^2 + 1 = x^2 - 2x + 2, \
   (x - (-1 + i))(x - (-1 - i)) &= (x + 1)^2 + 1 = x^2 + 2x + 2,
 $
-sicché su $RR$ vale la fattorizzazione esatta $x^4 + 4 = (x^2 - 2x + 2)(x^2 + 2x + 2)$.
+quindi su $RR$ vale la fattorizzazione esatta $x^4 + 4 = (x^2 - 2x + 2)(x^2 + 2x + 2)$.
 
 // ============================================================
 == Tecniche Risolutive per Equazioni e Luoghi
 // ============================================================
 
-Davanti a un'equazione o disequazione nel piano complesso, la scelta più importante si fa prima ancora di iniziare i conti: capire se conviene scrivere $z = x + i y$ (forma algebrica) oppure $z = rho e^(i theta)$ (forma esponenziale). Quando compaiono insieme $z$ e $overline(z)$, parti reali/immaginarie o disequazioni geometriche, la forma algebrica traduce subito il problema in equazioni cartesiane sul piano $(x, y)$; quando compaiono potenze alte o si confrontano moduli e argomenti, vince invece la forma esponenziale.
+Davanti a un'equazione o disequazione nel piano complesso, la scelta più importante si fa prima ancora di iniziare i conti: capire se conviene scrivere $z = x + i y$ (forma algebrica) oppure $z = rho e^(i theta)$ (forma esponenziale). Quando compaiono insieme $z$ e $overline(z)$, parti reali/immaginarie o disequazioni geometriche, la forma algebrica traduce subito il problema in equazioni cartesiane sul piano $(x, y)$; quando compaiono potenze alte o si confrontano moduli e argomenti, risulta più efficace la forma esponenziale.
 
 #mappa-decisionale([Scelta della rappresentazione in $CC$])[
   - *Forma algebrica $z = x + i y$:* quando compaiono insieme $z, overline(z), Re z, Im z$ o per disegnare luoghi geometrici nel piano di Gauss (es. cerchi e semipiani).
@@ -374,49 +373,11 @@ Più nel dettaglio, per evitare conti misti inutilmente macchinosi conviene segu
 - *Equazioni con somme o parti reali/immaginarie:* quando compaiono addizioni tra termini eterogenei ($z^2 + overline(z) = 1$, $|z - z_0| = R$, $Im(z overline(w)) = 0$), porre $z = x + i y$ traduce subito il problema in un sistema reale su $(x, y)$ (ricordando che $Im$ estrae il *numero reale* $y$ e mai $i y$, così un luogo come $Im((x + i y)(a - i b)) = 0$ si riduce direttamente alla retta reale $a y - b x = 0$).
 - *Equazioni omogenee con prodotti, quozienti e potenze:* quando compaiono solo $z$, $overline(z)$ e $|z|$ moltiplicati tra loro ($z^4 = 16 i overline(z)^2$, $z^n = w$), usare $z = rho e^(i theta)$ (e controllare sempre separatamente $z = 0$) separa immediatamente il problema in un'equazione reale sui moduli $rho > 0$ e una congruenza sugli argomenti modulo $2 pi$.
 
-Un'applicazione molto richiesta alle prove scritte riguarda infine lo studio dell'immagine di insiemi tramite la mappa $w = z^n$: poiché $|w| = |z|^n$ e $op("arg") w = n op("arg") z$, un *settore circolare* $S = {z = r e^(i theta) : r_1 <= r <= r_2, space alpha <= theta <= beta}$ viene distorto radialmente elevando i raggi alla potenza $n$ ($r_1^n <= |w| <= r_2^n$) e «aperto a ventaglio» moltiplicando gli angoli per $n$ ($n alpha <= Theta <= n beta$). Ad esempio, sotto la trasformazione $w = z^3$, il quarto di corona circolare ${z : 1 <= |z| <= 2, space 0 <= theta <= pi/2}$ diventa l'insieme ${w : 1 <= |w| <= 8, space 0 <= Theta <= (3pi)/2}$, cioè tre quarti della corona di raggi $1$ e $8$.
+Un'applicazione molto richiesta alle prove scritte riguarda infine lo studio dell'immagine di insiemi tramite la mappa $w = z^n$: poiché $|w| = |z|^n$ e $op("arg") w = n op("arg") z$, un *settore circolare* $S = {z = r e^(i theta) : r_1 <= r <= r_2, space alpha <= theta <= beta}$ viene distorto radialmente elevando i raggi alla potenza $n$ ($r_1^n <= |w| <= r_2^n$) e ampliato angolarmente di un fattore $n$ ($n alpha <= Theta <= n beta$). Ad esempio, sotto la trasformazione $w = z^3$, il quarto di corona circolare ${z : 1 <= |z| <= 2, space 0 <= theta <= pi/2}$ diventa l'insieme ${w : 1 <= |w| <= 8, space 0 <= Theta <= (3pi)/2}$, cioè tre quarti della corona di raggi $1$ e $8$.
 
 #block(breakable: false)[
   #align(center)[
-    #cetz.canvas(length: 1.0cm, {
-      import cetz.draw: *
-      let r1 = 0.85
-      let r2 = 1.70
-      merge-path(fill: c-fluido, stroke: 1.25pt + c-norm, {
-        line((r1, 0), (r2, 0))
-        arc((r2, 0), start: 0deg, stop: 90deg, radius: r2)
-        line((0, r2), (0, r1))
-        arc((0, r1), start: 90deg, stop: 0deg, radius: r1)
-      })
-      line((-0.55, 0), (2.25, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
-      line((0, -0.55), (0, 2.25), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
-      content((2.35, -0.22), text(size: 7.5pt)[$Re z$])
-      content((0.35, 2.22), text(size: 7.5pt)[$Im z$])
-      content((r1, -0.24), text(size: 7pt)[$1$])
-      content((r2, -0.24), text(size: 7pt)[$2$])
-      content((0.95, 0.95), text(size: 7.5pt, weight: "bold", fill: c-norm)[$S$])
-
-      line((2.75, 0.75), (4.15, 0.75), stroke: 1.1pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.8))
-      content((3.45, 1.1), text(size: 8.5pt, weight: "bold")[$w = z^3$])
-
-      let cx = 6.4
-      let cy = 0.45
-      let w1 = 0.45
-      let w2 = 1.65
-      merge-path(fill: c-fluido, stroke: 1.25pt + c-vel, {
-        line((cx + w1, cy), (cx + w2, cy))
-        arc((cx + w2, cy), start: 0deg, stop: 270deg, radius: w2)
-        line((cx, cy - w2), (cx, cy - w1))
-        arc((cx, cy - w1), start: 270deg, stop: 0deg, radius: w1)
-      })
-      line((cx - 2.0, cy), (cx + 2.15, cy), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
-      line((cx, cy - 2.0), (cx, cy + 2.1), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.65))
-      content((cx + 2.28, cy - 0.22), text(size: 7.5pt)[$Re w$])
-      content((cx + 0.42, cy + 2.05), text(size: 7.5pt)[$Im w$])
-      content((cx + w1 + 0.08, cy - 0.24), text(size: 7pt)[$1$])
-      content((cx + w2 + 0.08, cy - 0.24), text(size: 7pt)[$8$])
-      content((cx - 0.85, cy + 0.75), text(size: 7.5pt, weight: "bold", fill: c-vel)[$w(S)$])
-    })
+    #include "figs/complessi_riassunto/complessi_riassunto-fig08.typ"
   ]
   #dida[Azione della mappa $w = z^3$: i raggi vengono elevati al cubo ($[1, 2] |-> [1, 8]$) e gli argomenti triplicati ($[0, pi/2] |-> [0, (3pi)/2]$).]
 ]

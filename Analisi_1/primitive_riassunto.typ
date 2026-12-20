@@ -166,15 +166,6 @@ Anche se compaiono due simboli di integrale, si somma un'unica costante additiva
      $
 ]
 
-Quando invece compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $display(1 / (1 + sin x))$ o $display(1 / (sin x))$), risultano risolutive le *formule parametriche universali* poste tramite $t = tan(x / 2)$ ($x in (-pi, pi)$):
-$
-  sin x = frac(2 t, 1 + t^2), quad quad cos x = frac(1 - t^2, 1 + t^2), quad quad dif x = frac(2, 1 + t^2) dif t.
-$
-Ad esempio, per calcolare $display(integral frac(1, 1 + sin x) dif x)$ su $(-pi/2, pi)$ si sostituisce ottenendo una semplicissima funzione razionale in $t$:
-$
-  integral frac(1, 1 + frac(2t, 1 + t^2)) dot frac(2, 1 + t^2) dif t = integral frac(2, (1 + t)^2) dif t = - frac(2, 1 + t) + k = - frac(2, 1 + tan(x/2)) + k.
-$
-
 === Integrazione per parti
 
 La formula di integrazione per parti inverte esattamente la regola di Leibniz per la derivata del prodotto $(f g)' = f' g + f g'$: invece di integrare $f g'$, spostiamo la derivata sul fattore $f$, sperando che il nuovo integrale $integral f' g$ risulti più semplice di quello iniziale.
@@ -241,28 +232,39 @@ $
 - *Sostituzione inversa ($x = psi(t)$):* utile in presenza di radicali o esponenziali ($sqrt(a^2 - x^2)$, $sqrt(x + 1)$, $e^x$); si sceglie una funzione invertibile con $dif x = psi'(t) dif t$ che elimini la radice — in particolare, per radicali quadratici con $a > 0$: $sqrt(a^2 - x^2) |-> x = a sin t$, $sqrt(a^2 + x^2) |-> x = a sinh t$, $sqrt(x^2 - a^2) |-> x = a cosh t$ (oppure $t = sqrt(x + 1) ==> x = t^2 - 1$, $dif x = 2 t dif t$) — si calcola la primitiva in $t$ e si ritorna a $x$ tramite $t = psi^(-1)(x)$.
 
 #esempio(titolo: "Esempi di integrazione per sostituzione")[
-  1. $display(integral frac(log x, x) dif x)$: con $y = log x$ ($dif y = 1/x dif x$) diventa $integral y dif y = 1/2 log^2 x + k$.
-  2. $display(integral tan x dif x = integral frac(sin x, cos x) dif x)$: con $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-log |cos x| + k$.
-  3. $display(integral frac(2x, 1 + x^4) dif x)$: con $y = x^2$ ($dif y = 2x dif x$) diventa $display(integral frac(dif y, 1 + y^2) = arctan(x^2) + k)$.
-  4. $display(integral x^2 e^(-x^3) dif x)$: ponendo $y = -x^3$ ($dif y = -3 x^2 dif x$) segue $-1/3 e^(-x^3) + k$.
-  5. *Potenze dispari trigonometriche:* per $integral sin^5 x dif x$ si isola un fattore $sin x$ e si trasforma il resto con $sin^2 x = 1 - cos^2 x$:
+  1. $integral (log x) / x dif x$: con $y = log x$ ($dif y = 1/x dif x$) diventa $integral y dif y = 1/2 log^2 x + k$.
+  2. $integral tan x dif x = integral (sin x) / (cos x) dif x$: con $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-log |cos x| + k$.
+  3. $integral (2x) / (1 + x^4) dif x$: con $y = x^2$ ($dif y = 2x dif x$) diventa $integral (dif y) / (1 + y^2) = arctan(x^2) + k$.
+  4. $integral x^2 e^(-x^3) dif x$: ponendo $y = -x^3$ ($dif y = -3 x^2 dif x$) segue $-1/3 e^(-x^3) + k$.
+  5. *Potenze dispari trigonometriche:* per $integral sin^5 x dif x$ si isola $sin x$ e si usa $sin^2 x = 1 - cos^2 x$:
      $
        integral sin^5 x dif x = integral (1 - cos^2 x)^2 sin x dif x,
      $
      e posto $y = cos x$ ($dif y = -sin x dif x$) si ottiene $-cos x + 2/3 cos^3 x - 1/5 cos^5 x + k$.
-  6. $display(integral frac(1, sqrt(5 - 2x)) dif x)$ ($x < 5/2$): con $y = 5 - 2x$ si ha $-sqrt(5 - 2x) + k$.
-  7. *Sostituzione inversa per eliminare una radice:* in $display(integral frac(x, sqrt(1 + x)) dif x)$ ($x > -1$) poniamo $t = sqrt(1 + x) > 0$, sicché $x = t^2 - 1$ e $dif x = 2 t dif t$; il fattore $t$ si semplifica col denominatore lasciando un semplice polinomio:
+  6. $integral 1 / sqrt(5 - 2x) dif x$ ($x < 5/2$): con $y = 5 - 2x$ si ha $-sqrt(5 - 2x) + k$.
+  7. *Sostituzione inversa per eliminare una radice:* in $integral x / sqrt(1 + x) dif x$ ($x > -1$) poniamo $t = sqrt(1 + x) > 0$, quindi $x = t^2 - 1$ e $dif x = 2 t dif t$; il fattore $t$ si semplifica col denominatore:
      $
        integral frac(t^2 - 1, t) dot 2 t dif t = 2 integral (t^2 - 1) dif t = 2/3 t^3 - 2 t + k = 2/3 (1 + x)^(3/2) - 2 sqrt(1 + x) + k.
      $
-  8. $display(integral e^x log(1 + e^x) dif x)$: con $y = 1 + e^x$ ($dif y = e^x dif x$) ci si riconduce a $integral log y dif y = (1 + e^x) log(1 + e^x) - e^x + k$.
+  8. $integral e^x log(1 + e^x) dif x$: con $y = 1 + e^x$ ($dif y = e^x dif x$) ci si riconduce a $integral log y dif y = (1 + e^x) log(1 + e^x) - e^x + k$.
 ]
+
+#block(breakable: false)[
+  *Formule parametriche universali (sostituzione $t = tan(x/2)$):* quando compare un'espressione razionale in $sin x$ e $cos x$ non riducibile con sostituzioni dirette $y = sin x$ o $y = cos x$ (come $1 / (1 + sin x)$ o $1 / sin x$), si pone $t = tan(x / 2)$ ($x in (-pi, pi)$):
+  $
+    sin x = frac(2 t, 1 + t^2), quad quad cos x = frac(1 - t^2, 1 + t^2), quad quad dif x = frac(2, 1 + t^2) dif t.
+  $
+]
+Ad esempio, per calcolare $display(integral frac(1, 1 + sin x) dif x)$ su $(-pi/2, pi)$ ci si riconduce a una semplicissima funzione razionale in $t$:
+$
+  integral frac(1, 1 + frac(2t, 1 + t^2)) dot frac(2, 1 + t^2) dif t = integral frac(2, (1 + t)^2) dif t = - frac(2, 1 + t) + k = - frac(2, 1 + tan(x/2)) + k.
+$
 
 === Integrazione di funzioni razionali (fratti semplici)
 
-Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coefficienti reali) ammette sempre una primitiva elementare esprimibile mediante polinomi, logaritmi e arcotangenti. È fondamentale rispettare sempre l'*ordine gerarchico delle due fasi* seguenti: solo quando il numeratore ha grado *strettamente inferiore* al denominatore funziona la decomposizione in fratti semplici senza perdere il termine polinomiale!
+Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coefficienti reali) ammette sempre una primitiva elementare esprimibile mediante polinomi, logaritmi e arcotangenti. È fondamentale rispettare sempre l'*ordine gerarchico delle due fasi* seguenti: solo quando il numeratore ha grado *strettamente inferiore* al denominatore funziona la decomposizione in fratti semplici senza perdere il termine polinomiale.
 
-1. *Riduzione del grado (obbligatoria se $deg P >= deg Q$):* si esegue la divisione polinomiale tra $P(x)$ e $Q(x)$, scrivendo $P(x) = Q(x) D(x) + R(x)$ con $deg R < deg Q$, sicché:
+1. *Riduzione del grado (obbligatoria se $deg P >= deg Q$):* si esegue la divisione polinomiale tra $P(x)$ e $Q(x)$, scrivendo $P(x) = Q(x) D(x) + R(x)$ con $deg R < deg Q$, quindi:
    $
      integral frac(P(x), Q(x)) dif x = integral D(x) dif x + integral frac(R(x), Q(x)) dif x,
    $
@@ -278,7 +280,7 @@ Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coef
      $
        frac(R(x), a(x - x_0)^2) = frac(A, x - x_0) + frac(B, (x - x_0)^2),
      $
-     dando un logaritmo $A log |x - x_0|$ più una potenza razionale $-B / (x - x_0)$. (Attenzione: non dimenticare entrambi gli addendi se $x_0$ è doppia!)
+     dando un logaritmo $A log |x - x_0|$ più una potenza razionale $-B / (x - x_0)$. (Attenzione: non dimenticare entrambi gli addendi se $x_0$ è doppia.)
    - *$Delta < 0$ (nessuna radice reale, polinomio irriducibile su $RR$):* se al numeratore compare un polinomio lineare $R(x) = m x + q$, prima si fa comparire la derivata $Q'(x) = 2 a x + b$ scrivendo $R(x) = alpha Q'(x) + beta$: il termine $display(alpha frac(Q'(x), Q(x)))$ si integra subito in $alpha log |Q(x)|$, mentre per la costante residua $display(frac(beta, Q(x)))$ si *completa il quadrato* riscrivendo $Q(x) = a[(x + h)^2 + omega^2]$, che si integra in un'$arctan$.
 
 3. *Decomposizione generale e frazioni «modello» di ordine $n >= 2$:* per un denominatore di grado arbitrario fattorizzato su $RR$ in fattori distinti (radici reali $alpha_i$ di molteplicità $m_i$ e trinomi monici irriducibili $x^2 + p_j x + q_j$ con $p_j^2 - 4 q_j < 0$ di molteplicità $n_j$),
@@ -289,13 +291,18 @@ Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coef
    $
      frac(R(x), B(x)) = sum_(i=1)^r sum_(ell=1)^(m_i) frac(A_(i,ell), (x - alpha_i)^ell) + sum_(j=1)^s sum_(t=1)^(n_j) frac(B_(j,t) x + C_(j,t), (x^2 + p_j x + q_j)^t).
    $
-   Dopo eventuale traslazione lineare e completamento del quadrato, ogni addendo di ordine $n >= 2$ si riduce a tre *frazioni «modello»* (con costante arbitraria $k in RR$):
-   - $display(integral frac(1, x^n) dif x = - frac(1, (n - 1) x^(n - 1)) + k)$ $quad (x != 0)$;
-   - $display(integral frac(x, (1 + x^2)^n) dif x = - frac(1, 2(n - 1)(1 + x^2)^(n - 1)) + k)$;
-   - per $I_n = display(integral frac(1, (1 + x^2)^n) dif x)$, integrando per parti $I_(n-1)$ con fattore finito $(1 + x^2)^(-(n-1))$ e fattore differenziale $1$, si ottiene la *formula ricorsiva*:
-     $
-       I_n = frac(x, 2(n - 1)(1 + x^2)^(n - 1)) + frac(2n - 3, 2n - 2) I_(n - 1) quad (n >= 2), quad quad "con " I_1 = arctan x + k.
-     $
+   Ad esempio, per un denominatore con una radice reale doppia e un trinomio irriducibile doppio si imposta:
+   $
+     frac(P(x), (x - 1)^2 (x^2 + 1)^2) = frac(A, x - 1) + frac(B, (x - 1)^2) + frac(C x + D, x^2 + 1) + frac(E x + F, (x^2 + 1)^2).
+   $
+   Dopo eventuale traslazione lineare e completamento del quadrato, ogni addendo di ordine $n >= 2$ si riduce a tre *frazioni «modello»* (con $k in RR$):
+   $
+     integral frac(1, x^n) dif x = - frac(1, (n - 1) x^(n - 1)) + k quad (x != 0), quad quad integral frac(x, (1 + x^2)^n) dif x = - frac(1, 2(n - 1)(1 + x^2)^(n - 1)) + k,
+   $
+   mentre per $I_n = integral (1 + x^2)^(-n) dif x$, integrando per parti $I_(n-1)$ con fattore finito $(1 + x^2)^(-(n-1))$ e fattore differenziale $1$, si ottiene la *formula ricorsiva*:
+   $
+     I_n = frac(x, 2(n - 1)(1 + x^2)^(n - 1)) + frac(2n - 3, 2n - 2) I_(n - 1) quad (n >= 2), quad quad "con " I_1 = arctan x + k.
+   $
 
 #esempio(titolo: "Esempi svolti di decomposizione in fratti semplici")[
   1. *Caso $Delta > 0$:* per $display(integral frac(1, x^2 - 1) dif x)$, scomponiamo $x^2 - 1 = (x - 1)(x + 1)$ e imponiamo $1/(x^2 - 1) = A/(x - 1) + B/(x + 1)$, ottenendo $A = 1/2, B = -1/2$:
@@ -321,10 +328,12 @@ Qualunque funzione razionale $f(x) = P(x)/Q(x)$ (rapporto di due polinomi a coef
 
 Negli esercizi d'esame raramente un integrale si risolve con un solo passaggio: quasi sempre occorre prima una sostituzione per eliminare una radice o un argomento composto, e solo in un secondo momento applicare parti oppure i fratti semplici. Vediamo due svolgimenti completi passo per passo.
 
-1. *Sostituzione seguita da integrazione per parti:* calcoliamo per $x > 0$
-   $
-     I = integral arctan sqrt(x) dif x.
-   $
+1. #block(breakable: false)[
+     *Sostituzione seguita da integrazione per parti:* calcoliamo per $x > 0$
+     $
+       I = integral arctan sqrt(x) dif x.
+     $
+   ]
    La presenza di $sqrt(x)$ dentro l'arcotangente suggerisce la sostituzione inversa $t = sqrt(x) > 0$, ovvero $x = t^2$ e $dif x = 2 t dif t$. L'integrale si trasforma così in un prodotto tra un polinomio e un'arcotangente:
    $
      I = integral 2 t arctan t dif t.
@@ -372,13 +381,15 @@ Negli esercizi d'esame raramente un integrale si risolve con un solo passaggio: 
 
 === Raccordo continuo di primitive per funzioni definite a tratti
 
-Concludiamo con una situazione tipica in cui torna decisiva la struttura per intervalli delle primitive: determinare *l'unica* primitiva $F$ su tutto $RR$ di una funzione definita a tratti che soddisfi una condizione iniziale assegnata. Consideriamo:
-$
-  f(x) = cases(
-    e^x & "se " x < 0,
-    frac(1, 1 + x^2) & "se " x >= 0,
-  )
-$
+#block(breakable: false)[
+  Concludiamo con una situazione tipica in cui torna decisiva la struttura per intervalli delle primitive: determinare *l'unica* primitiva $F$ su tutto $RR$ di una funzione definita a tratti che soddisfi una condizione iniziale assegnata. Consideriamo:
+  $
+    f(x) = cases(
+      e^x & "se " x < 0,
+      frac(1, 1 + x^2) & "se " x >= 0,
+    )
+  $
+]
 e imponiamo $F(1) = 2$. Si noti anzitutto che $lim_(x -> 0^-) e^x = 1 = lim_(x -> 0^+) 1/(1 + x^2)$, quindi $f$ è *continua su tutto $RR$* e ammette primitive su tutto $RR$.
 1. Integrando separatamente sui due intervalli aperti $(-infinity, 0)$ e $(0, +infinity)$, otteniamo *due* costanti additive potenzialmente distinte:
    $

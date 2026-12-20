@@ -1,25 +1,25 @@
-// Figura estratta da limiti_riassunto.typ (riga 1206) con LocalTypst
+// Figura estratta da limiti_riassunto.typ (riga 976) con LocalTypst
 #import "../../template.typ": *
 
 #cetz.canvas(length: 1cm, {
-  stile-plot()
+  stile-plot(zero: false)
   plot.plot(
-    size: (7.8, 4.6),
+    size: (5.6, 3.6),
     axis-style: "school-book",
-    x-min: -2.6, x-max: 2.6,
-    y-min: -0.95, y-max: 5.0,
-    x-tick-step: 1, y-tick-step: 1,
-    x-grid: true, y-grid: true,
+    x-min: -2.2, x-max: 2.2,
+    y-min: -0.6, y-max: 1.7,
+    x-tick-step: none, y-tick-step: none,
+    x-ticks: ((-1, $-1$), (1, $1$)),
+    y-ticks: ((1, $1$),),
     x-label: $x$, y-label: $f(x)$,
     {
-      plot.add(domain: (-2.0, 2.0), samples: 200, style: (stroke: 1.5pt + c-norm), x => x * x)
-      punto-plot(((-2, 4), (2, 4)), fill: c-vel, stroke: 0.9pt + c-vel)
-      punto-plot(((0, 0),), fill: c-forza, stroke: 0.9pt + c-forza)
+      plot.add(domain: (-2.0, -0.02), samples: 30, style: (stroke: 1.5pt + c-norm), x => 0)
+      plot.add(domain: (0.0, 2.0), samples: 30, style: (stroke: 1.5pt + c-norm), x => 1)
+      punto-plot(((0, 0),), fill: white, stroke: 1.0pt + c-vel)
+      punto-plot(((0, 1),), fill: c-vel, stroke: 0.9pt + c-vel)
       plot.annotate(resize: false, {
-        etichetta((-2.0, 4.42), [Massimo], col: c-vel)
-        etichetta((2.0, 4.42), [Massimo], col: c-vel)
-        etichetta((0.52, -0.68), [Minimo], col: c-forza)
-        draw.line((0.24, -0.54), (0.04, -0.08), mark: (end: "stealth", fill: c-forza), stroke: 0.65pt + c-forza)
+        etichetta((0.52, 0.30), [$(0, 0)$], col: c-vel)
+        etichetta((-0.65, 1.25), [$(0, 1)$], col: c-vel)
       })
     },
   )

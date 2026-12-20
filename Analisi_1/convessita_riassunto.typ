@@ -25,15 +25,16 @@ A livello puntuale (in un singolo punto interno $x_0$ in cui la funzione ammette
     forall x in B(x_0) quad f(x) <= f(x_0) + f'(x_0)(x - x_0). quad (**)
   $
 - Si parla di convessità o concavità *stretta* se $(*)$ e $(**)$ valgono in senso stretto ($>$ oppure $<$) per ogni $x in B(x_0) without {x_0}$.
-- Si dice che $x_0$ è un *punto di flesso* di $f$ se esiste $B_delta (x_0) = (x_0 - delta, x_0 + delta) subset.eq dom f$ tale che si verifichi uno dei due cambi di lato rispetto alla tangente:
-  + *(flesso ascendente)* $forall x in (x_0 - delta, x_0)$ si ha $f(x) <= f(x_0) + f'(x_0)(x - x_0)$ e $forall x in (x_0, x_0 + delta)$ si ha $f(x) >= f(x_0) + f'(x_0)(x - x_0)$;
-  + *(flesso discendente)* oppure accade il viceversa ($>=$ a sinistra di $x_0$ e $<=$ a destra di $x_0$).
+- Si dice che $x_0$ è un *punto di flesso* di $f$ se esiste $B_delta (x_0) = (x_0 - delta, x_0 + delta) subset.eq dom f$ tale che si verifichi uno dei due cambi di lato *stretti* rispetto alla tangente:
+  + *(flesso ascendente)* $forall x in (x_0 - delta, x_0)$ si ha $f(x) < f(x_0) + f'(x_0)(x - x_0)$ e $forall x in (x_0, x_0 + delta)$ si ha $f(x) > f(x_0) + f'(x_0)(x - x_0)$;
+  + *(flesso discendente)* oppure accade il viceversa ($>$ a sinistra di $x_0$ e $<$ a destra di $x_0$).
+  _(Le disuguaglianze strette escludono il caso banale di una retta affine $f(x) = m x + q$, che coincide ovunque con la propria tangente.)_
 
 I *punti di flesso* riguardano esclusivamente punti interni $x_0 in intA(dom f)$, poiché occorre che la curva possa passare da un lato all'altro della retta tangente su entrambi i lati di $x_0$; la nozione di *convessità o concavità locale*, invece, si estende naturalmente anche a un eventuale estremo $x_0 in dom f$ (dove esista la derivata unilaterale), richiedendo che $(*)$ o $(**)$ valga su $B_varepsilon (x_0) inter dom f$.
 
 === Significato geometrico
 
-La retta $y = f(x_0) + f'(x_0)(x - x_0)$ è la *retta tangente* al grafico $Gamma(f)$ in $P_0 (x_0, f(x_0))$. Nella convessità locale la differenza $g(x) = f(x) - [f(x_0) + f'(x_0)(x - x_0)]$ è $>= 0$ vicino a $x_0$, dunque $Gamma(f)$ sta localmente *al di sopra* della tangente; nella concavità vale $g(x) <= 0$ e $Gamma(f)$ sta *al di sotto*; in un punto di flesso $g(x)$ cambia segno attraversando $x_0$, sicché $Gamma(f)$ *attraversa* la tangente in $P_0$.
+La retta $y = f(x_0) + f'(x_0)(x - x_0)$ è la *retta tangente* al grafico $Gamma(f)$ in $P_0 (x_0, f(x_0))$. Nella convessità locale la differenza $g(x) = f(x) - [f(x_0) + f'(x_0)(x - x_0)]$ è $>= 0$ vicino a $x_0$, dunque $Gamma(f)$ sta localmente *al di sopra* della tangente; nella concavità vale $g(x) <= 0$ e $Gamma(f)$ sta *al di sotto*; in un punto di flesso $g(x)$ cambia segno attraversando $x_0$, quindi $Gamma(f)$ *attraversa* la tangente in $P_0$.
 
 #block(breakable: false)[
 #grid(
@@ -100,14 +101,14 @@ Per capire subito se $Gamma(f)$ sta sopra o sotto la retta tangente in $x_0$, ba
   Restano così provati tutti e cinque i punti del criterio.
 ]
 
-Prima di passare alla definizione globale su un intervallo, ricordiamo il significato geometrico di Taylor: quando $f''(x_0) > 0$, la parabola osculatrice volge la concavità verso l'alto e il grafico si adagia localmente al di sopra della retta tangente.
+Prima di passare alla definizione globale su un intervallo, ricordiamo il significato geometrico di Taylor: quando $f''(x_0) > 0$, la parabola di Taylor di grado $2$ volge la concavità verso l'alto e il grafico si dispone localmente al di sopra della retta tangente.
 
 Va però notato che la convessità locale in un *unico* punto è più debole di quella globale su un intervallo: non impedisce alla curva di cambiare concavità altrove (es. $f(x) = x^3 - 3x^2$ ha $f''(0) = -6 < 0$ ma diventa convessa su $(1, +infinity)$).
 // ============================================================
 == Convessità e concavità globale
 // ============================================================
 
-Passiamo ora alla definizione *globale* su un intervallo $I$: qui *non si richiede nemmeno la derivabilità di $f$*, perché l'idea è puramente geometrica e coinvolge soltanto le corde che uniscono coppie di punti del grafico. Ad esempio anche $f(x) = |x|$ (che ha uno spigolo in $0$) è globalmente convessa su tutto $RR$, perché qualsiasi segmento che unisce due punti del suo grafico non scende mai al di sotto della spezzata.
+Passiamo ora alla definizione *globale* su un intervallo $I$: qui *non si richiede nemmeno la derivabilità di $f$*, perché l'idea è puramente geometrica e coinvolge soltanto le corde che uniscono coppie di punti del grafico. Ad esempio anche $f(x) = |x|$ (che ha un punto angoloso in $0$) è globalmente convessa su tutto $RR$, perché qualsiasi segmento che unisce due punti del suo grafico non scende mai al di sotto della spezzata.
 
 #domanda-esame(numero: 25)[Dare la definizione di funzione convessa (e concava) su un intervallo $I$, enunciare la caratterizzazione tramite la derivata prima e dimostrare il criterio della derivata seconda.]
 
@@ -158,7 +159,7 @@ Da questa proprietà (*disuguaglianza della tangente*) seguono disuguaglianze im
   _(Per la concavità valgono le disuguaglianze opposte e $f'$ è decrescente.)_
 ]
 
-Combinando il punto 2 del Teorema 4.2.1 con il test di monotonia applicato alla funzione $f'$, segue immediatamente il criterio operativo usato negli studi di funzione: studiare il segno della derivata seconda $f''$ su $I$!
+Combinando il punto 2 del Teorema 4.2.1 con il test di monotonia applicato alla funzione $f'$, segue immediatamente il criterio operativo usato negli studi di funzione: studiare il segno della derivata seconda $f''$ su $I$.
 
 #block(breakable: false)[
   *Teorema 4.2.2 (Criterio della derivata seconda globale).* Sia $f$ #ipotesi[derivabile due volte su un intervallo aperto $I$].
@@ -192,7 +193,7 @@ Conviene chiarire entrambe le trappole appena segnalate, perché compaiono spess
 == Derivate successive, estremi locali e flessi
 // ============================================================
 
-Quando in un punto $x_0 in intA(dom f)$ si annulla $f''(x_0) = 0$, la formula di Taylor permette ancora di classificare la geometria locale attorno a $x_0$ individuando la *prima derivata non nulla di ordine $k >= 2$*, indipendentemente dal fatto che $f'(x_0)$ si annulli oppure no. A differenza del Teorema 3.6.1 (dedicato ai punti critici con $f'(x_0) = 0$), qui si confronta il grafico con la retta tangente in $x_0$, potendo così individuare anche flessi a *tangente obliqua*: ad esempio, per $f(x) = x + x^3$ in $x_0 = 0$ si ha $f'(0) = 1 != 0$, $f''(0) = 0$ e $f'''(0) = 6 > 0$, sicché $x_0 = 0$ è un punto di flesso ascendente con tangente obliqua $y = x$.
+Quando in un punto $x_0 in intA(dom f)$ si annulla $f''(x_0) = 0$, la formula di Taylor permette ancora di classificare la geometria locale attorno a $x_0$ individuando la *prima derivata non nulla di ordine $k >= 2$*, indipendentemente dal fatto che $f'(x_0)$ si annulli oppure no. A differenza del Teorema 3.6.1 (dedicato ai punti critici con $f'(x_0) = 0$), qui si confronta il grafico con la retta tangente in $x_0$, potendo così individuare anche flessi a *tangente obliqua*: ad esempio, per $f(x) = x + x^3$ in $x_0 = 0$ si ha $f'(0) = 1 != 0$, $f''(0) = 0$ e $f'''(0) = 6 > 0$, quindi $x_0 = 0$ è un punto di flesso ascendente con tangente obliqua $y = x$.
 
 #block(breakable: false)[
   *Teorema 4.3.1 (Criterio generale delle derivate successive).* Sia $f$ #ipotesi[derivabile $n$ volte ($n >= 2$) in $x_0 in intA(dom f)$], ed esista $k in {2, 3, dots, n}$ tale che:
@@ -213,14 +214,14 @@ Quando in un punto $x_0 in intA(dom f)$ si annulla $f''(x_0) = 0$, la formula di
        g(x) = 1 / (k!) f^((k))(x_0)(x - x_0)^k + o((x - x_0)^k) quad "per " x -> x_0.
      $
 
-  2. *Analisi del segno tramite il Lemma 3.6.1:* poiché $(f^((k))(x_0)) / (k!) != 0$, esiste un intorno bucato $B_delta (x_0) without {x_0}$ su cui $g(x)$ ha lo stesso segno di $f^((k))(x_0)(x - x_0)^k$:
+  2. *Analisi del segno tramite il Lemma 3.6.1:* poiché $(f^((k))(x_0)) / (k!) != 0$, esiste un intorno forato $B_delta (x_0) without {x_0}$ su cui $g(x)$ ha lo stesso segno di $f^((k))(x_0)(x - x_0)^k$:
      - se $k$ è *pari*, $(x - x_0)^k > 0$ per ogni $x != x_0$: se $f^((k))(x_0) > 0$ si ha $g(x) > 0$, dunque il grafico sta strettamente sopra la tangente in $B_delta (x_0) without {x_0}$ (convessità locale stretta, e minimo locale stretto se $f'(x_0) = 0$); se $f^((k))(x_0) < 0$ si ha $g(x) < 0$ (concavità locale stretta, e massimo locale stretto se $f'(x_0) = 0$);
      - se $k$ è *dispari*, $(x - x_0)^k$ cambia segno attraversando $x_0$: se $f^((k))(x_0) > 0$ risulta $g(x) < 0$ su $(x_0 - delta, x_0)$ e $g(x) > 0$ su $(x_0, x_0 + delta)$ (*flesso ascendente*); se $f^((k))(x_0) < 0$ risulta $g(x) > 0$ a sinistra e $g(x) < 0$ a destra (*flesso discendente*).
 
   In ogni caso, il grafico si confronta direttamente con la tangente $y = f(x_0) + f'(x_0)(x - x_0)$, obliqua per $f'(x_0) != 0$ od orizzontale per $f'(x_0) = 0$.
 ]
 
-Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tutte le derivate successive in $x_0$ si annullano, sfrutta direttamente il cambio di segno di $f''$ in un intorno bucato di $x_0$.
+Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tutte le derivate successive in $x_0$ si annullano, sfrutta direttamente il cambio di segno di $f''$ in un intorno forato di $x_0$.
 
 #block(breakable: false)[
   *Proposizione 4.3.2 (Flessi e convessità via cambio di segno di $f''$).* Sia $f in C^1 (B(x_0))$ #ipotesi[derivabile due volte in $B(x_0) without {x_0}$] (senza richiedere l'esistenza di $f''(x_0)$).
@@ -253,10 +254,10 @@ Un secondo criterio operativo, valido anche quando $f''(x_0)$ *non esiste* o tut
      $
      Poiché $h'(x) = 0 <==> x = 0$ (massimo assoluto $h(0) = 1$), lo studio della convessità dipende dal fattore quadratico $2x^2 - 1$:
      - per $|x| < 1/sqrt(2)$, ossia $x in (-1/sqrt(2), 1/sqrt(2))$, vale $h''(x) < 0$: la curva a campana è *strettamente concava* in tutta la fascia centrale attorno al massimo;
-     - per $|x| > 1/sqrt(2)$ vale $h''(x) > 0$: dunque $h$ è *strettamente convessa* sulle due code esterne $(-infinity, -1/sqrt(2))$, $(1/sqrt(2), +infinity)$, consentendo al grafico di raccordarsi dolcemente dall'alto all'asintoto orizzontale $y = 0$;
+     - per $|x| > 1/sqrt(2)$ vale $h''(x) > 0$: dunque $h$ è *strettamente convessa* sulle due code esterne $(-infinity, -1/sqrt(2))$, $(1/sqrt(2), +infinity)$, consentendo al grafico di tendere asintoticamente dall'alto all'asintoto orizzontale $y = 0$;
      - nei punti simmetrici $x = plus.minus 1/sqrt(2)$ la derivata seconda si annulla cambiando segno: $(-1/sqrt(2), e^(-1/2))$ e $(1/sqrt(2), e^(-1/2))$ sono due *punti di flesso* a tangente obliqua (con pendenze $h'(plus.minus 1/sqrt(2)) = minus.plus sqrt(2) e^(-1/2)$).
 ]
-In chiusura, vale la pena notare un test rapido spesso utile per riconoscere al volo la *non convessità* di una funzione anche quando non è derivabile: nella Definizione 4.2.1, scegliendo $t = 1/2$ si ottiene la condizione del punto medio:
+*Test del punto medio per escludere la convessità:* nella Definizione 4.2.1, scegliendo $t = 1/2$ si ottiene la condizione del punto medio:
 $
   f((x_1 + x_2) / 2) <= (f(x_1) + f(x_2)) / 2 quad forall x_1, x_2 in I.
 $
@@ -289,44 +290,11 @@ Concludiamo illustrando come la conoscenza simultanea dei segni di $f'$ e $f''$ 
    $
      f''(x) = frac(2 x (x^2 - 3), (1 + x^2)^3).
    $
-   Il segno del numeratore cambia in $x = -sqrt(3)$, $x = 0$ e $x = sqrt(3)$: su $(0, sqrt(3))$ la curva è *concava* (scende verso l'asse passando per il massimo in $1$), poi in $x = sqrt(3)$ cambia concavità diventando *convessa* su $(sqrt(3), +infinity)$ per adagiarsi dall'alto sull'asintoto orizzontale $y = 0$; per disparità lo stesso raccordo avviene a sinistra passando per il flesso di simmetria $x = 0$ (con retta tangente $y = x$) e $x = -sqrt(3)$.
+   Il segno del numeratore cambia in $x = -sqrt(3)$, $x = 0$ e $x = sqrt(3)$: su $(0, sqrt(3))$ la curva è *concava* (scende verso l'asse passando per il massimo in $1$), poi in $x = sqrt(3)$ cambia concavità diventando *convessa* su $(sqrt(3), +infinity)$ per tendere asintoticamente dall'alto all'asintoto orizzontale $y = 0$; per disparità lo stesso raccordo avviene a sinistra passando per il flesso di simmetria $x = 0$ (con retta tangente $y = x$) e $x = -sqrt(3)$.
 
 #block(breakable: false)[
   #align(center)[
-    #cetz.canvas(length: 1.2cm, {
-      import cetz.draw: *
-      let sy = 2.4
-
-      line((-4.4, 0), (4.6, 0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      line((0, -1.65), (0, 1.75), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      content((4.75, -0.15), text(size: 8.5pt)[$x$])
-      content((0.18, 1.78), text(size: 8.5pt)[$y$])
-
-      line((-0.65, -0.65 * sy), (0.65, 0.65 * sy), stroke: (paint: c-vel, dash: "dashed", thickness: 0.85pt))
-      content((0.30, 1.42), text(size: 7.5pt, fill: c-vel)[$y = x$])
-
-      let pts = range(0, 161).map(i => { let x = -4.2 + i * 8.4 / 160; (x, sy * x / (1 + x * x)) })
-      line(..pts, stroke: 1.5pt + c-norm)
-
-      let r3 = calc.sqrt(3)
-      let f3 = r3 / 4
-      for (xv, yv, col) in ((-r3, -f3, c-forza), (-1, -0.5, c-vel), (0, 0, c-forza), (1, 0.5, c-vel), (r3, f3, c-forza)) {
-        if xv != 0 {
-          line((xv, 0), (xv, sy * yv), stroke: (paint: c-aux, dash: "dotted", thickness: 0.65pt))
-        }
-        circle((xv, sy * yv), radius: 0.06, fill: col, stroke: none)
-      }
-
-      content((1, -0.22), text(size: 7.5pt)[$1$])
-      content((-1, 0.22), text(size: 7.5pt)[$-1$])
-      content((r3, -0.24), text(size: 7.5pt, fill: c-forza)[$sqrt(3)$])
-      content((-r3, 0.24), text(size: 7.5pt, fill: c-forza)[$-sqrt(3)$])
-
-      content((1.25, sy * 0.5 + 0.26), text(size: 7.5pt, fill: c-vel)[$"Max" (1, 1/2)$])
-      content((-1.62, -sy * 0.5 - 0.25), text(size: 7.5pt, fill: c-vel)[$"Min" (-1, -1/2)$])
-      content((r3 + 0.62, sy * f3 + 0.16), text(size: 7pt, fill: c-forza)[flesso])
-      content((-r3 - 0.62, -sy * f3 - 0.18), text(size: 7pt, fill: c-forza)[flesso])
-    })
+    #include "figs/convessita_riassunto/convessita_riassunto-fig06.typ"
   ]
   #dida[Grafico completo di $f(x) = x / (1 + x^2)$: estremi assoluti in $plus.minus 1$, tre punti di flesso in $0$ e $plus.minus sqrt(3)$, tangente obliqua $y = x$ nell'origine e asintoto orizzontale $y = 0$.]
 ]

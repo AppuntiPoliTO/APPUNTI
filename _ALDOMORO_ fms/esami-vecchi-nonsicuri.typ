@@ -25,7 +25,7 @@ $ [sigma] = mat(delim: "[", 50, 0, 50; 0, 200, 0; 50, 0, 120) "MPa" $
   ],
   [
     
-    #include "figs/esami-vecchi-nonsicuri-fig01.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig01.typ"
     
   ]
 )
@@ -49,7 +49,7 @@ La struttura piana mostrata in figura è costituita da travi a sezione quadrata 
     + Individuare il punto più sollecitato relativamente al montante verticale $F H$ (nella sezione $F$) e calcolare il relativo coefficiente di sicurezza a snervamento $C S$.
 
 
-#include "figs/esami-vecchi-nonsicuri-fig02.typ"
+#include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig02.typ"
     
 #grid(
   columns: (1fr, 1fr),
@@ -125,7 +125,7 @@ Si consideri una barra cilindrica a sezione circolare dotata di un intaglio circ
     //    - Intaglio inferiore: arco di cerchio con centro (2.25, 0.7), raggio r = 0.25 cm, da start = 0deg a stop = 180deg.
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig03.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig03.typ"
     // FASE 3: VERIFICA
     // 1. Archi d'intaglio: r=0.25, anchor: "origin", start < stop (180<360 e 0<180).
     // 2. Contorni continui negli estremi degli archi (2.0, 1.8)-(2.5, 1.8) e (2.0, 0.7)-(2.5, 0.7).
@@ -173,7 +173,7 @@ Per determinare le altre due tensioni principali nel piano $x$-$z$, tracciamo il
       sigma_b     &= 24 "MPa"  && arrow.r sigma_3 $
   ],
   [
-    #include "figs/esami-vecchi-nonsicuri-fig04.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig04.typ"
   ]
 )
 #v(1em)
@@ -210,7 +210,7 @@ Possiamo ora rappresentare l'arbelo completo dei tre cerchi di Mohr nel piano $(
     //    Tutte circonferenze esatte (e_max = 0).
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig05.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig05.typ"
     // FASE 3: VERIFICA
     // 1. I tre cerchi sono tangenti esattamente in (1.48, 2.20), (3.92, 2.20) e (5.00, 2.20).
     // 2. Tutte le 8 etichette usano text(size: 7pt)[...].
@@ -289,7 +289,7 @@ Sostituiamo ai vincoli esterni in $A$ e $H$ le rispettive reazioni vincolari ori
     //    - Arco momento M in G(6.0, 2.3): r = 0.25 cm, start = -50deg, stop = 95deg.
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig06.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig06.typ"
     // FASE 3: VERIFICA
     // 1. Arco M: anchor: "origin", start=-50deg < stop=95deg.
     // 2. Tutte le 16 etichette usano text(size: 7pt)[...].
@@ -345,7 +345,7 @@ Analizziamo ciascuno dei sei tratti della struttura introducendo un'ascissa loca
     //      * S_3^+: centro (1.5, 2.3), r = 0.22 cm, start = 90deg, stop = 210deg.
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig07.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig07.typ"
     // FASE 3: VERIFICA
     // 1. Archi M_f: anchor: "origin", start < stop in tutti e 3 i pannelli.
     // 2. Tutte le 26 etichette usano text(size: 7pt)[...].
@@ -398,7 +398,7 @@ Proseguiamo con l'analisi delle sezioni $S_4^+$, $S_5^-$ e $S_6^-$:
     //    - Archi M_f e M: tutti archi circolari di raggio r = 0.22-0.24 cm con start < stop e anchor: "origin".
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig08.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig08.typ"
     // FASE 3: VERIFICA
     // 1. Archi M_f e M: anchor: "origin", start < stop in tutti i pannelli.
     // 2. Tutte le 26 etichette usano text(size: 7pt)[...].
@@ -437,7 +437,7 @@ Riportiamo di seguito i diagrammi quotati dello sforzo normale $N$, del taglio $
     // 3. CLASSIFICAZIONE CURVE: Solo segmenti rettilinei (funzioni costanti a tratti).
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig09.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig09.typ"
     // FASE 3: VERIFICA
     // 1. Nessuna curva presente, poligoni del diagramma N continui.
     // 2. Tutte le 16 etichette usano text(size: 7pt)[...].
@@ -473,7 +473,7 @@ Riportiamo di seguito i diagrammi quotati dello sforzo normale $N$, del taglio $
     // 3. CLASSIFICAZIONE CURVE: Solo segmenti rettilinei.
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig10.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig10.typ"
     // FASE 3: VERIFICA
     // 1. Nessuna curva presente, polilinea del diagramma T continua e fedele ai valori calcolati.
     // 2. Tutte le 18 etichette usano text(size: 7pt)[...].
@@ -523,7 +523,7 @@ Riportiamo di seguito i diagrammi quotati dello sforzo normale $N$, del taglio $
     //      Verifica in t=0.5: B(0.5) = 0.125*P0 + 0.375*C1 + 0.375*C2 + 0.125*P3 = (2.95, 2.26), coincidente con il campione i=3 (scarto 0.00 < 0.1).
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig11.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig11.typ"
     // FASE 3: VERIFICA
     // 1. Curva parabolica su DEF: 1 singolo bezier giustificato da legge quadratica esatta (cerchio e_max=0.14, ellisse e_max=0.11).
     // 2. Tutte le 18 etichette usano text(size: 7pt)[...].
@@ -569,7 +569,7 @@ $ N = -1333 "N", quad M = -1833 "N" dot "m" $
     //      arco destro centro (1.95, 0.5), r=0.25, start=0deg, stop=180deg.
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig12.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig12.typ"
     // FASE 3: VERIFICA
     // 1. Archi interruzione: start < stop e anchor: "origin".
     // 2. Tutte le 7 etichette usano text(size: 7pt)[...].
@@ -612,7 +612,7 @@ $ N = -1333 "N", quad M = -1833 "N" dot "m" $
     //    - Cerchio di Mohr nel pannello 3: centro (3.1, 1.0), raggio r = 0.70 cm (circonferenza esatta e_max = 0).
 
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-vecchi-nonsicuri-fig13.typ"
+    #include "figs/esami-vecchi-nonsicuri/esami-vecchi-nonsicuri-fig13.typ"
     // FASE 3: VERIFICA
     // 1. Archi d'intaglio: anchor: "origin", start < stop.
     // 2. Curva picchi tensioni reali: 1 bezier concavo giustificato (cerchio e_max=0.13, ellisse e_max=0.10).

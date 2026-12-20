@@ -90,14 +90,14 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
       y(0) = 0.
     )
   $
-  La funzione $f(t, y) = root(3, y)$ è continua su tutto $RR^2$, ma *non è lipschitziana* in $y = 0$ (la sua derivata parziale rispetto a $y$ vale $+infinity$ in $y = 0$). Oltre alla soluzione costante nulla $phi.alt(t) equiv 0$, per ogni parametro $k >= 0$ anche tutte le funzioni «incollate» definite da
+  La funzione $f(t, y) = root(3, y)$ è continua su tutto $RR^2$, ma *non è lipschitziana* in $y = 0$ (la derivata $g'(y) = 1 / (3 root(3, y^2))$ tende a $+infinity$ per $y -> 0$, flesso a tangente verticale). Oltre alla soluzione costante nulla $phi.alt(t) equiv 0$, per ogni parametro $k >= 0$ anche tutte le funzioni raccordate a tratti definite da
   $
     psi_(1,2)^k (t) = cases(
       0 & "se" t <= k,
       plus.minus [(2/3)(t - k)]^(3/2) & "se" t > k
     )
   $
-  restano di classe $C^1$ nel punto di raccordo $t = k >= 0$ (dove la derivata destra vale $0 = root(3, 0)$), soddisfano l'equazione ovunque e verificano la condizione iniziale $psi_(1,2)^k (0) = 0$: esistono dunque *infinite soluzioni* distinte per lo stesso dato iniziale!
+  restano di classe $C^1$ nel punto di raccordo $t = k >= 0$ (dove la derivata destra vale $0 = root(3, 0)$), soddisfano l'equazione ovunque e verificano la condizione iniziale $psi_(1,2)^k (0) = 0$: esistono dunque *infinite soluzioni* distinte per lo stesso dato iniziale.
 
   #align(center)[
     #include "figs/equazioni_differenziali_riassunto/equazioni_differenziali_riassunto-fig02.typ"
@@ -105,7 +105,7 @@ Tuttavia, la sola continuità di $f(t, y)$ assicura l'esistenza di almeno una tr
   #dida[Pennello di Peano per $y' = root(3, y)$ con $y(0) = 0$: dall'equilibrio $y equiv 0$ si staccano infinite curve soluzioni in ogni istante $t = k >= 0$.]
 ]
 
-Geometricamente, questa patologia chiarisce il ruolo dell'ipotesi di lipschitzianità: in un problema ben posto come $y' = y$ oppure $y' = y(1 - y)$, le soluzioni costanti (i punti di equilibrio) fungono da *barriere impenetrabili* nel piano $(t, y)$: nessuna traiettoria partita con dato iniziale $y(t_0) != overline(y)$ può mai toccare o attraversare in tempo finito la retta $y = overline(y)$, altrimenti nello stesso punto passerebbero due soluzioni distinte violando l'unicità di Picard-Lindelöf. Tale vincolo di non intersezione permette di studiare qualitativamente monotonia e limitatezza delle soluzioni ancora prima di integrare l'equazione!
+Geometricamente, questa patologia chiarisce il ruolo dell'ipotesi di lipschitzianità: in un problema ben posto come $y' = y$ oppure $y' = y(1 - y)$, le soluzioni costanti (i punti di equilibrio) fungono da *traiettorie non attraversabili* nel piano $(t, y)$: nessuna traiettoria partita con dato iniziale $y(t_0) != overline(y)$ può mai toccare o attraversare in tempo finito la retta $y = overline(y)$, altrimenti nello stesso punto passerebbero due soluzioni distinte violando l'unicità di Picard-Lindelöf. Tale vincolo di non intersezione permette di studiare qualitativamente monotonia e limitatezza delle soluzioni ancora prima di integrare l'equazione.
 
 === Teoremi di esistenza, unicità e intervallo massimale
 
@@ -138,7 +138,7 @@ I tre teoremi seguenti precisano quando un Problema di Cauchy del primo ordine �
 == Equazioni del primo ordine a variabili separabili
 // ============================================================
 
-#domanda-esame(numero: 37)[Dare la definizione di soluzione dell'equazione differenziale a variabili separabili $y' = g(x) h(y)$ su un intervallo $I$ e descrivere la procedura risolutiva di un Problema di Cauchy.]
+#domanda-esame(numero: 37, tag: [Esame 21/01/2026])[Dare la definizione di soluzione dell'equazione differenziale a variabili separabili $y' = g(x) h(y)$ su un intervallo $I$ e descrivere la procedura risolutiva di un Problema di Cauchy.]
 
 Un'equazione differenziale del $1 degree$ ordine si dice *a variabili separabili* se la derivata prima si fattorizza nel prodotto di una funzione della sola variabile indipendente per una funzione della sola incognita:
 $ y' = f(t) dot g(y), $
@@ -156,7 +156,6 @@ Prima di dividere per $g(y)$ occorre sempre cercare eventuali zeri di $g$: se in
 
   Ciò dimostra l'equivalenza caratteristica delle soluzioni costanti.
 ]
-#tag-esame[Esame 21/01/2026]
 
 === Metodo risolutivo pratico
 
@@ -192,7 +191,7 @@ $
   )
 $
 Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0) = 1$ segue $k = -1$, da cui $y(t) = 1 / (1 - t)$:
-- la formula razionale $1/(1 - t)$ è algebricamente definita su $RR without {1}$, ma la soluzione che parte da $t_0 = 0$ può prolungarsi soltanto fino all'asintoto verticale in $t = 1$, sicché l'intervallo massimale è $I_m = (-infinity, 1)$ (mentre il ramo $(1, +infinity)$ appartiene a una traiettoria distinta);
+- la formula razionale $1/(1 - t)$ è algebricamente definita su $RR without {1}$, ma la soluzione che parte da $t_0 = 0$ può prolungarsi soltanto fino all'asintoto verticale in $t = 1$, quindi l'intervallo massimale è $I_m = (-infinity, 1)$ (mentre il ramo $(1, +infinity)$ appartiene a una traiettoria distinta);
 - se invece il dato iniziale fosse $y(0) = 0$, dividere per $y^2$ farebbe perdere l'unica soluzione costante $y(t) equiv 0$ definita su tutto $RR$.
 
 === Esempi svolti con studio qualitativo e intervallo massimale
@@ -202,12 +201,12 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
   $ integral 1/y^2 dif y = integral t dif t ==> -1/y = 1/2 t^2 + k ==> y(t) = - 2/(t^2 + c) quad (c = 2k in RR). $
   Esaminiamo come varia l'intervallo massimale al variare del dato iniziale in $t_0 = 0$:
   - se $y(0) = 0 ==> phi.alt(t) = 0$ su $I_m = RR$;
-  - se $y(0) = -1 ==> c = 2$, sicché $y(t) = -2/(t^2 + 2)$ non ha singolarità reali e vale su tutto $I_m = RR$;
-  - se $y(0) = 1 ==> c = -2$, sicché:
+  - se $y(0) = -1 ==> c = 2$, quindi $y(t) = -2/(t^2 + 2)$ non ha singolarità reali e vale su tutto $I_m = RR$;
+  - se $y(0) = 1 ==> c = -2$, quindi:
     $
       y(t) = - 2 / (t^2 - 2) quad "con asintoti verticali in " t = plus.minus sqrt(2),
     $
-    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unica componente connessa $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito!).
+    perciò l'intervallo massimale contenente $t_0 = 0$ è l'unica componente connessa $I_m = (-sqrt(2), sqrt(2))$, dove $lim_(t -> plus.minus sqrt(2)^minus.plus) y(t) = +infinity$ (la soluzione esplode in tempo finito).
 ]
 
 #esempio(titolo: [Esempio 2: $y' = y(1 - y)$ (curve integrali che non si intersecano)], breakable: true)[
@@ -234,11 +233,11 @@ Separando le variabili per $y != 0$ si ottiene $-1/y = t + k$, e imponendo $y(0)
   ]
 ]
 
-#domanda-esame(numero: 38)[Che cos'è un'equazione differenziale autonoma $y' = h(y)$? Dimostrare che se $y(x)$ è soluzione su un intervallo $I$, allora per ogni $k in RR$ la funzione traslata $y_k (x) = y(x + k)$ è ancora soluzione (sull'intervallo traslato). Spiegare infine come determinare la retta tangente al grafico di una soluzione in un punto $(x_0, y_0)$ e la natura di un eventuale punto critico ($y'(x_0) = 0$) senza integrare la EDO.]
+#domanda-esame(numero: 38, tag: [Esami 2016/17 · 2019/20 · 2023/24 · 21/01/2026])[Che cos'è un'equazione differenziale autonoma $y' = h(y)$? Dimostrare che se $y(x)$ è soluzione su un intervallo $I$, allora per ogni $k in RR$ la funzione traslata $y_k (x) = y(x + k)$ è ancora soluzione (sull'intervallo traslato). Spiegare infine come determinare la retta tangente al grafico di una soluzione in un punto $(x_0, y_0)$ e la natura di un eventuale punto critico ($y'(x_0) = 0$) senza integrare la EDO.]
 
 Un'equazione differenziale ordinaria del primo ordine in forma normale $y' = f(x, y)$ si dice *autonoma* quando il secondo membro *non dipende esplicitamente dalla variabile indipendente $x$*, ossia ha la forma $y' = h(y)$ con $h : J -> RR$.
 
-#dimostrazione(titolo: "Dimostrazione (invarianza per traslazione delle EDO autonome)")[
+#dimostrazione(titolo: "Dimostrazione (invarianza per traslazione delle EDO autonome)", breakable: false)[
   Sia $y : I -> J$ una soluzione di $y' = h(y)$ sull'intervallo aperto $I$, e fissiamo $k in RR$.
 
   1. *Dominio e derivabilità di $y_k$:* definiamo la funzione traslata $y_k (x) = y(x + k)$ sull'intervallo traslato:
@@ -261,7 +260,6 @@ Per quanto riguarda lo *studio qualitativo puntuale senza risolvere esplicitamen
   - $y''(x_0) > 0 ==> x_0$ è punto di *minimo locale*; $quad y''(x_0) < 0 ==> x_0$ è punto di *massimo locale*;
   - se $y''(x_0) = 0$ occorre calcolare le derivate successive $y^((k))(x_0)$ fino alla prima non nulla (Criterio 4.3.1);
   - se l'equazione è *autonoma* ($y' = h(y)$ con $h in C^1$) e vale $h(y_0) = 0$, allora $y equiv y_0$ è soluzione costante e, per l'unicità di Picard-Lindelöf, nessuna soluzione non costante può avere derivata nulla (mentre per una EDO non autonoma come $y' = (x - 1) e^y$ con $y(1) = 0$, derivando implicitamente si trova $y'' = e^y + (x - 1) e^y y' ==> y''(1) = e^0 = 1 > 0$, quindi $x_0 = 1$ è un *minimo locale*).
-#tag-esame[Esami 2016/17 · 2019/20 · 2023/24 · 21/01/2026]
 
 // ============================================================
 == Equazioni differenziali lineari del primo ordine
@@ -293,14 +291,14 @@ Sia $A(t) = integral a(t) dif t$ una qualsiasi primitiva di $a(t)$ su $I$:
    Imponendo $y(t_0) = y_0$ si trova subito la formula chiusa $y(t) = y_0 e^(-(A(t) - A(t_0)))$.
 2. *Equazione completa* $y' + a(t) y = b(t)$: applicando il metodo della *variazione delle costanti arbitrarie* (cercando una soluzione della forma $y(t) = C(t) e^(-A(t))$ dove la costante $C$ diventa una funzione incognita $C(t)$), si ottiene l'*integrale generale della completa*:
    $ y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t = C e^(-A(t)) + y_p (t) quad (C in RR), $
-   che mostra la struttura fondamentale *integrale generale dell'omogenea associata + una soluzione particolare $y_p (t)$*. _(Attenzione al segno: se l'equazione è scritta nella forma $y' = a(t) y + b(t)$ anziché $y' + a(t) y = b(t)$, i segni davanti ad $A(t)$ si invertono!)_
+   che mostra la struttura fondamentale *integrale generale dell'omogenea associata + una soluzione particolare $y_p (t)$*. _(Attenzione al segno: se l'equazione è scritta nella forma $y' = a(t) y + b(t)$ anziché $y' + a(t) y = b(t)$, i segni davanti ad $A(t)$ si invertono.)_
 
-#dimostrazione(titolo: "Dimostrazione (Omogenea, variazione delle costanti e unicità)")[
+#dimostrazione(titolo: "Dimostrazione (Omogenea, variazione delle costanti e unicità)", breakable: false)[
   1. *Equazione omogenea ($b equiv 0$):* per $y != 0$, separando le variabili si ottiene:
      $
        integral 1 / y dif y = - integral a(t) dif t ==> log |y| = -A(t) + k ==> |y(t)| = tilde(C) e^(-A(t)) quad (tilde(C) > 0).
      $
-     Poiché per unicità nessuna soluzione non nulla può tagliare l'equilibrio $y equiv 0$, sciogliendo il valore assoluto e includendo anche la soluzione nulla ($C = 0$) si ricava l'intera famiglia $y(t) = C e^(-A(t))$ ($C in RR$).
+     Poiché per unicità nessuna soluzione non nulla può intersecare la soluzione stazionaria $y equiv 0$, sciogliendo il valore assoluto e includendo anche la soluzione nulla ($C = 0$) si ricava l'intera famiglia $y(t) = C e^(-A(t))$ ($C in RR$).
 
   2. *Equazione completa (variazione delle costanti):* cercando una soluzione della forma $y(t) = C(t) e^(-A(t))$ e sostituendo in $y' + a(t)y = b(t)$ (ricordando $A'(t) = a(t)$), i termini $plus.minus a(t) C(t) e^(-A(t))$ si semplificano lasciando:
      $
@@ -317,7 +315,7 @@ Sia $A(t) = integral a(t) dif t$ una qualsiasi primitiva di $a(t)$ su $I$:
 Se il termine noto è una somma $b(t) = b_1(t) + b_2(t)$, per linearità la somma di una soluzione di $y' + a(t)y = b_1(t)$ e di una soluzione di $y' + a(t)y = b_2(t)$ è soluzione dell'equazione con termine noto $b_1(t) + b_2(t)$.
 
 #esempio(titolo: "Esempi: equazioni lineari del primo ordine")[
-  1. $y' + a y = b$ ($a, b in RR, a != 0$): $A(t) = a t$, sicché:
+  1. $y' + a y = b$ ($a, b in RR, a != 0$): $A(t) = a t$, quindi:
      $
        y(t) = e^(-a t) integral e^(a t) b dif t = b/a + C e^(-a t) quad (C in RR, space t in RR).
      $
@@ -350,7 +348,7 @@ con $a(t), b(t), f(t)$ definite su un intervallo $I subset.eq RR$ (*omogenea* se
 
 Perché lo spazio delle soluzioni dell'equazione omogenea del secondo ordine ha dimensione $2$? L'intuizione viene dal Teorema 9.5.1: una soluzione è univocamente fissata da una coppia di numeri reali $(y_0, y_1)$ — esattamente *due gradi di libertà*. Se quindi riusciamo a trovare due soluzioni «non proporzionali» (*linearmente indipendenti*), tutte le altre soluzioni dell'omogenea saranno combinazioni lineari di quelle due.
 
-#domanda-esame(numero: 39)[Dimostrare che se $phi.alt_1, phi.alt_2$ sono soluzioni di un'equazione differenziale lineare omogenea del secondo ordine, ogni loro combinazione lineare $c_1 phi.alt_1 + c_2 phi.alt_2$ è soluzione, e definire l'integrale generale.]
+#domanda-esame(numero: 39, tag: [Esami 2017/18 · 09/09/2025])[Dimostrare che se $phi.alt_1, phi.alt_2$ sono soluzioni di un'equazione differenziale lineare omogenea del secondo ordine, ogni loro combinazione lineare $c_1 phi.alt_1 + c_2 phi.alt_2$ è soluzione, e definire l'integrale generale.]
 
 Due funzioni $phi.alt_1, phi.alt_2$ definite su $I$ si dicono *linearmente indipendenti* su $I$ se l'unica combinazione lineare identicamente nulla è quella con tutti i coefficienti nulli:
 $
@@ -375,16 +373,18 @@ Coppie linearmente indipendenti tipiche su $RR$ sono $(e^(a t), e^(b t))$ per $a
 
   Restano così provate le proprietà strutturali delle equazioni lineari del secondo ordine a coefficienti continui.
 ]
-#tag-esame[Esami 2017/18 · 09/09/2025]
 
-#nota-esame(titolo: [Nota d’esame — Significato di «integrale generale»])[
+#nota-esame(titolo: [Nota d’esame — Significato di «integrale generale»], tag: [Feedback 09/09/2025])[
   Quando la traccia chiede di determinare l'*integrale generale* di una EDO, si riferisce alla famiglia di *tutte* le soluzioni dell'equazione al variare delle costanti arbitrarie (ad es. $y(t) = c_1 + c_2 e^t$, $c_1, c_2 in RR$, per $y'' - y' = 0$), *non* a una sola soluzione particolare.
 ]
-#tag-esame[Feedback 09/09/2025]
 
 === Equazioni omogenee a coefficienti costanti
 
-Per $y'' + a y' + b y = 0$ ($a, b in RR$), cercando soluzioni esponenziali complesse della forma $phi.alt(t) = e^(z t)$ con $z = alpha + i beta in CC$ — per cui la formula di Eulero $e^(z t) = e^(alpha t)(cos(beta t) + i sin(beta t))$ assicura la regola di derivazione $(dif)/(dif t) e^(z t) = e^(alpha t)[(alpha cos(beta t) - beta sin(beta t)) + i(alpha sin(beta t) + beta cos(beta t))] = z e^(z t)$ — si raccoglie $e^(z t) != 0$ ottenendo l'*equazione caratteristica* algebrica di secondo grado:
+Per $y'' + a y' + b y = 0$ ($a, b in RR$), cerchiamo soluzioni esponenziali complesse della forma $phi.alt(t) = e^(z t)$ con $z = alpha + i beta in CC$. Dalla formula di Eulero $e^(z t) = e^(alpha t)(cos(beta t) + i sin(beta t))$ discende la regola di derivazione:
+$
+  frac(dif, dif t) e^(z t) = e^(alpha t)[(alpha cos(beta t) - beta sin(beta t)) + i(alpha sin(beta t) + beta cos(beta t))] = z e^(z t).
+$
+Sostituendo nell'equazione e raccogliendo $e^(z t) != 0$ si ottiene l'*equazione caratteristica* algebrica di secondo grado:
 $
   z^2 + a z + b = 0 quad "con discriminante " Delta = a^2 - 4b.
 $
@@ -404,7 +404,9 @@ In base al segno di $Delta$ si presentano tre casi:
    $
 
 #nota[
-  *Estensione alle EDO lineari di ordine $n$.* Per $y^((n)) + a_1(t) y^((n-1)) + dots.c + a_n(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $n$ condizioni $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale della completa è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ soluzioni linearmente indipendenti dell'omogenea. Nel caso *a coefficienti costanti* ($y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$), tale base è generata dalle radici del polinomio caratteristico $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$: ogni radice reale $r$ di molteplicità $m$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$, mentre ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ per $k = 0, dots, m - 1$.
+  *Estensione alle EDO lineari di ordine $n$:*
+  1. *Esistenza, unicità e integrale generale:* per $y^((n)) + a_(n-1)(t) y^((n-1)) + dots.c + a_0(t) y = f(t)$ con $a_k, f in C(I)$, il Problema di Cauchy con $y^((k))(t_0) = y_k$ ($k = 0, dots, n - 1$) ammette un'unica soluzione globale $phi.alt in C^n (I)$, e l'integrale generale è ${c_1 phi.alt_1 + dots.c + c_n phi.alt_n + y_p : c_k in RR}$ con $phi.alt_1, dots, phi.alt_n$ base dell'omogenea.
+  2. *Base a coefficienti costanti:* per $y^((n)) + a_(n-1) y^((n-1)) + dots.c + a_0 y = 0$, ogni radice reale $r$ di molteplicità $m$ di $P_n (z) = z^n + a_(n-1) z^(n-1) + dots.c + a_0 = 0$ genera $e^(r t), t e^(r t), dots, t^(m-1) e^(r t)$; ogni coppia complessa coniugata $alpha plus.minus i beta$ di molteplicità $m$ genera $t^k e^(alpha t) cos(beta t)$ e $t^k e^(alpha t) sin(beta t)$ ($k = 0, dots, m - 1$).
 ]
 
 #dimostrazione(titolo: [Verifica del Caso 2 ($Delta = 0$): $phi.alt_2(t) = t e^(z_1 t)$ è soluzione], breakable: false)[
@@ -417,10 +419,10 @@ In base al segno di $Delta$ si presentano tre casi:
 
 Conviene leggere fisicamente e strutturalmente il significato dei tre casi di $Delta$ sull'oscillatore meccanico smorzato $y'' + a y' + b y = 0$ ($a, b > 0$):
 - quando $Delta > 0$ (smorzamento forte, o regime *sovrasmorzato*), entrambe le radici reali $z_1, z_2$ sono negative e il sistema ritorna all'equilibrio in modo esponenziale senza compiere oscillazioni;
-- quando $Delta = 0$ (smorzamento critico), le due esponenziali collassano in una radice doppia e la seconda soluzione indipendente nasce moltiplicando per $t$, dando il ritorno più rapido verso lo zero senza rimbalzi;
+- quando $Delta = 0$ (smorzamento critico), le due esponenziali coincidono in una radice doppia e la seconda soluzione indipendente nasce moltiplicando per $t$, dando il ritorno più rapido verso lo zero senza oscillazioni;
 - quando $Delta < 0$ (smorzamento debole), la parte reale $alpha = -a/2 < 0$ governa l'inviluppo esponenziale $e^(alpha t)$ che smorza l'ampiezza, mentre la parte immaginaria $beta$ fissa la pulsazione delle oscillazioni $cos(beta t), sin(beta t)$ (che diventano pure oscillazioni armoniche periodiche quando $a = 0$, ossia $alpha = 0$).
 
-In tutti e tre i casi, l'insieme delle soluzioni della completa forma uno *spazio affine* di dimensione $2$: fissata una qualsiasi soluzione particolare $y_p$, ogni altra soluzione si ottiene traslando di $y_p$ lo spazio vettoriale bidimensionale delle soluzioni dell'omogenea (le quali dipendono da due costanti libere $c_1, c_2$ scelte alla fine per soddisfare $(y(t_0), y'(t_0))$).
+In tutti e tre i casi, l'insieme delle soluzioni della completa forma uno *spazio affine* di dimensione $2$ (cioè uno spazio vettoriale traslato di $y_p$): fissata una qualsiasi soluzione particolare $y_p$, ogni altra soluzione si ottiene sommando a $y_p$ lo spazio vettoriale bidimensionale delle soluzioni dell'omogenea (le quali dipendono da due costanti libere $c_1, c_2$ scelte alla fine per soddisfare $(y(t_0), y'(t_0))$).
 
 === Metodo di somiglianza per l'equazione completa
 
@@ -428,7 +430,7 @@ Quando il termine noto $f(t)$ è un polinomio, un esponenziale, una combinazione
 
 Per trovare una soluzione particolare $y_p (t)$ di $y'' + a y' + b y = f(t)$:
 1. *$f(t) = P_n (t) e^(alpha t)$* ($P_n$ polinomio di grado $n$): cerca $y_p (t) = t^m Q_n (t) e^(alpha t)$, dove $Q_n$ è un polinomio generico di grado $n$ e $m in {0, 1, 2}$ è la *molteplicità di $alpha$ come radice* dell'equazione caratteristica $z^2 + a z + b = 0$ ($m = 0$ se non è radice).
-2. *$f(t) = e^(alpha t) (P_n (t) cos(beta t) + Q_m (t) sin(beta t))$* con $d = max{n, m}$: cerca $y_p (t) = t^mu e^(alpha t) (R_d (t) cos(beta t) + S_d (t) sin(beta t))$, dove $mu = 0$ se $alpha + i beta$ non è radice caratteristica, oppure $mu = 1$ se $alpha + i beta$ è radice.
+2. *$f(t) = e^(alpha t) (P_n (t) cos(beta t) + Q_m (t) sin(beta t))$* con $d = max{n, m}$: cerca $y_p (t) = t^mu e^(alpha t) (R_d (t) cos(beta t) + S_d (t) sin(beta t))$, dove $mu = 0$ se $alpha + i beta$ non è radice caratteristica, oppure $mu = 1$ se $alpha + i beta$ è radice _(al 2° ordine le radici complesse vanno a coppie coniugate, quindi la molteplicità è al più $mu = 1$)_.
 
 #esempio(titolo: "Esempio 1: Problema di Cauchy del secondo ordine (senza risonanza)")[
   Risolviamo il Problema di Cauchy del secondo ordine:
@@ -453,8 +455,8 @@ Per trovare una soluzione particolare $y_p (t)$ di $y'' + a y' + b y = f(t)$:
 
 #esempio(titolo: "Esempio 2: caso di risonanza con radice caratteristica semplice")[
   Cerchiamo l'integrale generale di $y'' - 3 y' + 2 y = 4 e^t$.
-  - *Omogenea associata:* $z^2 - 3 z + 2 = (z - 1)(z - 2) = 0$ ha radici $z_1 = 1, z_2 = 2$, sicché $y_0 (t) = c_1 e^t + c_2 e^(2t)$.
-  - *Soluzione particolare (risonanza):* qui $f(t) = 4 e^(1 dot t)$ con $alpha = 1$, che è radice *semplice* ($m = 1$) dell'equazione caratteristica! Un tentativo della forma $k e^t$ verrebbe annullato dall'omogenea; cerchiamo pertanto $y_p (t) = k t e^t$. Calcolando $y'_p = k(1 + t) e^t$ e $y''_p = k(2 + t) e^t$ e sostituendo:
+  - *Omogenea associata:* $z^2 - 3 z + 2 = (z - 1)(z - 2) = 0$ ha radici $z_1 = 1, z_2 = 2$, quindi $y_0 (t) = c_1 e^t + c_2 e^(2t)$.
+  - *Soluzione particolare (risonanza):* qui $f(t) = 4 e^(1 dot t)$ con $alpha = 1$, che è radice *semplice* ($m = 1$) dell'equazione caratteristica. Un tentativo della forma $k e^t$ verrebbe annullato dall'omogenea; cerchiamo pertanto $y_p (t) = k t e^t$. Calcolando $y'_p = k(1 + t) e^t$ e $y''_p = k(2 + t) e^t$ e sostituendo:
     $
       [k(2 + t) - 3 k(1 + t) + 2 k t] e^t = 4 e^t ==> -k e^t = 4 e^t ==> k = -4.
     $
@@ -476,21 +478,23 @@ Concludiamo con due svolgimenti completi passo per passo che riassumono rispetti
    $
      y(t) = frac(1, 1 + t^2) integral (1 + t^2) dot frac(1, 1 + t^2) dif t = frac(1, 1 + t^2) (t + C) = frac(t + C, 1 + t^2) quad (C in RR).
    $
-   Imponendo il dato iniziale in $t_0 = 0$ otteniamo $y(0) = C / 1 = 3 ==> C = 3$, sicché l'unica soluzione su $RR$ è $y(t) = (t + 3)/(1 + t^2)$ (la quale soddisfa inoltre $lim_(t -> plus.minus infinity) y(t) = 0$).
+   Imponendo il dato iniziale in $t_0 = 0$ otteniamo $y(0) = C / 1 = 3 ==> C = 3$, quindi l'unica soluzione su $RR$ è $y(t) = (t + 3)/(1 + t^2)$ (la quale soddisfa inoltre $lim_(t -> plus.minus infinity) y(t) = 0$).
 
-2. *Secondo ordine con risonanza trigonometrica:* risolviamo il Problema di Cauchy
-   $
-     cases(
-       y'' + y = 2 cos t,
-       y(0) = 1,
-       y'(0) = 0.
-     )
-   $
+2. #block(breakable: false)[
+     *Secondo ordine con risonanza trigonometrica:* risolviamo il Problema di Cauchy
+     $
+       cases(
+         y'' + y = 2 cos t,
+         y(0) = 1,
+         y'(0) = 0.
+       )
+     $
+   ]
    - *Omogenea associata:* l'equazione caratteristica $z^2 + 1 = 0$ ha radici complesse coniugate $z_(1,2) = plus.minus i$ ($alpha = 0, beta = 1$), dunque:
      $
        y_0 (t) = c_1 cos t + c_2 sin t quad (c_1, c_2 in RR).
      $
-   - *Soluzione particolare con risonanza:* il termine noto $2 cos(1 dot t)$ corrisponde a $alpha + i beta = 0 + i dot 1 = i$, che *coincide* con una radice semplice dell'equazione caratteristica ($mu = 1$)! Se provassimo $A cos t + B sin t$, entrambi i termini verrebbero azzerati dal lato sinistro $y'' + y$; moltiplichiamo quindi l'ansatz per $t$:
+   - *Soluzione particolare con risonanza:* il termine noto $2 cos(1 dot t)$ corrisponde a $alpha + i beta = 0 + i dot 1 = i$, che *coincide* con una radice semplice dell'equazione caratteristica ($mu = 1$). Se provassimo $A cos t + B sin t$, entrambi i termini verrebbero azzerati dal lato sinistro $y'' + y$; moltiplichiamo quindi l'ansatz per $t$:
      $
        y_p (t) = t (A cos t + B sin t).
      $
@@ -520,13 +524,13 @@ Concludiamo con due svolgimenti completi passo per passo che riassumono rispetti
 
 #mappa-decisionale("Scelta rapida del metodo risolutivo per EDO")[
   - *$y' = f(t) g(y)$:* trova prima le soluzioni costanti $g(k) = 0$; poi separa le variabili e restringi al più ampio intervallo aperto contenente $t_0$.
-  - *$y' + a(t) y = b(t)$ (lineare $1 degree$ ordine):* calcola $A(t) = integral a(t) dif t$ e applica $y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t$ (verifica sempre il segno di $a(t)$!).
+  - *$y' + a(t) y = b(t)$ (lineare $1 degree$ ordine):* calcola $A(t) = integral a(t) dif t$ e applica $y(t) = e^(-A(t)) integral e^(A(t)) b(t) dif t$ (verifica sempre il segno di $a(t)$).
   - *$y'' + a y' + b y = f(t)$ (lineare $2 degree$ ordine a coeff. costanti):* risolvi $z^2 + a z + b = 0$ ($Delta > 0, = 0, < 0$) per $y_0(t)$, aggiungi $y_p (t)$ col metodo di somiglianza, e imponi $y(t_0), y'(t_0)$ *alla fine* sull'integrale generale completo.
 ]
 
 === Controlli finali di verifica su qualsiasi soluzione
 
-Al termine di uno svolgimento scritto sulle equazioni differenziali, tre rapidi controlli consentono di scovare quasi ogni errore di calcolo o di dominio prima di consegnare:
+Al termine di uno svolgimento scritto sulle equazioni differenziali, tre rapidi controlli consentono di individuare i più frequenti errori di calcolo o di dominio prima di consegnare:
 1. *Verifica per sostituzione diretta:* derivare la funzione trovata $phi.alt(t)$ e sostituire $phi.alt$, $phi.alt'$ (e $phi.alt''$ nel secondo ordine) nell'equazione differenziale di partenza, controllando poi che i dati iniziali in $t_0$ siano soddisfatti esattamente (è particolarmente utile nei casi di risonanza o nei segni della variazione delle costanti).
 2. *Controllo dell'intervallo massimale connesso:* assicurarsi che l'intervallo dichiarato contenga $t_0$, sia un *unico intervallo aperto* privo di interruzioni, ed escluda tanto eventuali punti di discontinuità dei coefficienti (come $t = 0$ in $y' + (1/t) y = t^2$) quanto gli asintoti verticali nati nella soluzione stessa.
 3. *Coerenza con gli equilibri e i segni:* in un'equazione del primo ordine, controllare che nessuna traiettoria non costante incroci le rette di equilibrio dove vale l'unicità di Picard-Lindelöf, e che nei tratti in cui $y'(t) > 0$ la soluzione effettivamente cresca.

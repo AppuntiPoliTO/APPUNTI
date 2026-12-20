@@ -1,17 +1,20 @@
 #import "@preview/cetz:0.4.2"
 #import "@preview/cetz:0.4.2": canvas, draw
 #import "@preview/cetz-plot:0.1.3": plot
+#import "@preview/breather:0.2.0": breathe
+
+#show: breathe
 
 // ---------------------------------------------------------------
-// Palette unificata della collana (Analisi · ECM · Meccanica dei Fluidi)
+// Palette sobria da textbook (adattata da AN2 Colori)
 // ---------------------------------------------------------------
-#let c-primario           = rgb("#1e3a5f") // Blu ardesia: mappe, header tabelle, titoli note d'esame
-#let c-teorema            = rgb("#334155") // Ardesia scuro: dimostrazioni e note
+#let c-primario           = rgb("#1e3a5f") // Blu ardesia sobrio: mappe decisionali, header tabelle, accenti note
+#let c-teorema            = rgb("#166534") // Verde bosco spento: strategia / procedura risolutiva
 #let c-attenzione         = rgb("#881337") // Bordeaux sobrio: attenzione / trappole d'esame
-#let c-esame              = rgb("#334155") // Ardesia scuro: bordo nota d'esame
-#let c-domanda            = rgb("#0c5a78") // Blu petrolio: badge, bordo sx e titolo domande d'esame
-#let c-domanda-bg         = rgb("#e9f1fb") // Sfondo azzurro traslucido per domande ricorrenti
-#let c-domanda-border     = rgb("#9ec6da") // Cornice sottile domande d'esame
+#let c-esame              = rgb("#334155") // Ardesia scuro: bordo nota d'esame e dimostrazioni
+#let c-domanda            = rgb("#1e3a5f") // Blu ardesia: badge, bordo sx e titolo domande d'esame
+#let c-domanda-bg         = rgb("#eef4f8") // Sfondo azzurro-ardesia chiarissimo per domande ricorrenti
+#let c-domanda-border     = rgb("#cbd5e1") // Cornice sottile domande d'esame
 #let c-neutro             = rgb("#475569") // Ardesia: didascalie, testatine, titoli esempi
 #let c-tabella-head       = rgb("#1e3a5f")
 #let c-tabella-head-text  = white
@@ -42,7 +45,6 @@
 #let Fr         = $op("Fr")$
 #let sgn        = $op("sgn")$
 #let xbar       = $overline(x)$
-#let xtilde     = $tilde(x)$
 #let Rbar       = $overline(RR)$
 #let intsup     = $overline(integral)$
 #let intinf     = $underline(integral)$
@@ -63,21 +65,81 @@
   body,
 )
 
+// Pillola compatta per data/sessione d'esame
+#let _tag-pill(label) = box(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.45pt + rgb("#cbd5e1"),
+  inset: (x: 5pt, y: 1.8pt),
+  radius: 2pt,
+  text(size: 7.5pt, style: "italic", weight: "regular", fill: rgb("#475569"), label),
+)
+
+// Intestazione unificata per riquadri con eventuale tag d'esame anti-orfano
+#let _box-header(titolo, col, tag: none) = block(
+  width: 100%,
+  above: 0pt,
+  below: 0.72em,
+  sticky: true,
+  if tag == none {
+    text(weight: "bold", fill: col)[#titolo.]
+  } else {
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 8pt,
+      align: (left + horizon, right + horizon),
+      text(weight: "bold", fill: col)[#titolo.],
+      _tag-pill(tag),
+    )
+  },
+)
+
+// Quadratino QED con spazio minimo non collassabile + allineamento a destra
+#let _qed-mark = { h(0.6em, weak: false); h(1fr); box($square.filled$) }
+
+// Inserisce il quadratino QED inline sull'ultima riga (senza spazi spurii né orfani)
+#let _append-qed(body) = {
+  if body.func() == [].func() and body.has("children") {
+    let ch = body.children
+    while ch.len() > 0 and (ch.last() == [ ] or ch.last() == parbreak()) {
+      ch = ch.slice(0, -1)
+    }
+    if ch.len() == 0 {
+      _qed-mark
+    } else {
+      let last = ch.last()
+      let rest = ch.slice(0, -1).join()
+      let f = last.func()
+      if f == math.equation and last.has("block") and last.block == true {
+        rest + block(
+          breakable: false,
+          width: 100%,
+          above: 0.7em,
+          below: 0pt,
+          last + place(bottom + right, dy: -2pt, box($square.filled$)),
+        )
+      } else if f == list.item {
+        rest + list.item(_append-qed(last.body))
+      } else if f == enum.item {
+        if last.has("number") {
+          rest + enum.item(last.number, _append-qed(last.body))
+        } else {
+          rest + enum.item(_append-qed(last.body))
+        }
+      } else {
+        rest + last + _qed-mark
+      }
+    }
+  } else {
+    body + _qed-mark
+  }
+}
+
 // Etichetta discreta allineata a destra alla fine di sezione o blocco
 #let tag-esame(label) = block(
   above: 0.15em,
   below: 0.55em,
   width: 100%,
-  align(
-    right,
-    box(
-      fill: rgb("#f1f5f9"),
-      stroke: 0.45pt + rgb("#cbd5e1"),
-      inset: (x: 5pt, y: 1.8pt),
-      radius: 2pt,
-      text(size: 7.5pt, style: "italic", fill: rgb("#475569"), label),
-    ),
-  ),
+  align(right, _tag-pill(label)),
 )
 
 // ---------------------------------------------------------------
@@ -85,111 +147,95 @@
 // ---------------------------------------------------------------
 
 // Box neutro: richiamo tecnico / osservazione matematica
-#let nota(body) = block(
-  above: 1.15em,
-  below: 1.15em,
+#let nota(tag: none, body) = block(
   width: 100%,
   fill: rgb("#f8fafc"),
   stroke: (left: 2pt + rgb("#94a3b8")),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
-  body,
-)
-
-// Box neutro con titolo: esempi svolti e controesempi
-#let esempio(titolo: "Esempio", breakable: false, body) = block(
-  above: 1.15em,
-  below: 1.15em,
-  width: 100%,
-  fill: rgb("#f8fafc"),
-  stroke: (left: 2pt + rgb("#94a3b8")),
-  inset: (x: 11pt, y: 10pt),
-  radius: (right: 3pt),
-  breakable: breakable,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-neutro)[#titolo.])
     #body
-  ],
-)
-
-// Box ardesia: dimostrazioni rigorose (con QED finale e tag opzionale anti-orfano)
-#let dimostrazione(titolo: "Dimostrazione", breakable: true, tag: none, body) = block(
-  above: 1.15em,
-  below: 1.15em,
-  width: 100%,
-  fill: rgb("#f8fafc"),
-  stroke: (left: 2pt + c-teorema),
-  inset: (x: 11pt, y: 10pt),
-  radius: (right: 3pt),
-  breakable: breakable,
-  [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-teorema)[#titolo.])
-    #body #h(1fr) #qed
     #if tag != none {
-      v(0.28em)
-      align(
-        right,
-        box(
-          fill: rgb("#f1f5f9"),
-          stroke: 0.45pt + rgb("#cbd5e1"),
-          inset: (x: 5pt, y: 1.8pt),
-          radius: 2pt,
-          text(size: 7.5pt, style: "italic", fill: rgb("#475569"), tag),
-        ),
-      )
+      v(0.25em)
+      align(right, _tag-pill(tag))
     }
   ],
 )
 
-// Box ardesia/blu: nota d'esame, criteri di rigore e collegamenti alle prove
-#let nota-esame(titolo: "Nota d'esame", body) = block(
-  above: 1.15em,
-  below: 1.15em,
+// Box neutro con titolo: esempi svolti e controesempi
+#let esempio(titolo: "Esempio", breakable: false, tag: none, body) = block(
   width: 100%,
-  fill: rgb("#f4f6f9"),
-  stroke: (left: 2pt + c-esame),
-  inset: (x: 11pt, y: 10pt),
+  fill: rgb("#f8fafc"),
+  stroke: (left: 2pt + rgb("#94a3b8")),
+  inset: 8pt,
   radius: (right: 3pt),
-  breakable: false,
+  breakable: breakable,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-primario)[#titolo.])
+    #set list(spacing: 0.85em)
+    #set enum(spacing: 0.85em)
+    #_box-header(titolo, c-neutro, tag: tag)
     #body
   ],
 )
 
-// Box unificato ardesia/blu: procedura risolutiva
-#let nota-metodo(titolo: "Procedura risolutiva", body) = block(
-  above: 1.15em,
-  below: 1.15em,
+// Box ardesia scuro: dimostrazioni rigorose (QED inline anti-orfano + tag in header)
+#let dimostrazione(titolo: "Dimostrazione", breakable: true, tag: none, body) = block(
+  width: 100%,
+  fill: rgb("#f8fafc"),
+  stroke: (left: 2pt + c-esame),
+  inset: 8pt,
+  radius: (right: 3pt),
+  breakable: breakable,
+  [
+    #_box-header(titolo, c-esame, tag: tag)
+    #_append-qed(body)
+  ],
+)
+
+// Box sobrio ardesia: nota d'esame, criteri di rigore e collegamenti alle prove
+#let nota-esame(titolo: "Nota d'esame", tag: none, body) = block(
   width: 100%,
   fill: rgb("#f4f6f9"),
   stroke: (left: 2pt + c-esame),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-primario)[#titolo.])
+    #_box-header(titolo, c-primario, tag: tag)
+    #body
+  ],
+)
+
+// Box verde bosco spento: procedura / strategia risolutiva (stile AN2 Colori)
+#let nota-metodo(titolo: "Procedura risolutiva", tag: none, body) = block(
+  width: 100%,
+  fill: rgb("#f6faf7"),
+  stroke: (left: 2pt + c-teorema),
+  inset: 8pt,
+  radius: (right: 3pt),
+  breakable: false,
+  [
+    #_box-header(titolo, c-teorema, tag: tag)
     #body
   ],
 )
 
 // Box bordeaux sobrio: trappole d'esame ed errori frequenti (zero underline)
-#let nota-attenzione(titolo: "Attenzione — Trappola d'esame", body) = block(
-  above: 1.15em,
-  below: 1.15em,
+#let nota-attenzione(titolo: "Attenzione — Trappola d'esame", tag: none, body) = block(
   width: 100%,
   fill: rgb("#fdf8f8"),
   stroke: (left: 2pt + c-attenzione),
-  inset: (x: 11pt, y: 10pt),
+  inset: 8pt,
   radius: (right: 3pt),
   breakable: false,
   [
-    #block(width: 100%, above: 0pt, below: 0.72em, sticky: true, text(weight: "bold", fill: c-attenzione)[#titolo.])
+    #_box-header(titolo, c-attenzione, tag: tag)
     #body
   ],
 )
-#let domanda-esame(numero: none, domanda) = block(
+
+#let domanda-esame(numero: none, tag: none, domanda) = block(
   above: 1.3em,
   below: 0.65em,
   width: 100%,
@@ -206,11 +252,16 @@
   sticky: true,
   [
     #let badge = if numero == none [DOMANDA D'ESAME] else [DOMANDA D'ESAME \##numero]
-    #box(
-      fill: c-domanda,
-      inset: (x: 5pt, y: 2pt),
-      radius: 2pt,
-      text(size: 7.2pt, weight: "bold", fill: white, badge),
+    #grid(
+      columns: (1fr, auto),
+      align: (left + horizon, right + horizon),
+      box(
+        fill: c-domanda,
+        inset: (x: 5pt, y: 2pt),
+        radius: 2pt,
+        text(size: 7.2pt, weight: "bold", fill: white, badge),
+      ),
+      if tag != none { _tag-pill(tag) },
     )
     #v(0.26em)
     #text(weight: "bold", fill: c-domanda)[#domanda]
@@ -298,7 +349,7 @@
       Questo volume raccoglie la trattazione completa di *Analisi Matematica*, integrando teoria, dimostrazioni rigorose, esempi e richiami diretti dai temi d'esame e dai feedback ufficiali del corso.
       #v(0.35em)
       - *Codifica visiva del testo:* *grassetto* = concetto chiave o enunciato; _corsivo_ = termine definito o ipotesi rilevante; #ipotesi[sottolineatura grigia] = ipotesi di validità da verificare prima di applicare un teorema.
-      - *Riquadri:* #swatch(rgb("#94a3b8"), [*grigio*]) = _Nota / Esempio_; #swatch(c-teorema, [*ardesia*]) = _Dimostrazione / Nota d'esame / Procedura_; #swatch(c-domanda, [*blu petrolio*]) = _Domanda ricorrente d'esame_ (posta subito sopra la trattazione che vi risponde); #swatch(c-attenzione, [*bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Mappa decisionale_.
+      - *Riquadri:* #swatch(rgb("#94a3b8"), [*bordo grigio*]) = _Nota / Esempio_; #swatch(c-esame, [*bordo ardesia*]) = _Dimostrazione / Nota d'esame_; #swatch(c-teorema, [*bordo verde*]) = _Procedura / Strategia risolutiva_; #swatch(c-attenzione, [*bordo bordeaux*]) = _Attenzione / Trappola d'esame_; #swatch(c-primario, [*blu ardesia*]) = _Domanda ricorrente d'esame_ (con pillola sessione) e _Mappe decisionali_.
       - *Codice cromatico delle figure:* #swatch(c-geo, [assi, pareti e quote]) · #swatch(c-norm, [curve $f(x)$ e grafici]) · #swatch(c-vel, [tangenti, asintoti e intorni]) · #swatch(c-forza, [confronti e intervalli]) · #swatch(c-fluido, [aree integrali]).
       - *Convenzioni di notazione:* $Rbar = RR union {-infinity, +infinity}$, $dom f$ dominio di $f$, $xbar$ punto di accumulazione nei limiti, $x_0$ punto di derivazione/sviluppo o singolarità, $B_delta (xbar)$ intorno di raggio $delta$, $log$ logaritmo naturale, $dif x$ differenziale diritto, $C^k (I)$ classe delle funzioni derivabili $k$ volte con derivata continua su $I$.
     ],
@@ -311,7 +362,7 @@
 #let _regole-base(body, chapter-offset: 0) = {
   set page(
     paper: "a4",
-    margin: (top: 1.85cm, bottom: 1.65cm, x: 1.5cm),
+    margin: (top: 1.9cm, bottom: 1.75cm, x: 1.55cm),
     numbering: "1",
     number-align: bottom + right,
     header: context {
@@ -323,7 +374,7 @@
       if prev.len() == 0 { return }
       let cur = prev.last()
       if cur.body == [Indice] { return }
-      set text(size: 9.5pt, fill: c-neutro)
+      set text(size: 8.5pt, fill: c-neutro)
       stack(
         spacing: 3pt,
         grid(
@@ -336,16 +387,16 @@
     },
   )
 
-  set text(lang: "it", region: "IT", fill: black)
-  set par(justify: true, leading: 0.80em, spacing: 1.12em)
-  set list(spacing: 0.78em, indent: 0.4em)
-  set enum(spacing: 0.78em, indent: 0.4em)
-  set figure(numbering: none, supplement: [Figura], gap: 0.75em)
+  set text(size: 11pt, lang: "it", region: "IT", fill: black)
+  set par(justify: true, leading: 0.66em)
+  set list(spacing: 0.6em, indent: 0.4em)
+  set enum(spacing: 0.6em, indent: 0.4em)
+  set figure(numbering: none, supplement: [Figura], gap: 0.7em)
   show figure.caption: set text(size: 9.5pt, style: "italic", fill: c-neutro)
 
   set table(
     stroke: 0.45pt + c-tabella-stroke,
-    inset: (x: 7pt, y: 6.5pt),
+    inset: (x: 6pt, y: 4.5pt),
   )
   show table: set text(top-edge: "bounds", bottom-edge: "bounds")
   show table: set par(leading: 0.65em, spacing: 0.75em)
@@ -371,26 +422,26 @@
     if it.numbering == none { return it }
     pagebreak(weak: true)
     counter(math.equation).update(0)
-    v(0.35cm)
-    block(width: 100%, below: 0.95em, sticky: true, {
+    v(0.45cm)
+    block(width: 100%, below: 1.05em, sticky: true, {
       text(size: 9pt, fill: black, weight: "semibold", tracking: 0.1em)[
         CAPITOLO #context str(calc.max(0, counter(heading).get().first() - chapter-offset))
       ]
-      v(0.12em)
-      text(size: 17pt, weight: "bold", fill: black, it.body)
+      v(0.15em)
+      text(size: 17.5pt, weight: "bold", fill: black, it.body)
       v(-0.15em)
       line(length: 100%, stroke: 0.8pt + black)
     })
   }
 
   show heading.where(level: 2): set text(size: 12.5pt, weight: "bold", fill: black)
-  show heading.where(level: 2): set block(above: 1.75em, below: 0.85em, sticky: true)
+  show heading.where(level: 2): set block(above: 1.5em, below: 0.75em, sticky: true)
 
   show heading.where(level: 3): set text(size: 11pt, weight: "semibold", fill: black)
-  show heading.where(level: 3): set block(above: 1.35em, below: 0.65em, sticky: true)
+  show heading.where(level: 3): set block(above: 1.25em, below: 0.6em, sticky: true)
 
   show heading.where(level: 4): set text(size: 10.5pt, style: "italic", weight: "semibold", fill: black)
-  show heading.where(level: 4): set block(above: 1.0em, below: 0.5em, sticky: true)
+  show heading.where(level: 4): set block(above: 0.9em, below: 0.45em, sticky: true)
 
   body
 }
@@ -403,7 +454,7 @@
   frontespizio()
 
   show outline.entry.where(level: 1): it => {
-    v(0.4em, weak: true)
+    v(0.55em, weak: true)
     strong(
       link(
         it.element.location(),
@@ -411,9 +462,10 @@
       ),
     )
   }
-  show outline.entry.where(level: 2): set block(above: 0.22em)
+  show outline.entry.where(level: 2): set block(above: 0.32em)
   show outline: it => {
-    show heading: set block(below: 0.75em)
+    set par(leading: 0.72em)
+    show heading: set block(below: 1.0em)
     it
   }
   outline(title: [Indice], indent: 1.4em, depth: 2)
@@ -435,6 +487,15 @@
 // Helper grafici e derivazioni condivisi
 // ---------------------------------------------------------------
 #let dida(body) = align(center, text(size: 9pt, fill: c-neutro, body))
+
+// Helper atomico per figure con didascalia (impedisce la separazione tra pagine)
+#let fig-plot(canvas, caption: none) = block(breakable: false, width: 100%, above: 0.9em, below: 0.9em)[
+  #align(center)[#canvas]
+  #if caption != none [
+    #v(0.3em)
+    #dida(caption)
+  ]
+]
 
 #let figrid(
   testo,

@@ -12,7 +12,7 @@
   for p in pts {
     circle(p, radius: 0.07, fill: c-forza, stroke: c-forza)
   }
-  content((pts.at(0).at(0) + 0.2, -0.32), text(size: 9pt)[$2$])
+  content((pts.at(0).at(0) + 0.42, -0.32), text(size: 9pt)[$z_0 = 2$])
   content((pts.at(1).at(0) - 0.25, pts.at(1).at(1) + 0.25), text(size: 9pt)[$z_1$])
   content((pts.at(2).at(0) - 0.25, pts.at(2).at(1) - 0.25), text(size: 9pt)[$z_2$])
 })

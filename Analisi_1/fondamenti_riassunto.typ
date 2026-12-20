@@ -7,7 +7,7 @@
   *Notazione del capitolo.* Indichiamo con $NN = {0, 1, 2, dots}$ l'insieme dei numeri naturali (e $NN_+ = NN without {0}$), $ZZ$ gli interi, $QQ$ i razionali, $RR$ i reali, $RR_+ = (0, +infinity)$, $RR_- = (-infinity, 0)$, $Rbar = RR union {-infinity, +infinity}$ la retta reale estesa e $CC$ i numeri complessi. Per una funzione $f : A -> B$, $dom f = A$ indica il dominio, $op("Im") f = f(A)$ l'immagine e $Gamma(f)$ il grafico.
 ]
 
-Questo capitolo introduttivo fissa il linguaggio formale, le proprietà strutturali dei numeri reali (a partire dall'Assioma di Completezza) e i concetti fondamentali su relazioni e funzioni reali di variabile reale usati in tutta la trattazione successiva.
+Questo capitolo funge da *prontuario di prerequisiti*: fissa il linguaggio formale, le proprietà strutturali dei numeri reali (a partire dall'Assioma di Completezza) e i concetti fondamentali su funzioni reali usati nei capitoli successivi. In prima lettura può essere consultato selettivamente come riferimento rapido.
 
 // ============================================================
 == Insiemi, numeri reali, intervalli e logica
@@ -34,7 +34,7 @@ dove $QQ = {p / q : p, q in ZZ, space q != 0}$ raccoglie le frazioni (espansioni
 
 === Intervalli nella retta reale e retta reale estesa
 
-Per $a, b in RR$ con $a <= b$, i sottoinsiemi connessi di $RR$ si classificano in *intervalli limitati* (aperti $(a, b)$, chiusi $[a, b]$, semiaperti $(a, b]$ e $[a, b)$) e *intervalli illimitati* (semirette aperte $(-infinity, a)$ e $(a, +infinity)$, semirette chiuse $(-infinity, a]$ e $[a, +infinity)$, oltre all'intera retta $(-infinity, +infinity) = RR$).
+I sottoinsiemi di $RR$ privi di interruzioni (tali cioè che ogni numero compreso tra due loro elementi appartiene anch'esso all'insieme) si chiamano *intervalli* e si classificano in *intervalli limitati* — aperti $(a, b)$ e semiaperti $(a, b]$, $[a, b)$ per $a < b$, chiusi $[a, b]$ per $a <= b$ — e *intervalli illimitati* (semirette aperte $(-infinity, a)$ e $(a, +infinity)$, semirette chiuse $(-infinity, a]$ e $[a, +infinity)$, oltre all'intera retta $(-infinity, +infinity) = RR$).
 
 #nota-attenzione(titolo: [Attenzione — I simboli $plus.minus infinity$ non sono numeri reali])[
   I simboli $+infinity$ e $-infinity$ *non* appartengono a $RR$. Aggiungendoli a $RR$ si ottiene la *retta reale estesa* $Rbar = RR union {-infinity, +infinity}$, su cui si estende l'ordine convenendo che $-infinity < x < +infinity$ per ogni $x in RR$.
@@ -80,7 +80,7 @@ $
 $
 Inoltre *l'ordine di $forall$ ed $exists$ non è commutativo*: $exists y forall x, P(x, y)$ (uno stesso $y$ vale per tutti gli $x$) è molto più forte di $forall x exists y, P(x, y)$ (dove $y$ può dipendere da $x$; ad esempio $forall x in RR, exists y in RR : y > x$ è vera, mentre $exists y in RR : forall x in RR, y > x$ è falsa).
 
-#nota-esame(titolo: [Negare una definizione $epsilon$-$delta$])[
+#nota-metodo(titolo: [Negare una definizione $epsilon$-$delta$])[
   Per negare una condizione quantificata come $forall epsilon > 0, space exists delta > 0 : forall x in A, space (dots ==> |f(x) - ell| < epsilon)$, si convertono in sequenza tutti i quantificatori e si nega l'implicazione finale ricordando che $not(P ==> Q) <==> P and not Q$: si ottiene così $exists epsilon > 0 : forall delta > 0, space exists x in A$ tale che le ipotesi valgono *ma* $|f(x) - ell| >= epsilon$. È lo strumento standard per provare che un limite *non* vale $ell$.
 ]
 
@@ -93,7 +93,7 @@ L'insieme dei numeri naturali $NN = {0, 1, 2, dots}$ è caratterizzato dagli *As
 2. *passo induttivo:* per ogni $n >= n_0$, l'ipotesi induttiva $P(n)$ implica $P(n + 1)$;
 allora $P(n)$ è vera per ogni $n >= n_0$.
 
-#esempio(titolo: "Due dimostrazioni per induzione")[
+#dimostrazione(titolo: "Due dimostrazioni per induzione", breakable: false)[
   1. *Somma dei primi $n$ naturali:* proviamo che $sum_(k=1)^n k = (n(n+1)) / 2$ per ogni $n >= 1$.
      - *Base ($n = 1$):* $sum_(k=1)^1 k = 1 = (1 dot 2)/2$, vero.
      - *Passo induttivo ($n -> n + 1$):* assumendo vera la formula per $n$, sommiamo $n + 1$:
@@ -124,10 +124,14 @@ Se esiste in $A$ un elemento più grande (risp. più piccolo) di tutti gli altri
 Per l'insieme vuoto si conviene $sup emptyset = -infinity$ e $inf emptyset = +infinity$.
 
 #dimostrazione(titolo: [Incompletezza di $QQ$: $sqrt(2) in.not QQ$], breakable: false)[
-  Supponiamo per assurdo che esistano $p, q in ZZ$ con $q != 0$ primi tra loro (frazione ridotta ai minimi termini) tali che $(p / q)^2 = 2$, ossia $p^2 = 2 q^2$. Allora $p^2$ è pari, e quindi anche $p$ è pari (il quadrato di un dispari è dispari): scriviamo $p = 2 k$ con $k in ZZ$. Sostituendo si ottiene $4 k^2 = 2 q^2$, ossia $q^2 = 2 k^2$; dunque anche $q^2$ è pari e perciò $q$ è pari. Ciò contraddice l'ipotesi che $p$ e $q$ non abbiano fattori comuni diversi da $1$.
+  Supponiamo per assurdo che esistano $p, q in ZZ$ ($q != 0$) primi tra loro tali che $(p/q)^2 = 2$. Ricordando che il quadrato di un numero dispari è dispari (quindi $n^2$ pari $==> n$ pari), otteniamo:
+  $
+    (p / q)^2 = 2 ==> p^2 = 2 q^2 ==> p = 2 k space (k in ZZ) ==> 4 k^2 = 2 q^2 ==> q^2 = 2 k^2 ==> q " pari".
+  $
+  Tanto $p$ quanto $q$ risultano quindi pari, contraddicendo l'ipotesi che siano primi tra loro.
 ]
 
-Il «buco» lasciato in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmato dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
+La lacuna lasciata in $QQ$ da numeri come $sqrt(2)$ (si pensi all'insieme ${q in QQ : q^2 < 2}$, limitato ma privo di estremo superiore in $QQ$) è colmata dall'assioma caratteristico dei numeri reali, formulabile in modo equivalente tramite l'*elemento separatore* o tramite l'esistenza di $sup$ e $inf$:
 
 #block(breakable: false)[
   *Assioma di Completezza (o di continuità) di $RR$.* _Siano $A, B subset.eq RR$ due sottoinsiemi non vuoti tali che $a <= b$ per ogni $a in A$ e ogni $b in B$. Allora esiste almeno un *elemento separatore* $c in RR$ tale che $a <= c <= b$ per ogni $a in A$ e ogni $b in B$._
@@ -150,12 +154,16 @@ Operativamente, $sup A$ e $inf A$ si individuano e si usano nelle dimostrazioni 
 
 === Proprietà archimedea e densità di $QQ$ in $RR$
 
-Dall'Assioma di Completezza discende che i numeri naturali non sono limitati superiormente in $RR$ (*Proprietà archimedea*: per ogni $x in RR$ esiste $n in NN_+$ tale che $n > x$; equivalentemente, per ogni $epsilon > 0$ esiste $n in NN_+$ con $1/n < epsilon$). Su questa proprietà poggiano il limite di $1/n$ e la distribuzione capillare dei razionali lungo tutta la retta reale:
+Dall'Assioma di Completezza discende che i numeri naturali non sono limitati superiormente in $RR$ (*Proprietà archimedea*: per ogni $x in RR$ esiste $n in NN_+$ tale che $n > x$; equivalentemente, per ogni $epsilon > 0$ esiste $n in NN_+$ con $1/n < epsilon$). Da questa proprietà discendono il limite di $1/n$ e la densità di $QQ$ in $RR$:
 
 *Teorema 0.2.2 (Densità di $QQ$ in $RR$).* _Per ogni coppia di reali $x < y$, esiste almeno un numero razionale $q in QQ$ tale che $x < q < y$._
 
 #dimostrazione(titolo: "Dimostrazione (Densità di Q in R e esempio su inf)")[
-  1. *Esistenza di $q in QQ$ in $(x, y)$:* poiché $y - x > 0$, per la proprietà archimedea esiste $n in NN_+$ tale che $n (y - x) > 1$, ossia $1 / n < y - x$. Sempre per la proprietà archimedea (applicata a $|n x|$), esiste un intero $m in ZZ$ tale che $m - 1 <= n x < m$ (scegliendo il più piccolo intero strettamente maggiore di $n x$). Dividendo per $n > 0$ si ottiene $x < m / n <= x + 1 / n < x + (y - x) = y$, quindi $q = m / n in QQ$ soddisfa $x < q < y$.
+  1. *Esistenza di $q in QQ$ in $(x, y)$:* poiché $y - x > 0$, per la proprietà archimedea esiste $n in NN_+$ tale che $n (y - x) > 1$, ossia $1 / n < y - x$. Scelto poi il più piccolo intero $m in ZZ$ strettamente maggiore di $n x$, vale $m - 1 <= n x < m$. Dividendo per $n > 0$:
+     $
+       x < m / n <= x + 1 / n < x + (y - x) = y,
+     $
+     quindi $q = m / n in QQ$ soddisfa $x < q < y$.
   2. *Esempio applicativo ($inf {1 / n : n in NN_+} = 0$):* l'insieme $S = {1 / n : n in NN_+}$ è limitato inferiormente da $0$ ($1/n > 0$ per ogni $n$). Fissato qualunque $epsilon > 0$, per la proprietà archimedea esiste $n in NN_+$ con $1 / n < epsilon = 0 + epsilon$: per la caratterizzazione con $epsilon$, risulta esattamente $inf S = 0$.
 ]
 
@@ -207,7 +215,7 @@ Le proprietà algebriche delle potenze e le regole di monotonia ($r < s ==> x^r 
 
 *Logaritmi.* Fissata una base $a in RR_+ without {1}$ e un argomento $b in RR_+$, esiste un *unico* esponente reale $x in RR$ tale che $a^x = b$: esso è il *logaritmo in base $a$ di $b$*, indicato con $log_a b$. Per $r in RR$, $x, y in RR_+$ e $a, b in RR_+ without {1}$ valgono le quattro proprietà operative:
 1. $log_a (x y) = log_a x + log_a y$; $quad$ 2. $log_a (1 / x) = -log_a x$;
-3. $log_a (x^r) = r log_a x$; $quad$ 4. *cambio di base:* $log_b x = (log_b a)(log_a x)$.
+3. $log_a (x^r) = r log_a x$; $quad$ 4. *cambio di base:* $log_a x = (log_b x) / (log_b a)$ (in particolare $log_a x = (log x) / (log a)$).
 
 Nel corso, salvo diversa indicazione esplicita della base, $log x = ln x = log_e x$ indica il *logaritmo naturale* in base $e approx 2","71828dots$ (numero di Nepero).
 
@@ -219,12 +227,14 @@ Una *relazione* tra due insiemi $A$ e $B$ è un qualunque sottoinsieme $R subset
 
 Una *funzione* $f : A -> B$ è una particolare corrispondenza che associa a *ogni* elemento $x in A$ (*dominio* $dom f = A$) *uno e un solo* elemento $f(x) in B$ (*codominio*), detto *immagine* di $x$ tramite $f$. L'insieme di tutti i valori effettivamente assunti costituisce l'*immagine* della funzione: $op("Im") f = f(A) = {f(x) : x in A} subset.eq B$, mentre il *grafico* è il sottoinsieme di $A times B$ definito da $Gamma(f) = {(x, y) in A times B : y = f(x)}$. Più in generale, per ogni $I subset.eq A$ e $J subset.eq B$ si definiscono:
 - l'*immagine di $I$:* $f(I) = {f(x) : x in I} subset.eq B$;
-- la *controimmagine di $J$:* $f^(-1)(J) = {x in A : f(x) in J} subset.eq A$ (definita anche quando $f$ non è invertibile!).
+- la *controimmagine di $J$:* $f^(-1)(J) = {x in A : f(x) in J} subset.eq A$ (definita anche quando $f$ non è invertibile).
 
 Le proprietà di invertibilità di $f : A -> B$ dipendono dal numero di controimmagini in $A$ di ciascun elemento $y in B$:
 1. $f$ è *iniettiva* se $x != x' ==> f(x) != f(x')$ (ogni $y in B$ ha *al più una* controimmagine in $A$);
 2. $f$ è *suriettiva* se $f(A) = B$ (ogni $y in B$ ha *almeno una* controimmagine in $A$);
 3. $f$ è *biiettiva* se è iniettiva e suriettiva (ogni $y in B$ ha *esattamente una* controimmagine in $A$).
+
+_Esempio rapido:_ $f : RR -> RR$, $f(x) = x^2$ non è iniettiva ($f(-2) = f(2) = 4$, quindi $f^(-1)({4}) = {-2, 2}$ e $f^(-1)([0, 4]) = [-2, 2]$) né suriettiva ($f^(-1)({-1}) = emptyset$); ristretta a $[0, +infinity) -> [0, +infinity)$ diventa invece biiettiva.
 
 Data $f : A -> B$, si usano quattro operazioni fondamentali:
 - *restrizione e prolungamento:* se $I subset.eq A$, la *restrizione* $f|_I : I -> B$ è definita da $f|_I (x) = f(x)$ per ogni $x in I$; viceversa, se $A subset.eq tilde(A)$, una funzione $tilde(f) : tilde(A) -> B$ tale che $tilde(f)|_A = f$ si dice *prolungamento* (o estensione) di $f$ ad $tilde(A)$;
@@ -235,8 +245,8 @@ Data $f : A -> B$, si usano quattro operazioni fondamentali:
 
 Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi d'esame ricorrono tre funzioni reali definite a tratti:
 - *segno:* $sgn(x) = 1$ se $x > 0$, $sgn(0) = 0$, $sgn(x) = -1$ se $x < 0$ (immagine ${-1, 0, 1}$);
-- *parte intera:* $[x]$ (o equivalentemente $floor(x)$) indica il più grande intero $<= x$, ad es. $[2","7] = 2$ e $[-1","3] = -2$ (immagine $ZZ$);
-- *mantissa (o parte frazionaria):* $M(x) = x - [x] = x - floor(x)$, compresa in $[0, 1)$ per ogni $x in RR$ e $1$-periodica (immagine $[0, 1)$).
+- *parte intera:* $floor(x)$ (talvolta scritta anche $[x]$) indica il più grande intero $<= x$, ad es. $floor(2","7) = 2$ e $floor(-1","3) = -2$ (immagine $ZZ$);
+- *mantissa (o parte frazionaria):* $M(x) = x - floor(x)$, compresa in $[0, 1)$ per ogni $x in RR$ e $1$-periodica (immagine $[0, 1)$).
 
 #block(breakable: false)[
   #grid(
@@ -244,72 +254,82 @@ Oltre alle potenze, esponenziali, logaritmi e funzioni trigonometriche, nei temi
     column-gutter: 0.8em,
     align: center,
     [
-      #cetz.canvas(length: 0.65cm, {
+      #cetz.canvas(length: 0.78cm, {
         import cetz.draw: *
-        line((-2.2, 0), (2.2, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((0, -1.5), (0, 1.5), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((-2.0, -1), (0, -1), stroke: 1.4pt + c-norm)
-        line((0, 1), (2.0, 1), stroke: 1.4pt + c-norm)
+        line((-2.2, 0), (2.3, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -1.5), (0, 1.6), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        content((2.42, -0.18), text(size: 7.5pt)[$x$])
+        content((0.20, 1.62), text(size: 7.5pt)[$y$])
+        line((-2.0, -1), (0, -1), stroke: 1.45pt + c-norm)
+        line((0, 1), (2.0, 1), stroke: 1.45pt + c-norm)
         circle((0, -1), radius: 0.08, fill: white, stroke: 0.9pt + c-norm)
         circle((0, 1), radius: 0.08, fill: white, stroke: 0.9pt + c-norm)
         circle((0, 0), radius: 0.08, fill: c-norm, stroke: 0.9pt + c-norm)
-        content((0.35, 1.2), text(size: 7.5pt)[$1$])
-        content((-0.48, -1.2), text(size: 7.5pt)[$-1$])
+        content((-0.25, 1.0), text(size: 7.5pt)[$1$], anchor: "east")
+        content((0.22, -1.0), text(size: 7.5pt)[$-1$], anchor: "west")
       })
       #v(2pt)
       #text(size: 8.5pt)[*$sgn(x)$*]
     ],
     [
-      #cetz.canvas(length: 0.62cm, {
+      #cetz.canvas(length: 0.72cm, {
         import cetz.draw: *
-        line((-2.3, 0), (2.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((0, -2.2), (0, 2.3), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((-2.3, 0), (2.6, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -2.2), (0, 2.4), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        content((2.72, -0.22), text(size: 7.5pt)[$x$])
+        content((0.22, 2.42), text(size: 7.5pt)[$y$])
         for k in (-2, -1, 0, 1) {
-          line((k, k), (k + 1, k), stroke: 1.35pt + c-norm)
+          line((k, k), (k + 1, k), stroke: 1.4pt + c-norm)
           circle((k, k), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, k), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((1, -0.34), text(size: 7pt)[$1$])
-        content((-0.3, 1), text(size: 7pt)[$1$])
+        content((1, -0.34), text(size: 7.5pt)[$1$])
+        content((-0.25, 1), text(size: 7.5pt)[$1$], anchor: "east")
       })
       #v(2pt)
-      #text(size: 8.5pt)[*$[x] = floor(x)$*]
+      #text(size: 8.5pt)[*$floor(x)$*]
     ],
     [
-      #cetz.canvas(length: 0.65cm, {
+      #cetz.canvas(length: 0.78cm, {
         import cetz.draw: *
-        line((-2.3, 0), (2.5, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-        line((0, -0.5), (0, 1.5), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((-2.3, 0), (2.6, 0), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        line((0, -0.5), (0, 1.6), stroke: 0.7pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
+        content((2.72, -0.18), text(size: 7.5pt)[$x$])
+        content((0.20, 1.62), text(size: 7.5pt)[$y$])
         line((-2.0, 1), (2.2, 1), stroke: (paint: c-aux, dash: "dotted", thickness: 0.6pt))
         for k in (-2, -1, 0, 1) {
-          line((k, 0), (k + 1, 1), stroke: 1.3pt + c-norm)
+          line((k, 0), (k + 1, 1), stroke: 1.35pt + c-norm)
           circle((k, 0), radius: 0.075, fill: c-norm, stroke: 0.8pt + c-norm)
           circle((k + 1, 1), radius: 0.075, fill: white, stroke: 0.8pt + c-norm)
         }
-        content((-0.28, 1.15), text(size: 7pt)[$1$])
+        content((0.20, 1.08), box(fill: white, inset: (x: 1.5pt, y: 0.5pt), text(size: 7.5pt)[$1$]), anchor: "west")
       })
       #v(2pt)
-      #text(size: 8.5pt)[*$M(x) = x - [x]$*]
+      #text(size: 8.5pt)[*$M(x) = x - floor(x)$*]
     ],
   )
 ]
 
 Per definire le inverse delle funzioni elementari non iniettive su tutto il dominio naturale, si restringe il dominio a un intervallo di stretta monotonia:
 
-#align(center)[
-  #table(
-    columns: (auto, auto, auto, 1fr),
-    fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
-    text(fill: c-tabella-head-text, weight: "bold")[Funzione],
-    text(fill: c-tabella-head-text, weight: "bold")[Dominio],
-    text(fill: c-tabella-head-text, weight: "bold")[Immagine],
-    text(fill: c-tabella-head-text, weight: "bold")[Restrizione invertita e proprietà chiave],
-    [$sqrt(x)$], [$[0, +infinity)$], [$[0, +infinity)$], [Inversa di $x^2$ su $[0, +infinity)$; strettamente crescente.],
-    [$log x$], [$(0, +infinity)$], [$RR$], [Inversa di $e^x$; strettamente crescente, $log(1) = 0$.],
-    [$arcsin x$], [$[-1, 1]$], [$[-pi/2, pi/2]$], [Inversa di $sin$ su $[-pi/2, pi/2]$; dispari, strett. crescente.],
-    [$arccos x$], [$[-1, 1]$], [$[0, pi]$], [Inversa di $cos$ su $[0, pi]$; strett. decrescente, $arccos x + arcsin x = pi/2$.],
-    [$arctan x$], [$RR$], [$(-pi/2, pi/2)$], [Inversa di $tan$ su $(-pi/2, pi/2)$; dispari, strett. crescente, limitata.],
-  )
+#block(breakable: false)[
+  #align(center)[
+    #table(
+      columns: (auto, auto, auto, 1fr),
+      fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+      table.header(
+        text(fill: c-tabella-head-text, weight: "bold")[Funzione],
+        text(fill: c-tabella-head-text, weight: "bold")[Dominio],
+        text(fill: c-tabella-head-text, weight: "bold")[Immagine],
+        text(fill: c-tabella-head-text, weight: "bold")[Restrizione invertita e proprietà chiave],
+      ),
+      [$sqrt(x)$], [$[0, +infinity)$], [$[0, +infinity)$], [Inversa di $x^2$ su $[0, +infinity)$; strettamente crescente.],
+      [$log x$], [$(0, +infinity)$], [$RR$], [Inversa di $e^x$; strettamente crescente, $log(1) = 0$.],
+      [$arcsin x$], [$[-1, 1]$], [$[-pi/2, pi/2]$], [Inversa di $sin$ su $[-pi/2, pi/2]$; dispari, strett. crescente.],
+      [$arccos x$], [$[-1, 1]$], [$[0, pi]$], [Inversa di $cos$ su $[0, pi]$; strett. decrescente, $arccos x + arcsin x = pi/2$.],
+      [$arctan x$], [$RR$], [$(-pi/2, pi/2)$], [Inversa di $tan$ su $(-pi/2, pi/2)$; dispari, strett. crescente, limitata.],
+    )
+  ]
 ]
 
 // ============================================================
@@ -329,18 +349,39 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 
   Il *viceversa è falso in generale* quando il dominio non è un intervallo oppure quando $f$ non è continua:
   1. $f(x) = 1/x$ su $RR without {0}$ è iniettiva, ma non è monotona sull'intero dominio (infatti $-1 < 1$ e $f(-1) = -1 < 1 = f(1)$, mentre su $(0, +infinity)$ decresce);
-  2. la funzione $f : RR -> RR$ definita ponendo $f(x) = x$ se $x in QQ$ e $f(x) = -x$ se $x in RR without QQ$ è biiettiva su tutto $RR$, ma non è monotona su alcun intervallo aperto!
+  2. la funzione $f : RR -> RR$ definita ponendo $f(x) = x$ se $x in QQ$ e $f(x) = -x$ se $x in RR without QQ$ è biiettiva su tutto $RR$, ma non è monotona su alcun intervallo aperto.
 ]
 
 - *parità e disparità:* se $A$ è simmetrico rispetto all'origine ($x in A ==> -x in A$), $f$ è *pari* se $f(-x) = f(x)$ (grafico simmetrico rispetto all'asse $y$) e *dispari* se $f(-x) = -f(x)$ (simmetrico rispetto all'origine). In particolare, se $f$ è *dispari e definita in $0$*, vale necessariamente $f(0) = -f(0) ==> f(0) = 0$.
   - *Algebra:* somma, differenza e combinazione lineare di funzioni pari sono pari (di dispari sono dispari); prodotto e quoziente di due funzioni con la *stessa* parità sono pari, mentre con parità *opposta* sono dispari.
-  - *Composizione:* supposto $op("Im") f subset.eq dom g$ (con domini simmetrici rispetto a $0$), se $f$ è *pari* allora $g compose f$ è *sempre pari* (qualunque sia $g$, poiché $g(f(-x)) = g(f(x))$); se invece $f$ è *dispari*, allora $g compose f$ è pari se $g$ è pari, ed è dispari se $g$ è dispari (nulla si può dire se $g$ non ha simmetrie, es. $e^x$).
+  - *Composizione $g compose f$* (supposto $op("Im") f subset.eq dom g$ con domini simmetrici rispetto a $0$):
+    #block(breakable: false, above: 0.4em, below: 0.4em)[
+      #table(
+        columns: (auto, 1fr, 1fr),
+        fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
+        table.header(
+          text(fill: c-tabella-head-text, weight: "bold")[Interna $f$ \\ Esterna $g$],
+          text(fill: c-tabella-head-text, weight: "bold")[$g$ pari],
+          text(fill: c-tabella-head-text, weight: "bold")[$g$ dispari],
+        ),
+        [*$f$ pari*], table.cell(colspan: 2, align: center)[pari (per qualunque $g$)],
+        [*$f$ dispari*], [pari], [dispari],
+      )
+    ]
 - *periodicità:* dato $T > 0$, $f$ è *$T$-periodica* su $A$ se per ogni $x in A$ si ha $x plus.minus T in A$ e $f(x + T) = f(x)$. Il più piccolo $T > 0$ per cui ciò vale, se esiste, è detto *periodo minimo* (o *fondamentale*) di $f$ (la funzione costante o la funzione di Dirichlet non possiedono periodo minimo).
 
 *Proposizione 0.5.2 (Periodi multipli e riscalamento).* _Se $f : A -> RR$ è $T$-periodica, allora $f$ è anche $(k T)$-periodica per ogni $k in NN_+$. Inoltre, per ogni $alpha != 0$, la funzione $g(x) = f(alpha x)$ definita su $A / alpha = {x in RR : alpha x in A}$ è periodica di periodo $T / abs(alpha)$ (e, se $T$ è il periodo minimo di $f$, allora $T / abs(alpha)$ è il periodo minimo di $g$)._
 
 #dimostrazione(titolo: "Dimostrazione", breakable: false)[
-  La proprietà $f(x + k T) = f(x)$ segue immediatamente per induzione su $k >= 1$ ($f(x + (k+1)T) = f((x + k T) + T) = f(x + k T) = f(x)$). Posto poi $T' = T / abs(alpha) > 0$, per ogni $x in A / alpha$ si ha $alpha x in A$, quindi $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (ossia $x plus.minus T' in A / alpha$) e $g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x)$. Se poi $g$ ammettesse un periodo $0 < tilde(T) < T'$, la stessa proprietà applicata a $f(y) = g(y / alpha)$ darebbe per $f$ il periodo $abs(alpha) tilde(T) < T$, impossibile quando $T$ è minimo.
+  - *Periodi multipli:* per induzione su $k >= 1$,
+    $
+      f(x + (k + 1) T) = f((x + k T) + T) = f(x + k T) = f(x).
+    $
+  - *Riscalamento $T' = T / abs(alpha) > 0$:* per ogni $x in A / alpha$ si ha $alpha x in A$, dunque $alpha(x plus.minus T') = alpha x plus.minus sgn(alpha) T in A$ (cioè $x plus.minus T' in A / alpha$) e:
+    $
+      g(x + T') = f(alpha x + sgn(alpha) T) = f(alpha x) = g(x).
+    $
+  - *Minimalità:* se $g$ avesse un periodo $0 < T_1 < T'$, applicando il risultato a $f(y) = g(y / alpha)$ si otterrebbe per $f$ il periodo $abs(alpha) T_1 < T$, assurdo se $T$ è minimo.
 ]
 
 // ============================================================
@@ -350,85 +391,88 @@ Per una funzione $f : A -> RR$ e un sottoinsieme $I subset.eq A$:
 A partire dal grafico noto di una funzione elementare $y = f(x)$ (definita su $A = dom f$), le operazioni algebriche sull'argomento $x$ o sul valore $f(x)$ producono trasformazioni geometriche dirette del grafico $Gamma(f)$:
 
 #block(breakable: false)[
+  #let c-base = luma(165)
   #table(
     columns: (auto, auto, 1fr, auto),
     align: (left, left, left, center + horizon),
     fill: (_, y) => if y == 0 { c-tabella-head } else if calc.even(y) { c-tabella-stripe } else { white },
-    text(fill: c-tabella-head-text, weight: "bold")[Espressione],
-    text(fill: c-tabella-head-text, weight: "bold")[Dominio],
-    text(fill: c-tabella-head-text, weight: "bold")[Effetto geometrico su $Gamma(f)$],
-    text(fill: c-tabella-head-text, weight: "bold")[Schema],
+    table.header(
+      text(fill: c-tabella-head-text, weight: "bold")[Espressione],
+      text(fill: c-tabella-head-text, weight: "bold")[Dominio],
+      text(fill: c-tabella-head-text, weight: "bold")[Effetto geometrico su $Gamma(f)$],
+      text(fill: c-tabella-head-text, weight: "bold")[Schema],
+    ),
     [$f(x) + k$], [$A$], [Traslazione verticale di $+k$ (alto se $k > 0$, basso se $k < 0$).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -0.7), (0, 1.5), stroke: 0.5pt + c-geo)
-      bezier((-1.1, 0.2), (1.1, 0.2), (0, -0.5), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-1.1, 0.9), (1.1, 0.9), (0, 0.2), stroke: 1.1pt + c-vel)
+      bezier((-1.1, 0.2), (1.1, 0.2), (0, -0.5), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-1.1, 0.9), (1.1, 0.9), (0, 0.2), stroke: 1.35pt + c-vel)
     })],
     [$f(x + k)$], [$A - k$], [Traslazione orizzontale di $-k$ (sinistra se $k > 0$, destra se $k < 0$).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.6, 0), (1.6, 0), stroke: 0.5pt + c-geo)
       line((0, -0.5), (0, 1.4), stroke: 0.5pt + c-geo)
-      bezier((-0.6, 0.9), (1.2, 0.9), (0.3, -0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-1.3, 0.9), (0.5, 0.9), (-0.4, -0.3), stroke: 1.1pt + c-vel)
+      bezier((-0.6, 0.9), (1.2, 0.9), (0.3, -0.3), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-1.3, 0.9), (0.5, 0.9), (-0.4, -0.3), stroke: 1.35pt + c-vel)
     })],
     [$k f(x)$ ($k > 0$)], [$A$], [Dilatazione ($k > 1$) o contrazione ($0 < k < 1$) verticale.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -0.5), (0, 1.5), stroke: 0.5pt + c-geo)
-      bezier((-1.1, 0.6), (1.1, 0.6), (0, -0.2), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-1.1, 1.3), (1.1, 1.3), (0, -0.2), stroke: 1.1pt + c-vel)
+      bezier((-1.1, 0.6), (1.1, 0.6), (0, -0.2), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-1.1, 1.3), (1.1, 1.3), (0, -0.2), stroke: 1.35pt + c-vel)
     })],
     [$f(k x)$ ($k > 0$)], [$A / k$], [Contrazione ($k > 1$) o dilatazione ($0 < k < 1$) orizzontale.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
       line((0, -0.5), (0, 1.4), stroke: 0.5pt + c-geo)
-      bezier((-1.3, 1.1), (1.3, 1.1), (0, -0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      bezier((-0.7, 1.1), (0.7, 1.1), (0, -0.3), stroke: 1.1pt + c-vel)
+      bezier((-1.3, 1.1), (1.3, 1.1), (0, -0.3), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      bezier((-0.7, 1.1), (0.7, 1.1), (0, -0.3), stroke: 1.35pt + c-vel)
     })],
     [$-f(x)$], [$A$], [Simmetria rispetto all'asse $x$ (ribaltamento alto-basso).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -1.2), (0, 1.2), stroke: 0.5pt + c-geo)
-      line((-1.1, 0.2), (1.1, 1.0), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((-1.1, -0.2), (1.1, -1.0), stroke: 1.1pt + c-vel)
+      line((-1.1, 0.2), (1.1, 1.0), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((-1.1, -0.2), (1.1, -1.0), stroke: 1.35pt + c-vel)
     })],
     [$f(-x)$], [$-A$], [Simmetria rispetto all'asse $y$ (ribaltamento destra-sinistra).],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -0.6), (0, 1.3), stroke: 0.5pt + c-geo)
-      line((-0.4, 0.2), (1.2, 1.1), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((0.4, 0.2), (-1.2, 1.1), stroke: 1.1pt + c-vel)
+      line((-0.4, 0.2), (1.2, 1.1), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((0.4, 0.2), (-1.2, 1.1), stroke: 1.35pt + c-vel)
     })],
     [$-f(-x)$], [$-A$], [Simmetria centrale rispetto all'origine $(0, 0)$.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.4, 0), (1.4, 0), stroke: 0.5pt + c-geo)
       line((0, -1.2), (0, 1.2), stroke: 0.5pt + c-geo)
-      line((-0.2, 0.2), (1.1, 1.0), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((0.2, -0.2), (-1.1, -1.0), stroke: 1.1pt + c-vel)
+      line((-0.2, 0.2), (1.1, 1.0), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((0.2, -0.2), (-1.1, -1.0), stroke: 1.35pt + c-vel)
     })],
     [$|f(x)|$], [$A$], [Mantiene la parte $f >= 0$; ribalta rispetto all'asse $x$ la parte $f < 0$.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
       line((0, -1.0), (0, 1.2), stroke: 0.5pt + c-geo)
-      line((-1.2, -0.7), (0.1, 0.8), (1.2, -0.4), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((-1.2, 0.7), (-0.56, 0), (0.1, 0.8), (0.83, 0), (1.2, 0.4), stroke: 1.1pt + c-vel)
+      line((-1.2, -0.7), (0.1, 0.8), (1.2, -0.4), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((-1.2, 0.7), (-0.56, 0), (0.1, 0.8), (0.83, 0), (1.2, 0.4), stroke: 1.35pt + c-vel)
     })],
     [$f(|x|)$], [$A^+ union (-A^+)$], [Posto $A^+ = A inter [0, +infinity)$, conserva $f$ su $A^+$ e la riflette su $-A^+$.],
-    [#cetz.canvas(length: 0.36cm, {
+    [#cetz.canvas(length: 0.45cm, {
       import cetz.draw: *
       line((-1.5, 0), (1.5, 0), stroke: 0.5pt + c-geo)
       line((0, -0.7), (0, 1.3), stroke: 0.5pt + c-geo)
-      line((-1.1, -0.4), (0, 0.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-      line((-1.1, 1.1), (0, 0.3), (1.1, 1.1), stroke: 1.1pt + c-vel)
+      line((-1.1, -0.4), (0, 0.3), stroke: (paint: c-base, dash: "dashed", thickness: 0.8pt))
+      line((-1.1, 1.1), (0, 0.3), (1.1, 1.1), stroke: 1.35pt + c-vel)
     })],
   )
 ]

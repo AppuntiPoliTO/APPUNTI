@@ -43,7 +43,7 @@ $ integral_I f = underbrace(c_1, text("valore su ") (x_0, x_1)) dot underbrace((
 
 #esempio(titolo: "Esempi di funzioni a scala")[
   + Sia $f$ a scala su $[0, 2]$ con $f(x) = -3$ su $(0, 1/2)$, $f(x) = 1$ su $(1/2, 1)$ e $f(x) = 5$ su $(1, 2)$. Allora $integral_([0, 2]) f = (-3) dot 1/2 + 1 dot 1/2 + 5 dot 1 = 4$.
-  + La funzione parte intera $floor(x)$ è a scala su $[0, 4]$: vale $0$ su $(0,1)$, $1$ su $(1,2)$, $2$ su $(2,3)$, $3$ su $(3,4)$, sicché $integral_([0, 4]) floor(x) dif x = 0 dot 1 + 1 dot 1 + 2 dot 1 + 3 dot 1 = 6$.
+  + La funzione parte intera $floor(x)$ è a scala su $[0, 4]$: vale $0$ su $(0,1)$, $1$ su $(1,2)$, $2$ su $(2,3)$, $3$ su $(3,4)$, quindi $integral_([0, 4]) floor(x) dif x = 0 dot 1 + 1 dot 1 + 2 dot 1 + 3 dot 1 = 6$.
 ]
 
 // ============================================================
@@ -76,7 +76,7 @@ $ intinf_([a, b]) f <= intsup_([a, b]) f. $
      $
        integral_([a, b]) g <= integral_([a, b]) h.
      $
-  2. *Passaggio a estremo inferiore e superiore:* fissata $g in H_f^-$, l'insieme ${integral_([a, b]) h : h in H_f^+}$ è inferiormente limitato da $integral_([a, b]) g$ (e non vuoto, poiché contiene la costante $s$), sicché ammette estremo inferiore finito con:
+  2. *Passaggio a estremo inferiore e superiore:* fissata $g in H_f^-$, l'insieme ${integral_([a, b]) h : h in H_f^+}$ è inferiormente limitato da $integral_([a, b]) g$ (e non vuoto, poiché contiene la costante $s$), quindi ammette estremo inferiore finito con:
      $
        integral_([a, b]) g <= intsup_([a, b]) f in RR.
      $
@@ -108,9 +108,9 @@ Per verificare l'integrabilità in una dimostrazione teorica risulta molto più 
   La *funzione di Dirichlet* su $[0, 1]$, definita da $f(x) = 1$ se $x in QQ$ e $f(x) = 0$ se $x in RR without QQ$, è limitata ma *non* Riemann-integrabile su $[0, 1]$: in ogni sottointervallo $(x_(i-1), x_i)$ cadono sia razionali che irrazionali, quindi ogni maggiorante soddisfa $h >= 1$ e ogni minorante $g <= 0$, da cui $intinf_([0, 1]) f = 0 != 1 = intsup_([0, 1]) f$.
 ]
 
-Vale la pena capire perché la costruzione di Riemann fallisca sulla funzione di Dirichlet ma riesca per le funzioni dell'analisi elementare:
-- nella funzione di Dirichlet, per quanto sottile si scelga la partizione, la densità sia di $QQ$ sia di $RR without QQ$ mantiene l'oscillazione $s_i - i_i = 1$ su *ogni* rettangolo, sicché lo scarto tra area superiore e inferiore resta sempre almeno $(b - a) dot 1 = 1$;
-- per le *funzioni continue* su $[a, b]$, invece, la continuità uniforme impedisce oscillazioni brusche su intervallini sufficientemente stretti;
+*Perché la costruzione di Riemann fallisce sulla funzione di Dirichlet ma riesce per funzioni continue o monotone:*
+- nella funzione di Dirichlet, per quanto sottile si scelga la partizione, la densità sia di $QQ$ sia di $RR without QQ$ mantiene l'oscillazione $s_i - i_i = 1$ su *ogni* rettangolo, quindi lo scarto tra area superiore e inferiore resta sempre almeno $(b - a) dot 1 = 1$;
+- per le *funzioni continue* su $[a, b]$, invece, la continuità sull'intervallo chiuso garantisce che su intervallini abbastanza stretti l'oscillazione $s_i - i_i$ diventa piccola ovunque;
 - per le *funzioni monotone*, infine, tutti gli scarti si sommano telescopicamente in un unico salto globale finito $f(b) - f(a)$.
 
 // ============================================================
@@ -179,9 +179,9 @@ $
 - se $f$ è *pari*, $integral_(-a)^a f(x) dif x = 2 integral_0^a f(x) dif x$ (le due metà su $[-a, 0]$ e $[0, a]$ contribuiscono in modo uguale);
 - se $f$ è *dispari*, $integral_(-a)^a f(x) dif x = 0$ (i contributi su $[-a, 0]$ e $[0, a]$ sono opposti e si annullano esattamente).
 
-#domanda-esame(numero: 27)[Dimostrare che per ogni funzione continua e pari $f : [-3, 3] -> RR$ si ha $integral_(-3)^3 f(x) sin x dif x = 0$. Dimostrare inoltre che se $g : [-3, 3] -> RR$ è continua, non negativa e soddisfa $g(0) > 0$, allora $integral_(-3)^3 g(x) dif x > 0$.]
+#domanda-esame(numero: 27, tag: [Esame 2018/19])[Dimostrare che per ogni funzione continua e pari $f : [-3, 3] -> RR$ si ha $integral_(-3)^3 f(x) sin x dif x = 0$. Dimostrare inoltre che se $g : [-3, 3] -> RR$ è continua, non negativa e soddisfa $g(0) > 0$, allora $integral_(-3)^3 g(x) dif x > 0$.]
 
-#dimostrazione(titolo: [Dimostrazione (simmetria dispari e positività stretta su $[-3, 3]$)], tag: [Esame 2018/19])[
+#dimostrazione(titolo: [Dimostrazione (simmetria dispari e positività stretta su $[-3, 3]$)])[
   1. *Annullamento per simmetria:* poniamo $h(x) = f(x) sin x$ su $[-3, 3]$. Essendo prodotto di funzioni continue, $h$ è continua (dunque integrabile) su $[-3, 3]$; inoltre, poiché $f$ è pari e $sin$ è dispari:
      $
        h(-x) = f(-x) sin(-x) = f(x)(-sin x) = -h(x) quad forall x in [-3, 3].
@@ -208,8 +208,10 @@ Il concetto di media integrale estende la media aritmetica finita a una funzione
 
 #domanda-esame(numero: 28)[Dare la definizione di media integrale, enunciare e dimostrare il Teorema della media integrale e discutere cosa accade se cade l'ipotesi di continuità (es. funzione con salto).]
 
-*Definizione 6.5.1 (Media integrale).* Sia $f : [a, b] -> RR$ ($a < b$) integrabile. Si chiama *media integrale* di $f$ su $[a, b]$ il numero:
-$ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
+#block(breakable: false)[
+  *Definizione 6.5.1 (Media integrale).* Sia $f : [a, b] -> RR$ ($a < b$) integrabile. Si chiama *media integrale* di $f$ su $[a, b]$ il numero:
+  $ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
+]
 
 *Teorema 6.5.2 (Della media integrale).* Sia $f : [a, b] -> RR$ limitata e integrabile, con $i = inf_([a, b]) f$ e $s = sup_([a, b]) f$. Allora:
 + $i <= display(1 / (b - a) integral_a^b f(x) dif x) <= s$;
@@ -233,10 +235,9 @@ $ m_f (a, b) = 1 / (b - a) integral_a^b f(x) dif x. $
 #dida[Interpretazione geometrica della media integrale: se $f >= 0$ è continua su $[a, b]$, esiste $c in [a, b]$ tale che il rettangolo di base $b - a$ e altezza $f(c)$ ha la stessa area sottesa da $f$: $(b - a) f(c) = integral_a^b f(x) dif x$.]
 ]
 
-#nota-attenzione(titolo: "Attenzione — Media integrale in presenza di un salto")[
-  La prima disuguaglianza $i <= m_f (a, b) <= s$ vale per ogni funzione limitata e integrabile, ma l'esistenza di $c in [a, b]$ tale che $f(c) = m_f (a, b)$ *richiede la continuità*: se $f$ presenta una discontinuità a salto, la media integrale può cadere proprio nel «buco» lasciato dall'immagine della funzione.
+#nota-attenzione(titolo: "Attenzione — Media integrale in presenza di un salto", tag: [Esami 2016/17 · 2017/18 · 12/06/2026])[
+  La prima disuguaglianza $i <= m_f (a, b) <= s$ vale per ogni funzione limitata e integrabile, ma l'esistenza di $c in [a, b]$ tale che $f(c) = m_f (a, b)$ *richiede la continuità*: se $f$ presenta una discontinuità a salto, la media integrale può cadere proprio nell'interruzione lasciata dal salto nell'immagine della funzione.
 ]
-#tag-esame[Esami 2016/17 · 2017/18 · 12/06/2026]
 
 Verifichiamo esplicitamente questo fenomeno su un controesempio semplice: se $f(x) = -1$ su $[-1, 0)$ e $f(x) = 1$ su $[0, 1]$, allora $f$ è continua a tratti su $[-1, 1]$ (quindi Riemann-integrabile) e il suo integrale si calcola spezzando in $x = 0$:
 $
@@ -246,7 +247,7 @@ Eppure $f$ assume esclusivamente i valori $-1$ e $1$: l'immagine $f([-1, 1]) = {
 
 Geometricamente, se $f >= 0$ descrive il profilo di un liquido contenuto su $[a, b]$, $m_f (a, b)$ è il livello orizzontale costante che il liquido raggiunge spianandosi sull'intera base $b - a$; quando $f$ è continua la curva deve attraversare questo livello d'equilibrio almeno in un punto $c in [a, b]$, mentre una discontinuità a salto permette di scavalcarlo senza mai intersecarlo.
 
-#domanda-esame(numero: 29)[Sia $h : RR -> RR$ strettamente decrescente tale che $integral_(-2)^5 h(t) dif t = 14$. Determinare quante soluzioni ha l'equazione $3 h(x) - 6 = 0$ nell'intervallo $[-2, 5]$ se $h$ è continua; costruire poi un controesempio che mostri cosa può accadere se $h$ ha una discontinuità a salto.]
+#domanda-esame(numero: 29, tag: [Esame 12/06/2026])[Sia $h : RR -> RR$ strettamente decrescente tale che $integral_(-2)^5 h(t) dif t = 14$. Determinare quante soluzioni ha l'equazione $3 h(x) - 6 = 0$ nell'intervallo $[-2, 5]$ se $h$ è continua; costruire poi un controesempio che mostri cosa può accadere se $h$ ha una discontinuità a salto.]
 
 Risolviamo i due casi separatamente, notando che l'equazione equivale a $h(x) = 2$ e che su $[-2, 5]$ (ampiezza $5 - (-2) = 7$) la media integrale di $h$ vale:
 $
@@ -268,24 +269,25 @@ $
        &= [6 t - t^2 / 4]_(-2)^0 + [t / 2 - (3 t^2) / 50]_0^5 = 13 + 1 = 14.
      $
    - *Numero di soluzioni:* per ogni $x < 0$ risulta $h(x) > 6 > 2$, mentre per ogni $x >= 0$ risulta $h(x) <= 1/2 < 2$; il livello $2$ cade interamente nel salto in $0$, quindi $3 h(x) - 6 = 0$ non ammette *nessuna* soluzione.
-#tag-esame[Esame 12/06/2026]
 
 // ============================================================
 == Funzioni integrali e Teorema Fondamentale
 // ============================================================
 
-Fin qui abbiamo integrato su un intervallo fisso $[a, b]$. Se lasciamo fisso l'estremo iniziale $x_0$ e facciamo variare l'estremo superiore $x$, l'area accumulata diventa una vera *funzione integrale* $F(x)$. I risultati di questa sezione dimostrano che l'integrazione migliora la regolarità (una funzione integrabile produce sempre una funzione integrale continua; una funzione continua produce una funzione integrale derivabile!) e sanciscono il legame definitivo tra area definita e primitiva indefinita.
+Fin qui abbiamo integrato su un intervallo fisso $[a, b]$. Se lasciamo fisso l'estremo iniziale $x_0$ e facciamo variare l'estremo superiore $x$, l'area accumulata diventa una vera *funzione integrale* $F(x)$. I risultati di questa sezione dimostrano che l'integrazione migliora la regolarità (una funzione integrabile produce sempre una funzione integrale continua; una funzione continua produce una funzione integrale derivabile) e sanciscono il legame definitivo tra area definita e primitiva indefinita.
 
 *Definizione 6.6.1 (Funzione localmente integrabile).* Una funzione $f : I -> RR$ su un intervallo $I$ si dice *localmente integrabile* su $I$ se per ogni sottointervallo chiuso e limitato $[a, b] subset.eq I$, $f$ è Riemann-integrabile su $[a, b]$.
 
-Fissato $x_0 in I$, per ogni $x in I$ è quindi ben definita la *funzione integrale*:
-$
-  F(x) = integral_(x_0)^x f(t) dif t.
-$
+#block(breakable: false)[
+  Fissato $x_0 in I$, per ogni $x in I$ è quindi ben definita la *funzione integrale*:
+  $
+    F(x) = integral_(x_0)^x f(t) dif t.
+  $
+]
 
 *Proposizione 6.6.2.*
-+ Se $f : I -> RR$ è localmente integrabile su $I$, allora $F(x) = integral_(x_0)^x f(t) dif t$ è sempre *continua* su $I$ (anche se $f$ presenta salti o discontinuità!).
-+ Se inoltre $f(x) >= 0$ su $I$, allora $F$ è *crescente* su $I$, con $F(x) >= 0$ per $x >= x_0$ e $F(x) <= 0$ per $x <= x_0$ (attenzione al segno opposto quando l'integrale orientato procede all'indietro verso $x < x_0$!).
++ Se $f : I -> RR$ è localmente integrabile su $I$, allora $F(x) = integral_(x_0)^x f(t) dif t$ è sempre *continua* su $I$ (anche se $f$ presenta salti o discontinuità).
++ Se inoltre $f(x) >= 0$ su $I$, allora $F$ è *crescente* su $I$, con $F(x) >= 0$ per $x >= x_0$ e $F(x) <= 0$ per $x <= x_0$ (attenzione al segno opposto quando l'integrale orientato procede all'indietro verso $x < x_0$).
 
 #domanda-esame(numero: 30)[Enunciare e dimostrare il Teorema Fondamentale del Calcolo Integrale, dedurre il Teorema di Torricelli-Barrow e spiegare come si studia una funzione integrale.]
 
@@ -304,8 +306,9 @@ $ F'(x) = f(x) quad forall x in I. $
 
   2. *Applicazione del Teorema della Media Integrale:* poiché $f$ è continua sull'intervallo chiuso $I_h$ di estremi $x$ e $x + h$, per il Teorema 6.5.2 esiste almeno un punto $c_h$ compreso tra $x$ e $x + h$ tale che:
      $
-       1 / h integral_x^(x + h) f(t) dif t = f(c_h).
+       1 / h integral_x^(x + h) f(t) dif t = f(c_h)
      $
+     _(anche per $h < 0$, l'inversione degli estremi $integral_x^(x+h) = -integral_(x+h)^x$ e la divisione per $h = -|h|$ elidono i due segni meno)_.
 
   3. *Passaggio al limite per $h -> 0$:* sia per $h > 0$ sia per $h < 0$, il punto $c_h$ resta compreso fra $x$ e $x + h$, dunque per il teorema dei due carabinieri vale $c_h -> x$. Per la continuità di $f$ in $x$ si conclude:
      $
@@ -338,7 +341,7 @@ Da questo teorema discendono cinque corollari fondamentali, che unificano l'inte
 
 È essenziale cogliere il triangolo concettuale costruito dal Teorema 6.6.3 e dai suoi corollari, perché mette in relazione tre oggetti spesso confusi tra loro:
 1. l'*integrale definito* $integral_a^b f(x) dif x$ è un *numero reale* che misura l'area con segno tra $a$ e $b$ (non dipende dal nome della variabile muta $x$);
-2. la *funzione integrale* $F(x) = integral_(x_0)^x f(t) dif t$ è una *funzione* della variabile $x$ (l'estremo superiore mobile): essa è continua non appena $f$ è localmente integrabile, e laddove $f$ è continua risulta derivabile con $F'(x) = f(x)$, cioè l'integrazione *regolarizza* sempre di un gradino la funzione integranda;
+2. la *funzione integrale* $F(x) = integral_(x_0)^x f(t) dif t$ è una *funzione* della variabile $x$ (l'estremo superiore mobile): essa è continua non appena $f$ è localmente integrabile, e laddove $f$ è continua risulta derivabile con $F'(x) = f(x)$, cioè l'integrazione *incrementa di un ordine la regolarità* della funzione integranda (da integrabile a continua, da continua a $C^1$);
 3. l'*integrale indefinito* $G(x) + k$ è l'*intera famiglia* delle primitive di $f$: il TFC garantisce che ogni funzione continua ne ammetta una ($F(x)$ è proprio l'unica primitiva con $F(x_0) = 0$), mentre Torricelli-Barrow mostra che qualunque costante additiva $k$ si scelga in $G(x) + k$ scompare nella differenza $(G(b) + k) - (G(a) + k) = G(b) - G(a)$.
 
 // ============================================================
@@ -369,7 +372,7 @@ Diciamo che $f in C^1 ([a, b])$ se ammette un prolungamento $tilde(f) in C^1 (I)
   $
     integral_alpha^beta f(phi.alt(x)) phi.alt'(x) dif x = integral_(phi.alt(alpha))^(phi.alt(beta)) f(y) dif y.
   $
-  Se invece $phi.alt$ è biettiva, vale $display(integral_a^b f(y) dif y = integral_(phi.alt^(-1)(a))^(phi.alt^(-1)(b)) f(phi.alt(x)) phi.alt'(x) dif x)$. _(Il vantaggio pratico negli integrali definiti è che, trasformando subito anche gli estremi da $x$ a $y = phi.alt(x)$, non occorre più tornare indietro alla variabile iniziale!)_
+  Se invece $phi.alt$ è biettiva, vale $display(integral_a^b f(y) dif y = integral_(phi.alt^(-1)(a))^(phi.alt^(-1)(b)) f(phi.alt(x)) phi.alt'(x) dif x)$. _(Il vantaggio pratico negli integrali definiti è che, trasformando subito anche gli estremi da $x$ a $y = phi.alt(x)$, non occorre più tornare indietro alla variabile iniziale.)_
 
 #esempio(titolo: "Esempio — Sostituzione definita")[
   Calcoliamo $display(integral_0^2 x / sqrt(2 + x) dif x)$. Ponendo $t = sqrt(2 + x)$, da cui $x = t^2 - 2$ e $dif x = 2t dif t$, per $x = 0$ si ha $t = sqrt(2)$ e per $x = 2$ si ha $t = 2$:
@@ -431,7 +434,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
    $
      integral_(-pi/2)^(pi/2) frac(x^3 cos x + sin x, 1 + x^4) dif x = 0,
    $
-   senza calcolare alcuna primitiva! Infatti il denominatore $1 + x^4$ è strettamente positivo e *pari*, mentre entrambi gli addendi a numeratore ($x^3 cos x$ prodotto di dispari per pari, e $sin x$) sono *dispari*; dunque l'intera frazione è continua e dispari su $[-pi/2, pi/2]$ e i contributi su $[-pi/2, 0]$ e $[0, pi/2]$ si elidono esattamente.
+   senza calcolare alcuna primitiva. Infatti il denominatore $1 + x^4$ è strettamente positivo e *pari*, mentre entrambi gli addendi a numeratore ($x^3 cos x$ prodotto di dispari per pari, e $sin x$) sono *dispari*; dunque l'intera frazione è continua e dispari su $[-pi/2, pi/2]$ e i contributi su $[-pi/2, 0]$ e $[0, pi/2]$ si elidono esattamente.
 3. *Studio dei punti critici di una funzione integrale composta:* consideriamo $H(x) = integral_0^(x^2 - 2x) e^(-t^2) dif t$ su $RR$. Anche se non conosciamo una primitiva elementare di $f(t) = e^(-t^2)$, ponendo $F(u) = integral_0^u e^(-t^2) dif t$ ($F'(u) = e^(-u^2) > 0$) e $g(x) = x^2 - 2x$, abbiamo $H(x) = F(g(x))$. Per la regola di derivazione composta:
    $
      H'(x) = e^(-(x^2 - 2x)^2) dot (2x - 2).
@@ -442,7 +445,7 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
   Nelle prove scritte (`13/06/2025`, `06/02/2026`), lo studio di $G(x) = integral_(x_0)^x g(t) dif t$ (spesso costruita a partire dal prolungamento continuo $g$ di una funzione $f$ studiata in precedenza) segue quattro passi essenziali:
   1. *Dominio e continuità:* $G$ è definita (e continua) sul più ampio intervallo contenente $x_0$ in cui $g$ è localmente integrabile (eventualmente esteso tramite integrabilità impropria agli estremi);
   2. *Zeri e segno:* $G(x_0) = 0$; confrontare il segno di $g(t)$ su $(x_0, x)$ e $(x, x_0)$ tenendo conto dell'orientamento dell'integrale;
-  3. *Derivata, punti critici ed estremi:* dove $g$ è continua, per il TFC $G'(x) = g(x)$ (se $g$ è un prolungamento continuo su tutto $RR$, $G'(x) = g(x)$ su tutto $RR$!); studiando il segno di $g$ dal grafico già tracciato di $f$ si determinano subito punti critici, monotonia ed estremi di $G$;
+  3. *Derivata, punti critici ed estremi:* dove $g$ è continua, per il TFC $G'(x) = g(x)$ (se $g$ è un prolungamento continuo su tutto $RR$, $G'(x) = g(x)$ su tutto $RR$); studiando il segno di $g$ dal grafico già tracciato di $f$ si determinano subito punti critici, monotonia ed estremi di $G$;
   4. *Convessità e limiti agli estremi:* dove $g$ è derivabile, si ha immediatamente $G''(x) = g'(x)$ per studiare concavità e flessi di $G$; eventuali asintoti o limiti di $G(x)$ verso i bordi aperti o all'infinito si analizzano infine come integrali impropri (Cap. 7).
 ]
 
@@ -461,90 +464,14 @@ Negli esercizi di calcolo sugli integrali definiti si presentano con particolare
 
 #block(breakable: false)[
   #align(center)[
-    #cetz.canvas(length: 1.15cm, {
-      import cetz.draw: *
-      let r2 = calc.sqrt(2)
-      let y-top = 1.65
-      let y-bot = -1.35
-
-      let g(t) = calc.exp(-t * t) * (t * t - 1)
-
-      let N = 160
-      let xmax = 3.2
-      let dx = xmax / N
-      let G-pos = (0.0,)
-      let acc = 0.0
-      for i in range(1, N + 1) {
-        let t0 = (i - 1) * dx
-        let t1 = i * dx
-        acc = acc + 0.5 * (g(t0) + g(t1)) * dx
-        G-pos.push(acc)
-      }
-
-      for xv in (-r2, -1, 1, r2) {
-        line((xv, y-bot - 0.95), (xv, y-top + 0.65), stroke: (paint: c-aux, dash: "dotted", thickness: 0.65pt))
-      }
-
-      let sy1 = 0.95
-      line((-3.4, y-top), (3.55, y-top), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      line((0, y-top - 1.15), (0, y-top + 0.75), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      content((3.7, y-top - 0.1), text(size: 8pt)[$t$])
-      content((0.68, y-top + 0.72), text(size: 8pt, weight: "bold", fill: c-norm)[$g(t) = G'(t)$])
-
-      let pts-g = range(-N, N + 1).map(i => { let t = i * dx; (t, y-top + sy1 * g(t)) })
-      line(..pts-g, stroke: 1.4pt + c-norm)
-
-      for xv in (-1, 1) {
-        circle((xv, y-top), radius: 0.06, fill: c-vel, stroke: none)
-      }
-      for (xv, yv) in ((-r2, g(-r2)), (0, -1), (r2, g(r2))) {
-        circle((xv, y-top + sy1 * yv), radius: 0.055, fill: c-forza, stroke: none)
-      }
-      content((-1.25, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$-1$])
-      content((1.21, y-top - 0.22), text(size: 7.2pt, fill: c-vel)[$1$])
-      content((r2 + 0.34, y-top + sy1 * g(r2) + 0.2), text(size: 7pt, fill: c-forza)[$sqrt(2)$])
-      content((-r2 - 0.42, y-top + sy1 * g(-r2) + 0.2), text(size: 7pt, fill: c-forza)[$-sqrt(2)$])
-
-      let sy2 = 1.45
-      let ell-val = calc.sqrt(calc.pi) / 4
-      line((-3.4, y-bot), (3.55, y-bot), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      line((0, y-bot - 1.05), (0, y-bot + 1.05), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      content((3.7, y-bot - 0.1), text(size: 8pt)[$x$])
-      content((0.55, y-bot + 1.02), text(size: 8pt, weight: "bold", fill: c-vel)[$G(x)$])
-
-      line((-3.3, y-bot + sy2 * ell-val), (3.4, y-bot + sy2 * ell-val), stroke: (paint: c-vel, dash: "dashed", thickness: 0.65pt))
-      line((-3.3, y-bot - sy2 * ell-val), (3.4, y-bot - sy2 * ell-val), stroke: (paint: c-vel, dash: "dashed", thickness: 0.65pt))
-      content((3.1, y-bot - sy2 * ell-val - 0.2), text(size: 7.5pt, fill: c-vel)[$-ell$])
-      content((-3.1, y-bot + sy2 * ell-val + 0.2), text(size: 7.5pt, fill: c-vel)[$+ell$])
-
-      let pts-G = range(-N, N + 1).map(i => {
-        let x = i * dx
-        let val = if i >= 0 { G-pos.at(i) } else { -G-pos.at(-i) }
-        (x, y-bot + sy2 * val)
-      })
-      line(..pts-G, stroke: 1.45pt + c-vel)
-
-      let i1 = int(calc.round(1.0 / dx))
-      let ir2 = int(calc.round(r2 / dx))
-      let G1 = G-pos.at(i1)
-      let Gr2 = G-pos.at(ir2)
-
-      circle((-1, y-bot - sy2 * G1), radius: 0.06, fill: c-vel, stroke: none)
-      circle((1, y-bot + sy2 * G1), radius: 0.06, fill: c-vel, stroke: none)
-      circle((0, y-bot), radius: 0.055, fill: c-forza, stroke: none)
-      circle((-r2, y-bot - sy2 * Gr2), radius: 0.055, fill: c-forza, stroke: none)
-      circle((r2, y-bot + sy2 * Gr2), radius: 0.055, fill: c-forza, stroke: none)
-
-      content((-1, y-bot - sy2 * G1 + 0.24), text(size: 7pt, fill: c-vel)[Max])
-      content((1, y-bot + sy2 * G1 - 0.24), text(size: 7pt, fill: c-vel)[Min])
-    })
+    #include "figs/integrali_riemann_riassunto/integrali_riemann_riassunto-fig07.typ"
   ]
   #dida[Corrispondenza grafica tra l'integranda $g(t) = e^(-t^2)(t^2 - 1)$ e la funzione integrale $G(x) = integral_0^x g(t) dif t$: gli zeri $plus.minus 1$ di $g$ danno gli estremi di $G$, mentre gli estremi $0, plus.minus sqrt(2)$ di $g$ danno i flessi di $G$.]
 ]
 
-#domanda-esame(numero: 31)[Dimostrare che se $g : RR -> RR$ è continua e positiva, allora la funzione $G(x) = integral_2^x g(t) dif t$ ammette limite per $x -> +infinity$.]
+#domanda-esame(numero: 31, tag: [Esami 2017/18 · 2021/22])[Dimostrare che se $g : RR -> RR$ è continua e positiva, allora la funzione $G(x) = integral_2^x g(t) dif t$ ammette limite per $x -> +infinity$.]
 
-#dimostrazione(titolo: [Dimostrazione (esistenza del limite di $G(x)$ per $x -> +infinity$)], tag: [Esami 2017/18 · 2021/22])[
+#dimostrazione(titolo: [Dimostrazione (esistenza del limite di $G(x)$ per $x -> +infinity$)])[
   1. *Derivabilità tramite il Teorema Fondamentale del Calcolo Integrale:* poiché $g$ è continua su tutto l'intervallo aperto $RR$ e $x_0 = 2 in RR$, per il Teorema 6.6.3 la funzione integrale $G$ è derivabile su tutto $RR$ e soddisfa:
      $
        G'(x) = g(x) quad forall x in RR.
