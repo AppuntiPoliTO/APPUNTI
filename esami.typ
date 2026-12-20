@@ -52,7 +52,7 @@ Si consideri una trave a parete sottile con sezione trasversale a T, le cui dime
     + Supponendo la sezione soggetta anche a un momento torcente $M_z$, determinare il fattore di rigidezza torsionale $I_t$ (tenendo conto dell'effetto di bordo per sezioni a parete sottile aperta) e l'espressione della tensione tangenziale massima $tau_z$.
     + Individuare il punto critico della sezione e formulare la verifica di resistenza statica calcolando la tensione ideale e il coefficiente di sicurezza $C S$ secondo il criterio di resistenza più restrittivo (Tresca).
 
-#align(center)[#include "figs/esami-fig01.typ"
+#align(center)[#include "figs/esami/esami-fig01.typ"
   ]
 
 
@@ -83,7 +83,7 @@ Sul nodo $B$ agisce una forza concentrata orizzontale $F$ diretta verso destra, 
     + Scrivere le espressioni analitiche delle azioni interne (sforzo normale $N$, taglio $T$ e momento flettente $M_f$) nei quattro tratti della struttura e tracciarne i relativi diagrammi quotati.
     + Individuare la sezione più sollecitata della struttura e procedere al dimensionamento del lato $a$ della sezione quadrata piena adottando il criterio di resistenza appropriato per il materiale assegnato, eseguendo infine la verifica a pressoflessione/tensoflessione.
 
-#align(center)[#include "figs/esami-fig02.typ"]
+#align(center)[#include "figs/esami/esami-fig02.typ"]
 
 
 #pagebreak()
@@ -109,7 +109,7 @@ Per determinare la posizione verticale $y_G$ del baricentro $G$ rispetto all'ass
   ],
   [
     
-    #include "figs/esami-fig03.typ"
+    #include "figs/esami/esami-fig03.typ"
     // FASE 3: VERIFICA
     // Tutte le 9 etichette usano text(size: 7pt). Nessun comando proibito.
   ]
@@ -198,7 +198,7 @@ Sostituiamo ai vincoli esterni le rispettive reazioni vincolari: la forza vertic
     - $V_A = q L = 2000 dot 2 = 4000 "N"$
     - $V_F = -3000 "N"$ e $V_D = 15000 "N"$
 
-  #align(center)[#include "figs/esami-fig04.typ"]
+  #align(center)[#include "figs/esami/esami-fig04.typ"]
 
 
 Scriviamo le tre equazioni cardinali della statica per l'intera struttura (equilibrio alla traslazione orizzontale, alla traslazione verticale e alla rotazione attorno al polo $A$) affiancate dall'equazione ausiliaria di equilibrio alla rotazione attorno alla cerniera interna $C$ per la sottostruttura di sinistra ($"AUX" arrow.r C^("sx")$):
@@ -222,7 +222,7 @@ Percorriamo il ritto verticale di sinistra partendo dall'estremo inferiore $A$ v
   align: (center + horizon, left + horizon),
   [
     
-    #include "figs/esami-fig05.typ"
+    #include "figs/esami/esami-fig05.typ"
     // FASE 3: VERIFICA
     // Arco per M con start=30deg < stop=150deg e anchor: "origin". 5 etichette con text(size: 7pt).
   ],
@@ -247,7 +247,7 @@ Tagliamo il traverso orizzontale ad ascissa $x$ misurata a partire dal nodo $B$ 
   align: (center + horizon, left + horizon),
   [
     
-    #include "figs/esami-fig06.typ"
+    #include "figs/esami/esami-fig06.typ"
     // FASE 3: VERIFICA
     // Arco M con start=-60deg < stop=60deg e anchor: "origin". 6 etichette con text(size: 7pt).
   ],
@@ -288,7 +288,7 @@ Studiamo il tratto $E D$ procedendo da destra verso sinistra con ascissa locale 
     // 1. PANNELLI E SCALA: 1 pannello, F=(1.2, 0), E=(1.2, 1.5), sezione in (0, 1.5).
     // 2. ELEMENTI: Asta da (1.2,0) a (1.2,1.5) a (0,1.5), O_F, V_F, carico q, quota x', frecce N, T, M.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig07.typ"
+    #include "figs/esami/esami-fig07.typ"
     // FASE 3: VERIFICA
     // Arco M con start=120deg < stop=240deg e anchor: "origin". 6 etichette con text(size: 7pt).
   ],
@@ -325,7 +325,7 @@ Percorriamo infine il ritto verticale di destra partendo dalla cerniera $F$ vers
     // 1. PANNELLI E SCALA: 1 pannello, F=(0,0), sezione in (0, 1.2).
     // 2. ELEMENTI: Asta verticale da (0,0) a (0,1.2), reazioni O_F e V_F in F, quota x' a sinistra, frecce N, T, M.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig08.typ"
+    #include "figs/esami/esami-fig08.typ"
     // FASE 3: VERIFICA
     // Arco M con start=30deg < stop=150deg e anchor: "origin". 6 etichette con text(size: 7pt).
   ],
@@ -361,12 +361,12 @@ Riportiamo di seguito i tre diagrammi completi dello sforzo normale $N$, dello s
     // 1. PANNELLI E SCALA: 1 pannello, A=(0,0), B=(0,2.0), E=(3.6,2.0), F=(3.6,0).
     // 2. ELEMENTI: Telaio di base, campiture a righe perpendicolari all'asse della trave, contorni dei diagrammi, quote -4000N, -500N, 3000N, lettere A, B, C, D, E, F e titolo N.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig09.typ"
+    #include "figs/esami/esami-fig09.typ"
     // FASE 3: VERIFICA
     // 13 etichette tutte con text(size: 7pt).
   ],
   [
-    #include "figs/esami-fig10.typ"
+    #include "figs/esami/esami-fig10.typ"
     // FASE 3: VERIFICA
     // 14 etichette tutte con text(size: 7pt).
   ]
@@ -385,7 +385,7 @@ Riportiamo di seguito i tre diagrammi completi dello sforzo normale $N$, dello s
     - Sul ritto $E F$ il momento varia linearmente da $0$ nella cerniera $F$ fino a $-2000 "Nm"$ in $E$.
   ],
   [
-    #include "figs/esami-fig11.typ"
+    #include "figs/esami/esami-fig11.typ"
     // FASE 3: VERIFICA
     // 3 bezier per i tre rami parabolici di momento flettente. 10 etichette tutte con text(size: 7pt).
   ]
@@ -460,7 +460,7 @@ La struttura è vincolata a terra mediante un carrello ad asse orizzontale in $A
     + Determinare analiticamente le caratteristiche di sollecitazione ($N$, $T$, $M_f$) in tutti i tratti della struttura e tracciarne i relativi diagrammi quotati.
     + Individuare la sezione e il punto più sollecitato della struttura, tracciare l'andamento delle tensioni normali sulla sezione critica e calcolare il coefficiente di sicurezza a snervamento $C S$.
     
-    #align(center)[#include "figs/esami-fig12.typ"
+    #align(center)[#include "figs/esami/esami-fig12.typ"
     // FASE 3: VERIFICA
     // 1. Curve: archi per cerniera C e coppia M con start < stop e anchor: "origin"; cerchio per sezione circolare (r = 0.52).
     // 2. Tutte le 15 etichette usano text(size: 7pt). Nessun comando proibito.
@@ -542,13 +542,13 @@ $ sigma_3 = C - r = 115 - 185 = -69 "MPa" $
     // 1. PANNELLI E SCALA: 1 pannello, stessa geometria del cubo in prospettiva con aggiunta dei contrassegni circolare vuoto (-0.45, 0.65) sulla faccia x e circolare pieno (0.05, 1.35) sulla faccia z.
     // 2. ELEMENTI: 3 facce del cubo, assi x, y, z, vettori sigma_xx, sigma_yy, sigma_zz, tau_xz, pallino vuoto e pallino pieno. Tutte le 8 etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig13.typ"
+    #include "figs/esami/esami-fig13.typ"
     // FASE 3: VERIFICA
     // 2 cerchi di raggio 0.08 per i contrassegni delle facce, 8 etichette con text(size: 7pt).
   ],
   [
     
-    #include "figs/esami-fig14.typ"
+    #include "figs/esami/esami-fig14.typ"
     // FASE 3: VERIFICA
     // 3 cerchi di Mohr tangentemente inscritti in (-0.55, 0), (0.55, 0), (2.40, 0). 7 etichette con text(size: 7pt).
   ]
@@ -572,7 +572,7 @@ Determiniamo infine l'angolo $alpha$ di cui occorre ruotare l'asse $x$ per sovra
   ],
   [
     
-    #include "figs/esami-fig15.typ"
+    #include "figs/esami/esami-fig15.typ"
     
   ]
 )
@@ -592,7 +592,7 @@ Determiniamo infine l'angolo $alpha$ di cui occorre ruotare l'asse $x$ per sovra
 Svincoliamo la struttura sostituendo ai vincoli esterni le rispettive reazioni: la forza orizzontale $H_A$ in $A$, le componenti orizzontale $H_D$ e verticale $V_D$ in $D$, e la forza verticale $V_E$ in $E$.
 
 #align(center)[
-    #include "figs/esami-fig16.typ"
+    #include "figs/esami/esami-fig16.typ"
     // FASE 3: VERIFICA
     // 14 etichette tutte con text(size: 7pt).
   ]
@@ -626,7 +626,7 @@ Per determinare le azioni interne nei cinque rami della struttura, pratichiamo l
     // 1. PANNELLI E SCALA: 1 pannello, stessa scala (L = 1.5 cm).
     // 2. ELEMENTI: Struttura, carichi, reazioni e 5 linee di taglio ondulate in rosso per S_1^+, S_2^+, S_3^-, S_4^-, S_5^-.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig17.typ"
+    #include "figs/esami/esami-fig17.typ"
     // FASE 3: VERIFICA
     // 9 etichette tutte con text(size: 7pt).
   ]
@@ -652,7 +652,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, A=(0,0), S_1^+=(0, 1.3).
     // 2. ELEMENTI: Asta verticale, reazione H_A, ascissa x, azioni interne N, T, M_f in rosso.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig18.typ"
+    #include "figs/esami/esami-fig18.typ"
     // FASE 3: VERIFICA
     // Arco M_f con start=110deg < stop=240deg e anchor: "origin". 7 etichette con text(size: 7pt).
   ],
@@ -681,7 +681,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, A=(0,0), B=(0, 1.4), S_2^+=(1.2, 1.4).
     // 2. ELEMENTI: Ritto AB + tratto B-S_2^+, H_A in A, F in B, quota L, ascissa x, azioni N, T, M_f in rosso.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig19.typ"
+    #include "figs/esami/esami-fig19.typ"
     // FASE 3: VERIFICA
     // Arco M_f con start=-30deg < stop=90deg e anchor: "origin". 10 etichette con text(size: 7pt).
   ],
@@ -707,7 +707,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, F=(0,0), S_3^-=(0, 1.2).
     // 2. ELEMENTI: Asta verticale, forza F in F, ascissa x verso l'alto, azioni N, T, M_f in rosso.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig20.typ"
+    #include "figs/esami/esami-fig20.typ"
     // FASE 3: VERIFICA
     // Arco M_f con start=-30deg < stop=90deg e anchor: "origin". 7 etichette con text(size: 7pt).
   ],
@@ -736,7 +736,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, D=(1.2, 0), S_4^-=(0, 0).
     // 2. ELEMENTI: Asta orizzontale da (0,0) a (1.2,0), reazioni V_D e H_D in D, ascissa x da D verso sinistra, azioni interne N, T, M_f in S_4^-.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig21.typ"
+    #include "figs/esami/esami-fig21.typ"
     // FASE 3: VERIFICA
     // Arco M_f con start=110deg < stop=230deg e anchor: "origin". 8 etichette con text(size: 7pt).
   ],
@@ -765,7 +765,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, E=(0, 1.3), S_5^-=(0, 0).
     // 2. ELEMENTI: Asta verticale, reazione V_E verso l'alto in E, carico distribuito q verso sinistra, ascissa x verso il basso, azioni N, T, M_f in S_5^-.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig22.typ"
+    #include "figs/esami/esami-fig22.typ"
     // FASE 3: VERIFICA
     // Arco M_f con start=190deg < stop=310deg e anchor: "origin". 8 etichette con text(size: 7pt).
   ],
@@ -800,7 +800,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, L = 1.4 cm. A=(0,0), B=(0,1.4), C=(1.4,1.4), D=(2.8,1.4), F=(1.4,0), E=(1.4,2.8).
     // 2. ELEMENTI: Struttura in nero, diagrammi N in rosso, segni + e -, etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig23.typ"
+    #include "figs/esami/esami-fig23.typ"
     // FASE 3: VERIFICA
     // 13 etichette tutte con text(size: 7pt).
   ],
@@ -816,7 +816,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     // 1. PANNELLI E SCALA: 1 pannello, stessa scala (L = 1.4 cm).
     // 2. ELEMENTI: Struttura in nero, diagrammi T in rosso, etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig24.typ"
+    #include "figs/esami/esami-fig24.typ"
     // FASE 3: VERIFICA
     // 15 etichette tutte con text(size: 7pt).
   ]
@@ -850,7 +850,7 @@ Le cinque sezioni sono scelte in modo da semplificare al massimo le equazioni di
     //      // BEZIER NECESSARIO: cerchio e_max = 0.16, ellisse e_max = 0.14 (arco parabolico con tangente verticale in E).
     //      Usiamo 1 bezier da (1.4, 2.8) a (1.65, 1.4) con C1=(1.4, 2.2), C2=(1.5, 1.75).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig25.typ"
+    #include "figs/esami/esami-fig25.typ"
     // FASE 3: VERIFICA
     // 1 bezier per il ramo parabolico su CE, 16 etichette tutte con text(size: 7pt).
   ]
@@ -871,7 +871,7 @@ $ N = -2000 "N", wide M_f = -1500 "Nm" = -1,5 dot 10^6 "N" dot "mm" $
   ],
   [
     
-    #include "figs/esami-fig26.typ"
+    #include "figs/esami/esami-fig26.typ"
     // FASE 3: VERIFICA
     // Cerchio r = 0.85, punto P r = 0.07, 8 etichette tutte con text(size: 7pt).
   ]
@@ -905,7 +905,7 @@ Si consideri una trave rettilinea con asse longitudinale $x$ avente una sezione 
     + *Caso 1 (Solo momento flettente $M_z$):* Calcolare il momento d'inerzia baricentrico $J_z$ dell'intera sezione composta, determinare la tensione normale massima $sigma_(x x)^("MAX")$ indicando la quota $y$ in cui si verifica, scrivere il tensore degli sforzi $[sigma]$, rappresentare i cerchi di Mohr e calcolare la tensione ideale secondo il criterio di Tresca $sigma_("ID,TR")$.
     + *Caso 2 (Momento flettente $M_z$ + Momento torcente $M_x$):* Calcolare il fattore di rigidezza torsionale $I_t$ della sezione aperta sottile e la tensione tangenziale massima $tau_("MAX")$. Scrivere quindi il tensore degli sforzi $[sigma]$ nel punto più sollecitato ($y = plus.minus H / 2$), tracciare i relativi cerchi di Mohr e calcolare la nuova tensione ideale di Tresca $sigma_("ID,TR")$.
 #v(1em)
-#align(center)[#include "figs/esami-fig27.typ"]
+#align(center)[#include "figs/esami/esami-fig27.typ"]
 
 
 #pagebreak()
@@ -945,7 +945,7 @@ Data la struttura in acciaio S275 ($R_("p0.2") = 275 "MPa"$, $R_m = 320 "MPa"$, 
     // - Etichette tutte con text(size: 7pt).
     // 4. CLASSIFICAZIONE CURVE: Solo segmenti rettilinei e 2 cerchietti di raggio 0.06 per il carrello in B.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig28.typ"
+    #include "figs/esami/esami-fig28.typ"
     // FASE 3: VERIFICA
     // 2 cerchietti r = 0.06, 9 etichette tutte con text(size: 7pt).
   ],
@@ -957,7 +957,7 @@ Data la struttura in acciaio S275 ($R_("p0.2") = 275 "MPa"$, $R_m = 320 "MPa"$, 
     // 2. ELEMENTI: Poligono chiuso a doppio T, assi z e y, quote h, H, b, B. Tutte le etichette con text(size: 7pt).
     // 3. CLASSIFICAZIONE CURVE: Solo segmenti rettilinei.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig29.typ"
+    #include "figs/esami/esami-fig29.typ"
     // FASE 3: VERIFICA
     // Poligono chiuso a 12 vertici, 6 etichette tutte con text(size: 7pt).
   ]
@@ -1016,7 +1016,7 @@ $ sigma_(x x)^("MAX") = (M_z dot H) / (2 J_z) = (30000 dot 10^3 dot 180) / (2 do
     // 2. ELEMENTI: Asse orizzontale sigma da (-0.3, 0) a (3.8, 0), asse verticale tau da (0, -0.2) a (0, 2.2), semicerchio superiore centrato in (1.3, 0) da start: 0deg a stop: 180deg con raggio 1.3, freccia indicatrice sull'origine. Etichette tutte con text(size: 7pt).
     // 3. CLASSIFICAZIONE CURVE: Arco di cerchio esatto (start: 0deg, stop: 180deg, radius: 1.3, anchor: "origin").
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig30.typ"
+    #include "figs/esami/esami-fig30.typ"
     // FASE 3: VERIFICA
     // 1 arco circolare con start=0deg < stop=180deg e anchor: "origin". 5 etichette tutte con text(size: 7pt).
   ]
@@ -1049,7 +1049,7 @@ $ tau_("MAX") = M_x / I_t dot s $
     // 2. ELEMENTI: 2 profili a C suddivisi nelle 3 regioni rettangolari 1 (ala sup.), 2 (anima), 3 (ala inf.), tratteggio obliquo interno, quote H, B, s e numeri 1, 2, 3. Etichette tutte con text(size: 7pt).
     // 3. CLASSIFICAZIONE CURVE: Solo segmenti rettilinei.
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig31.typ"
+    #include "figs/esami/esami-fig31.typ"
     // FASE 3: VERIFICA
     // 10 etichette tutte con text(size: 7pt).
   ]
@@ -1079,7 +1079,7 @@ $ tau_("MAX") = M_x / I_t s = (450 dot 10^3) / 5616 dot 3 = 240 "MPa" $
   ],
   [
     
-    #include "figs/esami-fig32.typ"
+    #include "figs/esami/esami-fig32.typ"
     
   ]
 )
@@ -1105,7 +1105,7 @@ Sostituiamo ai vincoli in $A$ (cerniera fissa) e in $B$ (carrello) le rispettive
     // 1. PANNELLI E SCALA: 1 pannello, origine in A=(0,0), L = 2.0 cm (totale 2L = 4.0 cm).
     // 2. ELEMENTI: Trave AC, carichi q_1 e q_2, frecce verdi per V_A, H_A, V_B, quote L e L. Etichette tutte con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig33.typ"
+    #include "figs/esami/esami-fig33.typ"
     // FASE 3: VERIFICA
     // 12 etichette tutte con text(size: 7pt).
   ]
@@ -1141,7 +1141,7 @@ $ cases(
     //    - Trave A-B-C in basso da (-2.0, -0.6) a (2.0, -0.6).
     // 2. CLASSIFICAZIONE CURVE: 2 archi circolari per M a sinistra (start: 120deg, stop: 240deg) e a destra (start: -60deg, stop: 60deg) con anchor: "origin".
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig34.typ"
+    #include "figs/esami/esami-fig34.typ"
     // FASE 3: VERIFICA
     // 2 archi con start < stop e anchor: "origin", 11 etichette tutte con text(size: 7pt).
   ]
@@ -1186,7 +1186,7 @@ Dato che il taglio ha andamento lineare a tratti, il momento flettente ha andame
     // 1. PANNELLI E SCALA: 1 pannello, A=(0,0), B=(2.2, 0), C=(4.4, 0). Altezza +1500 N -> +0.45 cm; -4500 N -> -1.35 cm; +3000 N -> +0.90 cm.
     // 2. ELEMENTI: Asse trave AC, spezzata blu del diagramma T, segni + e -, quote 1500 N, -4500 N, 3000 N. Etichette tutte con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig35.typ"
+    #include "figs/esami/esami-fig35.typ"
     // FASE 3: VERIFICA
     // Solo segmenti rettilinei, 9 etichette tutte con text(size: 7pt).
   ],
@@ -1202,7 +1202,7 @@ Dato che il taglio ha andamento lineare a tratti, il momento flettente ha andame
     //      // BEZIER NECESSARIO: cerchio e_max = 0.22, ellisse e_max = 0.18 (arco parabolico di momento flettente).
     //      Usiamo 2 bezier sul tratto AB (divisi nel punto di nullo (1.1, 0) per avere massima fedeltà) e 1 bezier sul tratto BC da (2.2, 1.15) a (4.4, 0).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig36.typ"
+    #include "figs/esami/esami-fig36.typ"
     // FASE 3: VERIFICA
     // 3 bezier per i rami parabolici di M, 8 etichette tutte con text(size: 7pt).
   ]
@@ -1227,7 +1227,7 @@ Dal testo è noto che la sezione a doppio T è da considerarsi spessa e quindi s
 //      Usiamo 3 bezier per i tre tratti parabolici (ala superiore, anima centrale, ala inferiore).
 // FASE 2: COSTRUZIONE
 #align(center)[
-  #include "figs/esami-fig37.typ"
+  #include "figs/esami/esami-fig37.typ"
 ]
 // FASE 3: VERIFICA
 // 3 bezier per i tre rami parabolici del taglio alla Jourawski, 8 etichette tutte con text(size: 7pt).
@@ -1251,7 +1251,7 @@ Dal testo sono note le proprietà inerziali $I_z = 920833 "mm"^4$ (momento d'ine
   ],
   [
     
-    #include "figs/esami-fig38.typ"
+    #include "figs/esami/esami-fig38.typ"
     // FASE 3: VERIFICA
     // 1 cerchietto rosso r = 0.08 per P, 7 etichette tutte con text(size: 7pt).
   ]
@@ -1282,7 +1282,7 @@ Dal testo sono note le proprietà inerziali $I_z = 920833 "mm"^4$ (momento d'ine
   ],
   [
     
-    #include "figs/esami-fig39.typ"
+    #include "figs/esami/esami-fig39.typ"
     // FASE 3: VERIFICA
     // 1 arco circolare con start=0deg < stop=180deg e anchor: "origin", 3 etichette tutte con text(size: 7pt).
   ]
@@ -1307,7 +1307,7 @@ Consideriamo prima soltanto il carico distribuito $q_1$, ottenendo il caso di un
   ],
   [
     
-    #include "figs/esami-fig40.typ"
+    #include "figs/esami/esami-fig40.typ"
     // FASE 3: VERIFICA
     // 1 bezier per la deformata su AB, 1 arco per theta_B (start=0deg < stop=24deg, anchor: "origin"), 6 etichette con text(size: 7pt).
   ]
@@ -1337,7 +1337,7 @@ Per valutare l'influenza sul tratto $A B$ del carico distribuito $q_2$ agente su
     //      // BEZIER NECESSARIO: cerchio e_max = 0.15, ellisse e_max = 0.12 (linea elastica cubica per coppia di estremità).
     //      Usiamo 1 bezier da (0,0) a (2.0, 0) con C1=(0.7, 0.35), C2=(1.4, 0.3) seguito dal segmento rettilineo da (2.0, 0) a (4.0, -0.9).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig41.typ"
+    #include "figs/esami/esami-fig41.typ"
     // FASE 3: VERIFICA
     // 1 bezier per la deformata su AB, 2 archi con start < stop e anchor: "origin", 6 etichette con text(size: 7pt).
   ]
@@ -1360,7 +1360,7 @@ Consideriamo infine il contributo del carico distribuito $q_2$ sul tratto $B C$,
     calcolato positivo e quindi diretto verso il basso $arrow.b$.
   ],
   [
-    #include "figs/esami-fig42.typ"
+    #include "figs/esami/esami-fig42.typ"
     // FASE 3: VERIFICA
     // 1 bezier per la deformata della mensola BC, 4 etichette tutte con text(size: 7pt).
   ]
@@ -1390,7 +1390,7 @@ La sezione, il cui baricentro è indicato con $G$, è sottoposta contemporaneame
     + *1.3* Determinare analiticamente le tensioni principali $sigma_1$, $sigma_2$, $sigma_3$ e tracciare i corrispondenti cerchi di Mohr.
     + *1.4* Scelta l'ipotesi di cedimento più idonea per il materiale in esame, calcolare il coefficiente di sicurezza $C S$.
 
-#align(center)[ #include "figs/esami-fig43.typ"]
+#align(center)[ #include "figs/esami/esami-fig43.typ"]
 
 #pagebreak()
 
@@ -1417,7 +1417,7 @@ Lungo l'intero ritto verticale di sinistra $A C$ agisce un carico uniformemente 
     + *2.2* Determinare analiticamente le caratteristiche di sollecitazione ($N$, $T$, $M$) in tutti i tratti del telaio e tracciarne i relativi diagrammi quotati.
     + *2.3* Individuare la sezione maggiormente sollecitata della struttura.
     + *2.4* Calcolare il diametro minimo $D_("min")$ della sezione più sollecitata affinché sia rispettato il coefficiente di sicurezza $C S = 2$.
-#align(center)[#include "figs/esami-fig44.typ"]
+#align(center)[#include "figs/esami/esami-fig44.typ"]
 #grid(
   columns: (0.95fr, 1.05fr),
   column-gutter: 1em,
@@ -1467,12 +1467,12 @@ Sotto l'azione combinata del momento flettente $M_z$ e del momento torcente $M_x
   column-gutter: 1em,
   align: (center + horizon, center + horizon),
   [
-    #include "figs/esami-fig45.typ"
+    #include "figs/esami/esami-fig45.typ"
     
   ],
   [
     
-    #include "figs/esami-fig46.typ"
+    #include "figs/esami/esami-fig46.typ"
     // FASE 3: VERIFICA
     // 1 arco circolare con start=140deg < stop=240deg e anchor: "origin", 2 etichette con text(size: 7pt).
   ]
@@ -1487,7 +1487,7 @@ Sotto l'azione combinata del momento flettente $M_z$ e del momento torcente $M_x
   align: (center + horizon, left + horizon),
   [
    
-    #include "figs/esami-fig47.typ"
+    #include "figs/esami/esami-fig47.typ"
     // FASE 3: VERIFICA
     // 1 etichetta con text(size: 7pt).
   ],
@@ -1547,7 +1547,7 @@ $ [sigma] = mat(delim: "[",
   ],
   [
     
-    #include "figs/esami-fig48.typ"
+    #include "figs/esami/esami-fig48.typ"
     // FASE 3: VERIFICA
     // 1. Verifica geometrica sul cerchio grande: il punto (0.90, 1.67) dista dal centro (0.45, 0) esattamente sqrt((0.90-0.45)^2 + 1.67^2) = sqrt(0.2025 + 2.7889) = 1.7296 cm (scarto da R = 1.73 pari a 0.0004 < 0.02).
     // 2. Tutte le 7 etichette usano text(size: 7pt).
@@ -1571,7 +1571,7 @@ Svincoliamo la struttura a terra sostituendo alle cerniere fisse in $A$ ed $E$ l
 
 #align(center)[
     
-    #include "figs/esami-fig49.typ"
+    #include "figs/esami/esami-fig49.typ"
     // FASE 3: VERIFICA
     // 1 arco con start=10deg < stop=80deg e anchor: "origin", 16 etichette tutte con text(size: 7pt).
   ]
@@ -1617,7 +1617,7 @@ Percorriamo il tratto inferiore del ritto sinistro da $A$ ($x = 0$) a $B$ ($x = 
     // 1. PANNELLI E SCALA: 1 pannello, A=(0,0), sezione x in (0, 1.3).
     // 2. ELEMENTI: Asta verticale di lunghezza x, carico q da sinistra verso destra, reazioni H_A e V_A in A, azioni interne N, T, M in cima allo spezzone. Etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig50.typ"
+    #include "figs/esami/esami-fig50.typ"
     // FASE 3: VERIFICA
     // Arco M con start=110deg < stop=230deg e anchor: "origin", 7 etichette con text(size: 7pt).
   ],
@@ -1650,7 +1650,7 @@ Percorriamo il ritto di destra partendo dalla cerniera inferiore $E$ ($x = 0$) v
     // 1. PANNELLI E SCALA: 1 pannello, E=(0,0), sezione x in (0, 1.2).
     // 2. ELEMENTI: Asta verticale, reazioni H_E e V_E in E, ascissa x, azioni interne N, T, M. Etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig51.typ"
+    #include "figs/esami/esami-fig51.typ"
     // FASE 3: VERIFICA
     // Arco M con start=-30deg < stop=90deg e anchor: "origin", 7 etichette con text(size: 7pt).
   ],
@@ -1681,7 +1681,7 @@ Percorriamo il traverso orizzontale da destra verso sinistra partendo da $D$ ($x
     // 1. PANNELLI E SCALA: 1 pannello, E=(1.2, 0), D=(1.2, 1.4), sezione x in (0, 1.4).
     // 2. ELEMENTI: Ritto ED + tratto orizzontale D-x, reazioni H_E, V_E in E, forza F in D, quota L, ascissa x, azioni interne N, T, M. Etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig52.typ"
+    #include "figs/esami/esami-fig52.typ"
     // FASE 3: VERIFICA
     // Arco M con start=120deg < stop=240deg e anchor: "origin", 9 etichette con text(size: 7pt).
   ],
@@ -1713,7 +1713,7 @@ Percorriamo infine il tratto verticale superiore del ritto di sinistra scendendo
     // 1. PANNELLI E SCALA: 1 pannello, E=(1.2, 0), D=(1.2, 1.4), C=(0, 1.4), sezione x in (0, 0.9).
     // 2. ELEMENTI: Ritto ED + traverso DC + tratto verticale C-x con carico q, reazioni H_E, V_E in E, forza F in D, ascissa x verso il basso da C, azioni interne N, T, M. Etichette con text(size: 7pt).
     // FASE 2: COSTRUZIONE
-    #include "figs/esami-fig53.typ"
+    #include "figs/esami/esami-fig53.typ"
     // FASE 3: VERIFICA
     // Arco M con start=210deg < stop=330deg e anchor: "origin", 7 etichette con text(size: 7pt).
   ],
@@ -1747,7 +1747,7 @@ Percorriamo infine il tratto verticale superiore del ritto di sinistra scendendo
 //      Usiamo 1 bezier per la parabola su AB e 1 bezier per la parabola su BC.
 // FASE 2: COSTRUZIONE
 #align(center)[
-  #include "figs/esami-fig54.typ"
+  #include "figs/esami/esami-fig54.typ"
 ]
 // FASE 3: VERIFICA
 // 2 bezier nel Pannello 3 per le parabole del momento, 27 etichette tutte con text(size: 7pt).
