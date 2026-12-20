@@ -1808,7 +1808,6 @@ $ arrow.r.double D_("min") = 97 "mm" $
 
 
 == Teoria 6 (Miner e Tresca vs Von Mises — 06/06/2016)
-- Descrivere il metodo di Miner per la valutazione del danneggiamento cumulativo a fatica _(fatica)_.
 - Nel caso di uno stato di tensione piano dimostrare quale sia il criterio di cedimento statico più conservativo tra il criterio di Tresca e il criterio di Von Mises.
 
 == Teoria 7 (Instabilità elastica termica — 10/02/2022)
