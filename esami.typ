@@ -1805,9 +1805,7 @@ $ arrow.r.double D_("min") = 97 "mm" $
 - Definire l'asse neutro e ricavarne l'equazione analitica nel caso di flessione deviata con sforzo normale $N = 0$.
 - Spiegare come individuare i punti maggiormente sollecitati sulla sezione in caso di flessione deviata.
 
-== Teoria 5 (Diagramma di Haigh, fatica — 26/01/2021)
-- Costruire il diagramma di Haigh nel piano $(sigma_m, sigma_("max") "/" sigma_("min"))$ per vita infinita assegnati $sigma_R = 1000 "MPa"$, $sigma_S = 800 "MPa"$, $sigma_(D,-1) = 500 "MPa"$ e un ciclo caratterizzato da $sigma_m = -50 "MPa"$ e $sigma_a = 100 "MPa"$.
-- Scrivere e distinguere le equazioni dei tratti limite che delimitano la zona di sicurezza a vita infinita.
+
 
 == Teoria 6 (Miner e Tresca vs Von Mises — 06/06/2016)
 - Descrivere il metodo di Miner per la valutazione del danneggiamento cumulativo a fatica _(fatica)_.
