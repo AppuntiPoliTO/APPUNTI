@@ -21,7 +21,7 @@ Per dire che un numero reale $x$ è «vicino» a $xbar$, misuriamo la loro dista
 - Si chiamano *intorni di $+infinity$* e *di $-infinity$* le semirette aperte $B(+infinity) = (M, +infinity)$ e $B(-infinity) = (-infinity, -M)$ con $M > 0$.
 
 #align(center)[
-  #include "figs/limiti_riassunto/limiti_riassunto-fig10.typ"
+  #include "figs/limiti_riassunto/limiti_riassunto-fig01.typ"
 ]
 #dida[I quattro tipi principali di intorni sulla retta reale estesa $Rbar$.]
 
@@ -45,7 +45,7 @@ Dato un insieme $A subset.eq RR$ e un punto $xbar in Rbar$, la relazione geometr
 Per fissare le idee, consideriamo $A = (0, 1] union {2}$: l'insieme dei punti interni è $intA(A) = (0, 1)$, i punti di frontiera sono $Fr(A) = {0, 1, 2}$, il punto $2$ è isolato (e quindi non è di accumulazione), mentre l'insieme dei punti di accumulazione finiti è $[0, 1]$ ($0 in.not A$ ma è di accumulazione da destra).
 
 #align(center)[
-  #include "figs/limiti_riassunto/limiti_riassunto-fig11.typ"
+  #include "figs/limiti_riassunto/limiti_riassunto-fig02.typ"
 ]
 #dida[Classificazione topologica dei punti per l'insieme modello $A = (0, 1] union {2}$.]
 
@@ -98,7 +98,7 @@ $
 La definizione $epsilon$-$delta$ si legge come una sfida: scelto un qualunque margine di errore verticale $epsilon > 0$ attorno a $ell$ (la fascia orizzontale delimitata dalle rette bordeaux $ell plus.minus epsilon$ nel grafico), occorre esibire una finestra orizzontale $delta > 0$ attorno a $xbar$ tale che tutti i punti del dominio nella finestra (escluso al più $xbar$) abbiano immagine nella striscia. Se invece il limite è infinito o se $x -> plus.minus infinity$, gli intorni $B(ell)$ o $B(xbar)$ diventano semplicemente semirette: ad esempio $lim_(x -> xbar) f(x) = +infinity$ significa che per ogni soglia $M > 0$ esiste $delta > 0$ tale che $0 < |x - xbar| < delta, space x in A ==> f(x) > M$.
 
 #fig-plot(
-  include "figs/limiti_riassunto/limiti_riassunto-fig01.typ",
+  include "figs/limiti_riassunto/limiti_riassunto-fig03.typ",
   caption: [Significato geometrico della definizione $epsilon$-$delta$: per ogni striscia orizzontale $B_epsilon (ell)$, il grafico su $B_delta (xbar) without {xbar}$ resta confinato nella fascia.],
 )
 
@@ -307,7 +307,7 @@ Per le funzioni elementari possiamo valutare i limiti per continuità oppure ana
 #esempio(titolo: "Esempio: funzione esponenziale")[
   Prendiamo $f(x) = 2^x$ definita su tutto $RR$ e calcoliamo i limiti per $x -> plus.minus infinity$:
   #align(center)[
-    #include "figs/limiti_riassunto/limiti_riassunto-fig02.typ"
+    #include "figs/limiti_riassunto/limiti_riassunto-fig04.typ"
   ]
   $
     lim_(x -> +infinity) 2^x = +infinity, quad quad lim_(x -> -infinity) 2^x = 0.
@@ -401,7 +401,7 @@ allora $ell_1 <= ell_2$.
 #esempio[
   Prendiamo $f(x) = sin(x) + 10$ e $g(x) = e^(-x) + 100$: poiché $f(x) <= 11 < 100 < g(x)$ per ogni $x in RR$, se entrambe ammettono limite per $x -> xbar$, il limite di $f$ risulta minore o uguale a quello di $g$.
   #align(center)[
-    #include "figs/limiti_riassunto/limiti_riassunto-fig03.typ"
+    #include "figs/limiti_riassunto/limiti_riassunto-fig05.typ"
   ]
 ]
 
@@ -446,7 +446,7 @@ $
 $
 
 #fig-plot(
-  include "figs/limiti_riassunto/limiti_riassunto-fig04.typ",
+  include "figs/limiti_riassunto/limiti_riassunto-fig06.typ",
   caption: [Schiacciamento bilaterale: $f(x) <= g(x) <= h(x)$ con $lim_(x -> xbar) f(x) = lim_(x -> xbar) h(x) = ell$.],
 )
 
@@ -469,49 +469,7 @@ Per vedere il teorema dei carabinieri all'opera in due situazioni fondamentali d
 
 #block(breakable: false)[
   #align(center)[
-    #cetz.canvas(length: 2.2cm, {
-      import cetz.draw: *
-      let ang = 44deg
-      let cx = calc.cos(ang)
-      let sy = calc.sin(ang)
-      let ty = calc.tan(ang)
-
-      line((0, 0), (1, 0), (1, ty), close: true, fill: rgb("#f1f5f9"), stroke: none)
-      arc((1, 0), start: 0deg, stop: ang, radius: 1, mode: "PIE", fill: c-fluido, stroke: none)
-      line((0, 0), (1, 0), (cx, sy), close: true, fill: rgb("#b8d4f2"), stroke: none)
-
-      line((-0.25, 0), (1.38, 0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      line((0, -0.22), (0, 1.25), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, scale: 0.7))
-      content((1.45, 0), text(size: 8.5pt)[$x$])
-      content((0, 1.33), text(size: 8.5pt)[$y$])
-
-      arc((1, 0), start: 0deg, stop: 90deg, radius: 1, stroke: 1.0pt + c-norm)
-      arc((1, 0), start: 0deg, stop: ang, radius: 1, stroke: 1.9pt + c-norm)
-
-      line((0, 0), (1, ty), stroke: 0.85pt + c-geo)
-      line((1, 0), (cx, sy), stroke: 1.0pt + c-norm)
-
-      line((cx - 0.06, 0), (cx - 0.06, 0.06), (cx, 0.06), stroke: 0.55pt + c-forza)
-      line((cx, 0), (cx, sy), stroke: (paint: c-forza, dash: "dashed", thickness: 1.35pt))
-      line((1, 0), (1, ty), stroke: 1.5pt + c-vel)
-
-      arc((0.26, 0), start: 0deg, stop: ang, radius: 0.26, stroke: 0.75pt + c-geo)
-      content((0.35, 0.14), text(size: 8pt)[$x$])
-
-      for pt in ((0, 0), (1, 0), (cx, sy), (cx, 0), (1, ty)) {
-        circle(pt, radius: 0.025, fill: c-geo, stroke: none)
-      }
-
-      content((-0.11, -0.11), text(size: 8pt)[$O$])
-      content((cx - 0.05, -0.11), text(size: 8pt)[$H$])
-      content((1.09, -0.11), text(size: 8pt)[$A(1,0)$])
-      content((cx - 0.07, sy + 0.10), text(size: 8pt)[$P$])
-      content((1.09, ty + 0.06), text(size: 8pt)[$T$])
-
-      content((cx - 0.16, sy * 0.45), text(size: 8pt, fill: c-forza)[$sin x$])
-      content((1.19, ty * 0.50), text(size: 8pt, fill: c-vel)[$tan x$])
-      content((0.96, 0.61), text(size: 8pt, fill: c-norm)[$x$])
-    })
+    #include "figs/limiti_riassunto/limiti_riassunto-fig07.typ"
   ]
   #dida[Confronto geometrico sulla circonferenza goniometrica per $x in (0, pi/2)$: $"Area"(O A P) < "Area"("settore" O A P) < "Area"(O A T)$, da cui $sin x < x < tan x$.]
 ]
@@ -990,7 +948,7 @@ In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due 
   [
     *Esempio (prolungamento continuo):* la funzione $display(f(x) = (x^2 - 1)/(x - 1))$ non è definita in $x_0 = 1$ (singolarità eliminabile). Poiché $lim_(x -> 1) f(x) = 2$, il prolungamento continuo su tutto $RR$ è $tilde(f)(x) = x + 1$ con $tilde(f)(1) = 2$.
   ],
-  include "figs/limiti_riassunto/limiti_riassunto-fig05.typ",
+  include "figs/limiti_riassunto/limiti_riassunto-fig08.typ",
   columns: (0.95fr, 1.05fr),
 )
 
@@ -1002,7 +960,7 @@ In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due 
        $
        La quantità con segno $[f]_(x_0) = ell_+ - ell_- != 0$ (di ampiezza $|ell_+ - ell_-| > 0$) misura il *salto* di $f$ in $x_0$. _(Un salto non è mai eliminabile cambiando $f$ nel solo punto $x_0$.)_
   ],
-  include "figs/limiti_riassunto/limiti_riassunto-fig06.typ",
+  include "figs/limiti_riassunto/limiti_riassunto-fig09.typ",
   columns: (0.95fr, 1.05fr),
 )
 
@@ -1013,7 +971,7 @@ In entrambi i casi distinguiamo tre situazioni in base al comportamento dei due 
          lim_(x -> 0^-) f(x) = -infinity, quad lim_(x -> 0^+) f(x) = +infinity.
        $
   ],
-  include "figs/limiti_riassunto/limiti_riassunto-fig07.typ",
+  include "figs/limiti_riassunto/limiti_riassunto-fig10.typ",
   columns: (0.95fr, 1.05fr),
 )
 #mappa-decisionale([Classificazione rapida di discontinuità e singolarità in $x_0$])[
@@ -1062,7 +1020,7 @@ Un punto $xbar in A$ si dice *zero* di $f$ se $f(xbar) = 0$, e *punto fisso* se 
 Tutte e tre le ipotesi — continuità su tutto il chiuso $[a, b]$, dominio intervallare (privo di interruzioni) e discordanza di segno agli estremi — sono essenziali. Se manca la continuità, una funzione a salto può cambiare segno senza mai annullarsi; se il dominio è sconnesso (es. $1/x$ su $[-1, 1] without {0}$) il passaggio da negativo a positivo avviene attraversando la singolarità; inoltre il teorema garantisce l'esistenza ma *non* l'unicità dello zero (come mostrato nella figura seguente, dove compaiono tre zeri; l'unicità segue aggiungendo la stretta monotonia).
 
 #align(center)[
-  #include "figs/limiti_riassunto/limiti_riassunto-fig08.typ"
+  #include "figs/limiti_riassunto/limiti_riassunto-fig11.typ"
 ]
 #dida[Teorema degli zeri: la continuità su $[a, b]$ garantisce almeno un attraversamento dell'asse $x$.]
 
@@ -1170,7 +1128,7 @@ Questi tre controesempi chiariscono perché la dimostrazione sfrutti la *compatt
 - la *continuità* in $x_M$ impedisce che $f$ presenti una discontinuità in $x_M$ rendendo il valore estremo irraggiungibile.
 
 #align(center)[
-  #include "figs/limiti_riassunto/limiti_riassunto-fig09.typ"
+  #include "figs/limiti_riassunto/limiti_riassunto-fig12.typ"
 ]
 #dida[Esempio geometrico di Weierstrass su $[-2, 2]$: $f(x) = x^2$ raggiunge il massimo $M = 4$ agli estremi e il minimo $m = 0$ all'interno.]
 
@@ -1206,7 +1164,7 @@ Sappiamo in generale che una funzione iniettiva su un insieme sconnesso può non
 *Perché su un intervallo continuità + iniettività implicano stretta monotonia:* per assurdo, se $f$ non fosse monotona esisterebbero tre punti $x_1 < x_2 < x_3$ in $I$ che violano la monotonia (es. $f(x_1) < f(x_2)$ e $f(x_2) > f(x_3)$). Scelto un livello $y_0$ tra $max(f(x_1), f(x_3))$ e $f(x_2)$, il Teorema dei valori intermedi fornisce un punto in $(x_1, x_2)$ e uno distinto in $(x_2, x_3)$ con la stessa quota $y_0$, contraddicendo l'iniettività.
 
 #fig-plot(
-  include "figs/limiti_riassunto/limiti_riassunto-fig12.typ",
+  include "figs/limiti_riassunto/limiti_riassunto-fig13.typ",
   caption: [Dimostrazione per assurdo della stretta monotonia: se $f$ non è monotona su un intervallo, una retta orizzontale $y = y_0$ interseca il grafico in almeno due punti distinti, violando l'iniettività.],
 )
 

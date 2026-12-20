@@ -152,7 +152,7 @@ Quando l'integranda non cambia segno, la funzione cumulativa $F(t)$ risulta mono
 
 #block(breakable: false)[
   #align(center)[
-    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig06.typ"
+    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig02.typ"
   ]
   #dida[Funzione continua a «picchi» di altezza $1$ e base $2/n^2$: l'area totale è finita, ma $f(x)$ non tende a $0$ per $x -> +infinity$.]
 ]
@@ -201,7 +201,7 @@ $
 
 #block(breakable: false)[
 #align(center)[
-  #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig02.typ"
+  #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig03.typ"
 ]
 #dida[Criterio del confronto ($0 <= f(x) <= g(x)$): se l'area sotto $g$ è finita, anche quella sotto $f$ lo è; se l'area sotto $f$ è infinita, quella sotto $g$ diverge.]
 ]
@@ -350,7 +350,7 @@ Quando l'intervallo di integrazione è *limitato* ma la funzione diventa *illimi
       $
     Anche qui l'integrale può convergere a $ell in RR$, divergere positivamente/negativamente o essere indeterminato.
   ],
-  include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig03.typ",
+  include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig04.typ",
   columns: (0.95fr, 1.05fr),
 )
 
@@ -368,12 +368,12 @@ Quando l'intervallo di integrazione è *limitato* ma la funzione diventa *illimi
   column-gutter: 1.4em,
   align: (center + top, center + top),
   [
-    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig04.typ"
+    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig05.typ"
     #v(2pt)
     #text(size: 9pt, weight: "bold")[Seconda specie su $(0, 1]$ ($alpha < 1$ converge)]
   ],
   [
-    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig05.typ"
+    #include "figs/integrali_impropri_riassunto/integrali_impropri_riassunto-fig06.typ"
     #v(2pt)
     #text(size: 9pt, weight: "bold")[Prima specie su $[1, +infinity)$ ($alpha > 1$ converge)]
   ],

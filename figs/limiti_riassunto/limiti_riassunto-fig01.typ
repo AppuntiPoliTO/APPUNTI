@@ -1,43 +1,49 @@
-// Figura estratta da limiti_riassunto.typ (riga 76) con LocalTypst
 #import "../../template.typ": *
 
 #cetz.canvas(length: 1cm, {
-  stile-plot(zero: false)
-  plot.plot(
-    size: (8.2, 4.8),
-    axis-style: "school-book",
-    x-min: -0.3, x-max: 4.5,
-    y-min: -0.2, y-max: 3.15,
-    x-label: $x$, y-label: $y$,
-    x-tick-step: none, y-tick-step: none,
-    x-ticks: (
-      (1.7, text(size: 8pt)[$xbar - delta$]),
-      (2.3, text(size: 8.5pt)[$xbar$]),
-      (2.9, text(size: 8pt)[$xbar + delta$]),
-    ),
-    y-ticks: (
-      (1.9, text(size: 8pt, fill: c-vel)[$ell - epsilon$]),
-      (2.3, text(size: 8.5pt, fill: c-vel)[$ell$]),
-      (2.7, text(size: 8pt, fill: c-vel)[$ell + epsilon$]),
-    ),
-    {
-      plot.annotate(resize: false, {
-        draw.rect((0, 1.9), (4.3, 2.7), fill: c-vel.transparentize(92%), stroke: none)
-        draw.rect((1.7, 1.9), (2.9, 2.7), fill: c-fluido.transparentize(45%), stroke: 0.5pt + c-aux)
-        draw.line((1.7, 0), (1.7, 2.7), stroke: (paint: c-aux, dash: "dotted", thickness: 0.7pt))
-        draw.line((2.9, 0), (2.9, 2.7), stroke: (paint: c-aux, dash: "dotted", thickness: 0.7pt))
-        draw.line((2.3, 0), (2.3, 2.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-        draw.line((0, 2.3), (2.3, 2.3), stroke: (paint: c-aux, dash: "dashed", thickness: 0.7pt))
-        draw.line((0, 1.9), (4.3, 1.9), stroke: (paint: c-vel, dash: "dotted", thickness: 0.75pt))
-        draw.line((0, 2.7), (4.3, 2.7), stroke: (paint: c-vel, dash: "dotted", thickness: 0.75pt))
-      })
-      plot.add(
-        domain: (0.45, 4.15),
-        samples: 200,
-        style: (stroke: 1.4pt + c-norm),
-        x => 1.1 + 1.2 * calc.exp(-0.8 * calc.pow(x - 2.3, 2)),
-      )
-      punto-plot(((2.3, 2.3),), fill: c-vel, stroke: 0.9pt + c-vel)
-    },
-  )
+  import cetz.draw: *
+
+  // Riga 1 sx: Intorno B_r(xbar)
+  let draw-axis(x0, y0, w) = {
+    line((x0, y0), (x0 + w, y0), stroke: 0.75pt + c-geo, mark: (end: "stealth", fill: c-geo, size: 0.14))
+  }
+
+  // 1) B_r(xbar)
+  draw-axis(0, 1.55, 5.2)
+  line((1.1, 1.55), (3.7, 1.55), stroke: 2.2pt + c-norm)
+  circle((1.1, 1.55), radius: 0.075, fill: white, stroke: 1.05pt + c-norm)
+  circle((3.7, 1.55), radius: 0.075, fill: white, stroke: 1.05pt + c-norm)
+  circle((2.4, 1.55), radius: 0.065, fill: c-vel, stroke: 0.8pt + c-vel)
+  content((1.1, 1.15), text(size: 8.2pt)[$xbar - r$])
+  content((2.4, 1.15), text(size: 8.5pt, fill: c-vel)[$xbar$])
+  content((3.7, 1.15), text(size: 8.2pt)[$xbar + r$])
+  content((2.4, 2.02), text(size: 8.6pt, weight: "bold", fill: c-norm)[Intorno $B_r (xbar)$])
+
+  // 2) Intorno forato B_r(xbar) \ {xbar}
+  draw-axis(6.4, 1.55, 5.2)
+  line((7.5, 1.55), (10.1, 1.55), stroke: 2.2pt + c-norm)
+  circle((7.5, 1.55), radius: 0.075, fill: white, stroke: 1.05pt + c-norm)
+  circle((10.1, 1.55), radius: 0.075, fill: white, stroke: 1.05pt + c-norm)
+  circle((8.8, 1.55), radius: 0.08, fill: white, stroke: 1.1pt + c-vel)
+  content((7.5, 1.15), text(size: 8.2pt)[$xbar - r$])
+  content((8.8, 1.15), text(size: 8.5pt, fill: c-vel)[$xbar$ (escluso)])
+  content((10.1, 1.15), text(size: 8.2pt)[$xbar + r$])
+  content((8.8, 2.02), text(size: 8.6pt, weight: "bold", fill: c-norm)[Intorno forato $B_r (xbar) without {xbar}$])
+
+  // 3) Intorno destro B_r^+(xbar)
+  draw-axis(0, 0, 5.2)
+  line((2.0, 0), (4.0, 0), stroke: 2.2pt + c-forza)
+  circle((2.0, 0), radius: 0.075, fill: c-forza, stroke: 0.9pt + c-forza)
+  circle((4.0, 0), radius: 0.075, fill: white, stroke: 1.05pt + c-forza)
+  content((2.0, -0.40), text(size: 8.5pt, fill: c-forza)[$xbar$])
+  content((4.0, -0.40), text(size: 8.2pt)[$xbar + r$])
+  content((2.6, 0.48), text(size: 8.6pt, weight: "bold", fill: c-forza)[Intorno destro $B_r^+ (xbar) = [xbar, xbar + r)$])
+
+  // 4) Intorno di +infinity
+  draw-axis(6.4, 0, 5.2)
+  line((8.6, 0), (11.35, 0), stroke: 2.2pt + c-vel)
+  circle((8.6, 0), radius: 0.075, fill: white, stroke: 1.05pt + c-vel)
+  content((8.6, -0.40), text(size: 8.5pt, fill: c-vel)[$M$])
+  content((11.35, -0.40), text(size: 8.5pt)[$+infinity$])
+  content((9.0, 0.48), text(size: 8.6pt, weight: "bold", fill: c-vel)[Intorno di $+infinity$: $(M, +infinity)$])
 })
