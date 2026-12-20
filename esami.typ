@@ -1795,6 +1795,39 @@ $ arrow.r.double D_("min") = 97 "mm" $
 - Ricavare attraverso l'equazione differenziale la freccia per una trave sottile (con opportuno disegno).
 - Per il punto precedente, ricavare l'angolo di rotazione se viene applicato un momento $M_t$.
 
+== Teoria 3 (Legge costitutiva e tensione piana — quarto appello 01/09)
+- Ricordando il legame $G = E / (2(1 + nu))$, a partire dalle osservazioni sperimentali ricavare le relazioni tra le componenti di deformazione e le componenti di tensione per materiali isotropi lineari elastici (equazioni costitutive del materiale).
+- Nella scrittura diretta della legge costitutiva ${epsilon} = [D]{sigma}$ (legge di Hooke o espressione tensoriale deformazioni-tensioni), esplicitare i termini che compaiono nel tensore di deformabilità $[D]$.
+- Ricavare le relazioni tra componenti di tensione e componenti di deformazione nel caso di stato di tensione piano, assumendo l'asse $z$ perpendicolare al piano in esame.
+
+== Teoria 4 (Flessione deviata — 19/02/2021)
+- Dare la definizione di flessione deviata, accompagnandola con opportuni schemi rispetto agli assi principali d'inerzia.
+- Definire l'asse neutro e ricavarne l'equazione analitica nel caso di flessione deviata con sforzo normale $N = 0$.
+- Spiegare come individuare i punti maggiormente sollecitati sulla sezione in caso di flessione deviata.
+
+== Teoria 5 (Diagramma di Haigh, fatica — 26/01/2021)
+- Costruire il diagramma di Haigh nel piano $(sigma_m, sigma_("max") "/" sigma_("min"))$ per vita infinita assegnati $sigma_R = 1000 "MPa"$, $sigma_S = 800 "MPa"$, $sigma_(D,-1) = 500 "MPa"$ e un ciclo caratterizzato da $sigma_m = -50 "MPa"$ e $sigma_a = 100 "MPa"$.
+- Scrivere e distinguere le equazioni dei tratti limite che delimitano la zona di sicurezza a vita infinita.
+
+== Teoria 6 (Miner e Tresca vs Von Mises — 06/06/2016)
+- Descrivere il metodo di Miner per la valutazione del danneggiamento cumulativo a fatica _(fatica)_.
+- Nel caso di uno stato di tensione piano dimostrare quale sia il criterio di cedimento statico più conservativo tra il criterio di Tresca e il criterio di Von Mises.
+
+== Teoria 7 (Instabilità elastica termica — 10/02/2022)
+- Per un'asta vincolata con due cerniere soggetta a variazione termica $Delta T$, spiegare se ai fini dell'instabilità elastica sia pericoloso un $Delta T$ positivo o negativo e motivare la risposta.
+- Ricavare analiticamente l'espressione della variazione di temperatura critica $Delta T_("cr")$ in funzione del coefficiente di dilatazione termica $alpha$ e della snellezza $lambda$.
+- Indicare come intervenire geometricamente sull'asta per aumentare $Delta T_("cr")$.
+
+== Teoria 8 (Sezione con intaglio e coefficienti di sicurezza — 27/01/2022)
+- Con riferimento a una piastra forata soggetta a trazione, rappresentare la distribuzione delle tensioni nominali e delle tensioni reali nella sezione ristretta e indicare qual è la sezione più sollecitata.
+- Scrivere il tensore delle tensioni $[sigma]$ e tracciare il cerchio di Mohr corrispondente nel punto più sollecitato.
+- Scrivere l'espressione del coefficiente di sicurezza $C S$ per materiale fragile.
+- Scrivere le espressioni del coefficiente di sicurezza $C S$ per materiale duttile (prima plasticizzazione, completa plasticizzazione e rottura duttile).
+
+== Teoria 9 (Torsione in sezioni sottili chiusa vs aperta — 14/06/2023)
+- Date due sezioni quadrate a parete sottile ($L >> s$) di uguale lato $L$ e spessore $s$ soggette a momento torcente $M_x$ — una chiusa e una aperta con intaglio — tracciare l'andamento delle tensioni tangenziali $tau$ nello spessore per entrambe le sezioni.
+- Calcolare e confrontare gli angoli di rotazione torsionale delle due sezioni per stabilire quale configurazione convenga utilizzare.
+
 = *Domande di teoria* degli esempi d'esame 
 
 == Teoria A (Flessione e presso-flessione)
