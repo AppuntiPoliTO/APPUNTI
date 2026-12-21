@@ -1,69 +1,5 @@
 {
   "branches": {
-    "doc/aldomoro-elettrotecnica": {
-      "folder_name": "_ALDOMORO_ elettrotecnica",
-      "branch": "doc/aldomoro-elettrotecnica",
-      "last_commit_oid": "1e0b4fb67303ee0f18f4cd8a718530674c356446",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-07 18:34:49",
-      "last_error": null
-    },
-    "doc/ecm-colori-copia-0865e18e": {
-      "folder_name": "ECM Colori _copia_",
-      "branch": "doc/ecm-colori-copia-0865e18e",
-      "last_commit_oid": "77343d4e00c3cf8578d8556d828b6e71201046fa",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-07 12:21:37",
-      "last_error": null
-    },
-    "doc/analisi-1-8ec725b2": {
-      "folder_name": "Analisi_1",
-      "branch": "doc/analisi-1-8ec725b2",
-      "last_commit_oid": "92609ba88e49a9a436c687b3382c86fc53189547",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:39",
-      "last_error": null
-    },
-    "doc/macchine-elettriche-3bb1e778": {
-      "folder_name": "macchine elettriche",
-      "branch": "doc/macchine-elettriche-3bb1e778",
-      "last_commit_oid": "cdb8493ea185b40c1a45fb7336b8a1173a718a42",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-09 15:43:05",
-      "last_error": null
-    },
-    "doc/fms-08c944dd": {
-      "folder_name": "FMS",
-      "branch": "doc/fms-08c944dd",
-      "last_commit_oid": "d6dd07b6eec748bc2304f8bcf9269596fa337f2b",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:23",
-      "last_error": null
-    },
-    "doc/meccanica-dei-fluidi-ffb61bca": {
-      "folder_name": "Meccanica_dei_Fluidi",
-      "branch": "doc/meccanica-dei-fluidi-ffb61bca",
-      "last_commit_oid": "cae935f6ab465ccabcd4fddbf6a320dea0d122d9",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-05 15:40:06",
-      "last_error": null
-    },
-    "doc/meccanica-dei-fluidi-completa-30217390": {
-      "folder_name": "Meccanica_dei_Fluidi_completa",
-      "branch": "doc/meccanica-dei-fluidi-completa-30217390",
-      "last_commit_oid": "a881f4ce0324b637550983a7efaddc223fffcbc2",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:28",
-      "last_error": null
-    },
-    "doc/aldomoro-fms": {
-      "folder_name": "_ALDOMORO_ fms",
-      "branch": "doc/aldomoro-fms",
-      "last_commit_oid": "f4a887c3b4347ac59b1b83ec68868b0b4e4ca5e6",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:41",
-      "last_error": null
-    },
     "doc/cacaaaaa-f00836a1": {
       "folder_name": "cacaaaaa",
       "branch": "doc/cacaaaaa-f00836a1",
@@ -72,28 +8,36 @@
       "last_attempt_timestamp": "2026-11-15 21:03:38",
       "last_error": null
     },
-    "doc/me-47dfd967": {
-      "folder_name": "ME",
-      "branch": "doc/me-47dfd967",
-      "last_commit_oid": "7f0de3340fa93e5e3345345c5e6dc0ec6c06a476",
+    "doc/fms-08c944dd": {
+      "folder_name": "FMS",
+      "branch": "doc/fms-08c944dd",
+      "last_commit_oid": "d6dd07b6eec748bc2304f8bcf9269596fa337f2b",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-18 00:06:03",
+      "last_attempt_timestamp": "2026-12-21 12:57:22",
       "last_error": null
     },
-    "doc/aldomoro-ecm-2-e1329def": {
-      "folder_name": "_ALDOMORO__ECM_2",
-      "branch": "doc/aldomoro-ecm-2-e1329def",
-      "last_commit_oid": "2af63b9138af895a70ff376394034ed8ed6798c2",
+    "doc/analisi-1-8ec725b2": {
+      "folder_name": "Analisi_1",
+      "branch": "doc/analisi-1-8ec725b2",
+      "last_commit_oid": "92609ba88e49a9a436c687b3382c86fc53189547",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-11-26 16:33:43",
+      "last_attempt_timestamp": "2026-12-21 12:57:36",
       "last_error": null
     },
-    "doc/ecm-colori-copia-copia-c5513666": {
-      "folder_name": "ECM Colori _copia_ _copia_",
-      "branch": "doc/ecm-colori-copia-copia-c5513666",
-      "last_commit_oid": "edab969aa1d4d4b7d545ffc550518b0415c1166b",
+    "doc/aldomoro-fms": {
+      "folder_name": "_ALDOMORO_ fms",
+      "branch": "doc/aldomoro-fms",
+      "last_commit_oid": "f4a887c3b4347ac59b1b83ec68868b0b4e4ca5e6",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:35",
+      "last_attempt_timestamp": "2026-12-21 12:57:39",
+      "last_error": null
+    },
+    "doc/macchine-elettriche-4713290d": {
+      "folder_name": "Macchine_Elettriche",
+      "branch": "doc/macchine-elettriche-4713290d",
+      "last_commit_oid": "3a45662b3d7d8383af55205fbba3df3ab26a84a0",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-21 12:57:43",
       "last_error": null
     },
     "doc/meccanica-dei-fluidi-finale-18e2b675": {
@@ -104,44 +48,12 @@
       "last_attempt_timestamp": "2026-12-06 17:34:54",
       "last_error": null
     },
-    "doc/aldomoro-analisi-2": {
-      "folder_name": "_ALDOMORO_ Analisi 2",
-      "branch": "doc/aldomoro-analisi-2",
-      "last_commit_oid": "86fd2640b60eab3d21643bb44a77b6d0c51cd0ce",
+    "doc/meccanica-dei-fluidi-completa-30217390": {
+      "folder_name": "Meccanica_dei_Fluidi_completa",
+      "branch": "doc/meccanica-dei-fluidi-completa-30217390",
+      "last_commit_oid": "a881f4ce0324b637550983a7efaddc223fffcbc2",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-05 15:40:04",
-      "last_error": null
-    },
-    "doc/aldomoro-meccanica-dei-fluidi": {
-      "folder_name": "_ALDOMORO_ Meccanica dei Fluidi",
-      "branch": "doc/aldomoro-meccanica-dei-fluidi",
-      "last_commit_oid": "fba44b87d0fdfb4629739f9283fe9a5dc2f12b3c",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-11-15 12:56:37",
-      "last_error": null
-    },
-    "doc/macchine-elettriche-4713290d": {
-      "folder_name": "Macchine_Elettriche",
-      "branch": "doc/macchine-elettriche-4713290d",
-      "last_commit_oid": "3a45662b3d7d8383af55205fbba3df3ab26a84a0",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:45",
-      "last_error": null
-    },
-    "doc/aldomoro-ecm": {
-      "folder_name": "_ALDOMORO__ECM",
-      "branch": "doc/aldomoro-ecm",
-      "last_commit_oid": "ffa6b8f9fab2ec016f34abc09e152ffdabd7b484",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-11-18 12:59:27",
-      "last_error": null
-    },
-    "doc/an2-colori-b611c976": {
-      "folder_name": "AN2 Colori",
-      "branch": "doc/an2-colori-b611c976",
-      "last_commit_oid": "2602567486481d41f5ceb00bfdd4849c5f76d1c1",
-      "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:26",
+      "last_attempt_timestamp": "2026-12-21 12:57:27",
       "last_error": null
     },
     "doc/succhiamicazzi": {
@@ -152,12 +64,12 @@
       "last_attempt_timestamp": "2026-11-15 21:05:58",
       "last_error": null
     },
-    "doc/elettrotecnica-77618c79": {
-      "folder_name": "Elettrotecnica",
-      "branch": "doc/elettrotecnica-77618c79",
-      "last_commit_oid": "329f82bbdc8b6512068df82de1adad3c7e6c1f26",
+    "doc/ecm-qtr-34da5aba": {
+      "folder_name": "ECM - QTR",
+      "branch": "doc/ecm-qtr-34da5aba",
+      "last_commit_oid": "1918eefdae2ae2374a2d49c7816dcda31334ec9b",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-21 12:42:43",
+      "last_attempt_timestamp": "2026-12-06 17:34:47",
       "last_error": null
     },
     "doc/appunti-ecm-locale-e937698b": {
@@ -176,12 +88,28 @@
       "last_attempt_timestamp": "2026-12-18 17:35:52",
       "last_error": null
     },
-    "doc/ecm-qtr-34da5aba": {
-      "folder_name": "ECM - QTR",
-      "branch": "doc/ecm-qtr-34da5aba",
-      "last_commit_oid": "1918eefdae2ae2374a2d49c7816dcda31334ec9b",
+    "doc/me-47dfd967": {
+      "folder_name": "ME",
+      "branch": "doc/me-47dfd967",
+      "last_commit_oid": "7f0de3340fa93e5e3345345c5e6dc0ec6c06a476",
       "pending_push": false,
-      "last_attempt_timestamp": "2026-12-06 17:34:47",
+      "last_attempt_timestamp": "2026-12-18 00:06:03",
+      "last_error": null
+    },
+    "doc/ecm-colori-copia-0865e18e": {
+      "folder_name": "ECM Colori _copia_",
+      "branch": "doc/ecm-colori-copia-0865e18e",
+      "last_commit_oid": "77343d4e00c3cf8578d8556d828b6e71201046fa",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-07 12:21:37",
+      "last_error": null
+    },
+    "doc/meccanica-dei-fluidi-ffb61bca": {
+      "folder_name": "Meccanica_dei_Fluidi",
+      "branch": "doc/meccanica-dei-fluidi-ffb61bca",
+      "last_commit_oid": "cae935f6ab465ccabcd4fddbf6a320dea0d122d9",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-05 15:40:06",
       "last_error": null
     },
     "doc/ecm-colori-06782116": {
@@ -190,6 +118,78 @@
       "last_commit_oid": "60492dc0c98925b1c0cbdc5e44d7087ab0f26e70",
       "pending_push": false,
       "last_attempt_timestamp": "2026-12-06 17:35:01",
+      "last_error": null
+    },
+    "doc/macchine-elettriche-3bb1e778": {
+      "folder_name": "macchine elettriche",
+      "branch": "doc/macchine-elettriche-3bb1e778",
+      "last_commit_oid": "cdb8493ea185b40c1a45fb7336b8a1173a718a42",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-09 15:43:05",
+      "last_error": null
+    },
+    "doc/elettrotecnica-77618c79": {
+      "folder_name": "Elettrotecnica",
+      "branch": "doc/elettrotecnica-77618c79",
+      "last_commit_oid": "329f82bbdc8b6512068df82de1adad3c7e6c1f26",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-21 12:57:41",
+      "last_error": null
+    },
+    "doc/aldomoro-meccanica-dei-fluidi": {
+      "folder_name": "_ALDOMORO_ Meccanica dei Fluidi",
+      "branch": "doc/aldomoro-meccanica-dei-fluidi",
+      "last_commit_oid": "fba44b87d0fdfb4629739f9283fe9a5dc2f12b3c",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-11-15 12:56:37",
+      "last_error": null
+    },
+    "doc/ecm-colori-copia-copia-c5513666": {
+      "folder_name": "ECM Colori _copia_ _copia_",
+      "branch": "doc/ecm-colori-copia-copia-c5513666",
+      "last_commit_oid": "edab969aa1d4d4b7d545ffc550518b0415c1166b",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-21 12:57:33",
+      "last_error": null
+    },
+    "doc/aldomoro-ecm": {
+      "folder_name": "_ALDOMORO__ECM",
+      "branch": "doc/aldomoro-ecm",
+      "last_commit_oid": "ffa6b8f9fab2ec016f34abc09e152ffdabd7b484",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-11-18 12:59:27",
+      "last_error": null
+    },
+    "doc/aldomoro-ecm-2-e1329def": {
+      "folder_name": "_ALDOMORO__ECM_2",
+      "branch": "doc/aldomoro-ecm-2-e1329def",
+      "last_commit_oid": "2af63b9138af895a70ff376394034ed8ed6798c2",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-11-26 16:33:43",
+      "last_error": null
+    },
+    "doc/aldomoro-analisi-2": {
+      "folder_name": "_ALDOMORO_ Analisi 2",
+      "branch": "doc/aldomoro-analisi-2",
+      "last_commit_oid": "86fd2640b60eab3d21643bb44a77b6d0c51cd0ce",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-05 15:40:04",
+      "last_error": null
+    },
+    "doc/an2-colori-b611c976": {
+      "folder_name": "AN2 Colori",
+      "branch": "doc/an2-colori-b611c976",
+      "last_commit_oid": "2602567486481d41f5ceb00bfdd4849c5f76d1c1",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-21 12:57:25",
+      "last_error": null
+    },
+    "doc/aldomoro-elettrotecnica": {
+      "folder_name": "_ALDOMORO_ elettrotecnica",
+      "branch": "doc/aldomoro-elettrotecnica",
+      "last_commit_oid": "1e0b4fb67303ee0f18f4cd8a718530674c356446",
+      "pending_push": false,
+      "last_attempt_timestamp": "2026-12-07 18:34:49",
       "last_error": null
     },
     "doc/ecm-0428415c": {
