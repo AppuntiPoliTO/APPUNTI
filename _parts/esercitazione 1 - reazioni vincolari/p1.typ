@@ -1,6 +1,7 @@
 #import "../../figs/_helpers.typ": fig-safe, img-flag
+#import "../../template.typ": *
 
-= Fondamenti di Meccanica Strutturale — Esercitazione 1: Reazioni vincolari
+= Reazioni vincolari
 
 == Richiami teorici: formule, metodi e derivazioni
 
@@ -9,16 +10,7 @@
 *Piccole derivazioni fondamentali.*
 - *Trasporto di una forza e teorema di Varignon:* volendo spostare una forza $bold(F)$ dal punto $P$ al polo $O$, si aggiungono in $O$ due forze uguali e opposte $+bold(F)$ e $-bold(F)$ (sistema a risultante e momento nulli). La forza $+bold(F)$ in $O$ rappresenta la forza trasportata, mentre la coppia formata da $+bold(F)$ in $P$ e $-bold(F)$ in $O$ genera il *momento di trasporto* $bold(M)_("tr") = bold(r)_(O P) times bold(F)$ (nel piano, $M_("tr") = F dot d$ con $d$ braccio ortogonale). Per un sistema di forze parallele $F_i$ applicate in $X_i$, imponendo che la risultante $R = sum F_i$ in $X^*$ produca lo stesso momento rispetto all'origine $O$ si ottiene il *teorema di Varignon*: $R dot X^* = sum F_i X_i ==> X^* = (sum F_i X_i) / R$.
 - *Isostaticità e arco a tre cerniere:* un corpo rigido libero nel piano possiede $3 "g.d.l."$ (traslazioni $u_x, u_y$ e rotazione $phi_z$), mentre nello spazio ne possiede $6$. Un sistema di $n$ corpi è cinematicamente isostatico se $"g.d.v." = 3 n$ (condizione necessaria) e i vincoli sono ben disposti (nessun centro di istantanea rotazione ammissibile). Per un *arco a tre cerniere* ($n = 2 ==> 6 "g.d.l."$ e $3 times 2 = 6 "g.d.v."$), l'assenza di labilità equivale alla *non allineatezza* delle tre cerniere.
-
-#block(
-  width: 100%,
-  fill: rgb("#f4f6f9"),
-  stroke: (left: 2.2pt + rgb("#1e3a5f"), rest: 0.45pt + rgb("#cbd5e1")),
-  inset: 9pt,
-  radius: (right: 3pt),
-  breakable: true,
-)[
-  #text(weight: "bold", fill: rgb("#1e3a5f"))[Formule da usare e significato dei simboli — Reazioni vincolari]
+#nota-metodo(titolo: "Formule da usare e significato dei simboli — Reazioni vincolari", breakable: true)[
   #v(0.35em)
   - *Equazioni cardinali della statica nel piano (2D):*
     $ sum F_x = 0 , quad sum F_y = 0 , quad sum M_P = 0 $
@@ -50,17 +42,9 @@
   radius: (right: 3pt),
   breakable: false,
 )[
-  #text(weight: "bold", fill: rgb("#881337"))[Attenzione — Errori frequenti.]
+#nota-attenzione(titolo: "Attenzione — Errori frequenti")[
   (1) Se una reazione risulta negativa, il verso reale è *opposto* a quello ipotizzato sul DCL: mantenere coerenza di segno nelle equazioni successive e nella verifica. (2) Nelle cerniere interne le reazioni sui due tronchi sono *uguali e opposte* (principio di azione e reazione). (3) Nel trasporto di una forza eccentrica (es. forza assiale $F_a$ su ruota dentata) non dimenticare mai il momento di trasporto $M_("tr") = F_a r$.
 ]
-
-== Esercizio 1 — Risultante di forze parallele
-
-#grid(
-  columns: (1fr, 1.15fr),
-  column-gutter: 1.4em,
-  align: (left + horizon, center + horizon),
-  [
     Si consideri nel piano $X Y$ un sistema composto da tre forze verticali parallele applicate lungo l'asse $X$ alle ascisse $X_1$, $X_2$ e $X_3$ misurate dall'origine $O$: $F_1$ ed $F_3$ sono dirette verso l'alto, mentre $F_2$ è diretta verso il basso.
 
     *Dati:*
@@ -390,7 +374,7 @@ Un corpo rigido nel piano ($3 "g.d.l."$), vincolato da cerniera in $A$ ($2 "g.d.
 
 == Esercizio 7 — Struttura articolata a due aste inclinate
 
-Una struttura piana articolata è composta da due aste inclinate a $45°$: un'asta continua $A B C$ incernierata a terra in $A$, avente proiezioni orizzontali e verticali pari a $l$ sia nel tratto $A B$ sia nel tratto $B C$, e una seconda asta $B D$ incernierata internamente in $B$ e a terra in $D$, avente proiezioni orizzontali e verticali pari a $l$. All'estremità superiore $C$ è applicata una forza verticale $F$ diretta verso il basso.
+Una struttura piana articolata è composta da due aste inclinate a $45 degree$: un'asta continua $A B C$ incernierata a terra in $A$, avente proiezioni orizzontali e verticali pari a $l$ sia nel tratto $A B$ sia nel tratto $B C$, e una seconda asta $B D$ incernierata internamente in $B$ e a terra in $D$, avente proiezioni orizzontali e verticali pari a $l$. All'estremità superiore $C$ è applicata una forza verticale $F$ diretta verso il basso.
 
 *Dati:*
 - Lunghezza di riferimento: $l = 1 "m"$
@@ -430,7 +414,7 @@ $ cases(
 ) $
 Da cui si ricavano immediatamente le componenti verticali esterne:
 $ V_D = F = 2000 "N" quad (arrow.t) , quad V_A = F - V_D = 0 "N" . $
-L'asta $B D$ è una *biella scarica* inclinata a $45°$ (soggetta alle sole reazioni alle estremità $B$ e $D$). Imponendo l'equilibrio alla rotazione della sottostruttura $B D$ attorno a $B$:
+L'asta $B D$ è una *biella scarica* inclinata a $45 degree$ (soggetta alle sole reazioni alle estremità $B$ e $D$). Imponendo l'equilibrio alla rotazione della sottostruttura $B D$ attorno a $B$:
 $ sum M_B^((B D)) = 0 ==> V_D dot l - O_D dot l = 0 ==> O_D = V_D = 2000 "N" quad (arrow.l) $
 Dall'equilibrio orizzontale globale segue:
 $ O_A = O_D = 2000 "N" quad (arrow.r) . $

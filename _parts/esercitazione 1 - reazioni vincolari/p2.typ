@@ -1,60 +1,8 @@
 #import "../../figs/_helpers.typ": fig-safe, img-flag
+#import "../../template.typ": *
 
-= Fondamenti di Meccanica Strutturale — Esercitazione 1 — Integrazione: Reazioni vincolari
-
-== Richiami teorici: formule, metodi e derivazioni
-
-*Metodi risolutivi, ipotesi e convenzioni.* Gli esercizi di questa raccolta integrativa applicano la *statica dei sistemi di corpi rigidi* (ipotesi di piccoli spostamenti) a travi con sbalzi o carrelli inclinati, strutture articolate piane (archi a tre cerniere, telai, sistemi con bielle scariche) e alberi spaziali di riduttori. La procedura operativa segue quattro fasi: (i) verifica cinematica di *isostaticità* ($"g.d.l." = "g.d.v."$ e corretta disposizione geometrica dei vincoli); (ii) tracciamento del *diagramma di corpo libero* (DCL) globale o *esploso* per sottostrutture in presenza di cerniere interne; (iii) soluzione delle equazioni cardinali della statica (per alberi 3D, disaccoppiando l'equilibrio nei due piani ortogonali $x y$ e $x z$); (iv) *verifica indipendente* di momento rispetto a un polo non utilizzato. Convenzioni FMS: nel piano, asse $x$ verso destra, asse $y$ verso l'alto, momenti *antiorari positivi*; nello spazio, terna destrorsa $(x, y, z)$ con asse $x$ lungo l'albero.
-
-*Piccole derivazioni fondamentali.*
-- *Biella scarica (asta a due cerniere):* si consideri un'asta rettilinea $D B$ priva di carichi esterni intermedi, vincolata alle estremità da due cerniere senza attrito. Scrivendo l'equilibrio alla rotazione rispetto a $D$ ($sum M_D = 0$), il braccio della forza risultante $bold(R)_B$ rispetto a $D$ deve annullarsi: la retta d'azione di $bold(R)_B$ passa dunque per $D$. Analogamente $sum M_B = 0$ impone che $bold(R)_D$ passi per $B$ e $sum bold(F) = bold(0)$ impone $bold(R)_D = -bold(R)_B$. Ne segue che una biella scarica inclinata di $alpha$ trasmette esclusivamente una forza assiale lungo $D B$, per cui $O / V = 1 / tan alpha$.
-- *Scomposizione di un carrello inclinato:* un carrello privo di attrito con piano di scorrimento inclinato di $alpha$ rispetto all'orizzontale reagisce con una forza $bold(R)$ ortogonale al piano di scorrimento (inclinata di $alpha$ rispetto alla verticale). Proiettandola lungo gli assi globali si ottiene $V = R cos alpha$ e $O = R sin alpha$ (per $alpha = 45°$, $|O| = |V| = R / sqrt(2)$), riducendo le due componenti a una sola incognita scalare.
-- *Disaccoppiamento 3D su alberi con ruote dentate elicoidali:* una forza assiale $F_a$ applicata sul dente a distanza radiale $r$ dall'asse dell'albero viene trasportata sull'asse aggiungendo una coppia di forze $+F_a, -F_a$ sull'asse stesso; ciò produce una forza assiale $F_a$ centrata (sopportata dal solo cuscinetto assialmente bloccato) e un *momento flettente di trasporto* $M_("tr") = F_a r$ nel piano meridiano $x y$. Poiché i carichi radiali e i momenti di trasporto agiscono in $x y$ mentre le forze tangenziali agiscono in $x z$ (e si equilibrano alla torsione: $F_("t2") r_2 = F_("t3") r_3$), le sei equazioni cardinali 3D si separano in un'equazione assiale e due sistemi piani indipendenti.
-
-#block(
-  width: 100%,
-  fill: rgb("#f4f6f9"),
-  stroke: (left: 2.2pt + rgb("#1e3a5f"), rest: 0.45pt + rgb("#cbd5e1")),
-  inset: 9pt,
-  radius: (right: 3pt),
-  breakable: true,
-)[
-  #text(weight: "bold", fill: rgb("#1e3a5f"))[Formule da usare e significato dei simboli — Strutture piane e alberi 3D]
-  #v(0.35em)
-  - *Equilibrio nel piano (2D) per corpo rigido o sottostruttura:*
-    $ sum F_x = 0 , quad sum F_y = 0 , quad sum M_P = 0 $
-    con $F_x, F_y$ [$ "N" $] componenti di forze attive/reattive e $M_P$ [$ "N" dot "mm" $ o $ "N" dot "m" $] momenti rispetto al polo $P$.
-  - *Criterio cinematico di isostaticità (piano):* $3 n = "g.d.v."_("ext") + "g.d.v."_("int")$ (con $n$ numero di corpi rigidi), accompagnato dalla buona disposizione geometrica dei vincoli (assenza di centri di istantanea rotazione).
-  - *Trasporto di una forza eccentrica* $F$ [$ "N" $] a braccio $h$ o $r$ [$ "mm" $]: $M_("tr") = F dot h$ (o $F_a dot r$) [$ "N" dot "mm" $], con segno dato dalla regola della mano destra.
-  - *Equilibrio alla torsione e composizione radiale su alberi 3D:*
-    $ sum M_x = 0 ==> F_("t2") r_2 = F_("t3") r_3 , quad |R_("rad")| = sqrt(F_y^2 + F_z^2) $
-    dove $F_t, F_r, F_a$ [$ "N" $] sono le componenti tangenziale, radiale e assiale sul dente e $r_2, r_3$ [$ "mm" $] i raggi primitivi delle ruote.
-  #v(0.25em)
-  #table(
-    columns: (1.25fr, 0.75fr, 1.45fr, 1.55fr),
-    inset: 4.5pt,
-    stroke: 0.4pt + rgb("#cbd5e1"),
-    fill: (x, y) => if y == 0 { rgb("#e2e8f0") } else { none },
-    [*Elemento / Vincolo*], [*g.d.v.*], [*Reazioni trasmesse*], [*Proprietà operativa*],
-    [Carrello inclinato ($alpha$)], [$1$], [$R perp$ piano ($V = R cos alpha$, $O = R sin alpha$)], [Una sola incognita scalare $R$],
-    [Cerniera interna ($m$ aste)], [$2 (m - 1)$], [Azioni uguali e opposte $plus.minus O, plus.minus V$], [Azzera il momento flettente interno ($M = 0$)],
-    [Biella scarica (inclinata $alpha$)], [$-$], [Forza assiale lungo l'asse ($O = V / tan alpha$)], [Equivale a un pendolo semplice],
-    [Cuscinetto bloccato / libero (3D)], [$3$ / $2$], [$(F_x, F_y, F_z)$ / $(F_y, F_z)$], [Il solo supporto bloccato assorbe la spinta $F_x$],
-  )
-]
-
-#block(
-  width: 100%,
-  fill: rgb("#fdf8f8"),
-  stroke: (left: 2pt + rgb("#881337")),
-  inset: 8pt,
-  radius: (right: 3pt),
-  breakable: false,
-)[
-  #text(weight: "bold", fill: rgb("#881337"))[Attenzione — Errori frequenti.]
-  (1) Nelle strutture articolate con cerniera interna, invertire sempre i versi delle componenti interne ($O_Q, V_Q$) passando da un tronco all'altro. (2) Quando una forza è applicata *direttamente sul perno* di una cerniera interna, assegnarla a un solo tronco (o ripartirla per simmetria) senza conteggiarla due volte. (3) Negli alberi 3D, verificare sempre il segno dei momenti rispetto a $y$ nella terna destrorsa: $(x bold(i)) times (F_z bold(k)) = -x F_z bold(j)$.
-]
-
+#v(0.8em)
+== Esercizi di integrazione
 == Esercizio 1 — Trave con sbalzo e carico verticale
 
 #grid(
@@ -393,7 +341,7 @@ $ sum M_D = -(2 p l) dot l + V_F dot 3 l + C - O_F dot l = -2 p l^2 + 3 p l^2 + 
 Si consideri la struttura piana formata da un elemento a L $A B C$ (tratto orizzontale $overline(A B) = 2 l$ incernierato a terra in $A$ e tratto verticale $overline(B C) = l$ rivolto verso l'alto) sostenuto in $B$ da una biella inclinata $D B$ incernierata a terra in $D$.
 
 *Dati:*
-- Geometria: $overline(A B) = 2 l$, $overline(B C) = l$; asta $D B$ inclinata di $30°$ sull'orizzontale con proiezione orizzontale $l$ (quindi $D$ si trova a quota $-l tan 30° = -l / sqrt(3)$ sotto $A B$);
+- Geometria: $overline(A B) = 2 l$, $overline(B C) = l$; asta $D B$ inclinata di $30 degree$ sull'orizzontale con proiezione orizzontale $l$ (quindi $D$ si trova a quota $-l tan 30 degree = -l / sqrt(3)$ sotto $A B$);
 - Carichi: forza orizzontale $F$ ($arrow.r$) applicata in $C$.
 
 + Verificare il grado di iperstaticità della struttura.
@@ -410,7 +358,7 @@ Si consideri la struttura piana formata da un elemento a L $A B C$ (tratto orizz
 La struttura comprende $n = 2$ corpi ($6 "g.d.l."$) vincolati da tre cerniere non allineate $A$, $B$, $D$ ($6 "g.d.v."$): la struttura è *isostatica*.
 
 *2) Equilibrio dell'elemento $A B C$ e della biella scarica $D B$.*
-L'asta $D B$ è priva di carichi intermedi e vincolata da due cerniere: si tratta di una *biella scarica*, pertanto la forza scambiata alle estremità $D$ e $B$ è diretta esclusivamente lungo l'asse $D B$ (inclinato di $30°$ sull'orizzontale).
+L'asta $D B$ è priva di carichi intermedi e vincolata da due cerniere: si tratta di una *biella scarica*, pertanto la forza scambiata alle estremità $D$ e $B$ è diretta esclusivamente lungo l'asse $D B$ (inclinato di $30 degree$ sull'orizzontale).
 
 #align(center)[
   #fig-safe(include "../../figs/es7-p2-dcl.typ") /* figura es7-p2-dcl: Dimensioni target: 14.8 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
@@ -424,10 +372,10 @@ L'asta $D B$ è priva di carichi intermedi e vincolata da due cerniere: si tratt
     sum F_y^((A B C)) = 0 ==> V_A + V_B = 0 ==> V_B = +frac(F, 2) quad (arrow.t " su " A B C \, arrow.b " su " D B)
   ) $
 
-- *Equilibrio della biella $D B$ (inclinata di $30°$):*
+- *Equilibrio della biella $D B$ (inclinata di $30 degree$):*
   $ sum F_y^((D B)) = 0 ==> V_D - V_B = 0 ==> V_D = +frac(F, 2) quad (arrow.t) . $
   Poiché la reazione in $D$ è diretta lungo l'asse $D B$ (compressione nella biella), la sua componente orizzontale soddisfa:
-  $ O_D = frac(V_D, tan 30°) = frac(F / 2, 1 / sqrt(3)) = frac(sqrt(3), 2) F quad (arrow.r) , $
+  $ O_D = frac(V_D, tan 30 degree) = frac(F / 2, 1 / sqrt(3)) = frac(sqrt(3), 2) F quad (arrow.r) , $
   e per equilibrio orizzontale della biella ($sum F_x^((D B)) = 0$) risulta:
   $ O_B = O_D = frac(sqrt(3), 2) F quad (arrow.l " su " D B \, arrow.r " su " A B C) . $
 
@@ -553,10 +501,10 @@ Separando le due aste al vertice $C$ (e ripartendo per simmetria la forza $F$ su
   column-gutter: 1.4em,
   align: (left + horizon, center + horizon),
   [
-    Si consideri la trave orizzontale di lunghezza $2 l$ incernierata a terra in $A$ e appoggiata in mezzeria $B$ su un carrello con piano di scorrimento inclinato di $45°$.
+    Si consideri la trave orizzontale di lunghezza $2 l$ incernierata a terra in $A$ e appoggiata in mezzeria $B$ su un carrello con piano di scorrimento inclinato di $45 degree$.
 
     *Dati:*
-    - Geometria: $overline(A B) = l$, sbalzo destro lungo $l$ (lunghezza totale $2 l$); inclinazione del piano di scorrimento in $B$: $45°$;
+    - Geometria: $overline(A B) = l$, sbalzo destro lungo $l$ (lunghezza totale $2 l$); inclinazione del piano di scorrimento in $B$: $45 degree$;
     - Carichi: forza verticale $F$ ($arrow.b$) all'estremità destra.
 
     + Calcolare il grado di iperstaticità della struttura.
@@ -570,10 +518,10 @@ Separando le due aste al vertice $C$ (e ripartendo per simmetria la forza $F$ su
 === Soluzione
 
 *1) Verifica di isostaticità.*
-La trave ha $3 "g.d.l."$ e $3 "g.d.v."$ (cerniera $A$ + carrello $B$). La retta d'azione della reazione $R_B$ (inclinata a $45°$ e passante per $B$) non passa per la cerniera $A$: i vincoli sono ben disposti e la struttura è *isostatica*.
+La trave ha $3 "g.d.l."$ e $3 "g.d.v."$ (cerniera $A$ + carrello $B$). La retta d'azione della reazione $R_B$ (inclinata a $45 degree$ e passante per $B$) non passa per la cerniera $A$: i vincoli sono ben disposti e la struttura è *isostatica*.
 
 *2) Calcolo delle reazioni vincolari.*
-La reazione $R_B$ del carrello è ortogonale al piano di scorrimento inclinato di $45°$ (punta verso l'alto e verso sinistra); scomponendola lungo gli assi globali si ottiene $V_B = R_B cos 45° = (sqrt(2) / 2) R_B$ ($arrow.t$) e $O_B = R_B sin 45° = (sqrt(2) / 2) R_B$ ($arrow.l$), da cui la relazione geometrica $O_B = V_B$.
+La reazione $R_B$ del carrello è ortogonale al piano di scorrimento inclinato di $45 degree$ (punta verso l'alto e verso sinistra); scomponendola lungo gli assi globali si ottiene $V_B = R_B cos 45 degree = (sqrt(2) / 2) R_B$ ($arrow.t$) e $O_B = R_B sin 45 degree = (sqrt(2) / 2) R_B$ ($arrow.l$), da cui la relazione geometrica $O_B = V_B$.
 
 #grid(
   columns: (1.05fr, 0.95fr),
@@ -588,7 +536,7 @@ La reazione $R_B$ del carrello è ortogonale al piano di scorrimento inclinato d
     ) $
     Risolvendo in sequenza:
     $ V_B = +2 F quad (arrow.t) , quad O_B = V_B = 2 F quad (arrow.l) , $
-    $ |R_B| = sqrt(V_B^2 + O_B^2) = 2 sqrt(2) F quad ("a " 45°) , $
+    $ |R_B| = sqrt(V_B^2 + O_B^2) = 2 sqrt(2) F quad ("a " 45 degree) , $
     $ O_A = O_B = +2 F quad (arrow.r) , $
     $ V_A = F - V_B = -F ==> |V_A| = F quad (arrow.b) . $
   ],
