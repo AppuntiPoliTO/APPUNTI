@@ -1963,3 +1963,4 @@ $ arrow.r.double D_("min") = 97 "mm" $
 
 #include "esercitazione 1 - reazioni vincolari.typ"
 #include "esercitazione 4 - geometria delle aree.typ"
+#include "esercitazione 2-3 - reazioni vincolari e cds.typ"
