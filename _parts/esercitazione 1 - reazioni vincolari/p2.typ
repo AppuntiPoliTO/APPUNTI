@@ -20,7 +20,7 @@
     + Calcolare le reazioni vincolari nei supporti $A$ e $B$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-01.typ") /* figura esercitazione-c1-p2-01, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-01.typ") /* figura esercitazione-c1-p2-01, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -49,7 +49,7 @@ Sostituendo i vincoli con le reazioni incognite $V_A$ (ipotizzata verso l'alto),
     $ V_B = -V_A - F = -45 - 150 = -195 "N" ==> |V_B| = 195 "N" quad (arrow.b) . $
   ],
   [
-    #fig-safe(include "../../figs/es1-p2-dcl.typ") /* figura es1-p2-dcl: Dimensioni target: 7.8 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es1-p2-dcl.typ") /* figura es1-p2-dcl: Dimensioni target: 7.8 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -76,7 +76,7 @@ $ sum M_A = V_B dot a + F dot (a + b) = (-195) dot 100 + 150 dot 130 = -19500 + 
     + Calcolare le reazioni vincolari nei supporti $A$ e $B$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-02.typ") /* figura esercitazione-c1-p2-02, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-02.typ") /* figura esercitazione-c1-p2-02, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -104,7 +104,7 @@ Dal diagramma di corpo libero si scrivono le tre equazioni cardinali della stati
     $ V_A = F_1 + F_2 - V_B = 100 + 200 - 180 = +120 "N" quad (arrow.t) . $
   ],
   [
-    #fig-safe(include "../../figs/es2-p2-dcl.typ") /* figura es2-p2-dcl: Dimensioni target: 7.8 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es2-p2-dcl.typ") /* figura es2-p2-dcl: Dimensioni target: 7.8 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -131,7 +131,7 @@ $ sum M_B = -V_A dot l + F_1 (l - a) + F_2 dot c = -120 dot 150 + 100 dot 90 + 2
     + Calcolare le reazioni vincolari in $A$ e $B$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-03.typ") /* figura esercitazione-c1-p2-03, pagina 1: Dimensioni target: 8.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-03.typ") /* figura esercitazione-c1-p2-03, pagina 1: Dimensioni target: 8.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -162,7 +162,7 @@ $ M_("tr") = F_1 dot h = 150 dot 5 = 750 "N" dot "mm" quad "(antioraria)" . $
     $ V_A = F_2 - V_B = 300 - 175 = +125 "N" quad (arrow.t) . $
   ],
   [
-    #fig-safe(include "../../figs/es3-p2-dcl.typ") /* figura es3-p2-dcl: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es3-p2-dcl.typ") /* figura es3-p2-dcl: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -189,7 +189,7 @@ $ sum M_B = -V_A dot l + M_("tr") + F_2 dot c = -125 dot 150 + 750 + 300 dot 60 
     + Calcolare le reazioni vincolari nell'incastro $A$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-04.typ") /* figura esercitazione-c1-p2-04, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-04.typ") /* figura esercitazione-c1-p2-04, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -218,7 +218,7 @@ Indicando con $O_A$ (verso destra), $V_A$ (verso l'alto) e $M_A$ (antiorario) le
     ovvero $|M_A| = 15600 "N" dot "mm"$ con verso *orario*.
   ],
   [
-    #fig-safe(include "../../figs/es4-p2-dcl.typ") /* figura es4-p2-dcl: Dimensioni target: 7.8 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es4-p2-dcl.typ") /* figura es4-p2-dcl: Dimensioni target: 7.8 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -240,7 +240,7 @@ Si consideri la struttura articolata piana formata da due corpi rigidi collegati
 + Calcolare in forma letterale tutte le reazioni vincolari esterne ($P$, $S$) e interne ($Q$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-05.typ") /* figura esercitazione-c1-p2-05, pagina 1: Dimensioni target: 12.2 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-05.typ") /* figura esercitazione-c1-p2-05, pagina 1: Dimensioni target: 12.2 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -253,7 +253,7 @@ La struttura è formata da $n = 2$ corpi rigidi nel piano ($6 "g.d.l."$) vincola
 Separando la struttura in corrispondenza della cerniera interna $Q$, si esplicitano le coppie di azione e reazione $(O_Q, V_Q)$ (ipotizzate verso destra e verso l'alto sull'asta $P Q R$, e dunque verso sinistra e verso il basso sull'asta $Q S$).
 
 #align(center)[
-  #fig-safe(include "../../figs/es5-p2-dcl.typ") /* figura es5-p2-dcl: Dimensioni target: 14.5 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es5-p2-dcl.typ") /* figura es5-p2-dcl: Dimensioni target: 14.5 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
 ]
 #v(0.6em)
 
@@ -294,7 +294,7 @@ Si consideri l'arco a tre cerniere $D E F$ costituito da un tratto orizzontale I
 + Calcolare in forma letterale tutte le reazioni vincolari esterne ($D$, $F$) e interne ($E$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-06.typ") /* figura esercitazione-c1-p2-06, pagina 2: Dimensioni target: 12.8 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-06.typ") /* figura esercitazione-c1-p2-06, pagina 2: Dimensioni target: 12.8 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -307,7 +307,7 @@ La struttura è composta da $n = 2$ corpi rigidi ($6 "g.d.l."$) vincolati da tre
 Sul tratto I il carico distribuito uniforme $p$ è staticamente equivalente a una risultante concentrata $P = 2 p l$ ($arrow.b$) applicata in mezzeria (a distanza $l$ sia da $D$ sia da $E$). Separando i due tronchi in $E$, si ipotizzano $(O_E, V_E)$ verso destra e verso l'alto sul tratto I (e opposte sul tratto II).
 
 #align(center)[
-  #fig-safe(include "../../figs/es6-p2-dcl.typ") /* figura es6-p2-dcl: Dimensioni target: 14.8 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es6-p2-dcl.typ") /* figura es6-p2-dcl: Dimensioni target: 14.8 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
 ]
 #v(0.6em)
 
@@ -348,7 +348,7 @@ Si consideri la struttura piana formata da un elemento a L $A B C$ (tratto orizz
 + Calcolare in forma letterale tutte le reazioni vincolari esterne ($A$, $D$) e interne ($B$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-07.typ") /* figura esercitazione-c1-p2-07, pagina 2: Dimensioni target: 12.8 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-07.typ") /* figura esercitazione-c1-p2-07, pagina 2: Dimensioni target: 12.8 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -361,7 +361,7 @@ La struttura comprende $n = 2$ corpi ($6 "g.d.l."$) vincolati da tre cerniere no
 L'asta $D B$ è priva di carichi intermedi e vincolata da due cerniere: si tratta di una *biella scarica*, pertanto la forza scambiata alle estremità $D$ e $B$ è diretta esclusivamente lungo l'asse $D B$ (inclinato di $30 degree$ sull'orizzontale).
 
 #align(center)[
-  #fig-safe(include "../../figs/es7-p2-dcl.typ") /* figura es7-p2-dcl: Dimensioni target: 14.8 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es7-p2-dcl.typ") /* figura es7-p2-dcl: Dimensioni target: 14.8 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
 ]
 #v(0.6em)
 
@@ -405,7 +405,7 @@ $ sum M_A = -F dot l + V_D dot l + O_D dot frac(l, sqrt(3)) = -F l + frac(F, 2) 
     + Se isostatica, determinare le reazioni vincolari esterne in $A$ e $B$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-08.typ") /* figura esercitazione-c1-p2-08, pagina 2: Dimensioni target: 8.2 x 5.0 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-08.typ") /* figura esercitazione-c1-p2-08, pagina 2: Dimensioni target: 8.2 x 5.0 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -431,7 +431,7 @@ Trattando il triangolo chiuso come un unico corpo rigido per l'equilibrio estern
     Il risultato rispecchia la perfetta simmetria geometrica e di carico rispetto all'asse verticale passante per $C$.
   ],
   [
-    #fig-safe(include "../../figs/es8-p2-dcl.typ") /* figura es8-p2-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es8-p2-dcl.typ") /* figura es8-p2-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -458,7 +458,7 @@ $ sum M_B = -V_A dot l + F dot frac(l, 2) = -frac(F, 2) l + frac(F, 2) l = 0 . $
     + Se isostatica, determinare tutte le reazioni vincolari esterne ($A$, $B$) e interne ($C$).
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-09.typ") /* figura esercitazione-c1-p2-09, pagina 2: Dimensioni target: 8.2 x 5.0 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-09.typ") /* figura esercitazione-c1-p2-09, pagina 2: Dimensioni target: 8.2 x 5.0 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -474,7 +474,7 @@ $ sum M_A = 0 ==> -F dot frac(l, 2) + V_B dot l = 0 ==> V_B = +frac(F, 2) quad (
 Separando le due aste al vertice $C$ (e ripartendo per simmetria la forza $F$ sul perno in $F / 2$ su ciascuna asta), si tracciano i DCL delle singole aste:
 
 #align(center)[
-  #fig-safe(include "../../figs/es9-p2-dcl.typ") /* figura es9-p2-dcl: Dimensioni target: 14.6 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata (due aste s */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es9-p2-dcl.typ") /* figura es9-p2-dcl: Dimensioni target: 14.6 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata (due aste s */
 ]
 #v(0.6em)
 
@@ -511,7 +511,7 @@ Separando le due aste al vertice $C$ (e ripartendo per simmetria la forza $F$ su
     + Se isostatica, determinare le reazioni vincolari in $A$ e $B$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p2-10.typ") /* figura esercitazione-c1-p2-10, pagina 3: Dimensioni target: 8.4 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-10.typ") /* figura esercitazione-c1-p2-10, pagina 3: Dimensioni target: 8.4 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -541,7 +541,7 @@ La reazione $R_B$ del carrello è ortogonale al piano di scorrimento inclinato d
     $ V_A = F - V_B = -F ==> |V_A| = F quad (arrow.b) . $
   ],
   [
-    #fig-safe(include "../../figs/es10-p2-dcl.typ") /* figura es10-p2-dcl: Dimensioni target: 7.8 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es10-p2-dcl.typ") /* figura es10-p2-dcl: Dimensioni target: 7.8 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -563,7 +563,7 @@ Si consideri il portale piano a tre cerniere di luce $l$ e altezza $2 l$, incern
 + Se isostatica, determinare le reazioni vincolari esterne in $A$ e $B$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-11.typ", max-h: 9.5cm) /* figura esercitazione-c1-p2-11, pagina 3: Dimensioni target: 12.0 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-11.typ", max-h: 9.5cm) /* figura esercitazione-c1-p2-11, pagina 3: Dimensioni target: 12.0 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -583,7 +583,7 @@ $ cases(
 Per determinare le componenti orizzontali $H_A$ e $H_B$ si separa il portale nella cerniera interna $C$ e si considera il semitelaio destro $B C$, che risulta scarico lungo tutto il proprio sviluppo:
 
 #align(center)[
-  #fig-safe(include "../../figs/es11-p2-dcl.typ", max-h: 9.5cm) /* figura es11-p2-dcl: Dimensioni target: 14.5 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata (due semite */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es11-p2-dcl.typ", max-h: 9.5cm) /* figura es11-p2-dcl: Dimensioni target: 14.5 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata (due semite */
 ]
 #v(0.6em)
 
@@ -611,7 +611,7 @@ Si consideri la struttura articolata composta da un tratto orizzontale $A C$ (di
 + Se isostatica, determinare le reazioni vincolari in $A$ e $B$ (e le azioni interne in $C$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-12.typ") /* figura esercitazione-c1-p2-12, pagina 3: Dimensioni target: 12.6 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-12.typ") /* figura esercitazione-c1-p2-12, pagina 3: Dimensioni target: 12.6 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -624,7 +624,7 @@ La struttura è formata da $n = 2$ corpi rigidi ($6 "g.d.l."$). I vincoli fornis
 Separando i due corpi in $C$ si risolve dapprima il tratto $C B$ (isostaticamente determinato) e successivamente il tratto incastrato $A C$:
 
 #align(center)[
-  #fig-safe(include "../../figs/es12-p2-dcl.typ") /* figura es12-p2-dcl: Dimensioni target: 14.5 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es12-p2-dcl.typ") /* figura es12-p2-dcl: Dimensioni target: 14.5 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
 ]
 #v(0.6em)
 
@@ -664,7 +664,7 @@ Si consideri l'albero intermedio di un riduttore ad assi paralleli montato su du
 + Calcolare tutte le componenti cartesiane delle reazioni vincolari nei supporti $A$ e $B$ e i moduli delle reazioni radiali risultanti.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-13.typ", max-h: 9.5cm) /* figura esercitazione-c1-p2-13, pagina 4: Dimensioni target: 14.2 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema spa */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-13.typ", max-h: 9.5cm) /* figura esercitazione-c1-p2-13, pagina 4: Dimensioni target: 14.2 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema spa */
 ]
 #v(0.6em)
 
@@ -677,7 +677,7 @@ $ M_("t3") = F_("t3") dot r_3 = 2000 dot 75 = 150000 "N" dot "mm" = 150 "N" dot 
 I due momenti torcenti si equilibrano esattamente ($sum M_x = -M_("t2") + M_("t3") = 0$). Si schematizza quindi l'albero come una trave con bracci rigidi verticali $r_2$ e $r_3$ e si disaccoppia il problema 3D lungo l'asse $x$ e nei due piani ortogonali $x y$ e $x z$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p2-14.typ") /* figura esercitazione-c1-p2-14, pagina 4: Dimensioni target: 13.5 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema sta */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p2-14.typ") /* figura esercitazione-c1-p2-14, pagina 4: Dimensioni target: 13.5 x 5.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema sta */
 ]
 #v(0.6em)
 
@@ -687,7 +687,7 @@ I due momenti torcenti si equilibrano esattamente ($sum M_x = -M_("t2") + M_("t3
   $ sum F_x = 0 ==> F_("A,x") + F_("a2") - F_("a3") = 0 ==> F_("A,x") = 536 - 804 = -268 "N" quad ("verso " -x) . $
 
 #align(center)[
-  #fig-safe(include "../../figs/es13-p2-xy-xz.typ") /* figura es13-p2-xy-xz: Dimensioni target: 15.5 x 5.0 cm (unit: 1cm). Layout: piena larghezza centrata (due pannel */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es13-p2-xy-xz.typ") /* figura es13-p2-xy-xz: Dimensioni target: 15.5 x 5.0 cm (unit: 1cm). Layout: piena larghezza centrata (due pannel */
 ]
 #v(0.6em)
 

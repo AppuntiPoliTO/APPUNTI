@@ -56,7 +56,7 @@
     + Determinare l'ascissa $X^*$ della retta d'azione di $R$ rispetto all'origine $O$ e verificare l'equivalenza statica.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p1-01.typ") /* figura esercitazione-c1-p1-01, pagina 1: Dimensioni target: 8.5 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sis */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-01.typ") /* figura esercitazione-c1-p1-01, pagina 1: Dimensioni target: 8.5 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sis */
   ],
 )
 
@@ -79,7 +79,7 @@
     $ M_(X^*) = F_1 (X_1 - X^*) - F_2 (X_2 - X^*) + F_3 (X_3 - X^*) = 500 dot (-2) - 800 dot 0 + 1000 dot 1 = 0 . $
   ],
   [
-    #fig-safe(include "../../figs/es1-ris.typ") /* figura es1-ris: Dimensioni target: 7.8 x 4.5 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es1-ris.typ") /* figura es1-ris: Dimensioni target: 7.8 x 4.5 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -105,7 +105,7 @@
     + Controllare i risultati mediante una quarta equazione di equilibrio.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p1-02.typ") /* figura esercitazione-c1-p1-02, pagina 1: Dimensioni target: 8.5 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Str */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-02.typ") /* figura esercitazione-c1-p1-02, pagina 1: Dimensioni target: 8.5 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Str */
   ],
 )
 
@@ -137,7 +137,7 @@ La struttura è formata da un unico corpo rigido nel piano ($3 "g.d.l."$). I vin
     $ sum M_B = F dot 3 l - V_A dot 2 l - |O_A| dot 2 l = 4000 dot 1.5 - 4000 dot 1 - 2000 dot 1 = 6000 - 4000 - 2000 = 0 . $
   ],
   [
-    #fig-safe(include "../../figs/es2-dcl.typ") /* figura es2-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es2-dcl.typ") /* figura es2-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -163,7 +163,7 @@ La struttura è formata da un unico corpo rigido nel piano ($3 "g.d.l."$). I vin
     + Verificare i risultati con una quarta equazione di equilibrio.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p1-03.typ") /* figura esercitazione-c1-p1-03, pagina 2: Dimensioni target: 8.5 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Str */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-03.typ") /* figura esercitazione-c1-p1-03, pagina 2: Dimensioni target: 8.5 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Str */
   ],
 )
 
@@ -195,7 +195,7 @@ Si ha $1$ corpo rigido ($3 "g.d.l."$) vincolato da una cerniera in $A$ ($2 "g.d.
     $ sum M_B = |V_A| dot 2 l - |O_A| dot 3 l - F_2 dot l = 5500 dot 2 - 3000 dot 3 - 2000 dot 1 = 11000 - 9000 - 2000 = 0 . $
   ],
   [
-    #fig-safe(include "../../figs/es3-dcl.typ") /* figura es3-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es3-dcl.typ") /* figura es3-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -221,7 +221,7 @@ Si ha $1$ corpo rigido ($3 "g.d.l."$) vincolato da una cerniera in $A$ ($2 "g.d.
     + Calcolare le reazioni vincolari in $A$ e in $B$ e verificare il risultato.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p1-04.typ") /* figura esercitazione-c1-p1-04, pagina 2: Dimensioni target: 8.5 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Tra */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-04.typ") /* figura esercitazione-c1-p1-04, pagina 2: Dimensioni target: 8.5 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Tra */
   ],
 )
 
@@ -250,7 +250,7 @@ La trave è un singolo corpo rigido ($3 "g.d.l."$) vincolato da cerniera in $A$ 
     $ sum M_B = C - V_A dot l = 4000 - 50 dot 80 = 0 . $
   ],
   [
-    #fig-safe(include "../../figs/es4-dcl.typ") /* figura es4-dcl: Dimensioni target: 7.8 x 4.0 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es4-dcl.typ") /* figura es4-dcl: Dimensioni target: 7.8 x 4.0 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -276,7 +276,7 @@ La trave è un singolo corpo rigido ($3 "g.d.l."$) vincolato da cerniera in $A$ 
     + Controllare il risultato mediante una quarta equazione di equilibrio.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p1-05.typ") /* figura esercitazione-c1-p1-05, pagina 3: Dimensioni target: 8.5 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Str */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-05.typ") /* figura esercitazione-c1-p1-05, pagina 3: Dimensioni target: 8.5 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Str */
   ],
 )
 
@@ -307,7 +307,7 @@ Un corpo rigido nel piano ($3 "g.d.l."$) vincolato da carrello in $A$ ($1 "g.d.v
     $ sum M_A = |O_B| dot h - |V_B| dot 3 l = 2000 dot 0.5 - frac(500, 3) dot 6 = 1000 - 1000 = 0 . $
   ],
   [
-    #fig-safe(include "../../figs/es5-dcl.typ") /* figura es5-dcl: Dimensioni target: 7.8 x 4.5 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es5-dcl.typ") /* figura es5-dcl: Dimensioni target: 7.8 x 4.5 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -334,7 +334,7 @@ Un corpo rigido nel piano ($3 "g.d.l."$) vincolato da carrello in $A$ ($1 "g.d.v
     + Eseguire la verifica con una quarta equazione di equilibrio.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c1-p1-06.typ") /* figura esercitazione-c1-p1-06, pagina 3: Dimensioni target: 8.5 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Por */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-06.typ") /* figura esercitazione-c1-p1-06, pagina 3: Dimensioni target: 8.5 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Por */
   ],
 )
 
@@ -365,7 +365,7 @@ Un corpo rigido nel piano ($3 "g.d.l."$), vincolato da cerniera in $A$ ($2 "g.d.
     $ sum M_B = O_A dot frac(l, 2) - V_A dot l + F dot frac(l, 2) + Q dot frac(l, 2) = 12.5 - 60 + 12.5 + 35 = 0 . $
   ],
   [
-    #fig-safe(include "../../figs/es6-dcl.typ") /* figura es6-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es6-dcl.typ") /* figura es6-dcl: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 
@@ -386,7 +386,7 @@ Una struttura piana articolata è composta da due aste inclinate a $45 degree$: 
 + Verificare i risultati ottenuti.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p1-07.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-07, pagina 4: Dimensioni target: 12.5 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Struttura  */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-07.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-07, pagina 4: Dimensioni target: 12.5 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Struttura  */
 ]
 #v(0.6em)
 
@@ -400,7 +400,7 @@ La struttura è composta da $n = 2$ corpi rigidi nel piano ($3 n = 6 "g.d.l."$),
   Si apre la cerniera interna $B$ evidenziando le coppie di reazioni uguali e opposte $(O_B, V_B)$ sui due tronchi. Si ipotizzano $O_A arrow.r$, $V_A arrow.t$, $O_D arrow.l$, $V_D arrow.t$.
 
   #align(center)[
-    #fig-safe(include "../../figs/es7-dcl.typ", max-h: 9.5cm) /* figura es7-dcl: Dimensioni target: 14.5 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es7-dcl.typ", max-h: 9.5cm) /* figura es7-dcl: Dimensioni target: 14.5 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
   ]
 ]
 #v(0.6em)
@@ -446,7 +446,7 @@ Una trave orizzontale Gerber di lunghezza complessiva $5 l$ è suddivisa in due 
 + Eseguire la verifica globale di equilibrio.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p1-08.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-08, pagina 4: Dimensioni target: 14.5 x 4.8 cm (unit: 1cm). Layout: piena larghezza centrata. Trave Gerb */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-08.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-08, pagina 4: Dimensioni target: 14.5 x 4.8 cm (unit: 1cm). Layout: piena larghezza centrata. Trave Gerb */
 ]
 #v(0.6em)
 
@@ -460,7 +460,7 @@ La struttura è costituita da $n = 2$ tronchi ($6 "g.d.l."$). I vincoli esterni 
   Si risolve dapprima il tratto portato $A P$ e si trasferiscono quindi le azioni interne $(O_P, V_P)$, cambiate di verso, sul tratto portante $P B C$.
 
   #align(center)[
-    #fig-safe(include "../../figs/es8-dcl.typ", max-h: 9.5cm) /* figura es8-dcl: Dimensioni target: 15.0 x 5.0 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es8-dcl.typ", max-h: 9.5cm) /* figura es8-dcl: Dimensioni target: 15.0 x 5.0 cm (unit: 1cm). Layout: piena larghezza centrata (due sottos */
   ]
 ]
 #v(0.6em)
@@ -511,7 +511,7 @@ Un portale simmetrico a tre cerniere $A B C D E$ è costituito da due montanti v
 + Eseguire la verifica globale di equilibrio.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p1-09.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-09, pagina 5: Dimensioni target: 13.0 x 5.5 cm (unit: 1cm). Layout: piena larghezza centrata. Portale si */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-09.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-09, pagina 5: Dimensioni target: 13.0 x 5.5 cm (unit: 1cm). Layout: piena larghezza centrata. Portale si */
 ]
 #v(0.6em)
 
@@ -525,7 +525,7 @@ Due corpi rigidi ($A B C$ e $C D E$, $6 "g.d.l."$) vincolati da tre cerniere ($A
   Il carico distribuito complessivo ha risultante $Q_("tot") = 2 q l = 2 dot 20 dot 3 = 120 "N"$ ($arrow.b$) applicata sulla verticale di $C$; ciascun semitraverso sopporta una risultante parziale $Q_1 = q l = 60 "N"$ applicata a distanza $l / 2$ da $C$.
 
   #align(center)[
-    #fig-safe(include "../../figs/es9-dcl.typ", max-h: 9.5cm) /* figura es9-dcl: Dimensioni target: 14.5 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due semite */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es9-dcl.typ", max-h: 9.5cm) /* figura es9-dcl: Dimensioni target: 14.5 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due semite */
   ]
 ]
 #v(0.6em)
@@ -564,7 +564,7 @@ Il portale simmetrico a tre cerniere $A B C D E$ dell'Esercizio 9 (montanti di a
 + Controllare il risultato mediante verifica globale.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p1-10.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-10, pagina 5: Dimensioni target: 13.0 x 5.5 cm (unit: 1cm). Layout: piena larghezza centrata. Portale si */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-10.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-10, pagina 5: Dimensioni target: 13.0 x 5.5 cm (unit: 1cm). Layout: piena larghezza centrata. Portale si */
 ]
 #v(0.6em)
 
@@ -578,7 +578,7 @@ La geometria e i vincoli coincidono con quelli dell'Esercizio 9: $6 "g.d.l." = 6
   Il carico $F$ agisce sul perno della cerniera $C$: per simmetria esso si ripartisce equamente tra i due semitelai ($F / 2$ ciascuno), determinando reazioni verticali uguali agli appoggi.
 
   #align(center)[
-    #fig-safe(include "../../figs/es10-dcl.typ", max-h: 9.5cm) /* figura es10-dcl: Dimensioni target: 14.5 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due semite */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es10-dcl.typ", max-h: 9.5cm) /* figura es10-dcl: Dimensioni target: 14.5 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata (due semite */
   ]
 ]
 #v(0.6em)
@@ -610,7 +610,7 @@ La via di corsa di un trasportatore aereo monorotaia è sospesa mediante un mont
 + Determinare le sei componenti di reazione vincolare (tre forze e tre momenti) nell'incastro alla base $D$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p1-11.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-11, pagina 6: Dimensioni target: 12.5 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Vista asso */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-11.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-11, pagina 6: Dimensioni target: 12.5 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Vista asso */
 ]
 #v(0.6em)
 
@@ -648,7 +648,7 @@ $ bold(r)_(D A) = (-1.5, 0, 3.0 - 0.5) "m" = (-1.5, 0, 2.5) "m" , quad bold(F) =
     $ M_("D,x") = 12500 "N" dot "m" , quad M_("D,y") = 15000 "N" dot "m" , quad M_("D,z") = 7500 "N" dot "m" . $
   ],
   [
-    #fig-safe(include "../../figs/es11-dcl.typ", max-h: 9.5cm) /* figura es11-dcl: Dimensioni target: 8.2 x 6.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Dia */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es11-dcl.typ", max-h: 9.5cm) /* figura es11-dcl: Dimensioni target: 8.2 x 6.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Dia */
   ],
 )
 
@@ -669,7 +669,7 @@ Una ruota dentata a denti elicoidali di raggio primitivo $r$ è calettata, a dis
 + Individuare il cuscinetto più caricato componendo le reazioni radiali nei due piani ortogonali $x y$ e $x z$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c1-p1-12.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-12, pagina 6: Dimensioni target: 13.5 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Schema cos */
+  #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-12.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-12, pagina 6: Dimensioni target: 13.5 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Schema cos */
 ]
 #v(0.6em)
 
@@ -680,7 +680,7 @@ Una ruota dentata a denti elicoidali di raggio primitivo $r$ è calettata, a dis
   I cuscinetti orientabili a rulli consentono piccole rotazioni flessionali e non trasmettono momenti flettenti; lo schema statico equivalente dell'albero è quindi una trave appoggiata con *carrello spaziale* nel Supporto 1 ($A$, reazioni $R_("1xy")$ e $R_("1xz")$) e *cerniera spaziale* nel Supporto 2 ($B$, reazioni $R_("2xy")$, $R_("2xz")$ e $R_("Ba")$). Lungo l'asse $x$, l'equilibrio alla rotazione torsionale è assicurato dalla coppia $C = F_t dot r$.
 
   #align(center)[
-    #fig-safe(include "../../figs/esercitazione-c1-p1-14.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-14, pagina 7: Dimensioni target: 13.5 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema 3D  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-14.typ", max-h: 9.5cm) /* figura esercitazione-c1-p1-14, pagina 7: Dimensioni target: 13.5 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema 3D  */
   ]
 ]
 #v(0.6em)
@@ -695,10 +695,10 @@ Il problema flessionale tridimensionale si disaccoppia in due problemi piani ind
     column-gutter: 1.4em,
     align: (center + horizon, center + horizon),
     [
-      #fig-safe(include "../../figs/esercitazione-c1-p1-15.typ") /* figura esercitazione-c1-p1-15, pagina 8: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: griglia 2 colonne (1fr, 1fr). Schema  */
+      #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-15.typ") /* figura esercitazione-c1-p1-15, pagina 8: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: griglia 2 colonne (1fr, 1fr). Schema  */
     ],
     [
-      #fig-safe(include "../../figs/esercitazione-c1-p1-16.typ") /* figura esercitazione-c1-p1-16, pagina 8: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: griglia 2 colonne (1fr, 1fr). Schema  */
+      #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/esercitazione-c1-p1-16.typ") /* figura esercitazione-c1-p1-16, pagina 8: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: griglia 2 colonne (1fr, 1fr). Schema  */
     ],
   )
 ]
@@ -726,7 +726,7 @@ $ cases(
     ) $
   ],
   [
-    #fig-safe(include "../../figs/es12-xz.typ") /* figura es12-xz: Dimensioni target: 7.8 x 4.0 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-1---reazioni-vincolari/es12-xz.typ") /* figura es12-xz: Dimensioni target: 7.8 x 4.0 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 

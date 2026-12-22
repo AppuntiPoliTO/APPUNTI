@@ -74,7 +74,7 @@ Si consideri la travatura reticolare piana trapezoidale rappresentata in figura,
 + Indicare l'asta maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-01.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-01, pagina 1: Dimensioni target: 13.0 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-01.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-01, pagina 1: Dimensioni target: 13.0 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -118,7 +118,7 @@ Assumiamo positivi gli sforzi di *trazione* (uscenti dal nodo). Per la perfetta 
     Quindi $F_(A E) = F_(C D) = -1414,2 "N"$ (compressione) e $F_(A B) = F_(B C) = +1000 "N"$ (trazione).
   ],
   [
-    #fig-safe(include "../../figs/es1-nodo-a.typ") /* figura es1-nodo-a: Dimensioni target: 7.2 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es1-nodo-a.typ") /* figura es1-nodo-a: Dimensioni target: 7.2 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -139,7 +139,7 @@ Assumiamo positivi gli sforzi di *trazione* (uscenti dal nodo). Per la perfetta 
     Per simmetria $F_(B D) = F_(B E) = +1414,2 "N"$ (trazione). *Verifica al nodo $B$:* $F_(B E) sin 45° + F_(B D) sin 45° - F = 1000 + 1000 - 2000 = 0$ (verificato).
   ],
   [
-    #fig-safe(include "../../figs/es1-nodo-e.typ") /* figura es1-nodo-e: Dimensioni target: 7.2 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es1-nodo-e.typ") /* figura es1-nodo-e: Dimensioni target: 7.2 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.5em)
@@ -148,7 +148,7 @@ Assumiamo positivi gli sforzi di *trazione* (uscenti dal nodo). Per la perfetta 
 L'asta maggiormente sollecitata è il corrente superiore $E D$, soggetto a una compressione pari a $|F_(E D)| = 2000 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-02.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-02, pagina 8: Dimensioni target: 14.0 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-02.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-02, pagina 8: Dimensioni target: 14.0 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 
 #v(1em)
@@ -170,7 +170,7 @@ Si consideri la travatura reticolare piana triangolare rappresentata in figura, 
 + Indicare l'asta maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-03.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-03, pagina 1: Dimensioni target: 13.0 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-03.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-03, pagina 1: Dimensioni target: 13.0 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -210,7 +210,7 @@ Osserviamo preliminarmente la geometria dei nodi intermedi $D$ ed $F$: in ciascu
     Analogamente al nodo $F$: $F_(B F) = 0 "N"$ e $F_(E F) = F_(C F)$. Le due aste $B D$ e $B F$ sono quindi *aste scariche*.
   ],
   [
-    #fig-safe(include "../../figs/es2-nodi-df.typ") /* figura es2-nodi-df: Dimensioni target: 7.0 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es2-nodi-df.typ") /* figura es2-nodi-df: Dimensioni target: 7.0 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -232,7 +232,7 @@ $ (+) arrow.t quad F_(B E) - F = 0 arrow.r.double F_(B E) = +10000 "N" quad ("tr
 L'asta maggiormente sollecitata è il montante verticale centrale $B E$, sottoposto a una trazione pari a $F_(B E) = +10000 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-04.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-04, pagina 8: Dimensioni target: 14.0 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-04.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-04, pagina 8: Dimensioni target: 14.0 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 
 #v(1em)
@@ -258,7 +258,7 @@ L'asta maggiormente sollecitata è il montante verticale centrale $B E$, sottopo
     + Indicare la sezione maggiormente caricata.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c2-p1-05.typ") /* figura esercitazione-c2-p1-05, pagina 2: Dimensioni target: 8.6 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-05.typ") /* figura esercitazione-c2-p1-05, pagina 2: Dimensioni target: 8.6 x 4.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -293,7 +293,7 @@ Lo sforzo normale è ovunque nullo ($N(x) = 0$) perché non agiscono forze assia
       $ M_f (C) = 0 "Nmm", wide M_f (B^+) = -800 "Nmm" $
   ],
   [
-    #fig-safe(include "../../figs/es3-conci.typ") /* figura es3-conci: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es3-conci.typ") /* figura es3-conci: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.5em)
@@ -304,7 +304,7 @@ Lo sforzo normale è ovunque nullo ($N(x) = 0$) perché non agiscono forze assia
 La sezione maggiormente sollecitata è $B^-$ (immediatamente a sinistra della coppia $M$), dove $|M_f| = 3200 "Nmm"$ e $|T| = 80 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-06.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-06, pagina 8: Dimensioni target: 15.5 x 4.5 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-06.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-06, pagina 8: Dimensioni target: 15.5 x 4.5 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
 ]
 
 #v(1em)
@@ -327,7 +327,7 @@ Si consideri la struttura piana a L rappresentata in figura, costituita da un mo
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-07.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-07, pagina 2: Dimensioni target: 12.2 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-07.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-07, pagina 2: Dimensioni target: 12.2 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -359,7 +359,7 @@ Adottiamo la convenzione del concio di riferimento verticale ruotato di $90°$ i
       $ M_f (y_2) = -O_A (h + y_2) + O_B y_2 = -600 "Nm" quad ("costante") $
   ],
   [
-    #fig-safe(include "../../figs/es4-conci.typ") /* figura es4-conci: Dimensioni target: 7.8 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es4-conci.typ") /* figura es4-conci: Dimensioni target: 7.8 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -377,7 +377,7 @@ I due sistemi di riferimento forniscono diagrammi identici su tutta la struttura
 Lo sforzo normale sul montante ($-1500 "N"$) equilibra esattamente il carico verticale $P$; il momento si annulla sulla cerniera $A$ e sull'estremo libero $D$ ed è continuo al nodo $C$ ($-600 "Nm"$ su entrambi i lati, fibre tese esterne); il taglio presenta in $B$ un salto pari a $O_B = 600 "N"$. La sezione maggiormente sollecitata si trova in corrispondenza del nodo d'angolo $C$ (dove $|M_f| = 600 "Nm"$, affiancato da $|T| = 1500 "N"$ sul lato traverso e $|N| = 1500 "N"$ sul tratto $B C$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-08.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-08, pagina 9: Dimensioni target: 16.0 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-08.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-08, pagina 9: Dimensioni target: 16.0 x 6.2 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
 ]
 
 #v(1em)
@@ -403,7 +403,7 @@ Lo sforzo normale sul montante ($-1500 "N"$) equilibra esattamente il carico ver
     + Indicare la sezione maggiormente caricata.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c2-p1-09.typ") /* figura esercitazione-c2-p1-09, pagina 3: Dimensioni target: 8.6 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-09.typ") /* figura esercitazione-c2-p1-09, pagina 3: Dimensioni target: 8.6 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -436,7 +436,7 @@ Lo sforzo normale è nullo ovunque ($N = 0$).
     $ M_f (x') = - (q (x')^2) / 2 = -25 (x')^2 arrow.r.double M_f (0) = 0, quad M_f (0,7) = -12,25 "Nm" $
   ],
   [
-    #fig-safe(include "../../figs/es5-conci.typ") /* figura es5-conci: Dimensioni target: 7.6 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es5-conci.typ") /* figura es5-conci: Dimensioni target: 7.6 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -447,11 +447,11 @@ Lo sforzo normale è nullo ovunque ($N = 0$).
 La sezione maggiormente sollecitata è la sezione d'incastro $A$, dove $|M_f| = 29,75 "Nm"$ e $|T| = 35 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-10.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-10, pagina 9: Dimensioni target: 11.5 x 3.8 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-10.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-10, pagina 9: Dimensioni target: 11.5 x 3.8 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 #v(0.4em)
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-11.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-11, pagina 9: Dimensioni target: 11.5 x 4.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-11.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-11, pagina 9: Dimensioni target: 11.5 x 4.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 
 #v(1em)
@@ -478,7 +478,7 @@ La sezione maggiormente sollecitata è la sezione d'incastro $A$, dove $|M_f| = 
     + Indicare la sezione maggiormente caricata e spiegare perché $M_f != 0$ in $B$ e in $C$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c2-p1-12.typ") /* figura esercitazione-c2-p1-12, pagina 3: Dimensioni target: 8.8 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-12.typ") /* figura esercitazione-c2-p1-12, pagina 3: Dimensioni target: 8.8 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -512,7 +512,7 @@ Lo sforzo normale è nullo ovunque ($N = 0$).
       ($M_f (0,4) = +53,2 "Nm"$, $M_f (0,8) = +100 "Nm"$).
   ],
   [
-    #fig-safe(include "../../figs/es6-conci.typ") /* figura es6-conci: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es6-conci.typ") /* figura es6-conci: Dimensioni target: 7.8 x 4.8 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -525,7 +525,7 @@ Lo sforzo normale è nullo ovunque ($N = 0$).
 Il momento flettente *non si annulla sul carrello $B$* perché $B$ è un appoggio intermedio e lo sbalzo $B C$ vi trasmette la coppia costante $+100 "Nm"$; *non si annulla sull'estremità libera $C$* perché proprio in $C$ è applicata la coppia concentrata esterna $M = 100 "Nm"$. La sezione maggiormente caricata è $B^-$ (immediatamente a sinistra del carrello $B$), dove $M_f = +100 "Nm"$ e $T = +101 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-13.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-13, pagina 10: Dimensioni target: 13.5 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Due diagra */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-13.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-13, pagina 10: Dimensioni target: 13.5 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Due diagra */
 ]
 
 #v(1em)
@@ -546,7 +546,7 @@ Si consideri il portale piano asimmetrico $A C D B$ rappresentato in figura, cos
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-14.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-14, pagina 3: Dimensioni target: 12.2 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-14.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-14, pagina 3: Dimensioni target: 12.2 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -579,7 +579,7 @@ $ cases(
     $ M_f (x) = -25 + 60 x - 35 x^2 $
   ],
   [
-    #fig-safe(include "../../figs/es7-conci.typ") /* figura es7-conci: Dimensioni target: 7.8 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es7-conci.typ") /* figura es7-conci: Dimensioni target: 7.8 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -596,7 +596,7 @@ $ N = -V_B = -10 "N", quad T = 0 "N", quad M_f = 0 "Nm" $
 La sezione maggiormente sollecitata è il nodo d'angolo $C$, dove $|M_f| = 25 "Nm"$ (con $|T| = 60 "N"$ sul traverso e $|N| = 60 "N"$ sul montante).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-15.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-15, pagina 10: Dimensioni target: 16.0 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-15.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-15, pagina 10: Dimensioni target: 16.0 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
 ]
 
 #v(1em)
@@ -619,7 +619,7 @@ Si consideri il telaio piano $A D B$ rappresentato in figura, costituito da un m
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-16.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-16, pagina 4: Dimensioni target: 12.0 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-16.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-16, pagina 4: Dimensioni target: 12.0 x 6.5 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -657,7 +657,7 @@ $ V_B = 56000 - 29342,9 = 26657,1 approx 26657 "N" (arrow.t) $
     Per questo motivo il momento flettente assume valori diversi sui due lati dell'angolo ($-10000 "Nm"$ sul montante e $-9400 "Nm"$ sul traverso).
   ],
   [
-    #fig-safe(include "../../figs/es8-nodo-d.typ") /* figura es8-nodo-d: Dimensioni target: 7.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es8-nodo-d.typ") /* figura es8-nodo-d: Dimensioni target: 7.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -674,7 +674,7 @@ _(Nota: nella pagina dei risultati del PDF compare il valore arrotondato $44409 
 La sezione maggiormente sollecitata si trova sul traverso $D B$ a $x_0 = 3,67 "m"$ dal nodo $D$, dove $M_f = +44413 "Nm"$ (con $T = 0$ e $N = -1000 "N"$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-17.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-17, pagina 11: Dimensioni target: 16.0 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-17.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-17, pagina 11: Dimensioni target: 16.0 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
 ]
 
 #v(1em)
@@ -695,7 +695,7 @@ Si consideri la struttura piana rappresentata in figura, costituita da una trave
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-18.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-18, pagina 4: Dimensioni target: 13.5 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-18.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-18, pagina 4: Dimensioni target: 13.5 x 5.2 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -734,7 +734,7 @@ $ V_A = -F_1 - V_B = -80 - 11,67 = -91,67 "N" quad (arrow.b) $
       $ M_f (E^+) = 22,67 - 18 = +4,67 "Nm" $
   ],
   [
-    #fig-safe(include "../../figs/es9-nodo-e.typ") /* figura es9-nodo-e: Dimensioni target: 7.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es9-nodo-e.typ") /* figura es9-nodo-e: Dimensioni target: 7.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -746,7 +746,7 @@ $ V_A = -F_1 - V_B = -80 - 11,67 = -91,67 "N" quad (arrow.b) $
 La sezione maggiormente sollecitata è quella in corrispondenza della cerniera $A$, dove $M_f = +32 "Nm"$ (con $|T| = 80 "N"$ sul lato $A^-$ e $|N| = 120 "N"$ sul lato $A^+$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-19.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-19, pagina 11: Dimensioni target: 13.5 x 7.8 cm (unit: 1cm). Layout: piena larghezza centrata. Tre diagra */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-19.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-19, pagina 11: Dimensioni target: 13.5 x 7.8 cm (unit: 1cm). Layout: piena larghezza centrata. Tre diagra */
 ]
 
 #v(1em)
@@ -767,7 +767,7 @@ Si consideri la struttura piana a T ribaltata rappresentata in figura, costituit
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-20.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-20, pagina 5: Dimensioni target: 12.2 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-20.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-20, pagina 5: Dimensioni target: 12.2 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -804,7 +804,7 @@ $ cases(
     - *Rotazione:* il momento trasmesso dal traverso ($3000 "Nm"$ orario) è esattamente bilanciato dalla somma dei momenti dei due rami verticali ($2000 + 1000 = 3000 "Nm"$ antiorari).
   ],
   [
-    #fig-safe(include "../../figs/es10-nodo-c.typ") /* figura es10-nodo-c: Dimensioni target: 7.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es10-nodo-c.typ") /* figura es10-nodo-c: Dimensioni target: 7.4 x 4.6 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -813,7 +813,7 @@ $ cases(
 La sezione maggiormente sollecitata è la sezione d'incastro del traverso al nodo $C$ ($C^("dx")$), dove $|M_f| = 3000 "Nm"$ e $|T| = 3000 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-21.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-21, pagina 12: Dimensioni target: 16.0 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-21.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-21, pagina 12: Dimensioni target: 16.0 x 6.4 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
 ]
 
 #v(1em)
@@ -834,7 +834,7 @@ Si consideri la trave Gerber orizzontale $A B C D$ rappresentata in figura, vinc
 + Verificare i diagrammi e indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-22.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-22, pagina 5: Dimensioni target: 14.5 x 4.6 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-22.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-22, pagina 5: Dimensioni target: 14.5 x 4.6 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -844,7 +844,7 @@ Si consideri la trave Gerber orizzontale $A B C D$ rappresentata in figura, vinc
 Separiamo la trave nella sottostruttura portata $A B$ (lunga $4 a = 4,8 "m"$) e nella sottostruttura portante $B C D$ (lunga $a + 2 b = 5,2 "m"$), esplicitando le reazioni uguali e opposte $O_B, V_B$ alla cerniera interna $B$.
 
 #align(center)[
-  #fig-safe(include "../../figs/es11-sottostrutture.typ", max-h: 9.5cm) /* figura es11-sottostrutture: Dimensioni target: 14.5 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es11-sottostrutture.typ", max-h: 9.5cm) /* figura es11-sottostrutture: Dimensioni target: 14.5 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 #v(0.6em)
 
@@ -873,15 +873,15 @@ Lo sforzo normale è nullo ovunque ($N = 0$).
 Il momento si annulla su $A$, $B$ e $D$; il taglio salta esattamente di $-50 "N"$ sotto le due forze $F$ e di $+57,5 "N"$ su $C$. La sezione maggiormente sollecitata è la mezzeria del tratto $A B$ (sotto la prima forza $F$), dove $M_f = +60 "Nm"$ e $|T| = 25 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-23.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-23, pagina 12: Dimensioni target: 13.5 x 2.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-23.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-23, pagina 12: Dimensioni target: 13.5 x 2.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 #v(0.35em)
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-24.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-24, pagina 12: Dimensioni target: 13.5 x 3.6 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-24.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-24, pagina 12: Dimensioni target: 13.5 x 3.6 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 #v(0.35em)
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-25.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-25, pagina 12: Dimensioni target: 13.5 x 4.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-25.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-25, pagina 12: Dimensioni target: 13.5 x 4.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 
 #v(1em)
@@ -902,7 +902,7 @@ Si consideri la struttura piana a L rappresentata in figura, composta da un mont
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-26.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-26, pagina 6: Dimensioni target: 12.0 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-26.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-26, pagina 6: Dimensioni target: 12.0 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -927,7 +927,7 @@ Si consideri la struttura piana a L rappresentata in figura, composta da un mont
     ) $
   ],
   [
-    #fig-safe(include "../../figs/es12-sottostrutture.typ") /* figura es12-sottostrutture: Dimensioni target: 7.8 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es12-sottostrutture.typ") /* figura es12-sottostrutture: Dimensioni target: 7.8 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -948,7 +948,7 @@ _(Nota: nella figura riassuntiva a pagina 13 del PDF il picco del traverso è et
 La sezione maggiormente sollecitata è la sezione d'incastro $A$, dove $|M_f| = 6000 "Nmm"$, $|T| = 150 "N"$ e $N = +100 "N"$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-27.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-27, pagina 13: Dimensioni target: 16.0 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-27.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-27, pagina 13: Dimensioni target: 16.0 x 5.8 cm (unit: 1cm). Layout: piena larghezza centrata. Tre pannel */
 ]
 
 #v(1em)
@@ -968,7 +968,7 @@ Si consideri la trave Gerber orizzontale $A D B C$ rappresentata in figura, cost
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-28.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-28, pagina 6: Dimensioni target: 14.0 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-28.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-28, pagina 6: Dimensioni target: 14.0 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -995,7 +995,7 @@ Separiamo la trave nella campata portata $A D$ (lunga $l$) e nella trave con sba
     ) $
   ],
   [
-    #fig-safe(include "../../figs/es13-sottostrutture.typ") /* figura es13-sottostrutture: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es13-sottostrutture.typ") /* figura es13-sottostrutture: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -1015,7 +1015,7 @@ Lo sforzo normale è nullo ovunque ($N = 0$).
 La sezione maggiormente sollecitata è quella sull'appoggio intermedio $B$, dove $|M_f| = q l^2$ e $|T| = 3 q l / 2$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-29.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-29, pagina 13: Dimensioni target: 14.5 x 7.5 cm (unit: 1cm). Layout: piena larghezza centrata. Due diagra */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-29.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-29, pagina 13: Dimensioni target: 14.5 x 7.5 cm (unit: 1cm). Layout: piena larghezza centrata. Due diagra */
 ]
 
 #v(1em)
@@ -1036,7 +1036,7 @@ Si consideri il portale simmetrico a tre cerniere $A B C D E$ rappresentato in f
 + Indicare la sezione maggiormente caricata.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-30.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-30, pagina 7: Dimensioni target: 13.0 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-30.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-30, pagina 7: Dimensioni target: 13.0 x 5.6 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -1070,7 +1070,7 @@ Dalla prima equazione segue $O_A = 250 "N" (arrow.r)$.
       in $C$ la coppia oraria $M = 1000 "Nm"$ provoca un salto $+1000 "Nm"$ portando $M_f (C^+) = 0 "Nm"$; su $C^+ D$: $N = -250 "N"$, $T = -166,7 "N"$, $M_f (x_2) = -166,7 x_2$ ($M_f (D) = -500 "Nm"$); su $E D$ (da $E$ a $D$): $N = -166,7 "N"$, $T = +250 "N"$, $M_f (y') = -250 y'$ ($M_f (E) = 0$, $M_f (D) = -500 "Nm"$).
   ],
   [
-    #fig-safe(include "../../figs/es14-conci.typ") /* figura es14-conci: Dimensioni target: 7.8 x 5.0 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es14-conci.typ") /* figura es14-conci: Dimensioni target: 7.8 x 5.0 cm (unit: 1cm). Layout: affiancata in grid (1.05fr, 0.95fr).  */
   ],
 )
 #v(0.4em)
@@ -1081,15 +1081,15 @@ Dalla prima equazione segue $O_A = 250 "N" (arrow.r)$.
 La sezione maggiormente sollecitata è $C^-$ (immediatamente a sinistra della cerniera interna $C$), dove $|M_f| = 1000 "Nm"$ (con $N = -250 "N"$ e $T = -166,7 "N"$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-31.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-31, pagina 14: Dimensioni target: 12.5 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-31.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-31, pagina 14: Dimensioni target: 12.5 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 #v(0.35em)
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-32.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-32, pagina 14: Dimensioni target: 12.5 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-32.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-32, pagina 14: Dimensioni target: 12.5 x 4.4 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 #v(0.35em)
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-33.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-33, pagina 14: Dimensioni target: 13.0 x 5.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-33.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-33, pagina 14: Dimensioni target: 13.0 x 5.0 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 
 #v(1em)
@@ -1114,7 +1114,7 @@ La sezione maggiormente sollecitata è $C^-$ (immediatamente a sinistra della ce
     + Indicare la sezione (o il tratto) maggiormente caricata.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c2-p1-34.typ") /* figura esercitazione-c2-p1-34, pagina 7: Dimensioni target: 8.6 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-34.typ") /* figura esercitazione-c2-p1-34, pagina 7: Dimensioni target: 8.6 x 4.4 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Sch */
   ],
 )
 
@@ -1132,7 +1132,7 @@ Procedendo dall'estremo libero $x = l$ verso l'incastro $A$:
 Il tratto maggiormente sollecitato è l'intera prima metà dell'albero ($0 <= x <= l / 2$), soggetta al momento torcente costante $3 M_t$.
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-35.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-35, pagina 15: Dimensioni target: 11.5 x 3.6 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-35.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-35, pagina 15: Dimensioni target: 11.5 x 3.6 cm (unit: 1cm). Layout: piena larghezza centrata. Diagramma  */
 ]
 
 #v(1em)
@@ -1152,7 +1152,7 @@ Si consideri l'albero di trasmissione $A D B$ di lunghezza $l = a + b$ rappresen
 + Determinare le reazioni vincolari, le espressioni analitiche e i diagrammi di sollecitazione ($N$, $T$, $M_f$, $M_t$) sui due piani ortogonali ($x y$ e $x z$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-36.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-36, pagina 7: Dimensioni target: 13.5 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-36.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-36, pagina 7: Dimensioni target: 13.5 x 6.0 cm (unit: 1cm). Layout: piena larghezza centrata. Schema str */
 ]
 #v(0.6em)
 
@@ -1188,7 +1188,7 @@ Da ciò segue lo sforzo normale: $N(x) = -1000 "N"$ (compressione) nel tratto $A
     - *Tratto $D B$ ($0,4 < x <= 1,2 "m"$):* $T_(x y) = -116,67 "N"$, salto di $-100 "Nm"$ in $D$ $arrow.r.double M_(f, x y) (D^+) = +93,33 "Nm"$, lineare a $0$ in $B$.
   ],
   [
-    #fig-safe(include "../../figs/es16-piani.typ") /* figura es16-piani: Dimensioni target: 8.0 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Due */
+    #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/es16-piani.typ") /* figura es16-piani: Dimensioni target: 8.0 x 5.2 cm (unit: 1cm). Layout: affiancata in grid (1fr, 1.15fr). Due */
   ],
 )
 #v(0.4em)
@@ -1209,5 +1209,5 @@ _(Nota: nella tavola riassuntiva a pagina 15 del PDF le etichette numeriche sui 
 La sezione maggiormente sollecitata è quella di calettamento della ruota dentata $D$ ($x = 0,4 "m"$), dove il momento flettente risultante raggiunge $M_f (D^-) = sqrt(193.33^2 + 533.33^2) approx 567,3 "Nm"$ (sul lato $D^+$ si ha $M_f (D^+) = sqrt(93.33^2 + 533.33^2) approx 541,4 "Nm"$ combinato con il momento torcente $M_t = 200 "Nm"$).
 
 #align(center)[
-  #fig-safe(include "../../figs/esercitazione-c2-p1-37.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-37, pagina 15: Dimensioni target: 13.5 x 9.2 cm (unit: 1cm). Layout: piena larghezza centrata. Sei diagra */
+  #fig-safe(include "../../figs/esercitazione-2-3---reazioni-vincolari-e-cds/esercitazione-c2-p1-37.typ", max-h: 9.5cm) /* figura esercitazione-c2-p1-37, pagina 15: Dimensioni target: 13.5 x 9.2 cm (unit: 1cm). Layout: piena larghezza centrata. Sei diagra */
 ]

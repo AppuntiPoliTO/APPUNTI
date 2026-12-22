@@ -53,7 +53,7 @@ Per ciascuna delle tre sezioni piane seguenti, riferite al sistema ausiliario $z
     L'ala orizzontale inferiore ha spessore $a$ e larghezza totale $b$; l'ala verticale destra ha larghezza $c$ e altezza totale $h$. Non essendo presenti assi di simmetria, il prodotto d'inerzia $I_(z_G y_G)$ risulta non nullo e gli assi principali $(zeta, eta)$ sono ruotati rispetto a $(z_G, y_G)$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c3-p1-01.typ") /* figura esercitazione-c3-p1-01, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
+    #fig-safe(include "../../figs/esercitazione-4---geometria-delle-aree/esercitazione-c3-p1-01.typ") /* figura esercitazione-c3-p1-01, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
   ],
   columns: (1fr, 1.15fr),
 )
@@ -91,7 +91,7 @@ Dividendo per $10^4$ si converte in $"cm"^4$: $I_(z, G) = 233 thin 333 "cm"^4$, 
     $ I_zeta = 267 thin 366 "cm"^4 approx 267 thin 400 "cm"^4 , quad I_eta = 68 thin 051 "cm"^4 $
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c3-p1-01b.typ") /* figura esercitazione-c3-p1-01b, pagina 1: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1.05fr, 0.95fr) */
+    #fig-safe(include "../../figs/esercitazione-4---geometria-delle-aree/esercitazione-c3-p1-01b.typ") /* figura esercitazione-c3-p1-01b, pagina 1: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1.05fr, 0.95fr) */
   ],
   columns: (1.05fr, 0.95fr),
 )
@@ -105,7 +105,7 @@ Dividendo per $10^4$ si converte in $"cm"^4$: $I_(z, G) = 233 thin 333 "cm"^4$, 
     La sezione presenta un asse di simmetria verticale passante per $z = b / 2 = 200 "mm"$: ciò implica immediatamente $z_G = 200 "mm"$, $I_(z_G y_G) = 0$ e coincidenza tra assi baricentrici e principali ($alpha = 0 degree$).
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c3-p1-02.typ") /* figura esercitazione-c3-p1-02, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
+    #fig-safe(include "../../figs/esercitazione-4---geometria-delle-aree/esercitazione-c3-p1-02.typ") /* figura esercitazione-c3-p1-02, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
   ],
   columns: (1fr, 1.15fr),
 )
@@ -141,7 +141,7 @@ $ A_("tot") = 88 thin 000 "mm"^2 , quad z_G = 200 "mm" , quad y_G = frac(40 thin
     Per doppia simmetria, il baricentro $G$ coincide con il centro geometrico di entrambi i rettangoli ($Delta z = Delta y = 0$).
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c3-p1-03.typ") /* figura esercitazione-c3-p1-03, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
+    #fig-safe(include "../../figs/esercitazione-4---geometria-delle-aree/esercitazione-c3-p1-03.typ") /* figura esercitazione-c3-p1-03, pagina 1: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
   ],
   columns: (1fr, 1.15fr),
 )
@@ -175,7 +175,7 @@ Sottraiamo al rettangolo pieno $1$ ($400 times 600 "mm"$) il foro centrale $2$ (
     + ricavare l'inclinazione $alpha$ e i momenti principali d'inerzia $I_zeta$, $I_eta$.
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c3-p1-04.typ") /* figura esercitazione-c3-p1-04, pagina 2: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
+    #fig-safe(include "../../figs/esercitazione-4---geometria-delle-aree/esercitazione-c3-p1-04.typ") /* figura esercitazione-c3-p1-04, pagina 2: Dimensioni target: 8.2 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1fr, 1.15fr). S */
   ],
   columns: (1fr, 1.15fr),
 )
@@ -211,7 +211,7 @@ Entrambi i vuoti generano lo stesso prodotto centrifugo negativo $A_2 Delta z_2 
     _Nota: con gli arrotondamenti intermedi delle slide ($I_(z, G) approx 4.47 dot 10^6 "mm"^4$, $I_(y, G) approx 1.12 dot 10^6 "mm"^4$) si riporta $I_zeta approx 5.14 dot 10^6 "mm"^4$._
   ],
   [
-    #fig-safe(include "../../figs/esercitazione-c3-p1-04b.typ") /* figura esercitazione-c3-p1-04b, pagina 2: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1.05fr, 0.95fr) */
+    #fig-safe(include "../../figs/esercitazione-4---geometria-delle-aree/esercitazione-c3-p1-04b.typ") /* figura esercitazione-c3-p1-04b, pagina 2: Dimensioni target: 7.8 x 4.4 cm (unit: 1cm). Layout: affiancata in figrid (1.05fr, 0.95fr) */
   ],
   columns: (1.05fr, 0.95fr),
 )
