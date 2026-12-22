@@ -1962,3 +1962,4 @@ $ arrow.r.double D_("min") = 97 "mm" $
 - Tracciare il grafico della tensione critica in funzione della snellezza (iperbole di Eulero): cosa succede se una trave ha una snellezza inferiore a quella limite? Motiva la risposta.
 
 #include "esercitazione 1 - reazioni vincolari.typ"
+#include "esercitazione 4 - geometria delle aree.typ"
