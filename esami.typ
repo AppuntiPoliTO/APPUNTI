@@ -37,7 +37,6 @@
 
 = Fondamenti di Meccanica Strutturale - Testo d'Esame (19/01/2026)
 
-=suca
 == Esercizio 1
 Si consideri una trave a parete sottile con sezione trasversale a T, le cui dimensioni geometriche sono riportate in figura: larghezza dell'ala superiore $b = 120 "mm"$, altezza complessiva della sezione $h = 120 "mm"$ e spessore costante di parete $s = 10 "mm"$. La trave è realizzata in materiale metallico duttile con tensione di snervamento $R_("p0,2")$.
 
